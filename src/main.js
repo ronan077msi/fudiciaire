@@ -13,6 +13,9 @@ import cresusLogo from '../assets/outils/img_cresus.jpg';
 import odooLogo from '../assets/outils/img_odoo.png';
 import swissSalaryDocsLogo from '../assets/outils/img_suisse_doc.png';
 import winbizLogo from '../assets/outils/img_winbiz.png';
+import sebastienTestimonialPhoto from '../assets/temoignage/img_sebastien.jpg';
+import carlosTestimonialPhoto from '../assets/temoignage/img_carlos.jpg';
+import sophieTestimonialPhoto from '../assets/temoignage/img_sophie.jpg';
 import './styles/main.scss';
 
 const iconPaths = {
@@ -167,15 +170,18 @@ const testimonials = [
       'Pour toute question, j’ai une réponse rapide et claire, les questions urgentes sont résolues le jour même.',
       'Une écoute rare et une capacité à anticiper : Mon conseiller ne se contente pas de répondre il anticipe mes besoins et me guide dans mes décisions.',
     ],
+    image: sebastienTestimonialPhoto,
     author: 'Sebastien',
   },
   {
     quote: 'La rencontre avec Fiduciaire Pfister a été une libération.',
+    image: carlosTestimonialPhoto,
     author: 'Carlos',
     detail: 'Restaurateur',
   },
   {
     quote: 'Ils ont su se rendre indispensables, au-delà de la simple tenue des comptes.',
+    image: sophieTestimonialPhoto,
     author: 'Sophie',
     detail: 'Fondatrice d’une agence digitale',
   },
@@ -193,8 +199,11 @@ const testimonialCards = testimonials.map((testimonial) => `
       ` : ''}
     </blockquote>
     <footer>
-      <cite>${testimonial.author}</cite>
-      ${testimonial.detail ? `<span>${testimonial.detail}</span>` : ''}
+      <img class="pf-testimonial__avatar" src="${testimonial.image}" alt="" loading="lazy" />
+      <div class="pf-testimonial__person">
+        <cite>${testimonial.author}</cite>
+        ${testimonial.detail ? `<span>${testimonial.detail}</span>` : ''}
+      </div>
     </footer>
   </article>
 `).join('');
