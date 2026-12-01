@@ -239,6 +239,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 
 .pf-menu-toggle { border-color: rgba($pf-ivory, 0.55); border-radius: 4px; }
 
+.pf-language-item { margin-left: 0.35rem; }
+.pf-language-select {
+  min-height: 38px;
+  border: 1px solid rgba($pf-ivory, 0.42);
+  border-radius: 8px;
+  padding: 0.35rem 1.8rem 0.35rem 0.65rem;
+  background-color: rgba($pf-burgundy-dark, 0.3);
+  color: var(--pf-ivory);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  &:focus-visible { outline: 2px solid var(--pf-champagne); outline-offset: 3px; }
+  option { background: $pf-burgundy-dark; color: $pf-ivory; }
+}
+
 // Hero
 .pf-hero {
   display: grid;
@@ -501,6 +516,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   .pf-header .navbar-collapse { padding: 0.75rem 0 0.5rem; }
   .pf-header .navbar-collapse.show { max-height: calc(100svh - 7rem); overflow-y: auto; }
   .pf-header .navbar-nav { align-items: stretch !important; gap: 0.2rem; }
+  .pf-language-item { margin: 0.4rem 0 0; }
+  .pf-language-select { width: 100%; }
   .pf-nav-link::after { display: none; }
   .pf-header .navbar-nav { gap: 0.2rem; }
   .pf-nav-parent { width: 100%; }

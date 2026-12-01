@@ -18,6 +18,7 @@ import sebastienTestimonialPhoto from '../assets/temoignage/img_sebastien.jpg';
 import carlosTestimonialPhoto from '../assets/temoignage/img_carlos.jpg';
 import sophieTestimonialPhoto from '../assets/temoignage/img_sophie.jpg';
 import './styles/main.scss';
+import { setupLanguageSwitcher } from './language-switcher.js';
 
 const iconPaths = {
   arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
@@ -224,7 +225,16 @@ document.querySelector('#app').innerHTML = `
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="pfNavigation">
-          <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}</ul>
+          <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}
+            <li class="nav-item pf-language-item">
+              <label class="visually-hidden" for="pfLanguage">Changer de langue</label>
+              <select class="pf-language-select" id="pfLanguage" aria-label="Changer de langue">
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </li>
+          </ul>
         </div>
       </div>
     </nav>
@@ -394,6 +404,8 @@ document.querySelector('#app').innerHTML = `
     </div>
   </footer>
 `;
+
+setupLanguageSwitcher();
 
 const navigation = document.querySelector('#pfNavigation');
 const menuToggle = document.querySelector('.pf-menu-toggle');
