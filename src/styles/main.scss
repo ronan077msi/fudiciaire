@@ -377,8 +377,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   .pf-button { margin-top: 1.5rem; }
 }
 .pf-cta .pf-eyebrow > span { background: var(--pf-champagne); }
-.pf-cta__phone { margin-top: 0.8rem; color: var(--pf-ivory); font-size: 0.82rem; }
-.pf-cta__phone span { padding-inline: 0.35rem; color: var(--pf-champagne); }
+.pf-cta__phone { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; margin: 1.2rem 0 0; color: var(--pf-ivory); font-size: 1rem; font-weight: 500; }
+.pf-cta__phone a { color: var(--pf-ivory); }
+.pf-cta__phone a:hover { color: var(--pf-champagne); }
+.pf-cta__phone span { color: var(--pf-champagne); }
 .pf-cta__photo {
   position: relative;
   height: 100%;

@@ -277,11 +277,12 @@ document.querySelector('#app').innerHTML = `
         <div class="row g-0">
           <div class="col-lg-7">
             <div class="pf-cta__content">
-              <p class="pf-eyebrow pf-eyebrow--light"><span></span> Premier entretien gratuit</p>
-              <h2 id="pf-cta-title">Un partenaire de confiance pour vos projets.</h2>
-              <p>Parlons de votre activité et de l’accompagnement dont vous avez besoin.</p>
-              <a class="btn pf-button pf-button--light" href="tel:+41212184128">Contactez-nous ${icon('arrow')}</a>
-              <a class="pf-cta__phone" href="tel:+41784012083">+41 21 218 41 28 <span>·</span> +41 78 401 20 83</a>
+              <h2 id="pf-cta-title">DEMANDEZ UN PREMIER ENTRETIEN GRATUIT</h2>
+              <p class="pf-cta__phone">
+                <a href="tel:+41784012083">+ 41 078 401 20 83</a>
+                <span>ou</span>
+                <a href="tel:+41212184118">+ 41 21 218 41 18</a>
+              </p>
             </div>
           </div>
           <div class="col-lg-5">
