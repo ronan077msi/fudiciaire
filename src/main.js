@@ -259,15 +259,11 @@ document.querySelector('#app').innerHTML = `
 
     <section class="pf-about pf-section" id="apropos" aria-labelledby="pf-about-title">
       <div class="container pf-container">
-        <div class="row align-items-center g-4 g-lg-5">
-          <div class="col-lg-5">
-            <p class="pf-eyebrow"><span></span> À propos</p>
-            <h2 id="pf-about-title">Un accompagnement attentif, <em>à chaque étape.</em></h2>
-          </div>
-          <div class="col-lg-7">
-            <p class="pf-about__copy">Notre équipe réunit expertise technique et compréhension de vos enjeux. Nous vous accompagnons en audit, comptabilité, paie, fiscalité et conseil stratégique, que vous lanciez votre entreprise ou souhaitiez mieux piloter votre activité.</p>
-            <a class="pf-text-link pf-text-link--dark" href="#contact">Échangeons sur vos besoins ${icon('arrow')}</a>
-          </div>
+        <div class="pf-about__content text-center">
+          <p class="pf-eyebrow pf-eyebrow--center"><span></span> À propos <span></span></p>
+          <h2 id="pf-about-title">Un accompagnement attentif, <em>à chaque étape.</em></h2>
+          <p class="pf-about__copy">Notre équipe réunit expertise technique et compréhension de vos enjeux. Nous vous accompagnons en audit, comptabilité, paie, fiscalité et conseil stratégique, que vous lanciez votre entreprise ou souhaitiez mieux piloter votre activité.</p>
+          <a class="pf-text-link pf-text-link--dark" href="#contact">Échangeons sur vos besoins</a>
         </div>
       </div>
     </section>
