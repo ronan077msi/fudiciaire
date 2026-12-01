@@ -1,6 +1,6 @@
 # Rapport des travaux — Fiduciaire Pfister
 
-**Date de mise à jour :** 1er décembre 2026  
+**Date de mise à jour :** 2 décembre 2026
 **Dépôt :** [ronan077msi/fudiciaire](https://github.com/ronan077msi/fudiciaire)  
 **Site :** <https://ronan077msi.github.io/fudiciaire/>
 
@@ -56,7 +56,7 @@ Reconcevoir progressivement la page d’accueil du site de Fiduciaire Pfister à
 
 - La commande `npm.cmd run build` a réussi après les changements d’interface et d’images.
 - Les changements ont été commités et poussés sur la branche `main`.
-- La dernière modification enregistrée au moment de ce rapport est `e2b69db`.
+- La dernière modification enregistrée au moment de ce rapport est `84dd849`.
 
 ## Fichiers principaux
 
@@ -65,3 +65,39 @@ Reconcevoir progressivement la page d’accueil du site de Fiduciaire Pfister à
 - `build.mjs` : compilation Vite avec base de déploiement configurable.
 - `.github/workflows/pages.yml` : publication automatique sur GitHub Pages.
 - `assets/` et `assets/outils/` : photographies et logos utilisés sur la page.
+
+## Mises à jour récentes — 2 décembre 2026
+
+### Langues
+
+- Ajout de l’italien, de l’espagnol, du portugais et du russe au sélecteur de langue, en plus du français, de l’anglais et de l’allemand.
+- Traductions appliquées à la navigation, aux contenus de l’accueil, à la page Contact, au formulaire et au bouton flottant.
+- La langue choisie est conservée dans le navigateur.
+
+### Navigation
+
+- Navigation mise à jour : Bienvenue, Nos offres, Création d’entreprise, Domiciliation, À propos de nous et Contact.
+- Sous-menu « Nos offres » : Comptabilité, Fiscalité, Salaires, Gestion et Audit.
+- Liens existants raccordés aux pages du site mère ; les autres entrées renvoient aux sections locales appropriées.
+- Sous-menus animés à l’ouverture et à la fermeture, avec apparition progressive des liens sur ordinateur, ouverture au clic sur mobile et prise en compte de `prefers-reduced-motion`.
+
+### Page Contact
+
+- Création d’une page dédiée à l’adresse `/contact/`, intégrée au build Vite multipage et au menu principal.
+- Formulaire responsive avec champs requis, validation native et préparation d’un message adressé à `info@fiduciairepfister.ch` dans l’application de messagerie du visiteur. L’envoi automatique nécessite un service de formulaire ou un endpoint serveur.
+- Coordonnées affichées : Chemin de la Vallombreuse 5, 1004 Lausanne, Suisse, téléphone et e-mail.
+- Carte Google Maps intégrée et lien pour ouvrir l’itinéraire.
+- Animation d’entrée discrète, ralentie à 1,05 seconde et désactivée lorsque l’utilisateur préfère réduire les mouvements.
+
+### Bouton flottant de contact
+
+- Bouton rond fixe en bas à droite, avec le logo `assets/logo_contact/discuter.png` seul et une animation verticale discrète.
+- Menu proposant Téléphone, WhatsApp, IMO et Telegram, traduit selon la langue sélectionnée.
+- Logos fournis dans `assets/logo_contact/` intégrés et suivis par Git.
+- Le raccourci IMO ouvre l’application/site IMO avec le numéro à rechercher ; aucun lien direct de conversation IMO n’est configuré.
+
+### Vérifications et commits
+
+- `node --check` exécuté sur les scripts JavaScript concernés.
+- `npm.cmd run build` réussi après les derniers changements ; les deux entrées `index.html` et `contact/index.html` sont compilées.
+- Modifications récentes poussées sur `main`, jusqu’au commit `84dd849` inclus.
