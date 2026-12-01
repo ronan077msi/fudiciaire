@@ -1,4 +1,5 @@
 import phoneLogo from '../assets/logo_contact/telephone.png';
+import discussLogo from '../assets/logo_contact/discuter.png';
 import whatsappLogo from '../assets/logo_contact/whatsapp.png';
 import imoLogo from '../assets/logo_contact/imo.png';
 import telegramLogo from '../assets/logo_contact/telegramme.png';
@@ -82,7 +83,7 @@ const renderWidget = () => {
       <a class="pf-contact-widget__choice" href="https://t.me/+41784012083" target="_blank" rel="noopener noreferrer" data-choice="telegram"><img class="pf-contact-widget__icon" src="${telegramLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>
     </div>
     <button class="pf-contact-widget__toggle" type="button" aria-expanded="false" aria-controls="pfContactChoices">
-      <svg class="pf-contact-widget__chat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.5-.8L4 20l1.2-4A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11.5h.01M12.5 11.5h.01M17 11.5h.01" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+      <img class="pf-contact-widget__chat-icon" src="${discussLogo}" alt="" aria-hidden="true" />
       <span class="pf-contact-widget__button-label"></span>
       <span class="pf-contact-widget__close" aria-hidden="true">×</span>
     </button>
