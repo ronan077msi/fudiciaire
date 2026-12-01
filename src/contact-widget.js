@@ -84,7 +84,7 @@ const renderWidget = () => {
     </div>
     <button class="pf-contact-widget__toggle" type="button" aria-expanded="false" aria-controls="pfContactChoices">
       <img class="pf-contact-widget__chat-icon" src="${discussLogo}" alt="" aria-hidden="true" />
-      <span class="pf-contact-widget__button-label"></span>
+      <span class="pf-contact-widget__button-label visually-hidden"></span>
       <span class="pf-contact-widget__close" aria-hidden="true">×</span>
     </button>
   `;
