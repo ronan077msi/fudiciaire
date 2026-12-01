@@ -215,6 +215,29 @@ document.querySelector('#app').innerHTML = `
       </div>
     </section>
 
+    <section class="pf-tools pf-section" aria-labelledby="pf-tools-title">
+      <div class="container pf-container">
+        <div class="pf-section-heading text-center">
+          <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos outils <span></span></p>
+          <h2 id="pf-tools-title">Des logiciels performants à votre service</h2>
+        </div>
+        <div class="pf-tools__brands" aria-label="Logiciels utilisés">
+          <div class="pf-tools__brand pf-tools__brand--odoo" aria-label="Odoo">
+            <span>Odoo</span>
+          </div>
+          <div class="pf-tools__brand pf-tools__brand--swisssalary" aria-label="SwissSalary">
+            <span><b>Swiss</b>Salary</span>
+          </div>
+        </div>
+        <ul class="pf-tools__capabilities" aria-label="Services numériques">
+          <li>${icon('calculator')}<span>Comptabilité digitale</span></li>
+          <li>${icon('document')}<span>Factures QR</span></li>
+          <li>${icon('people')}<span>Gestion RH</span></li>
+          <li class="pf-tools__more">Et bien plus !</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="pf-about pf-section" id="apropos" aria-labelledby="pf-about-title">
       <div class="container pf-container">
         <div class="row align-items-center g-4 g-lg-5">
