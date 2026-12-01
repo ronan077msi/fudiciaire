@@ -8,6 +8,11 @@ import taxPhoto from '../assets/img_fiscalité.jpg';
 import legalPhoto from '../assets/img_droit_des_affaires.jpg';
 import auditPhoto from '../assets/img_audit.jpg';
 import billingPhoto from '../assets/img_facturation.jpg';
+import bexioLogo from '../assets/outils/img_bexio.png';
+import cresusLogo from '../assets/outils/img_cresus.jpg';
+import odooLogo from '../assets/outils/img_odoo.png';
+import swissSalaryDocsLogo from '../assets/outils/img_suisse_doc.png';
+import winbizLogo from '../assets/outils/img_winbiz.png';
 import './styles/main.scss';
 
 const iconPaths = {
@@ -221,13 +226,12 @@ document.querySelector('#app').innerHTML = `
           <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos outils <span></span></p>
           <h2 id="pf-tools-title">Des logiciels performants à votre service</h2>
         </div>
-        <div class="pf-tools__brands" aria-label="Logiciels utilisés">
-          <div class="pf-tools__brand pf-tools__brand--odoo" aria-label="Odoo">
-            <span>Odoo</span>
-          </div>
-          <div class="pf-tools__brand pf-tools__brand--swisssalary" aria-label="SwissSalary">
-            <span><b>Swiss</b>Salary</span>
-          </div>
+        <div class="pf-tools__brands" aria-label="Solutions logicielles">
+          <div class="pf-tools__brand"><img src="${bexioLogo}" alt="bexio" loading="lazy" /></div>
+          <div class="pf-tools__brand"><img src="${cresusLogo}" alt="Crésus" loading="lazy" /></div>
+          <div class="pf-tools__brand"><img src="${odooLogo}" alt="Odoo" loading="lazy" /></div>
+          <div class="pf-tools__brand pf-tools__brand--suisse-doc"><img src="${swissSalaryDocsLogo}" alt="SwissSalary Docs" loading="lazy" /></div>
+          <div class="pf-tools__brand"><img src="${winbizLogo}" alt="Winbiz" loading="lazy" /></div>
         </div>
         <ul class="pf-tools__capabilities" aria-label="Services numériques">
           <li>${icon('calculator')}<span>Comptabilité digitale</span></li>

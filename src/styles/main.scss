@@ -329,12 +329,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 
   .pf-section-heading { margin-bottom: 2rem; }
 
-  &__brands { display: grid; max-width: 760px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 auto 2rem; border-block: 1px solid var(--pf-border); }
-  &__brand { display: grid; min-height: 112px; place-items: center; color: var(--pf-burgundy-dark); }
+  &__brands { display: grid; max-width: 940px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin: 0 auto 2rem; border-block: 1px solid var(--pf-border); }
+  &__brand { display: grid; min-height: 112px; place-items: center; overflow: hidden; padding: 0.8rem; }
   &__brand + &__brand { border-left: 1px solid var(--pf-border); }
-  &__brand--odoo span { font-size: 2.3rem; font-weight: 700; letter-spacing: -0.07em; }
-  &__brand--swisssalary span { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.045em; }
-  &__brand--swisssalary b { color: var(--pf-burgundy); font-weight: 700; }
+  &__brand img { display: block; width: min(100%, 150px); height: 62px; object-fit: contain; }
+  &__brand--suisse-doc img { width: min(100%, 118px); height: 82px; object-fit: cover; object-position: center 38%; }
   &__capabilities { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.65rem; margin: 0; padding: 0; list-style: none; }
   &__capabilities li:not(.pf-tools__more) { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--pf-border); border-radius: 6px; padding: 0.62rem 0.85rem; color: var(--pf-text-muted); font-size: 0.88rem; transition: border-color 180ms ease, background-color 180ms ease; }
   &__capabilities li:not(.pf-tools__more):hover { border-color: rgba($pf-champagne, 0.75); background: var(--pf-ivory); }
