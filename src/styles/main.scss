@@ -509,6 +509,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 .pf-contact-map { min-height: 260px; flex: 1 1 260px; background: #e7e2da; }
 .pf-contact-map iframe { display: block; width: 100%; height: 100%; min-height: 260px; border: 0; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .pf-contact-page__eyebrow,
+  .pf-contact-page__title,
+  .pf-contact-page__lead,
+  .pf-contact-form,
+  .pf-contact-details { animation: pf-contact-reveal 560ms cubic-bezier(0.2, 0.7, 0.25, 1) both; }
+  .pf-contact-page__title { animation-delay: 70ms; }
+  .pf-contact-page__lead { animation-delay: 130ms; }
+  .pf-contact-form { animation-delay: 120ms; }
+  .pf-contact-details { animation-delay: 190ms; }
+}
+@keyframes pf-contact-reveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
 .pf-contact-widget { position: fixed; z-index: 1040; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 0.7rem; }
 .pf-contact-widget__toggle { display: inline-flex; width: 54px; height: 54px; min-height: 54px; align-items: center; justify-content: center; border: 1px solid rgba($pf-white, 0.32); border-radius: 50%; padding: 0; background: var(--pf-burgundy); box-shadow: 0 8px 24px rgba($pf-burgundy-dark, 0.25); color: var(--pf-white); font: inherit; cursor: pointer; transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease; }
 .pf-contact-widget:not(.is-open) .pf-contact-widget__toggle { animation: pf-contact-widget-bob 3.6s ease-in-out infinite; }
