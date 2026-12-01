@@ -1,7 +1,7 @@
 const translations = {
   en: {
-    '.pf-nav-link': ['Home', 'Entrepreneurs', 'Accounting', 'Partners', 'Contact', 'Tax return'],
-    '.pf-submenu a': ['Company formation & liquidation', 'Payroll & HR', 'Construction & architecture', 'Taxation', 'Final price', 'Growth & marketing', 'Insurance'],
+    '.pf-nav-link': ['Welcome', 'Our offers', 'Company formation', 'Domiciliation', 'About us', 'Contact'],
+    '.pf-submenu a': ['Accounting', 'Taxation', 'Payroll', 'Business management', 'Audit'],
     '.pf-hero .pf-eyebrow': ['WELCOME TO FIDUCIAIRE PFISTER AND FIDUCIAIRE A–Z SOLUTIONS SÀRL'],
     '.pf-hero h1': ['Master Swiss tax rules and anticipate every move to secure your growth.'],
     '.pf-hero__quote': ['“In finance, as in chess, there is no luck. Only strategy wins.”'],
@@ -84,8 +84,8 @@ const translations = {
     'showPages': ['Show pages', 'Hide pages']
   },
   de: {
-    '.pf-nav-link': ['Startseite', 'Unternehmen', 'Buchhaltung', 'Partner', 'Kontakt', 'Steuererklärung'],
-    '.pf-submenu a': ['Firmengründung & Liquidation', 'Lohnbuchhaltung & HR', 'Bauwesen & Architektur', 'Steuern', 'Endpreis', 'Wachstum & Marketing', 'Versicherungen'],
+    '.pf-nav-link': ['Willkommen', 'Unsere Angebote', 'Unternehmensgründung', 'Domizilierung', 'Über uns', 'Kontakt'],
+    '.pf-submenu a': ['Buchhaltung', 'Steuern', 'Lohnbuchhaltung', 'Unternehmensführung', 'Revision'],
     '.pf-hero .pf-eyebrow': ['WILLKOMMEN BEI FIDUCIAIRE PFISTER UND FIDUCIAIRE A–Z SOLUTIONS SÀRL'],
     '.pf-hero h1': ['Meistern Sie die Schweizer Steuervorschriften und planen Sie vorausschauend, um Ihr Wachstum zu sichern.'],
     '.pf-hero__quote': ['„In der Finanzwelt wie im Schach gibt es keinen Zufall. Nur Strategie führt zum Erfolg.“'],
@@ -168,8 +168,8 @@ const translations = {
     'showPages': ['Seiten anzeigen', 'Seiten ausblenden']
   },
   it: {
-    '.pf-nav-link': ['Home', 'Imprenditori', 'Contabilità', 'Partner', 'Contatti', 'Dichiarazione dei redditi'],
-    '.pf-submenu a': ['Costituzione e liquidazione', 'Paghe e risorse umane', 'Edilizia e architettura', 'Fiscalità', 'Prezzo finale', 'Crescita e marketing', 'Assicurazioni'],
+    '.pf-nav-link': ['Benvenuti', 'Le nostre offerte', 'Creazione d’impresa', 'Domiciliazione', 'Chi siamo', 'Contatti'],
+    '.pf-submenu a': ['Contabilità', 'Fiscalità', 'Salari', 'Gestione aziendale', 'Revisione'],
     '.pf-hero .pf-eyebrow': ['BENVENUTI PRESSO FIDUCIAIRE PFISTER E FIDUCIAIRE A–Z SOLUTIONS SÀRL'],
     '.pf-hero h1': ['Padroneggiate le regole fiscali svizzere e anticipate ogni mossa per consolidare la vostra crescita.'],
     '.pf-hero__quote': ['« In finanza come negli scacchi, la fortuna non esiste. Solo la strategia vince. »'],
@@ -248,8 +248,8 @@ const translations = {
     'showPages': ['Mostra le pagine', 'Nascondi le pagine']
   },
   es: {
-    '.pf-nav-link': ['Inicio', 'Emprendedores', 'Contabilidad', 'Socios', 'Contacto', 'Declaración de impuestos'],
-    '.pf-submenu a': ['Creación y liquidación', 'Nóminas y RR. HH.', 'Construcción y arquitectura', 'Fiscalidad', 'Precio final', 'Crecimiento y marketing', 'Seguros'],
+    '.pf-nav-link': ['Bienvenida', 'Nuestros servicios', 'Creación de empresas', 'Domiciliación', 'Sobre nosotros', 'Contacto'],
+    '.pf-submenu a': ['Contabilidad', 'Fiscalidad', 'Nóminas', 'Gestión empresarial', 'Auditoría'],
     '.pf-hero .pf-eyebrow': ['BIENVENIDOS A FIDUCIAIRE PFISTER Y FIDUCIAIRE A–Z SOLUTIONS SÀRL'],
     '.pf-hero h1': ['Domine las normas fiscales suizas y anticipe cada movimiento para proteger su crecimiento.'],
     '.pf-hero__quote': ['« En finanzas, como en el ajedrez, no existe la suerte. Solo gana la estrategia. »'],
@@ -328,8 +328,8 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   pt: {
-    '.pf-nav-link': ['Início', 'Empreendedores', 'Contabilidade', 'Parceiros', 'Contacto', 'Declaração de impostos'],
-    '.pf-submenu a': ['Criação e liquidação', 'Salários e RH', 'Construção e arquitetura', 'Fiscalidade', 'Preço final', 'Crescimento e marketing', 'Seguros'],
+    '.pf-nav-link': ['Bem-vindo', 'As nossas ofertas', 'Criação de empresa', 'Domiciliação', 'Sobre nós', 'Contacto'],
+    '.pf-submenu a': ['Contabilidade', 'Fiscalidade', 'Salários', 'Gestão empresarial', 'Auditoria'],
     '.pf-hero .pf-eyebrow': ['BEM-VINDO À FIDUCIAIRE PFISTER E FIDUCIAIRE A–Z SOLUTIONS SÀRL'],
     '.pf-hero h1': ['Domine as regras fiscais suíças e antecipe cada movimento para proteger o seu crescimento.'],
     '.pf-hero__quote': ['« Nas finanças, como no xadrez, não existe sorte. Só a estratégia vence. »'],
@@ -408,8 +408,8 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   ru: {
-    '.pf-nav-link': ['Главная', 'Предпринимателям', 'Бухгалтерия', 'Партнёры', 'Контакты', 'Налоговая декларация'],
-    '.pf-submenu a': ['Создание и ликвидация компании', 'Зарплата и кадры', 'Строительство и архитектура', 'Налогообложение', 'Итоговая цена', 'Развитие и маркетинг', 'Страхование'],
+    '.pf-nav-link': ['Главная', 'Наши услуги', 'Создание компании', 'Юридический адрес', 'О нас', 'Контакты'],
+    '.pf-submenu a': ['Бухгалтерия', 'Налогообложение', 'Зарплата', 'Управление бизнесом', 'Аудит'],
     '.pf-hero .pf-eyebrow': ['ДОБРО ПОЖАЛОВАТЬ В FIDUCIAIRE PFISTER И FIDUCIAIRE A–Z SOLUTIONS SÀRL'],
     '.pf-hero h1': ['Разберитесь в налоговых правилах Швейцарии и планируйте каждый шаг для устойчивого роста.'],
     '.pf-hero__quote': ['« В финансах, как и в шахматах, нет удачи. Побеждает только стратегия. »'],

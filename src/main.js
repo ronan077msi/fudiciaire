@@ -43,35 +43,21 @@ const icon = (name) => `
 const navigationItems = [
   { label: 'Bienvenue', href: siteBase, current: !isContactPage },
   {
-    label: 'Entrepreneurs',
-    href: 'https://fiduciairepfister.ch/entrepreneurs/',
-    id: 'entrepreneurs',
+    label: 'Nos offres',
+    href: `${siteBase}#expertises`,
+    id: 'offres',
     children: [
-      { label: 'Création & liquidation', href: 'https://fiduciairepfister.ch/creation-liquidation/' },
-    ],
-  },
-  {
-    label: 'Comptabilité',
-    href: 'https://fiduciairepfister.ch/comptabilite/',
-    id: 'comptabilite',
-    children: [
-      { label: 'Salaires RH', href: 'https://fiduciairepfister.ch/salaires-rh/' },
-      { label: 'Bâtiment & architecture', href: 'https://fiduciairepfister.ch/batiment-architecture/' },
+      { label: 'Comptabilité', href: 'https://fiduciairepfister.ch/comptabilite/' },
       { label: 'Fiscalité', href: 'https://fiduciairepfister.ch/fiscalite/' },
-      { label: 'Prix final', href: 'https://fiduciairepfister.ch/prix-ttc/' },
+      { label: 'Salaires', href: 'https://fiduciairepfister.ch/salaires-rh/' },
+      { label: 'Gestion', href: 'https://fiduciairepfister.ch/entrepreneurs/' },
+      { label: 'Audit', href: `${siteBase}#expertises` },
     ],
   },
-  {
-    label: 'Partenaires',
-    href: 'https://fiduciairepfister.ch/#',
-    id: 'partenaires',
-    children: [
-      { label: 'Croissance & Marketing', href: 'https://fiduciairepfister.ch/transport-vtc/' },
-      { label: 'Assurances', href: 'https://fiduciairepfister.ch/assurances/' },
-    ],
-  },
+  { label: 'Création d’entreprise', href: 'https://fiduciairepfister.ch/creation-liquidation/' },
+  { label: 'Domiciliation', href: 'https://fiduciairepfister.ch/entrepreneurs/' },
+  { label: 'À propos de nous', href: `${siteBase}#apropos` },
   { label: 'Contact', href: contactPageUrl, current: isContactPage },
-  { label: 'Déclaration d’impôts', href: 'https://fiduciairepfister.ch/declaration-dimpots/' },
 ];
 
 const navigationMarkup = navigationItems.map((item) => {
