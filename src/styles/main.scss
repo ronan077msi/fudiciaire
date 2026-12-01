@@ -358,6 +358,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 .pf-about h2 { max-width: 820px; margin: 0 auto 1.15rem; }
 .pf-about__copy { max-width: 740px; margin: 0 auto 1.35rem; color: var(--pf-text-muted); font-size: 1.05rem; line-height: 1.8; }
 
+// Témoignages clients
+.pf-testimonials { background: var(--pf-white); }
+.pf-testimonials .pf-section-heading { margin-bottom: 2rem; }
+.pf-testimonials__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.pf-testimonial {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--pf-border);
+  border-radius: 10px;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  background: var(--pf-ivory);
+
+  blockquote { flex: 1; margin: 0 0 1.5rem; color: var(--pf-charcoal); font-size: 1.05rem; font-weight: 500; line-height: 1.65; }
+  footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.55rem; border-top: 1px solid var(--pf-border); padding-top: 0.85rem; }
+  cite { color: var(--pf-burgundy-dark); font-size: 0.9rem; font-style: normal; font-weight: 600; }
+  footer span { color: var(--pf-text-muted); font-size: 0.82rem; }
+}
+
 // Contact banner
 .pf-cta { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
 .pf-cta .container { overflow: hidden; border-radius: 14px; box-shadow: 0 12px 30px rgba(41, 39, 41, 0.08); }

@@ -158,6 +158,33 @@ const toolLogoGroup = (isDuplicate = false) => `
   </div>
 `;
 
+const testimonials = [
+  {
+    quote: 'Ma paie gérée pour moins cher qu’un salarié à temps partiel. Enfin, je me concentre sur mon métier !',
+    author: 'Sébastien',
+  },
+  {
+    quote: 'La rencontre avec Fiduciaire Pfister a été une libération.',
+    author: 'Carlos',
+    detail: 'Restaurateur',
+  },
+  {
+    quote: 'Ils ont su se rendre indispensables, au-delà de la simple tenue des comptes.',
+    author: 'Sophie',
+    detail: 'Fondatrice d’une agence digitale',
+  },
+];
+
+const testimonialCards = testimonials.map((testimonial) => `
+  <article class="pf-testimonial">
+    <blockquote>${testimonial.quote}</blockquote>
+    <footer>
+      <cite>${testimonial.author}</cite>
+      ${testimonial.detail ? `<span>${testimonial.detail}</span>` : ''}
+    </footer>
+  </article>
+`).join('');
+
 document.querySelector('#app').innerHTML = `
   <header class="pf-header">
     <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
@@ -260,6 +287,16 @@ document.querySelector('#app').innerHTML = `
           <p class="pf-about__copy">Notre équipe réunit expertise technique et compréhension de vos enjeux. Nous vous accompagnons en audit, comptabilité, paie, fiscalité et conseil stratégique, que vous lanciez votre entreprise ou souhaitiez mieux piloter votre activité.</p>
           <a class="pf-text-link pf-text-link--dark" href="#contact">Échangeons sur vos besoins</a>
         </div>
+      </div>
+    </section>
+
+    <section class="pf-testimonials pf-section" aria-labelledby="pf-testimonials-title">
+      <div class="container pf-container">
+        <div class="pf-section-heading text-center">
+          <p class="pf-eyebrow pf-eyebrow--center"><span></span> Témoignages clients <span></span></p>
+          <h2 id="pf-testimonials-title">Ils nous font <em>confiance</em></h2>
+        </div>
+        <div class="pf-testimonials__grid">${testimonialCards}</div>
       </div>
     </section>
 
