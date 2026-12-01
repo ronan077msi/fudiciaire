@@ -8,6 +8,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 await build({
   configFile: false,
   root,
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [createSassPlugin(root, 'compressed')],
   esbuild: false,
   resolve: { preserveSymlinks: true },
