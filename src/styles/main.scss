@@ -258,7 +258,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   &__panel > .container { width: 100%; max-width: 1240px; padding-inline: 0; }
   &__content { max-width: 560px; }
   .pf-eyebrow { display: block; max-width: 550px; margin-bottom: 0.85rem; color: var(--pf-burgundy); font-size: 0.7rem; letter-spacing: 0.09em; line-height: 1.6; }
-  h1 { max-width: 550px; margin: 0; color: var(--pf-charcoal); font-family: var(--pf-font-family); font-size: clamp(2rem, 2.9vw, 2.65rem); font-style: normal; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  h1 { max-width: 550px; margin: 0; color: var(--pf-charcoal); font-family: var(--pf-font-family); font-size: calc(clamp(2rem, 2.9vw, 2.65rem) - 4px); font-style: normal; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
   &__quote { max-width: 510px; margin: 1.05rem 0 0; color: var(--pf-burgundy-dark); font-family: var(--pf-font-family); font-size: clamp(1.1rem, 1.45vw, 1.3rem); font-style: normal; font-weight: 500; line-height: 1.4; }
   &__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1.25rem; margin-top: 1.25rem; }
 
@@ -505,7 +505,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   .pf-nav-item--has-submenu.is-open > .pf-submenu { display: grid; }
   .pf-hero { grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); min-height: 420px; }
   .pf-hero__panel { padding: 6.25rem 1.75rem 1.5rem 2rem; }
-  .pf-hero h1 { font-size: clamp(1.85rem, 3.1vw, 2.25rem); }
+  .pf-hero h1 { font-size: calc(clamp(1.85rem, 3.1vw, 2.25rem) - 4px); }
   .pf-hero__photo { width: calc(100% + clamp(80px, 14vw, 130px)); min-height: 420px; margin-left: clamp(-130px, -14vw, -80px); }
   .pf-trust__photo { max-width: 640px; margin-inline: auto; }
   .pf-trust__content { padding: 1rem 0; }
@@ -517,7 +517,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   .pf-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .pf-hero__panel { padding: 7.5rem 1.5rem 2.5rem; background: linear-gradient(135deg, #faf8f4 0%, #f5f0e8 100%); }
   .pf-hero__content { max-width: 610px; }
-  .pf-hero h1 { font-size: clamp(2rem, 7vw, 2.55rem); }
+  .pf-hero h1 { font-size: calc(clamp(2rem, 7vw, 2.55rem) - 4px); }
   .pf-hero__quote { font-size: 1.12rem; }
   .pf-hero__photo { width: 100%; min-height: clamp(260px, 58vw, 360px); margin: 0; clip-path: none; }
   .pf-hero__photo img { object-position: 66% center; }
