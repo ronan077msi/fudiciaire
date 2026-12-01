@@ -329,16 +329,27 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 
   .pf-section-heading { margin-bottom: 2rem; }
 
-  &__brands { display: grid; max-width: 940px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin: 0 auto 2rem; border-block: 1px solid var(--pf-border); }
-  &__brand { display: grid; min-height: 112px; place-items: center; overflow: hidden; padding: 0.8rem; }
-  &__brand + &__brand { border-left: 1px solid var(--pf-border); }
-  &__brand img { display: block; width: min(100%, 150px); height: 62px; object-fit: contain; }
-  &__brand--suisse-doc img { width: min(100%, 118px); height: 82px; object-fit: cover; object-position: center 38%; }
+  &__marquee { width: 100%; overflow: hidden; margin: 0 auto 2rem; }
+  &__track { display: flex; width: max-content; animation: pf-tools-marquee 42s linear infinite; will-change: transform; }
+  &__marquee:hover &__track { animation-play-state: paused; }
+  &__group { display: flex; flex: 0 0 min(1180px, calc(100vw - 3rem)); align-items: center; justify-content: space-between; gap: clamp(0.75rem, 4vw, 3.5rem); padding-inline: clamp(0.25rem, 2vw, 1.5rem); }
+  &__group img { display: block; flex: 0 1 auto; width: auto; min-width: 0; max-width: clamp(2.6rem, 11vw, 9rem); height: clamp(2.25rem, 5vw, 3.4rem); object-fit: contain; object-position: center; }
   &__capabilities { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.65rem; margin: 0; padding: 0; list-style: none; }
   &__capabilities li:not(.pf-tools__more) { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--pf-border); border-radius: 6px; padding: 0.62rem 0.85rem; color: var(--pf-text-muted); font-size: 0.88rem; transition: border-color 180ms ease, background-color 180ms ease; }
   &__capabilities li:not(.pf-tools__more):hover { border-color: rgba($pf-champagne, 0.75); background: var(--pf-ivory); }
   &__capabilities .pf-icon { width: 17px; height: 17px; color: var(--pf-burgundy); }
   &__more { padding-inline: 0.35rem; color: var(--pf-burgundy); font-size: 0.9rem; font-weight: 600; }
+}
+
+@keyframes pf-tools-marquee {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-tools__track { animation: none; transform: none; }
+  .pf-tools__group[aria-hidden="true"] { display: none; }
+  .pf-tools__group { justify-content: space-around; margin-inline: auto; }
 }
 
 // About

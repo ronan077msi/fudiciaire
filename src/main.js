@@ -147,6 +147,22 @@ const serviceCards = services.map((service) => `
   </div>
 `).join('');
 
+const toolLogos = [
+  { name: 'bexio', image: bexioLogo },
+  { name: 'Crésus', image: cresusLogo },
+  { name: 'Odoo', image: odooLogo },
+  { name: 'SwissSalary Docs', image: swissSalaryDocsLogo },
+  { name: 'Winbiz', image: winbizLogo },
+];
+
+const toolLogoGroup = (isDuplicate = false) => `
+  <div class="pf-tools__group"${isDuplicate ? ' aria-hidden="true"' : ''}>
+    ${toolLogos.map((logo) => `
+      <img src="${logo.image}" alt="${isDuplicate ? '' : logo.name}" loading="lazy" />
+    `).join('')}
+  </div>
+`;
+
 document.querySelector('#app').innerHTML = `
   <header class="pf-header">
     <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
@@ -226,12 +242,11 @@ document.querySelector('#app').innerHTML = `
           <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos outils <span></span></p>
           <h2 id="pf-tools-title">Des logiciels performants à votre service</h2>
         </div>
-        <div class="pf-tools__brands" aria-label="Solutions logicielles">
-          <div class="pf-tools__brand"><img src="${bexioLogo}" alt="bexio" loading="lazy" /></div>
-          <div class="pf-tools__brand"><img src="${cresusLogo}" alt="Crésus" loading="lazy" /></div>
-          <div class="pf-tools__brand"><img src="${odooLogo}" alt="Odoo" loading="lazy" /></div>
-          <div class="pf-tools__brand pf-tools__brand--suisse-doc"><img src="${swissSalaryDocsLogo}" alt="SwissSalary Docs" loading="lazy" /></div>
-          <div class="pf-tools__brand"><img src="${winbizLogo}" alt="Winbiz" loading="lazy" /></div>
+        <div class="pf-tools__marquee" role="region" aria-label="Logos des outils logiciels">
+          <div class="pf-tools__track">
+            ${toolLogoGroup()}
+            ${toolLogoGroup(true)}
+          </div>
         </div>
         <ul class="pf-tools__capabilities" aria-label="Services numériques">
           <li>${icon('calculator')}<span>Comptabilité digitale</span></li>
