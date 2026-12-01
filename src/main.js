@@ -81,34 +81,44 @@ const navigationMarkup = navigationItems.map((item) => {
 
 const services = [
   {
+    icon: 'people',
+    title: 'Salaires',
+    text: 'Gestion des fiches de paie. Externalisez l’administration RH : déclarations, calculs et certificats.',
+  },
+  {
     icon: 'calculator',
     title: 'Comptabilité',
-    text: 'Saisie des pièces, échéanciers, paiements fournisseurs, clôture et contrôle des comptes.',
+    text: 'Saisie, échéancier et paiement des fournisseurs, clôture et contrôle de vos comptes.',
   },
   {
     icon: 'document',
     title: 'Fiscalité',
-    text: 'Déclarations privées et d’entreprise, TVA, réclamations et représentation auprès de l’administration.',
+    text: 'Déclarations des personnes physiques et morales, TVA, réclamations et représentation auprès de l’administration fiscale.',
   },
   {
-    icon: 'people',
-    title: 'Salaires & RH',
-    text: 'Gestion des fiches de paie, déclarations, calculs, certificats et démarches sociales.',
+    icon: 'document',
+    title: 'Droit des affaires',
+    text: 'Conseil et cadre légal, salaires et contrats. Soutien lors des contrôles fiscaux, des démarches auprès des services de l’emploi et des chantiers.',
   },
   {
     icon: 'chart',
-    title: 'Conseil & gestion',
-    text: 'Création d’entreprise, droit des affaires, facturation et accompagnement administratif.',
+    title: 'Audit et comptabilité analytique',
+    text: '',
+  },
+  {
+    icon: 'document',
+    title: 'Facturation & administration',
+    text: 'Factures QR sur mesure avec votre logo, organisation et mise en place de logiciels.',
   },
 ];
 
 const serviceCards = services.map((service) => `
-  <div class="col-md-6 col-xl-3">
+  <div class="col-md-6 col-lg-4">
     <article class="pf-expertise-card h-100">
       <div class="pf-expertise-card__icon">${icon(service.icon)}</div>
       <h3>${service.title}</h3>
-      <p>${service.text}</p>
-      <a class="pf-text-link" href="#contact">Découvrir ${icon('arrow')}</a>
+      ${service.text ? `<p>${service.text}</p>` : ''}
+      <a class="pf-text-link" href="#contact">Découvrir ${service.title.toLowerCase()} ${icon('arrow')}</a>
     </article>
   </div>
 `).join('');

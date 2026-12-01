@@ -305,6 +305,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   &__icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 1.4rem; border: 1px solid var(--pf-champagne); color: var(--pf-burgundy); }
   h3 { margin: 0 0 0.55rem; color: var(--pf-charcoal); font-family: var(--pf-font-family); font-size: 1.5rem; font-weight: 600; }
   p { flex: 1; margin: 0 0 1.2rem; color: var(--pf-text-muted); font-size: 0.9rem; line-height: 1.7; }
+  .pf-text-link { margin-top: auto; }
 }
 
 // About
