@@ -362,30 +362,51 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 .pf-about__copy { max-width: 740px; margin: 0 auto 1.35rem; color: var(--pf-text-muted); font-size: 1.05rem; line-height: 1.8; }
 
 // Témoignages clients
-.pf-testimonials { background: var(--pf-white); }
-.pf-testimonials .pf-section-heading { margin-bottom: 2rem; }
-.pf-testimonials__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.pf-testimonials { background: var(--pf-ivory); }
+.pf-testimonials__panel { overflow: hidden; border: 1px solid rgba($pf-burgundy-dark, 0.06); border-radius: 16px; padding: clamp(1rem, 3vw, 2.5rem); background: var(--pf-white); box-shadow: 0 14px 38px rgba($pf-burgundy-dark, 0.045); }
+.pf-testimonials__layout { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: start; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.pf-testimonials__intro { min-width: 0; }
+.pf-testimonials__heading { position: relative; z-index: 1; width: calc(100% + 1.5rem); margin-bottom: -1.4rem; border-radius: 11px; padding: clamp(1.25rem, 2.4vw, 1.8rem); background: var(--pf-white); box-shadow: 0 8px 24px rgba($pf-burgundy-dark, 0.07); }
+.pf-testimonials__heading .pf-eyebrow { margin-bottom: 0.75rem; }
+.pf-testimonials__heading h2 { max-width: 480px; margin: 0; color: var(--pf-charcoal); font-family: var(--pf-large-font-family); font-size: clamp(1.9rem, 3vw, 2.65rem); font-style: normal; font-weight: 600; letter-spacing: -0.035em; line-height: 1.12; }
+.pf-testimonials__heading h2 em { color: var(--pf-burgundy); font-style: normal; }
+.pf-testimonials__photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; margin: 0; border-radius: 11px; background: var(--pf-border); }
+.pf-testimonials__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.pf-testimonials__list { display: flex; min-width: 0; flex-direction: column; gap: 0.8rem; }
 .pf-testimonial {
   display: flex;
   min-width: 0;
   flex-direction: column;
   border: 1px solid var(--pf-border);
-  border-radius: 10px;
-  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  border-radius: 9px;
+  padding: 1rem 1.15rem;
   background: var(--pf-ivory);
 
-  blockquote { flex: 1; margin: 0 0 1.5rem; color: var(--pf-charcoal); font-size: 1.05rem; font-weight: 500; line-height: 1.65; }
+  blockquote { flex: 1; margin: 0 0 0.9rem; color: var(--pf-charcoal); font-size: 1rem; font-weight: 500; line-height: 1.55; }
   &__quote { margin: 0; }
-  &__details { margin-top: 0.85rem; }
+  &__details { margin-top: 0.65rem; }
   &__details summary { width: fit-content; color: var(--pf-burgundy); cursor: pointer; font-size: 0.85rem; font-weight: 600; }
   &__details summary:hover { color: var(--pf-burgundy-dark); }
-  &__details > div p { margin: 0.8rem 0 0; color: var(--pf-text-muted); font-size: 0.9rem; font-weight: 400; line-height: 1.7; }
-  footer { display: flex; align-items: center; gap: 0.8rem; border-top: 1px solid var(--pf-border); padding-top: 0.85rem; }
-  &__avatar { display: block; width: 3.25rem; height: 3.25rem; flex: 0 0 3.25rem; border-radius: 50%; background: var(--pf-border); object-fit: cover; object-position: center; }
+  &__details > div p { margin: 0.7rem 0 0; color: var(--pf-text-muted); font-size: 0.9rem; font-weight: 400; line-height: 1.65; }
+  footer { display: flex; align-items: center; gap: 0.7rem; border-top: 1px solid var(--pf-border); padding-top: 0.7rem; }
+  &__avatar { display: block; width: 2.8rem; height: 2.8rem; flex: 0 0 2.8rem; border-radius: 50%; background: var(--pf-border); object-fit: cover; object-position: center; }
   &__person { display: flex; min-width: 0; flex-direction: column; gap: 0.1rem; }
   cite { color: var(--pf-burgundy-dark); font-size: 0.9rem; font-style: normal; font-weight: 600; }
   &__person span { color: var(--pf-text-muted); font-size: 0.82rem; }
 }
+.pf-testimonial--featured { border-color: var(--pf-burgundy-dark); background: var(--pf-burgundy-dark); }
+.pf-testimonial--featured blockquote { color: var(--pf-ivory); }
+.pf-testimonial--featured .pf-testimonial__details summary { color: var(--pf-champagne); }
+.pf-testimonial--featured .pf-testimonial__details summary:hover { color: var(--pf-white); }
+.pf-testimonial--featured .pf-testimonial__details > div p { color: rgba($pf-ivory, 0.86); }
+.pf-testimonial--featured footer { border-color: rgba($pf-ivory, 0.22); }
+.pf-testimonial--featured cite { color: var(--pf-white); }
+.pf-testimonial--featured .pf-testimonial__person span { color: rgba($pf-ivory, 0.75); }
+.pf-testimonial--featured .pf-testimonial__avatar { border: 1px solid rgba($pf-ivory, 0.4); }
+.pf-testimonials__cta { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 0.25rem; border-radius: 10px; padding: 1.35rem clamp(1.25rem, 2.5vw, 2rem); background: var(--pf-burgundy); color: var(--pf-ivory); }
+.pf-testimonials__cta h3 { margin: 0 0 0.3rem; color: inherit; font-family: var(--pf-large-font-family); font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.pf-testimonials__cta p { max-width: 54ch; margin: 0; color: rgba($pf-ivory, 0.86); font-family: var(--pf-large-font-family); font-size: 0.95rem; line-height: 1.55; }
+.pf-testimonials__cta .pf-button { flex: 0 0 auto; }
 
 // Contact banner
 .pf-cta { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
@@ -474,6 +495,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 }
 
 @media (max-width: 991.98px) {
+  .pf-testimonials__layout { grid-template-columns: minmax(0, 1fr); }
+  .pf-testimonials__heading { width: calc(100% + 0.75rem); }
   .pf-header .navbar { min-height: 68px; padding-inline: 1rem; }
   .pf-header .navbar-collapse { padding: 0.75rem 0 0.5rem; }
   .pf-header .navbar-collapse.show { max-height: calc(100svh - 7rem); overflow-y: auto; }
@@ -514,6 +537,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 }
 
 @media (max-width: 767.98px) {
+  .pf-testimonials__photo { aspect-ratio: 16 / 9; }
+  .pf-testimonials__cta { align-items: stretch; flex-direction: column; }
+  .pf-testimonials__cta .pf-button { width: 100%; }
   .pf-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .pf-hero__panel { padding: 7.5rem 1.5rem 2.5rem; background: linear-gradient(135deg, #faf8f4 0%, #f5f0e8 100%); }
   .pf-hero__content { max-width: 610px; }

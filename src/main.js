@@ -2,6 +2,7 @@ import fiduciaireLogo from './pf-logo-fiduciaire.jpg';
 import lausannePhoto from '../assets/img_hero.jpg';
 import trustPhoto from '../assets/13384.jpg';
 import contactPhoto from '../assets/img_entretien.jpg';
+import testimonialPhoto from './pf-contact-photo.jpg';
 import salaryPhoto from '../assets/img_salaire.jpg';
 import accountingPhoto from '../assets/img_comptabilité.jpg';
 import taxPhoto from '../assets/img_fiscalité.jpg';
@@ -164,6 +165,7 @@ const toolLogoGroup = (isDuplicate = false) => `
 const testimonials = [
   {
     quote: 'Ma paie gérée pour moins cher qu’un salarié à temps partiel. Enfin, je me concentre sur mon métier !',
+    featured: true,
     body: [
       'Avant, le 28 du mois, c’était la course folle. Avec ma secrétaire, on souffrait : calculer les heures, les absences, déclarer les cas de maladie, les accidents, les allocations… sans parler des salaires et des cotisations sociales. Une journée entière de perdue chaque mois, avec le stress permanent de faire une erreur.',
       'Votre fiduciaire a été la solution à tous ces problèmes. Désormais, tout est géré avec une précision et une sérénité totale. Je retrouve du temps pour mon entreprise et mes clients.',
@@ -188,7 +190,7 @@ const testimonials = [
 ];
 
 const testimonialCards = testimonials.map((testimonial) => `
-  <article class="pf-testimonial">
+  <article class="pf-testimonial${testimonial.featured ? ' pf-testimonial--featured' : ''}">
     <blockquote>
       <p class="pf-testimonial__quote">${testimonial.quote}</p>
       ${testimonial.body ? `
@@ -315,11 +317,27 @@ document.querySelector('#app').innerHTML = `
 
     <section class="pf-testimonials pf-section" aria-labelledby="pf-testimonials-title">
       <div class="container pf-container">
-        <div class="pf-section-heading text-center">
-          <p class="pf-eyebrow pf-eyebrow--center"><span></span> Témoignages clients <span></span></p>
-          <h2 id="pf-testimonials-title">Ils nous font <em>confiance</em></h2>
+        <div class="pf-testimonials__panel">
+          <div class="pf-testimonials__layout">
+            <div class="pf-testimonials__intro">
+              <div class="pf-testimonials__heading">
+                <p class="pf-eyebrow"><span></span> Témoignages clients</p>
+                <h2 id="pf-testimonials-title">La confiance de nos clients, <em>notre plus belle référence.</em></h2>
+              </div>
+              <figure class="pf-testimonials__photo">
+                <img src="${testimonialPhoto}" alt="Documents comptables et stylo sur un bureau" loading="lazy" />
+              </figure>
+            </div>
+            <div class="pf-testimonials__list">${testimonialCards}</div>
+            <div class="pf-testimonials__cta">
+              <div>
+                <h3>Et si nous parlions de votre projet ?</h3>
+                <p>Notre équipe vous accompagne avec des solutions adaptées à votre situation et à vos objectifs.</p>
+              </div>
+              <a class="btn pf-button pf-button--light" href="#contact">Nous contacter</a>
+            </div>
+          </div>
         </div>
-        <div class="pf-testimonials__grid">${testimonialCards}</div>
       </div>
     </section>
 
