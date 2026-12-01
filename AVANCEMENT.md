@@ -1,0 +1,85 @@
+# Avancement du projet — Fiduciaire Pfister
+
+## Objectif
+
+Reconstruire l’accueil du site Fiduciaire Pfister avec Bootstrap 5 et SCSS, en suivant le guide `guide-design-fiduciaire-pfister-codex.md` et les contenus de l’export WordPress.
+
+## Sources retenues
+
+- `donner_site_mere/fiduciairepfister.WordPress.2026-11-30.xml` : contenus WordPress et références des médias.
+- `donner_site_mere/page_d_acceuil.html` : copie HTML de l’accueil public, styles intégrés et référence du logo officiel.
+- `guide-design-fiduciaire-pfister-codex.md` : direction artistique et règles d’implémentation.
+
+La page WordPress **Bienvenue** (`bienvenue`) sert de source principale. La page distincte `accueil-elementor` n’est pas utilisée comme page d’accueil.
+
+## Design appliqué
+
+- Palette centralisée : bordeaux `#86041C`, bordeaux profond `#4B1724`, champagne `#C2A46B`, ivoire `#F7F5F1`, blanc, charbon, gris de texte et bordure douce.
+- Titres en Cormorant Garamond et interface en DM Sans.
+- Header et footer bordeaux, hero ivoire, bouton champagne et détails fins.
+- Mise en page Bootstrap responsive et classes de composants préfixées `pf-`.
+- Respect de `prefers-reduced-motion` et états de focus clavier visibles.
+
+## Sections de l’accueil réalisées
+
+1. Navigation : Accueil, Nos services, À propos, Contact et bouton « Prendre rendez-vous » lié à la section contact.
+2. Hero : message institutionnel, photo de Lausanne, bouton vers les expertises et lien À propos.
+3. Expertises : quatre catégories — comptabilité, fiscalité, salaires/RH, conseil et gestion — regroupées à partir des services présents dans les sources.
+4. Présentation : résumé de l’accompagnement et de l’équipe, à partir du contenu du site.
+5. Bandeau contact : texte bordeaux profond, photo, entretien gratuit et deux numéros présents sur l’accueil source.
+6. Footer : logo, navigation et coordonnées disponibles.
+
+La page d’accueil ne contient pas de formulaire de contact dans la source ; les actions de contact utilisent les numéros de téléphone vérifiés.
+
+## Médias intégrés
+
+Les fichiers ci-dessous sont enregistrés localement dans `src/` et importés par le code :
+
+- `pf-logo-fiduciaire.jpg` : logo officiel Fiduciaire Pfister extrait de la copie HTML. Les variantes nommées `logo.png` dans l’export correspondent à A–Z Solutions et n’ont pas été retenues.
+- `pf-lausanne.jpg` : photographie de Lausanne pour le hero.
+- `pf-contact-photo.jpg` : photographie de bureau pour le bandeau contact.
+
+## Fichiers d’implémentation
+
+- `src/main.js` : contenu et structure de la page, données des quatre expertises et comportement du menu mobile.
+- `src/styles/main.scss` : variables de couleur, composants et règles responsive.
+- `sass-plugin.mjs` : compilation SCSS en mémoire, afin que Vite serve le résultat CSS sans écrire de fichier généré.
+- `dev.mjs` : serveur de développement Vite configuré pour l’environnement Windows restreint.
+- `build.mjs` : build de production avec la même compilation SCSS en mémoire.
+- `preview.mjs` : prévisualisation du dossier de build.
+- `package.json` : scripts `dev`, `build` et `preview`.
+
+## Correctif de l’erreur Vite `spawn EPERM`
+
+Le démarrage standard de Vite tentait de lancer des sous-processus Windows pour `net use`, esbuild et l’analyse des dépendances. Ces appels échouaient dans l’environnement de développement.
+
+Les scripts du projet lancent maintenant l’API Vite directement, désactivent le scan de dépendances et la transformation esbuild, et fournissent le SCSS compilé par Sass sous forme de module CSS virtuel. Le SCSS reste la source de style ; aucun CSS généré n’est écrit dans `src/`.
+
+## Lancer le projet
+
+Dans PowerShell :
+
+```powershell
+Set-Location "C:\Users\HP\Documents\Projet\fudiciaire"
+npm.cmd run dev
+```
+
+Ouvrir l’adresse locale indiquée par Vite. Pour produire le site statique :
+
+```powershell
+npm.cmd run build
+```
+
+Pour lancer l’aperçu du build :
+
+```powershell
+npm.cmd run preview
+```
+
+## Vérification effectuée
+
+- `npm.cmd run build` a terminé avec succès et créé `dist/` avec le HTML, le CSS, le JavaScript et les trois images locales.
+- Le serveur de développement a démarré sans l’erreur `spawn EPERM`.
+- Les requêtes au module JavaScript et au module CSS compilé ont répondu `200`; le CSS servi contient la palette du guide.
+
+Le rendu visuel n’a pas encore été contrôlé manuellement à toutes les largeurs mobile, tablette et desktop.

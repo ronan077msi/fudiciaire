@@ -1,0 +1,16 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from 'vite';
+import { createSassPlugin } from './sass-plugin.mjs';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+
+await build({
+  configFile: false,
+  root,
+  plugins: [createSassPlugin(root, 'compressed')],
+  esbuild: false,
+  resolve: { preserveSymlinks: true },
+  optimizeDeps: { noDiscovery: true, include: [] },
+  build: { minify: false, cssMinify: false },
+});

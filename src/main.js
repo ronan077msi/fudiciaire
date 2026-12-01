@@ -1,0 +1,319 @@
+import fiduciaireLogo from './pf-logo-fiduciaire.jpg';
+import lausannePhoto from '../assets/img_hero.jpg';
+import trustPhoto from '../assets/13384.jpg';
+import contactPhoto from './pf-contact-photo.jpg';
+import './styles/main.scss';
+
+const iconPaths = {
+  arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+  calculator: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h2m4 0h2"/>',
+  chart: '<path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/><path d="M16 6h3v3"/>',
+  document: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v6h5M10 13h6M10 17h6"/>',
+  people: '<path d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-3A4.5 4.5 0 0 0 4 18.5V20"/><circle cx="10" cy="7" r="4"/><path d="M16 4.2a4 4 0 0 1 0 7.6M17 14h1a4 4 0 0 1 4 4v2"/>',
+};
+
+const icon = (name) => `
+  <svg class="pf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    ${iconPaths[name]}
+  </svg>
+`;
+
+const navigationItems = [
+  { label: 'Bienvenue', href: 'https://fiduciairepfister.ch/', current: true },
+  {
+    label: 'Entrepreneurs',
+    href: 'https://fiduciairepfister.ch/entrepreneurs/',
+    id: 'entrepreneurs',
+    children: [
+      { label: 'Création & liquidation', href: 'https://fiduciairepfister.ch/creation-liquidation/' },
+    ],
+  },
+  {
+    label: 'Comptabilité',
+    href: 'https://fiduciairepfister.ch/comptabilite/',
+    id: 'comptabilite',
+    children: [
+      { label: 'Salaires RH', href: 'https://fiduciairepfister.ch/salaires-rh/' },
+      { label: 'Bâtiment & architecture', href: 'https://fiduciairepfister.ch/batiment-architecture/' },
+      { label: 'Fiscalité', href: 'https://fiduciairepfister.ch/fiscalite/' },
+      { label: 'Prix final', href: 'https://fiduciairepfister.ch/prix-ttc/' },
+    ],
+  },
+  {
+    label: 'Partenaires',
+    href: 'https://fiduciairepfister.ch/#',
+    id: 'partenaires',
+    children: [
+      { label: 'Croissance & Marketing', href: 'https://fiduciairepfister.ch/transport-vtc/' },
+      { label: 'Assurances', href: 'https://fiduciairepfister.ch/assurances/' },
+    ],
+  },
+  { label: 'Contact', href: 'https://fiduciairepfister.ch/contact/' },
+  { label: 'Déclaration d’impôts', href: 'https://fiduciairepfister.ch/declaration-dimpots/' },
+];
+
+const navigationMarkup = navigationItems.map((item) => {
+  const current = item.current ? ' active" aria-current="page' : '';
+  if (!item.children) {
+    return `<li class="nav-item"><a class="nav-link pf-nav-link${current}" href="${item.href}">${item.label}</a></li>`;
+  }
+
+  const submenuId = `pf-submenu-${item.id}`;
+  const children = item.children.map((child) => `
+    <li><a href="${child.href}">${child.label}</a></li>
+  `).join('');
+
+  return `
+    <li class="nav-item pf-nav-item--has-submenu">
+      <div class="pf-nav-parent">
+        <a class="nav-link pf-nav-link" href="${item.href}">${item.label}</a>
+        <button class="pf-submenu-toggle" type="button" aria-expanded="false"
+          aria-haspopup="true" aria-controls="${submenuId}"
+          aria-label="Afficher les pages ${item.label}">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <ul class="pf-submenu" id="${submenuId}">${children}</ul>
+    </li>
+  `;
+}).join('');
+
+const services = [
+  {
+    icon: 'calculator',
+    title: 'Comptabilité',
+    text: 'Saisie des pièces, échéanciers, paiements fournisseurs, clôture et contrôle des comptes.',
+  },
+  {
+    icon: 'document',
+    title: 'Fiscalité',
+    text: 'Déclarations privées et d’entreprise, TVA, réclamations et représentation auprès de l’administration.',
+  },
+  {
+    icon: 'people',
+    title: 'Salaires & RH',
+    text: 'Gestion des fiches de paie, déclarations, calculs, certificats et démarches sociales.',
+  },
+  {
+    icon: 'chart',
+    title: 'Conseil & gestion',
+    text: 'Création d’entreprise, droit des affaires, facturation et accompagnement administratif.',
+  },
+];
+
+const serviceCards = services.map((service) => `
+  <div class="col-md-6 col-xl-3">
+    <article class="pf-expertise-card h-100">
+      <div class="pf-expertise-card__icon">${icon(service.icon)}</div>
+      <h3>${service.title}</h3>
+      <p>${service.text}</p>
+      <a class="pf-text-link" href="#contact">Découvrir ${icon('arrow')}</a>
+    </article>
+  </div>
+`).join('');
+
+document.querySelector('#app').innerHTML = `
+  <header class="pf-header">
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
+      <div class="container pf-container">
+        <a class="pf-brand" href="https://fiduciairepfister.ch/" aria-label="Fiduciaire Pfister, accueil">
+          <img src="${fiduciaireLogo}"
+            alt="Fiduciaire Pfister" width="174" height="58" />
+        </a>
+        <button class="navbar-toggler pf-menu-toggle" type="button"
+          aria-controls="pfNavigation" aria-expanded="false"
+          aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="pfNavigation">
+          <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}</ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pf-hero" id="accueil" aria-labelledby="pf-hero-title">
+      <div class="pf-hero__panel">
+        <div class="container pf-container">
+          <div class="pf-hero__content">
+            <p class="pf-eyebrow">BIENVENUE CHEZ FIDUCIAIRE PFISTER ET FIDUCIAIRE A – Z SOLUTIONS SÀRL</p>
+            <h1 id="pf-hero-title">Maîtrisez les règles fiscales suisses et anticipez chaque mouvement pour sécuriser votre croissance.</h1>
+            <blockquote class="pf-hero__quote">« En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne. »</blockquote>
+            <div class="pf-hero__actions">
+              <a class="btn pf-button pf-button--primary" href="#expertises">Découvrir nos services</a>
+              <a class="pf-text-link pf-text-link--dark" href="#apropos">En savoir plus</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figure class="pf-hero__photo">
+        <img src="${lausannePhoto}"
+          alt="Vue de Lausanne, Suisse" fetchpriority="high" />
+        <figcaption>Fiduciaire Pfister <span>Lausanne</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="pf-trust" aria-labelledby="pf-trust-title">
+      <div class="container pf-container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-5">
+            <figure class="pf-trust__photo">
+              <img src="${trustPhoto}" alt="Des personnes échangent autour d’un échiquier et de documents." loading="lazy" />
+            </figure>
+          </div>
+          <div class="col-lg-7">
+            <div class="pf-trust__content">
+              <h2 id="pf-trust-title">L’expertise et la conformité au service de votre tranquillité d’esprit.</h2>
+              <p class="pf-trust__promise">Votre croissance, notre rigueur. Zéro amende, 100% optimisé.</p>
+              <h3>Pourquoi nous choisir ?</h3>
+              <p>Une comptabilité automatisée, mais <strong>100% contrôlée par nos experts</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-expertise pf-section" id="expertises" aria-labelledby="pf-expertise-title">
+      <div class="container pf-container">
+        <div class="pf-section-heading text-center">
+          <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos domaines d’expertise <span></span></p>
+          <h2 id="pf-expertise-title">Une expertise complète <em>à votre service</em></h2>
+          <p>Des réponses concrètes pour les besoins comptables, fiscaux et administratifs de votre entreprise.</p>
+        </div>
+        <div class="row g-3 g-xl-4">${serviceCards}</div>
+      </div>
+    </section>
+
+    <section class="pf-about pf-section" id="apropos" aria-labelledby="pf-about-title">
+      <div class="container pf-container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-5">
+            <p class="pf-eyebrow"><span></span> À propos</p>
+            <h2 id="pf-about-title">Un accompagnement attentif, <em>à chaque étape.</em></h2>
+          </div>
+          <div class="col-lg-7">
+            <p class="pf-about__copy">Notre équipe réunit expertise technique et compréhension de vos enjeux. Nous vous accompagnons en audit, comptabilité, paie, fiscalité et conseil stratégique, que vous lanciez votre entreprise ou souhaitiez mieux piloter votre activité.</p>
+            <a class="pf-text-link pf-text-link--dark" href="#contact">Échangeons sur vos besoins ${icon('arrow')}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-cta" id="contact" aria-labelledby="pf-cta-title">
+      <div class="container pf-container">
+        <div class="row g-0">
+          <div class="col-lg-7">
+            <div class="pf-cta__content">
+              <p class="pf-eyebrow pf-eyebrow--light"><span></span> Premier entretien gratuit</p>
+              <h2 id="pf-cta-title">Un partenaire de confiance pour vos projets.</h2>
+              <p>Parlons de votre activité et de l’accompagnement dont vous avez besoin.</p>
+              <a class="btn pf-button pf-button--light" href="tel:+41212184128">Contactez-nous ${icon('arrow')}</a>
+              <a class="pf-cta__phone" href="tel:+41784012083">+41 21 218 41 28 <span>·</span> +41 78 401 20 83</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="pf-cta__photo"><img src="${contactPhoto}" alt="" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pf-footer">
+    <div class="container pf-container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-md-4">
+          <a class="pf-brand pf-brand--footer" href="#accueil" aria-label="Fiduciaire Pfister, accueil">
+            <img src="${fiduciaireLogo}"
+              alt="Fiduciaire Pfister" width="174" height="58" loading="lazy" />
+          </a>
+          <p class="pf-footer__tagline">Fiduciaire Pfister et Fiduciaire A–Z Solutions Sàrl</p>
+        </div>
+        <div class="col-md-4">
+          <h2>Navigation</h2>
+          <ul class="pf-footer__links">
+            <li><a href="#expertises">Nos services</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h2>Contact</h2>
+          <ul class="pf-footer__links">
+            <li><a href="tel:+41212184128">+41 21 218 41 28</a></li>
+            <li><a href="tel:+41784012083">+41 78 401 20 83</a></li>
+            <li>Lausanne, Suisse</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="#accueil">Retour en haut ↑</a></div>
+    </div>
+  </footer>
+`;
+
+const navigation = document.querySelector('#pfNavigation');
+const menuToggle = document.querySelector('.pf-menu-toggle');
+const header = document.querySelector('.pf-header');
+const submenuToggles = [...navigation.querySelectorAll('.pf-submenu-toggle')];
+
+const closeSubmenus = () => {
+  submenuToggles.forEach((toggle) => {
+    const item = toggle.closest('.pf-nav-item--has-submenu');
+    item.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', `Afficher les pages ${item.querySelector('.pf-nav-link').textContent.trim()}`);
+  });
+};
+
+const updateHeaderOnScroll = () => {
+  header.classList.toggle('is-scrolled', window.scrollY > 24);
+};
+
+updateHeaderOnScroll();
+window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+
+menuToggle.addEventListener('click', () => {
+  const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+  if (isExpanded) closeSubmenus();
+  menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+  menuToggle.setAttribute('aria-label', isExpanded ? 'Ouvrir le menu' : 'Fermer le menu');
+  navigation.classList.toggle('show', !isExpanded);
+});
+
+submenuToggles.forEach((toggle) => {
+  toggle.addEventListener('click', () => {
+    const item = toggle.closest('.pf-nav-item--has-submenu');
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    closeSubmenus();
+    if (!isExpanded) {
+      item.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', `Masquer les pages ${item.querySelector('.pf-nav-link').textContent.trim()}`);
+    }
+  });
+});
+
+navigation.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const expandedToggle = submenuToggles.find((toggle) => toggle.getAttribute('aria-expanded') === 'true');
+  if (expandedToggle) {
+    closeSubmenus();
+    expandedToggle.focus();
+  } else if (menuToggle.getAttribute('aria-expanded') === 'true') {
+    navigation.classList.remove('show');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
+    menuToggle.focus();
+  }
+});
+
+navigation.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    closeSubmenus();
+    navigation.classList.remove('show');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
+  });
+});
