@@ -462,6 +462,37 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   object-position: center;
 }
 
+// Contact page
+.pf-contact-page { min-height: 100svh; background: var(--pf-ivory); }
+.pf-contact-page__intro { padding: clamp(8rem, 13vw, 10rem) 0 3.25rem; background: linear-gradient(135deg, #fff 0%, var(--pf-ivory) 78%); }
+.pf-contact-page__title { max-width: 760px; margin: 0; color: var(--pf-burgundy-dark); font-family: var(--pf-large-font-family); font-size: clamp(2.1rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.12; }
+.pf-contact-page__lead { max-width: 650px; margin: 1rem 0 0; color: var(--pf-text-muted); font-size: 1.1rem; }
+.pf-contact-page__content { padding-bottom: clamp(4rem, 7vw, 6rem); }
+.pf-contact-form, .pf-contact-details { height: 100%; border: 1px solid rgba($pf-border, 0.9); border-radius: 14px; background: var(--pf-white); box-shadow: 0 12px 32px rgba($pf-charcoal, 0.045); }
+.pf-contact-form { padding: clamp(1.25rem, 3vw, 2.25rem); }
+.pf-contact-form__heading { margin-bottom: 1.3rem; }
+.pf-contact-form__heading h2, .pf-contact-details h2 { margin: 0; color: var(--pf-burgundy-dark); font-family: var(--pf-large-font-family); font-size: 1.55rem; font-weight: 600; line-height: 1.25; }
+.pf-contact-form__heading p { margin: 0.4rem 0 0; color: var(--pf-text-muted); font-size: 0.86rem; }
+.pf-contact-form label:not(.pf-contact-form__consent) { display: block; margin-bottom: 0.4rem; color: var(--pf-charcoal); font-size: 0.9rem; font-weight: 600; }
+.pf-contact-form input:not([type="checkbox"]), .pf-contact-form select, .pf-contact-form textarea { display: block; width: 100%; border: 1px solid #d9d3cd; border-radius: 7px; padding: 0.7rem 0.8rem; background: #fff; color: var(--pf-charcoal); font: inherit; font-size: 0.95rem; line-height: 1.45; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.pf-contact-form input:not([type="checkbox"]):focus, .pf-contact-form select:focus, .pf-contact-form textarea:focus { border-color: var(--pf-burgundy); outline: 0; box-shadow: 0 0 0 3px rgba($pf-burgundy, 0.12); }
+.pf-contact-form input:user-invalid, .pf-contact-form select:user-invalid, .pf-contact-form textarea:user-invalid { border-color: #a93646; }
+.pf-contact-form textarea { min-height: 150px; resize: vertical; }
+.pf-contact-form__consent { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--pf-text-muted); font-size: 0.84rem; line-height: 1.45; }
+.pf-contact-form__consent input { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 0.1rem; accent-color: var(--pf-burgundy); }
+.pf-contact-form__note { max-width: 300px; margin: 0; color: var(--pf-text-muted); font-size: 0.8rem; line-height: 1.4; }
+.pf-contact-form__status { min-height: 1.5em; margin: 0; color: var(--pf-burgundy-dark); font-size: 0.9rem; font-weight: 500; }
+.pf-contact-details { display: flex; flex-direction: column; overflow: hidden; border-color: transparent; background: var(--pf-burgundy-dark); color: var(--pf-ivory); }
+.pf-contact-details__copy { padding: clamp(1.35rem, 3vw, 2rem); }
+.pf-contact-details .pf-eyebrow { color: var(--pf-champagne); }
+.pf-contact-details h2 { margin-bottom: 1rem; color: var(--pf-white); }
+.pf-contact-details address { margin: 0 0 0.85rem; color: rgba($pf-ivory, 0.86); font-style: normal; line-height: 1.6; }
+.pf-contact-details__copy > a:not(.pf-contact-details__directions) { display: block; width: fit-content; margin-top: 0.45rem; color: var(--pf-ivory); }
+.pf-contact-details a:hover { color: var(--pf-champagne) !important; }
+.pf-contact-details__directions { display: inline-block; margin-top: 1.2rem; color: var(--pf-champagne); font-size: 0.88rem; font-weight: 600; }
+.pf-contact-map { min-height: 260px; flex: 1 1 260px; background: #e7e2da; }
+.pf-contact-map iframe { display: block; width: 100%; height: 100%; min-height: 260px; border: 0; }
+
 // Footer
 .pf-footer { padding: 3.5rem 0 1rem; background: var(--pf-burgundy-dark); color: var(--pf-ivory); }
 .pf-footer h2 { margin: 0 0 0.9rem; color: var(--pf-champagne); font-family: var(--pf-font-family); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }

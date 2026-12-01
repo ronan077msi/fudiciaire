@@ -13,5 +13,14 @@ await build({
   esbuild: false,
   resolve: { preserveSymlinks: true },
   optimizeDeps: { noDiscovery: true, include: [] },
-  build: { minify: false, cssMinify: false },
+  build: {
+    minify: false,
+    cssMinify: false,
+    rollupOptions: {
+      input: {
+        main: path.resolve(root, 'index.html'),
+        contact: path.resolve(root, 'contact/index.html'),
+      },
+    },
+  },
 });

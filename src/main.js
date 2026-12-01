@@ -20,6 +20,10 @@ import sophieTestimonialPhoto from '../assets/temoignage/img_sophie.jpg';
 import './styles/main.scss';
 import { setupLanguageSwitcher } from './language-switcher.js';
 
+const siteBase = import.meta.env.BASE_URL;
+const isContactPage = /\/contact\/?$/.test(window.location.pathname);
+const contactPageUrl = `${siteBase}contact/`;
+
 const iconPaths = {
   arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
   calculator: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h2m4 0h2"/>',
@@ -36,7 +40,7 @@ const icon = (name) => `
 `;
 
 const navigationItems = [
-  { label: 'Bienvenue', href: 'https://fiduciairepfister.ch/', current: true },
+  { label: 'Bienvenue', href: siteBase, current: !isContactPage },
   {
     label: 'Entrepreneurs',
     href: 'https://fiduciairepfister.ch/entrepreneurs/',
@@ -65,7 +69,7 @@ const navigationItems = [
       { label: 'Assurances', href: 'https://fiduciairepfister.ch/assurances/' },
     ],
   },
-  { label: 'Contact', href: 'https://fiduciairepfister.ch/contact/' },
+  { label: 'Contact', href: contactPageUrl, current: isContactPage },
   { label: 'Déclaration d’impôts', href: 'https://fiduciairepfister.ch/declaration-dimpots/' },
 ];
 
@@ -211,11 +215,105 @@ const testimonialCards = testimonials.map((testimonial) => `
   </article>
 `).join('');
 
-document.querySelector('#app').innerHTML = `
+const appRoot = document.querySelector('#app');
+
+if (isContactPage) {
+  appRoot.innerHTML = `
+    <header class="pf-header">
+      <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
+        <div class="container pf-container">
+          <a class="pf-brand" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
+            <img src="${fiduciaireLogo}" alt="Fiduciaire Pfister" width="174" height="58" />
+          </a>
+          <button class="navbar-toggler pf-menu-toggle" type="button" aria-controls="pfNavigation" aria-expanded="false" aria-label="Ouvrir le menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="pfNavigation">
+            <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}
+              <li class="nav-item pf-language-item">
+                <label class="visually-hidden" for="pfLanguage">Changer de langue</label>
+                <select class="pf-language-select" id="pfLanguage" aria-label="Changer de langue">
+                  <option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option>
+                </select>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="pf-contact-page">
+      <section class="pf-contact-page__intro">
+        <div class="container pf-container">
+          <p class="pf-eyebrow pf-contact-page__eyebrow">À votre écoute</p>
+          <h1 class="pf-contact-page__title">Parlons de votre situation</h1>
+          <p class="pf-contact-page__lead">Contactez notre équipe pour échanger sur vos besoins et convenir d’un premier entretien.</p>
+        </div>
+      </section>
+      <section class="container pf-container pf-contact-page__content" aria-label="Formulaire et coordonnées de contact">
+        <div class="row g-4 g-xl-5 align-items-stretch">
+          <div class="col-lg-7">
+            <form class="pf-contact-form" id="pfContactForm">
+              <div class="pf-contact-form__heading">
+                <h2>Envoyez-nous un message</h2>
+                <p>Les champs marqués d’un astérisque sont obligatoires.</p>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6"><label for="contactName">Nom et prénom *</label><input id="contactName" name="name" autocomplete="name" required maxlength="120" /></div>
+                <div class="col-md-6"><label for="contactEmail">Adresse e-mail *</label><input id="contactEmail" type="email" name="email" autocomplete="email" required maxlength="160" /></div>
+                <div class="col-md-6"><label for="contactPhone">Téléphone</label><input id="contactPhone" type="tel" name="phone" autocomplete="tel" maxlength="40" /></div>
+                <div class="col-md-6"><label for="contactService">Sujet de votre demande *</label>
+                  <select id="contactService" name="service" required>
+                    <option value="">Choisissez un sujet</option>
+                    <option>Salaires</option><option>Comptabilité</option><option>Fiscalité</option>
+                    <option>Droit des affaires</option><option>Audit et comptabilité analytique</option><option>Facturation et administration</option><option>Autre demande</option>
+                  </select>
+                </div>
+                <div class="col-12"><label for="contactMessage">Votre message *</label><textarea id="contactMessage" name="message" rows="6" required minlength="10" maxlength="5000"></textarea></div>
+                <div class="col-12"><label class="pf-contact-form__consent"><input type="checkbox" name="consent" required /><span>J’accepte que les informations saisies soient utilisées pour traiter ma demande. *</span></label></div>
+                <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                  <button class="btn pf-button pf-button--primary" type="submit">Préparer mon message</button>
+                  <p class="pf-contact-form__note">Votre application de messagerie s’ouvrira avec votre demande prête à envoyer.</p>
+                </div>
+                <div class="col-12"><p class="pf-contact-form__status" id="contactStatus" role="status" aria-live="polite"></p></div>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-5">
+            <aside class="pf-contact-details">
+              <div class="pf-contact-details__copy">
+                <p class="pf-eyebrow">Coordonnées</p>
+                <h2>Fiduciaire Pfister</h2>
+                <address>Chemin de la Vallombreuse 5<br />1004 Lausanne<br />Suisse</address>
+                <a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a>
+                <a href="tel:+41784012083">+41 78 401 20 83</a>
+                <a href="tel:+41212184118">+41 21 218 41 18</a>
+                <a class="pf-contact-details__directions" href="https://www.google.com/maps/search/?api=1&query=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse" target="_blank" rel="noreferrer">Ouvrir l’itinéraire sur Google Maps</a>
+              </div>
+              <div class="pf-contact-map">
+                <iframe title="Carte Google Maps – Fiduciaire Pfister à Lausanne" src="https://www.google.com/maps?q=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="pf-footer">
+      <div class="container pf-container">
+        <div class="row gy-4 align-items-start">
+          <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${fiduciaireLogo}" alt="Fiduciaire Pfister" width="174" height="58" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister et Fiduciaire A–Z Solutions Sàrl</p></div>
+          <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links"><li><a href="${siteBase}#expertises">Nos services</a></li><li><a href="${siteBase}#apropos">À propos</a></li><li><a href="${contactPageUrl}">Contact</a></li></ul></div>
+          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012083">+41 78 401 20 83</a></li><li>Lausanne, Suisse</li></ul></div>
+        </div>
+        <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
+      </div>
+    </footer>
+  `;
+} else {
+appRoot.innerHTML = `
   <header class="pf-header">
     <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
       <div class="container pf-container">
-        <a class="pf-brand" href="https://fiduciairepfister.ch/" aria-label="Fiduciaire Pfister, accueil">
+        <a class="pf-brand" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
           <img src="${fiduciaireLogo}"
             alt="Fiduciaire Pfister" width="174" height="58" />
         </a>
@@ -377,7 +475,7 @@ document.querySelector('#app').innerHTML = `
     <div class="container pf-container">
       <div class="row gy-4 align-items-start">
         <div class="col-md-4">
-          <a class="pf-brand pf-brand--footer" href="#accueil" aria-label="Fiduciaire Pfister, accueil">
+          <a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
             <img src="${fiduciaireLogo}"
               alt="Fiduciaire Pfister" width="174" height="58" loading="lazy" />
           </a>
@@ -388,7 +486,7 @@ document.querySelector('#app').innerHTML = `
           <ul class="pf-footer__links">
             <li><a href="#expertises">Nos services</a></li>
             <li><a href="#apropos">À propos</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="${contactPageUrl}">Contact</a></li>
           </ul>
         </div>
         <div class="col-md-4">
@@ -404,8 +502,34 @@ document.querySelector('#app').innerHTML = `
     </div>
   </footer>
 `;
+}
 
 setupLanguageSwitcher();
+
+const contactForm = document.querySelector('#pfContactForm');
+contactForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!contactForm.reportValidity()) return;
+  const fields = new FormData(contactForm);
+  const language = document.documentElement.lang;
+  const labels = language === 'en'
+    ? { subject: 'Contact enquiry', name: 'Full name', email: 'Email address', phone: 'Telephone', missing: 'Not provided', service: 'Subject', status: 'Your email application will open with your enquiry ready. Review it, then send the message.' }
+    : language === 'de'
+      ? { subject: 'Kontaktanfrage', name: 'Vor- und Nachname', email: 'E-Mail-Adresse', phone: 'Telefon', missing: 'Nicht angegeben', service: 'Betreff', status: 'Ihr E-Mail-Programm wird mit Ihrer vorbereiteten Anfrage geöffnet. Prüfen Sie die Nachricht und senden Sie sie anschliessend ab.' }
+      : { subject: 'Demande de contact', name: 'Nom et prénom', email: 'Adresse e-mail', phone: 'Téléphone', missing: 'Non communiqué', service: 'Sujet', status: 'Votre application de messagerie va s’ouvrir avec votre demande préremplie. Vérifiez le message puis envoyez-le.' };
+  const subject = `${labels.subject} — ${fields.get('service')}`;
+  const body = [
+    `${labels.name} : ${fields.get('name')}`,
+    `${labels.email} : ${fields.get('email')}`,
+    `${labels.phone} : ${fields.get('phone') || labels.missing}`,
+    `${labels.service} : ${fields.get('service')}`,
+    '',
+    String(fields.get('message')),
+  ].join('\n');
+  const mailto = `mailto:info@fiduciairepfister.ch?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  document.querySelector('#contactStatus').textContent = labels.status;
+  window.location.href = mailto;
+});
 
 const navigation = document.querySelector('#pfNavigation');
 const menuToggle = document.querySelector('.pf-menu-toggle');

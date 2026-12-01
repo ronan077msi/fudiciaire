@@ -59,8 +59,25 @@ const translations = {
     '.pf-footer .row > div:nth-child(3) .pf-footer__links li:last-child': ['Lausanne, Switzerland'],
     '.pf-footer .row > div:nth-child(3) h2': ['Contact'],
     '.pf-footer__bottom > a': ['Back to top ↑'],
+    '.pf-contact-page__eyebrow': ['Here to help'],
+    '.pf-contact-page__title': ['Let’s discuss your situation'],
+    '.pf-contact-page__lead': ['Contact our team to discuss your needs and arrange an initial meeting.'],
+    '.pf-contact-form__heading h2': ['Send us a message'],
+    '.pf-contact-form__heading p': ['Fields marked with an asterisk are required.'],
+    '.pf-contact-form label[for]': ['Full name *', 'Email address *', 'Telephone', 'Subject of your enquiry *', 'Your message *'],
+    '.pf-contact-form select option': ['Choose a subject', 'Payroll', 'Accounting', 'Taxation', 'Business law', 'Audit and management accounting', 'Invoicing and administration', 'Other enquiry'],
+    '.pf-contact-form__consent span': ['I agree that the information provided may be used to process my enquiry. *'],
+    '.pf-contact-form button[type="submit"]': ['Prepare my message'],
+    '.pf-contact-form__note': ['Your email application will open with your enquiry ready to send.'],
+    '.pf-contact-details .pf-eyebrow': ['Contact details'],
+    '.pf-contact-details h2': ['Fiduciaire Pfister'],
+    '.pf-contact-details address': ['Chemin de la Vallombreuse 5<br>1004 Lausanne<br>Switzerland'],
+    '.pf-contact-details__directions': ['Open directions in Google Maps'],
     'htmlTitle': ['Fiduciaire Pfister — Your financial wellbeing'],
     'htmlDescription': ['Fiduciaire Pfister in Lausanne: accounting, taxation, payroll management and business advice.'],
+    'contactPageTitle': ['Contact — Fiduciaire Pfister'],
+    'contactPageDescription': ['Contact Fiduciaire Pfister in Lausanne for accounting, taxation, payroll and business advice.'],
+    'mapTitle': ['Google Maps — Fiduciaire Pfister in Lausanne'],
     'menuLabel': ['Open menu', 'Close menu'],
     'languageLabel': ['Change language'],
     'navLabel': ['Main navigation'],
@@ -126,8 +143,25 @@ const translations = {
     '.pf-footer .row > div:nth-child(3) .pf-footer__links li:last-child': ['Lausanne, Schweiz'],
     '.pf-footer .row > div:nth-child(3) h2': ['Kontakt'],
     '.pf-footer__bottom > a': ['Zurück nach oben ↑'],
+    '.pf-contact-page__eyebrow': ['Wir sind für Sie da'],
+    '.pf-contact-page__title': ['Sprechen wir über Ihre Situation'],
+    '.pf-contact-page__lead': ['Kontaktieren Sie unser Team, um Ihre Anliegen zu besprechen und ein Erstgespräch zu vereinbaren.'],
+    '.pf-contact-form__heading h2': ['Senden Sie uns eine Nachricht'],
+    '.pf-contact-form__heading p': ['Mit einem Stern gekennzeichnete Felder sind Pflichtfelder.'],
+    '.pf-contact-form label[for]': ['Vor- und Nachname *', 'E-Mail-Adresse *', 'Telefon', 'Betreff Ihrer Anfrage *', 'Ihre Nachricht *'],
+    '.pf-contact-form select option': ['Bitte wählen Sie ein Thema', 'Lohnbuchhaltung', 'Buchhaltung', 'Steuern', 'Wirtschaftsrecht', 'Revision und Kostenrechnung', 'Rechnungsstellung und Administration', 'Sonstige Anfrage'],
+    '.pf-contact-form__consent span': ['Ich bin damit einverstanden, dass die angegebenen Informationen zur Bearbeitung meiner Anfrage verwendet werden. *'],
+    '.pf-contact-form button[type="submit"]': ['Nachricht vorbereiten'],
+    '.pf-contact-form__note': ['Ihr E-Mail-Programm wird mit Ihrer vorbereiteten Anfrage geöffnet.'],
+    '.pf-contact-details .pf-eyebrow': ['Kontakt'],
+    '.pf-contact-details h2': ['Fiduciaire Pfister'],
+    '.pf-contact-details address': ['Chemin de la Vallombreuse 5<br>1004 Lausanne<br>Schweiz'],
+    '.pf-contact-details__directions': ['Route in Google Maps öffnen'],
     'htmlTitle': ['Fiduciaire Pfister — Ihre finanzielle Sicherheit'],
     'htmlDescription': ['Fiduciaire Pfister in Lausanne: Buchhaltung, Steuern, Lohnverwaltung und Unternehmensberatung.'],
+    'contactPageTitle': ['Kontakt — Fiduciaire Pfister'],
+    'contactPageDescription': ['Kontaktieren Sie Fiduciaire Pfister in Lausanne für Buchhaltung, Steuern, Lohn und Unternehmensberatung.'],
+    'mapTitle': ['Google Maps — Fiduciaire Pfister in Lausanne'],
     'menuLabel': ['Menü öffnen', 'Menü schliessen'],
     'languageLabel': ['Sprache wechseln'],
     'navLabel': ['Hauptnavigation'],
@@ -154,6 +188,8 @@ const applyLanguage = (language) => {
     document.documentElement.lang = 'fr';
     document.title = originalTitle;
     document.querySelector('meta[name="description"]')?.setAttribute('content', originalDescription);
+    const contactMap = document.querySelector('.pf-contact-map iframe');
+    if (contactMap) contactMap.title = 'Carte Google Maps – Fiduciaire Pfister à Lausanne';
     document.querySelector('.pf-language-select')?.setAttribute('aria-label', 'Changer de langue');
     document.querySelector('.pf-header nav')?.setAttribute('aria-label', 'Navigation principale');
     const menuButton = document.querySelector('.pf-menu-toggle');
@@ -185,8 +221,11 @@ const applyLanguage = (language) => {
   });
 
   document.documentElement.lang = language;
-  document.title = dictionary.htmlTitle[0];
-  document.querySelector('meta[name="description"]')?.setAttribute('content', dictionary.htmlDescription[0]);
+  const isContactPage = document.body.dataset.page === 'contact';
+  document.title = isContactPage ? dictionary.contactPageTitle[0] : dictionary.htmlTitle[0];
+  document.querySelector('meta[name="description"]')?.setAttribute('content', isContactPage ? dictionary.contactPageDescription[0] : dictionary.htmlDescription[0]);
+  const map = document.querySelector('.pf-contact-map iframe');
+  if (map) map.title = dictionary.mapTitle[0];
 
   const select = document.querySelector('.pf-language-select');
   select?.setAttribute('aria-label', dictionary.languageLabel[0]);
