@@ -31,6 +31,42 @@ const copy = {
     telegram: 'Telegram',
     imoHint: 'IMO öffnen und nach dieser Nummer suchen',
   },
+  it: {
+    button: 'Contattateci',
+    menu: 'Scegliete un metodo di contatto',
+    phone: 'Telefono',
+    whatsapp: 'WhatsApp',
+    imo: 'IMO',
+    telegram: 'Telegram',
+    imoHint: 'Aprite IMO e cercate questo numero',
+  },
+  es: {
+    button: 'Contáctenos',
+    menu: 'Elija un medio de contacto',
+    phone: 'Teléfono',
+    whatsapp: 'WhatsApp',
+    imo: 'IMO',
+    telegram: 'Telegram',
+    imoHint: 'Abra IMO y busque este número',
+  },
+  pt: {
+    button: 'Contacte-nos',
+    menu: 'Escolha uma forma de contacto',
+    phone: 'Telefone',
+    whatsapp: 'WhatsApp',
+    imo: 'IMO',
+    telegram: 'Telegram',
+    imoHint: 'Abra o IMO e procure este número',
+  },
+  ru: {
+    button: 'Связаться с нами',
+    menu: 'Выберите способ связи',
+    phone: 'Телефон',
+    whatsapp: 'WhatsApp',
+    imo: 'IMO',
+    telegram: 'Telegram',
+    imoHint: 'Откройте IMO и найдите этот номер',
+  },
 };
 
 const renderWidget = () => {

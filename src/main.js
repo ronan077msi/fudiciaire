@@ -234,7 +234,7 @@ if (isContactPage) {
               <li class="nav-item pf-language-item">
                 <label class="visually-hidden" for="pfLanguage">Changer de langue</label>
                 <select class="pf-language-select" id="pfLanguage" aria-label="Changer de langue">
-                  <option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option>
+                  <option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="es">Español</option><option value="pt">Português</option><option value="ru">Русский</option>
                 </select>
               </li>
             </ul>
@@ -331,6 +331,10 @@ appRoot.innerHTML = `
                 <option value="fr">Français</option>
                 <option value="en">English</option>
                 <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="es">Español</option>
+                <option value="pt">Português</option>
+                <option value="ru">Русский</option>
               </select>
             </li>
           </ul>
@@ -514,11 +518,16 @@ contactForm?.addEventListener('submit', (event) => {
   if (!contactForm.reportValidity()) return;
   const fields = new FormData(contactForm);
   const language = document.documentElement.lang;
-  const labels = language === 'en'
-    ? { subject: 'Contact enquiry', name: 'Full name', email: 'Email address', phone: 'Telephone', missing: 'Not provided', service: 'Subject', status: 'Your email application will open with your enquiry ready. Review it, then send the message.' }
-    : language === 'de'
-      ? { subject: 'Kontaktanfrage', name: 'Vor- und Nachname', email: 'E-Mail-Adresse', phone: 'Telefon', missing: 'Nicht angegeben', service: 'Betreff', status: 'Ihr E-Mail-Programm wird mit Ihrer vorbereiteten Anfrage geöffnet. Prüfen Sie die Nachricht und senden Sie sie anschliessend ab.' }
-      : { subject: 'Demande de contact', name: 'Nom et prénom', email: 'Adresse e-mail', phone: 'Téléphone', missing: 'Non communiqué', service: 'Sujet', status: 'Votre application de messagerie va s’ouvrir avec votre demande préremplie. Vérifiez le message puis envoyez-le.' };
+  const emailLabels = {
+    fr: { subject: 'Demande de contact', name: 'Nom et prénom', email: 'Adresse e-mail', phone: 'Téléphone', missing: 'Non communiqué', service: 'Sujet', status: 'Votre application de messagerie va s’ouvrir avec votre demande préremplie. Vérifiez le message puis envoyez-le.' },
+    en: { subject: 'Contact enquiry', name: 'Full name', email: 'Email address', phone: 'Telephone', missing: 'Not provided', service: 'Subject', status: 'Your email application will open with your enquiry ready. Review it, then send the message.' },
+    de: { subject: 'Kontaktanfrage', name: 'Vor- und Nachname', email: 'E-Mail-Adresse', phone: 'Telefon', missing: 'Nicht angegeben', service: 'Betreff', status: 'Ihr E-Mail-Programm wird mit Ihrer vorbereiteten Anfrage geöffnet. Prüfen Sie die Nachricht und senden Sie sie anschliessend ab.' },
+    it: { subject: 'Richiesta di contatto', name: 'Nome e cognome', email: 'Indirizzo e-mail', phone: 'Telefono', missing: 'Non indicato', service: 'Oggetto', status: 'Si aprirà la vostra applicazione di posta con la richiesta pronta. Verificate il messaggio e inviatelo.' },
+    es: { subject: 'Consulta de contacto', name: 'Nombre y apellidos', email: 'Correo electrónico', phone: 'Teléfono', missing: 'No indicado', service: 'Asunto', status: 'Se abrirá su aplicación de correo con la consulta preparada. Revise el mensaje y envíelo.' },
+    pt: { subject: 'Pedido de contacto', name: 'Nome completo', email: 'Endereço de e-mail', phone: 'Telefone', missing: 'Não indicado', service: 'Assunto', status: 'A sua aplicação de e-mail será aberta com o pedido preparado. Reveja a mensagem e envie-a.' },
+    ru: { subject: 'Запрос на связь', name: 'Имя и фамилия', email: 'Электронная почта', phone: 'Телефон', missing: 'Не указан', service: 'Тема', status: 'Откроется ваша почтовая программа с подготовленным запросом. Проверьте сообщение и отправьте его.' },
+  };
+  const labels = emailLabels[language] ?? emailLabels.fr;
   const subject = `${labels.subject} — ${fields.get('service')}`;
   const body = [
     `${labels.name} : ${fields.get('name')}`,
