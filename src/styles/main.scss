@@ -307,9 +307,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   &:hover .pf-service-art img { transform: scale(1.035); }
 
   &__content { display: flex; flex: 1; align-items: flex-start; flex-direction: column; padding: 1.2rem 1.35rem 1.35rem; }
-  &__index { margin: 0 0 0.45rem; color: var(--pf-champagne); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
   h3 { margin: 0 0 0.65rem; color: var(--pf-burgundy-dark); font-family: var(--pf-font-family); font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
-  &__content > p:not(.pf-expertise-card__index) { flex: 1; margin: 0 0 1.1rem; color: var(--pf-text-muted); font-size: 0.91rem; line-height: 1.7; }
+  &__content > p { flex: 1; margin: 0 0 1.1rem; color: var(--pf-text-muted); font-size: 0.91rem; line-height: 1.7; }
   .pf-text-link { gap: 0.4rem; margin-top: auto; font-size: 0.85rem; }
 }
 

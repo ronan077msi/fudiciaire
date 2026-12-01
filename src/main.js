@@ -129,16 +129,11 @@ const serviceArtwork = (service) => `
   </figure>
 `;
 
-services.forEach((service, index) => {
-  service.number = String(index + 1).padStart(2, '0');
-});
-
 const serviceCards = services.map((service) => `
   <div class="col-md-6 col-lg-4">
     <article class="pf-expertise-card h-100">
       ${serviceArtwork(service)}
       <div class="pf-expertise-card__content">
-        <p class="pf-expertise-card__index">Prestation ${service.number}</p>
         <h3>${service.title}</h3>
         <p>${service.text}</p>
         <a class="pf-text-link" href="#contact">Parlons de ce service</a>
