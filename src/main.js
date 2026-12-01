@@ -161,7 +161,13 @@ const toolLogoGroup = (isDuplicate = false) => `
 const testimonials = [
   {
     quote: 'Ma paie gérée pour moins cher qu’un salarié à temps partiel. Enfin, je me concentre sur mon métier !',
-    author: 'Sébastien',
+    body: [
+      'Avant, le 28 du mois, c’était la course folle. Avec ma secrétaire, on souffrait : calculer les heures, les absences, déclarer les cas de maladie, les accidents, les allocations… sans parler des salaires et des cotisations sociales. Une journée entière de perdue chaque mois, avec le stress permanent de faire une erreur.',
+      'Votre fiduciaire a été la solution à tous ces problèmes. Désormais, tout est géré avec une précision et une sérénité totale. Je retrouve du temps pour mon entreprise et mes clients.',
+      'Pour toute question, j’ai une réponse rapide et claire, les questions urgentes sont résolues le jour même.',
+      'Une écoute rare et une capacité à anticiper : Mon conseiller ne se contente pas de répondre il anticipe mes besoins et me guide dans mes décisions.',
+    ],
+    author: 'Sebastien',
   },
   {
     quote: 'La rencontre avec Fiduciaire Pfister a été une libération.',
@@ -177,7 +183,15 @@ const testimonials = [
 
 const testimonialCards = testimonials.map((testimonial) => `
   <article class="pf-testimonial">
-    <blockquote>${testimonial.quote}</blockquote>
+    <blockquote>
+      <p class="pf-testimonial__quote">${testimonial.quote}</p>
+      ${testimonial.body ? `
+        <details class="pf-testimonial__details">
+          <summary>Lire le témoignage complet</summary>
+          <div>${testimonial.body.map((paragraph) => `<p>${paragraph}</p>`).join('')}</div>
+        </details>
+      ` : ''}
+    </blockquote>
     <footer>
       <cite>${testimonial.author}</cite>
       ${testimonial.detail ? `<span>${testimonial.detail}</span>` : ''}
