@@ -138,7 +138,7 @@ const serviceCards = services.map((service) => `
         <p class="pf-expertise-card__index">Prestation ${service.number}</p>
         <h3>${service.title}</h3>
         <p>${service.text}</p>
-        <a class="pf-text-link" href="#contact">Parlons de ce service ${icon('arrow')}</a>
+        <a class="pf-text-link" href="#contact">Parlons de ce service</a>
       </div>
     </article>
   </div>
