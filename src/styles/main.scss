@@ -7,6 +7,7 @@ $pf-white: #ffffff;
 $pf-charcoal: #292729;
 $pf-text-muted: #686368;
 $pf-border: #e8e2dc;
+$pf-large-font: "Montserrat", sans-serif;
 
 $primary: $pf-burgundy;
 $body-bg: $pf-white;
@@ -18,6 +19,7 @@ $btn-border-radius: 4px;
 $btn-border-radius-lg: 4px;
 
 @import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
 @import "bootstrap/scss/bootstrap";
 
 :root {
@@ -30,6 +32,7 @@ $btn-border-radius-lg: 4px;
   --pf-text-muted: #{$pf-text-muted};
   --pf-border: #{$pf-border};
   --pf-font-family: "Josefin Sans", sans-serif;
+  --pf-large-font-family: #{$pf-large-font};
 }
 
 html {
@@ -430,6 +433,43 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 .pf-footer__links a:hover, .pf-footer__bottom a:hover { color: var(--pf-champagne); }
 .pf-footer__bottom { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.6rem; border-top: 1px solid rgba($pf-ivory, 0.22); padding-top: 1rem; color: var(--pf-ivory); font-size: 0.75rem; }
 .pf-footer__bottom a { color: inherit; }
+
+// Montserrat applies at 14px and above; smaller text retains Josefin Sans.
+.pf-hero h1,
+.pf-hero__quote,
+.pf-hero__photo figcaption,
+.pf-trust h2,
+.pf-trust__promise,
+.pf-trust h3,
+.pf-trust p,
+.pf-text-link,
+.pf-button,
+.pf-section-heading h2,
+.pf-section-heading > p:last-child,
+.pf-expertise-card h3,
+.pf-expertise-card__content > p,
+.pf-tools__capabilities li,
+.pf-tools__more,
+.pf-about h2,
+.pf-about__copy,
+.pf-testimonial blockquote,
+.pf-testimonial__details > div p,
+.pf-testimonial cite,
+.pf-cta h2,
+.pf-cta__intro,
+.pf-cta__phone,
+.pf-footer__tagline,
+.pf-footer__links {
+  font-family: var(--pf-large-font-family);
+}
+
+.pf-hero__photo figcaption span { font-family: var(--pf-font-family); }
+.pf-expertise-card .pf-text-link,
+.pf-testimonial__details summary { font-family: var(--pf-font-family); }
+
+@media (min-width: 1648px) {
+  .pf-nav-link { font-family: var(--pf-large-font-family); }
+}
 
 @media (max-width: 991.98px) {
   .pf-header .navbar { min-height: 68px; padding-inline: 1rem; }
