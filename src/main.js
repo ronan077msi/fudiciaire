@@ -277,7 +277,8 @@ document.querySelector('#app').innerHTML = `
         <div class="row g-0">
           <div class="col-lg-7">
             <div class="pf-cta__content">
-              <h2 id="pf-cta-title">DEMANDEZ UN PREMIER ENTRETIEN GRATUIT</h2>
+              <h2 id="pf-cta-title">PARLONS ENSEMBLE DE VOS PROJETS</h2>
+              <p class="pf-cta__intro">Contactez-nous pour bénéficier d'un premier entretien gratuit et découvrir comment nous pouvons vous accompagner.</p>
               <p class="pf-cta__phone">
                 <a href="tel:+41784012083">+ 41 078 401 20 83</a>
                 <span>ou</span>
