@@ -2,6 +2,12 @@ import fiduciaireLogo from './pf-logo-fiduciaire.jpg';
 import lausannePhoto from '../assets/img_hero.jpg';
 import trustPhoto from '../assets/13384.jpg';
 import contactPhoto from './pf-contact-photo.jpg';
+import salaryPhoto from '../assets/img_salaire.jpg';
+import accountingPhoto from '../assets/img_comptabilité.jpg';
+import taxPhoto from '../assets/img_fiscalité.jpg';
+import legalPhoto from '../assets/img_droit_des_affaires.jpg';
+import auditPhoto from '../assets/img_audit.jpg';
+import billingPhoto from '../assets/img_facturation.jpg';
 import './styles/main.scss';
 
 const iconPaths = {
@@ -81,52 +87,44 @@ const navigationMarkup = navigationItems.map((item) => {
 
 const services = [
   {
-    icon: 'people',
     title: 'Salaires',
+    image: salaryPhoto,
     text: 'Gestion des fiches de paie. Externalisez l’administration RH : déclarations, calculs et certificats.',
   },
   {
-    icon: 'calculator',
     title: 'Comptabilité',
+    image: accountingPhoto,
     text: 'Saisie, échéancier et paiement des fournisseurs, clôture et contrôle de vos comptes.',
   },
   {
-    icon: 'document',
     title: 'Fiscalité',
+    image: taxPhoto,
     text: 'Déclarations des personnes physiques et morales, TVA, réclamations et représentation auprès de l’administration fiscale.',
   },
   {
-    icon: 'document',
     title: 'Droit des affaires',
+    image: legalPhoto,
     text: 'Conseil et cadre légal, salaires et contrats. Soutien lors des contrôles fiscaux, des démarches auprès des services de l’emploi et des chantiers.',
   },
   {
-    icon: 'chart',
     title: 'Audit et comptabilité analytique',
+    image: auditPhoto,
     text: 'Au-delà des chiffres, nous traduisons vos données financières en leviers de croissance. Obtenez une vision claire pour piloter votre entreprise avec précision.',
   },
   {
-    icon: 'document',
     title: 'Facturation & administration',
+    image: billingPhoto,
     text: 'Factures QR sur mesure avec votre logo, organisation et mise en place de logiciels.',
   },
 ];
 
 const serviceArtwork = (service) => `
-  <div class="pf-service-art pf-service-art--${service.art}" aria-hidden="true">
-    <div class="pf-service-art__sheet pf-service-art__sheet--back"></div>
-    <div class="pf-service-art__sheet pf-service-art__sheet--main">
-      ${icon(service.icon)}
-      <span></span><span></span><span></span>
-    </div>
-    <div class="pf-service-art__seal">${service.number}</div>
-    <div class="pf-service-art__detail pf-service-art__detail--one"></div>
-    <div class="pf-service-art__detail pf-service-art__detail--two"></div>
-  </div>
+  <figure class="pf-service-art">
+    <img src="${service.image}" alt="Illustration du service ${service.title}" loading="lazy" />
+  </figure>
 `;
 
 services.forEach((service, index) => {
-  service.art = ['payroll', 'accounting', 'tax', 'legal', 'audit', 'billing'][index];
   service.number = String(index + 1).padStart(2, '0');
 });
 
