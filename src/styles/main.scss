@@ -514,11 +514,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   .pf-contact-page__title,
   .pf-contact-page__lead,
   .pf-contact-form,
-  .pf-contact-details { animation: pf-contact-reveal 560ms cubic-bezier(0.2, 0.7, 0.25, 1) both; }
-  .pf-contact-page__title { animation-delay: 70ms; }
-  .pf-contact-page__lead { animation-delay: 130ms; }
-  .pf-contact-form { animation-delay: 120ms; }
-  .pf-contact-details { animation-delay: 190ms; }
+  .pf-contact-details { animation: pf-contact-reveal 1050ms cubic-bezier(0.2, 0.7, 0.25, 1) both; }
+  .pf-contact-page__title { animation-delay: 140ms; }
+  .pf-contact-page__lead { animation-delay: 260ms; }
+  .pf-contact-form { animation-delay: 320ms; }
+  .pf-contact-details { animation-delay: 440ms; }
 }
 @keyframes pf-contact-reveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
