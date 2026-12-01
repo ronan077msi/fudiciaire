@@ -103,7 +103,7 @@ const services = [
   {
     icon: 'chart',
     title: 'Audit et comptabilité analytique',
-    text: '',
+    text: 'Au-delà des chiffres, nous traduisons vos données financières en leviers de croissance. Obtenez une vision claire pour piloter votre entreprise avec précision.',
   },
   {
     icon: 'document',
@@ -112,13 +112,34 @@ const services = [
   },
 ];
 
+const serviceArtwork = (service) => `
+  <div class="pf-service-art pf-service-art--${service.art}" aria-hidden="true">
+    <div class="pf-service-art__sheet pf-service-art__sheet--back"></div>
+    <div class="pf-service-art__sheet pf-service-art__sheet--main">
+      ${icon(service.icon)}
+      <span></span><span></span><span></span>
+    </div>
+    <div class="pf-service-art__seal">${service.number}</div>
+    <div class="pf-service-art__detail pf-service-art__detail--one"></div>
+    <div class="pf-service-art__detail pf-service-art__detail--two"></div>
+  </div>
+`;
+
+services.forEach((service, index) => {
+  service.art = ['payroll', 'accounting', 'tax', 'legal', 'audit', 'billing'][index];
+  service.number = String(index + 1).padStart(2, '0');
+});
+
 const serviceCards = services.map((service) => `
   <div class="col-md-6 col-lg-4">
     <article class="pf-expertise-card h-100">
-      <div class="pf-expertise-card__icon">${icon(service.icon)}</div>
-      <h3>${service.title}</h3>
-      ${service.text ? `<p>${service.text}</p>` : ''}
-      <a class="pf-text-link" href="#contact">Découvrir ${service.title.toLowerCase()} ${icon('arrow')}</a>
+      ${serviceArtwork(service)}
+      <div class="pf-expertise-card__content">
+        <p class="pf-expertise-card__index">Prestation ${service.number}</p>
+        <h3>${service.title}</h3>
+        <p>${service.text}</p>
+        <a class="pf-text-link" href="#contact">Parlons de ce service ${icon('arrow')}</a>
+      </div>
     </article>
   </div>
 `).join('');
@@ -188,9 +209,9 @@ document.querySelector('#app').innerHTML = `
     <section class="pf-expertise pf-section" id="expertises" aria-labelledby="pf-expertise-title">
       <div class="container pf-container">
         <div class="pf-section-heading text-center">
-          <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos domaines d’expertise <span></span></p>
+          <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos services <span></span></p>
           <h2 id="pf-expertise-title">Une expertise complète <em>à votre service</em></h2>
-          <p>Des réponses concrètes pour les besoins comptables, fiscaux et administratifs de votre entreprise.</p>
+          <p>Un accompagnement rigoureux pour vos besoins comptables, fiscaux, salariaux et administratifs.</p>
         </div>
         <div class="row g-3 g-xl-4">${serviceCards}</div>
       </div>
