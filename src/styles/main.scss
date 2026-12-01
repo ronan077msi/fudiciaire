@@ -505,9 +505,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 .pf-contact-widget__title { margin: 0; padding: 0.45rem 0.55rem 0.55rem; color: var(--pf-text-muted); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; }
 .pf-contact-widget__choice { display: flex; min-height: 48px; align-items: center; gap: 0.75rem; border-radius: 9px; padding: 0.4rem 0.55rem; color: var(--pf-charcoal); font-size: 0.9rem; font-weight: 600; transition: background-color 140ms ease, color 140ms ease; }
 .pf-contact-widget__choice:hover, .pf-contact-widget__choice:focus-visible { background: rgba($pf-burgundy, 0.07); color: var(--pf-burgundy); }
-.pf-contact-widget__icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: rgba($pf-burgundy, 0.09); color: var(--pf-burgundy); font-size: 0.73rem; font-weight: 700; }
-.pf-contact-widget__icon--whatsapp { background: #e6f3e8; color: #226d3a; }
-.pf-contact-widget__icon--telegram { background: #e5f1f8; color: #168ac0; }
+.pf-contact-widget__icon { display: block; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; object-fit: contain; }
+.pf-contact-widget__icon--phone { width: 28px; height: 28px; margin-inline: 3px; }
 .pf-contact-widget__text { display: grid; gap: 0.05rem; }
 .pf-contact-widget__hint { color: var(--pf-text-muted); font-size: 0.7rem; font-weight: 400; }
 @keyframes pf-contact-widget-enter { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }

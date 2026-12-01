@@ -1,3 +1,8 @@
+import phoneLogo from '../assets/logo_contact/telephone.png';
+import whatsappLogo from '../assets/logo_contact/whatsapp.png';
+import imoLogo from '../assets/logo_contact/imo.png';
+import telegramLogo from '../assets/logo_contact/telegramme.png';
+
 const copy = {
   fr: {
     button: 'Nous contacter',
@@ -35,10 +40,10 @@ const renderWidget = () => {
   widget.innerHTML = `
     <div class="pf-contact-widget__menu" id="pfContactChoices" role="group" hidden>
       <p class="pf-contact-widget__title"></p>
-      <a class="pf-contact-widget__choice" href="tel:+41784012083" data-choice="phone"><span class="pf-contact-widget__icon" aria-hidden="true">☎</span><span class="pf-contact-widget__label"></span></a>
-      <a class="pf-contact-widget__choice" href="https://wa.me/41784012083" target="_blank" rel="noopener noreferrer" data-choice="whatsapp"><span class="pf-contact-widget__icon pf-contact-widget__icon--whatsapp" aria-hidden="true">W</span><span class="pf-contact-widget__label"></span></a>
-      <a class="pf-contact-widget__choice" href="https://imo.im/" target="_blank" rel="noopener noreferrer" aria-label="IMO, +41 78 401 20 83" data-choice="imo"><span class="pf-contact-widget__icon" aria-hidden="true">IMO</span><span class="pf-contact-widget__text"><span class="pf-contact-widget__label"></span><small class="pf-contact-widget__hint">+41 78 401 20 83</small></span></a>
-      <a class="pf-contact-widget__choice" href="https://t.me/+41784012083" target="_blank" rel="noopener noreferrer" data-choice="telegram"><span class="pf-contact-widget__icon pf-contact-widget__icon--telegram" aria-hidden="true">➤</span><span class="pf-contact-widget__label"></span></a>
+      <a class="pf-contact-widget__choice" href="tel:+41784012083" data-choice="phone"><img class="pf-contact-widget__icon pf-contact-widget__icon--phone" src="${phoneLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>
+      <a class="pf-contact-widget__choice" href="https://wa.me/41784012083" target="_blank" rel="noopener noreferrer" data-choice="whatsapp"><img class="pf-contact-widget__icon" src="${whatsappLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>
+      <a class="pf-contact-widget__choice" href="https://imo.im/" target="_blank" rel="noopener noreferrer" aria-label="IMO, +41 78 401 20 83" data-choice="imo"><img class="pf-contact-widget__icon" src="${imoLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__text"><span class="pf-contact-widget__label"></span><small class="pf-contact-widget__hint">+41 78 401 20 83</small></span></a>
+      <a class="pf-contact-widget__choice" href="https://t.me/+41784012083" target="_blank" rel="noopener noreferrer" data-choice="telegram"><img class="pf-contact-widget__icon" src="${telegramLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>
     </div>
     <button class="pf-contact-widget__toggle" type="button" aria-expanded="false" aria-controls="pfContactChoices">
       <svg class="pf-contact-widget__chat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.5-.8L4 20l1.2-4A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11.5h.01M12.5 11.5h.01M17 11.5h.01" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
