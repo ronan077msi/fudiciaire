@@ -19,6 +19,7 @@ import carlosTestimonialPhoto from '../assets/temoignage/img_carlos.jpg';
 import sophieTestimonialPhoto from '../assets/temoignage/img_sophie.jpg';
 import './styles/main.scss';
 import { setupLanguageSwitcher } from './language-switcher.js';
+import { setupContactWidget } from './contact-widget.js';
 
 const siteBase = import.meta.env.BASE_URL;
 const isContactPage = /\/contact\/?$/.test(window.location.pathname);
@@ -505,6 +506,7 @@ appRoot.innerHTML = `
 }
 
 setupLanguageSwitcher();
+setupContactWidget();
 
 const contactForm = document.querySelector('#pfContactForm');
 contactForm?.addEventListener('submit', (event) => {

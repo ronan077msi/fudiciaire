@@ -200,6 +200,7 @@ const applyLanguage = (language) => {
       button.setAttribute('aria-label', `${expanded ? 'Masquer' : 'Afficher'} les pages ${label}`);
     });
     localStorage.setItem('pf-language', 'fr');
+    document.dispatchEvent(new CustomEvent('pf:language-change', { detail: { language: 'fr' } }));
     return;
   }
   const dictionary = translations[language];
@@ -241,6 +242,7 @@ const applyLanguage = (language) => {
   });
 
   localStorage.setItem('pf-language', language);
+  document.dispatchEvent(new CustomEvent('pf:language-change', { detail: { language } }));
 };
 
 export const setupLanguageSwitcher = () => {
