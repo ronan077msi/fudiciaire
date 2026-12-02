@@ -1,8 +1,8 @@
-import fiduciaireLogo from './pf-logo-fiduciaire.jpg';
+import navbarLogo from '../assets/logo_bg_blanc.png';
 import lausannePhoto from '../assets/img_hero.jpg';
 import trustPhoto from '../assets/13384.jpg';
 import contactPhoto from '../assets/img_entretien.jpg';
-import testimonialPhoto from './pf-contact-photo.jpg';
+import testimonialPhoto from '../assets/temoignage/img_section_temoignage.jpg';
 import salaryPhoto from '../assets/img_salaire.jpg';
 import accountingPhoto from '../assets/img_comptabilité.jpg';
 import taxPhoto from '../assets/img_fiscalité.jpg';
@@ -169,12 +169,22 @@ const testimonials = [
   },
   {
     quote: 'La rencontre avec Fiduciaire Pfister a été une libération.',
+    body: [
+      'Pendant des années, j’ai géré ma compta moi-même avec ma femme. C’était une source de stress permanente : peur de me tromper, angoisse devant un courrier des impôts, paperasse qui s’accumulait… Je perdais un temps fou que je n’accordais pas à mon entreprise.',
+      'On avait une fiduciaire, mais sans communication ni soutien.',
+      'Dès le premier audit, ils ont identifié des optimisations que j’ignorais totalement. Leur approche est simple : ils parlent un langage clair, sans jargon incompréhensible.',
+      'Aujourd’hui, je dors serein. Je reçois des rapports clairs et réguliers sur la santé de mon entreprise. Ma conseillère, Madame Pfister, est toujours réactive et, surtout, proactive : c’est elle qui me contacte pour me proposer des stratégies.',
+    ],
     image: carlosTestimonialPhoto,
     author: 'Carlos',
     detail: 'Restaurateur',
   },
   {
     quote: 'Ils ont su se rendre indispensables, au-delà de la simple tenue des comptes.',
+    body: [
+      'Quand j’ai créé mon agence, ma passion, c’était le digital, pas la comptabilité. J’avais besoin de quelqu’un pour gérer l’administratif, mais surtout pour me guider dans mes décisions stratégiques.',
+      'L’équipe de Fiduciaire Pfister a été incroyable. Ils ont su se rendre indispensables au-delà de la simple tenue des comptes. Ils m’ont aidée à construire mon business plan, à choisir le statut le plus adapté, et m’ont même orientée sur des décisions d’investissement.',
+    ],
     image: sophieTestimonialPhoto,
     author: 'Sophie',
     detail: 'Fondatrice d’une agence digitale',
@@ -209,8 +219,8 @@ if (isContactPage) {
     <header class="pf-header">
       <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
         <div class="container pf-container">
-          <a class="pf-brand" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
-            <img src="${fiduciaireLogo}" alt="Fiduciaire Pfister" width="174" height="58" />
+          <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
+            <img src="${navbarLogo}" alt="Fiduciaire Pfister" width="64" height="48" />
           </a>
           <button class="navbar-toggler pf-menu-toggle" type="button" aria-controls="pfNavigation" aria-expanded="false" aria-label="Ouvrir le menu">
             <span class="navbar-toggler-icon"></span>
@@ -287,7 +297,7 @@ if (isContactPage) {
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
-          <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${fiduciaireLogo}" alt="Fiduciaire Pfister" width="174" height="58" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister et Fiduciaire A–Z Solutions Sàrl</p></div>
+          <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister et Fiduciaire A–Z Solutions Sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links"><li><a href="${siteBase}#expertises">Nos services</a></li><li><a href="${siteBase}#apropos">À propos</a></li><li><a href="${contactPageUrl}">Contact</a></li></ul></div>
           <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012083">+41 78 401 20 83</a></li><li>Lausanne, Suisse</li></ul></div>
         </div>
@@ -300,9 +310,9 @@ appRoot.innerHTML = `
   <header class="pf-header">
     <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
       <div class="container pf-container">
-        <a class="pf-brand" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
-          <img src="${fiduciaireLogo}"
-            alt="Fiduciaire Pfister" width="174" height="58" />
+        <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
+          <img src="${navbarLogo}"
+            alt="Fiduciaire Pfister" width="64" height="48" />
         </a>
         <button class="navbar-toggler pf-menu-toggle" type="button"
           aria-controls="pfNavigation" aria-expanded="false"
@@ -424,7 +434,7 @@ appRoot.innerHTML = `
                 <h2 id="pf-testimonials-title">La confiance de nos clients, <em>notre plus belle référence.</em></h2>
               </div>
               <figure class="pf-testimonials__photo">
-                <img src="${testimonialPhoto}" alt="Documents comptables et stylo sur un bureau" loading="lazy" />
+                <img src="${testimonialPhoto}" alt="Illustration de la section témoignages" loading="lazy" />
               </figure>
             </div>
             <div class="pf-testimonials__list">${testimonialCards}</div>
@@ -467,8 +477,8 @@ appRoot.innerHTML = `
       <div class="row gy-4 align-items-start">
         <div class="col-md-4">
           <a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
-            <img src="${fiduciaireLogo}"
-              alt="Fiduciaire Pfister" width="174" height="58" loading="lazy" />
+            <img src="${navbarLogo}"
+              alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" />
           </a>
           <p class="pf-footer__tagline">Fiduciaire Pfister et Fiduciaire A–Z Solutions Sàrl</p>
         </div>
