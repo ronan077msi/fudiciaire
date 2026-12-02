@@ -86,6 +86,16 @@ const navigationMarkup = navigationItems.map((item) => {
   `;
 }).join('');
 
+const footerNavigationMarkup = navigationItems.map((item) => `
+  <li class="pf-footer__nav-item${item.children ? ' pf-footer__nav-item--has-submenu' : ''}">
+    <div class="pf-footer__nav-parent">
+      <a href="${item.href}">${item.label}</a>
+      ${item.children ? `<button class="pf-submenu-toggle pf-footer-submenu-toggle" type="button" aria-expanded="false" aria-controls="pf-footer-submenu-${item.id}" aria-label="Afficher les pages ${item.label}"><span aria-hidden="true"></span></button>` : ''}
+    </div>
+    ${item.children ? `<ul class="pf-footer__sublinks" id="pf-footer-submenu-${item.id}">${item.children.map((child) => `<li><a href="${child.href}">${child.label}</a></li>`).join('')}</ul>` : ''}
+  </li>
+`).join('');
+
 const services = [
   {
     title: 'Salaires',
@@ -298,7 +308,7 @@ if (isContactPage) {
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
           <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister et Fiduciaire A–Z Solutions Sàrl</p></div>
-          <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links"><li><a href="${siteBase}#expertises">Nos services</a></li><li><a href="${siteBase}#apropos">À propos</a></li><li><a href="${contactPageUrl}">Contact</a></li></ul></div>
+          <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
           <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012083">+41 78 401 20 83</a></li><li>Lausanne, Suisse</li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
@@ -484,11 +494,7 @@ appRoot.innerHTML = `
         </div>
         <div class="col-md-4">
           <h2>Navigation</h2>
-          <ul class="pf-footer__links">
-            <li><a href="#expertises">Nos services</a></li>
-            <li><a href="#apropos">À propos</a></li>
-            <li><a href="${contactPageUrl}">Contact</a></li>
-          </ul>
+          <ul class="pf-footer__links">${footerNavigationMarkup}</ul>
         </div>
         <div class="col-md-4">
           <h2>Contact</h2>
@@ -503,6 +509,42 @@ appRoot.innerHTML = `
     </div>
   </footer>
 `;
+}
+
+if (!isContactPage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealTargets = [...document.querySelectorAll([
+    '.pf-trust__photo',
+    '.pf-trust__content',
+    '.pf-section-heading',
+    '.pf-expertise-card',
+    '.pf-tools__marquee',
+    '.pf-tools__capabilities li',
+    '.pf-about__content',
+    '.pf-testimonials__intro',
+    '.pf-testimonial',
+    '.pf-testimonials__cta',
+    '.pf-cta__content',
+    '.pf-cta__photo',
+  ].join(','))];
+
+  document.documentElement.classList.add('pf-home-motion', 'pf-motion-ready');
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+
+    revealTargets.forEach((target) => {
+      target.classList.add('pf-reveal');
+      revealObserver.observe(target);
+    });
+  } else {
+    revealTargets.forEach((target) => target.classList.add('is-visible'));
+  }
 }
 
 setupLanguageSwitcher();
@@ -542,6 +584,7 @@ const navigation = document.querySelector('#pfNavigation');
 const menuToggle = document.querySelector('.pf-menu-toggle');
 const header = document.querySelector('.pf-header');
 const submenuToggles = [...navigation.querySelectorAll('.pf-submenu-toggle')];
+const footerSubmenuToggles = [...document.querySelectorAll('.pf-footer-submenu-toggle')];
 
 const closeSubmenus = () => {
   submenuToggles.forEach((toggle) => {
@@ -576,6 +619,24 @@ submenuToggles.forEach((toggle) => {
       item.classList.add('is-open');
       toggle.setAttribute('aria-expanded', 'true');
       toggle.setAttribute('aria-label', `Masquer les pages ${item.querySelector('.pf-nav-link').textContent.trim()}`);
+    }
+  });
+});
+
+footerSubmenuToggles.forEach((toggle) => {
+  toggle.addEventListener('click', () => {
+    const item = toggle.closest('.pf-footer__nav-item');
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    footerSubmenuToggles.forEach((otherToggle) => {
+      const otherItem = otherToggle.closest('.pf-footer__nav-item');
+      otherItem.classList.remove('is-open');
+      otherToggle.setAttribute('aria-expanded', 'false');
+      otherToggle.setAttribute('aria-label', `Afficher les pages ${otherItem.querySelector('.pf-footer__nav-parent > a').textContent.trim()}`);
+    });
+    if (!isExpanded) {
+      item.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', `Masquer les pages ${item.querySelector('.pf-footer__nav-parent > a').textContent.trim()}`);
     }
   });
 });

@@ -313,6 +313,37 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   &__photo figcaption span { margin-left: 0.55rem; color: rgba($pf-white, 0.82); font-family: var(--pf-font-family); font-size: 0.7rem; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .pf-home-motion .pf-hero__content { animation: pf-home-enter 1400ms cubic-bezier(0.2, 0.7, 0.25, 1) both; }
+  .pf-home-motion .pf-hero__photo { animation: pf-home-image 1700ms cubic-bezier(0.2, 0.7, 0.25, 1) 180ms both; }
+  .pf-home-motion .pf-hero__photo img { transform-origin: 62% center; animation: pf-hero-photo-zoom 24s ease-in-out infinite alternate; }
+  .pf-motion-ready .pf-reveal { opacity: 0; transform: translateY(12px); transition: opacity 1200ms cubic-bezier(0.2, 0.7, 0.25, 1), transform 1200ms cubic-bezier(0.2, 0.7, 0.25, 1); }
+  .pf-motion-ready .pf-reveal.is-visible { opacity: 1; transform: translateY(0); }
+  .pf-expertise .row > :nth-child(2) .pf-expertise-card { transition-delay: 140ms; }
+  .pf-expertise .row > :nth-child(3) .pf-expertise-card { transition-delay: 280ms; }
+  .pf-expertise .row > :nth-child(4) .pf-expertise-card { transition-delay: 420ms; }
+  .pf-expertise .row > :nth-child(5) .pf-expertise-card { transition-delay: 560ms; }
+  .pf-tools__capabilities li:nth-child(2) { transition-delay: 120ms; }
+  .pf-tools__capabilities li:nth-child(3) { transition-delay: 240ms; }
+  .pf-tools__capabilities li:nth-child(4) { transition-delay: 360ms; }
+  .pf-testimonials__list .pf-testimonial:nth-child(2) { transition-delay: 160ms; }
+}
+
+@keyframes pf-home-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pf-home-image {
+  from { opacity: 0; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pf-hero-photo-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.22); }
+}
+
 .pf-trust {
   padding-block: clamp(3.5rem, 6vw, 5.5rem);
   background: #faf8f4;
@@ -430,7 +461,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   blockquote { flex: 1; margin: 0 0 0.9rem; color: var(--pf-charcoal); font-size: 1rem; font-weight: 500; line-height: 1.55; }
   &__quote { margin: 0; }
   &__details { margin-top: 0.65rem; }
-  &__details summary { width: fit-content; color: var(--pf-burgundy); cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+  &__details summary { width: fit-content; list-style: none; color: var(--pf-burgundy); cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+  &__details summary::-webkit-details-marker { display: none; }
   &__details summary:hover { color: var(--pf-burgundy-dark); }
   &__details > div p { margin: 0.7rem 0 0; color: var(--pf-text-muted); font-size: 0.9rem; font-weight: 400; line-height: 1.65; }
   footer { display: flex; align-items: center; gap: 0.7rem; border-top: 1px solid var(--pf-border); padding-top: 0.7rem; }
@@ -563,6 +595,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 .pf-footer__tagline { max-width: 290px; margin: 0; color: var(--pf-ivory); font-size: 0.9rem; }
 .pf-footer__links { display: grid; gap: 0.4rem; margin: 0; padding: 0; color: var(--pf-ivory); font-size: 0.88rem; list-style: none; }
 .pf-footer__links a { color: inherit; }
+.pf-footer__nav-parent { display: flex; align-items: center; gap: 0.15rem; }
+.pf-footer-submenu-toggle { height: 28px; }
+.pf-footer__sublinks { display: grid; max-height: 0; gap: 0.3rem; overflow: hidden; margin: 0; padding: 0 0 0 0.85rem; color: rgba($pf-ivory, 0.76); font-size: 0.82rem; list-style: none; opacity: 0; visibility: hidden; transition: max-height 320ms ease, margin 220ms ease, opacity 220ms ease, visibility 320ms ease; }
+.pf-footer__nav-item--has-submenu.is-open > .pf-footer__sublinks { max-height: 16rem; margin-top: 0.3rem; opacity: 1; visibility: visible; }
 .pf-footer__links a:hover, .pf-footer__bottom a:hover { color: var(--pf-champagne); }
 .pf-footer__bottom { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.6rem; border-top: 1px solid rgba($pf-ivory, 0.22); padding-top: 1rem; color: var(--pf-ivory); font-size: 0.75rem; }
 .pf-footer__bottom a { color: inherit; }
