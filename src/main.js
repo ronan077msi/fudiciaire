@@ -27,6 +27,8 @@ const contactPageUrl = `${siteBase}contact/`;
 
 const iconPaths = {
   arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  phone: '<path d="M7 3H5a2 2 0 0 0-2 2c0 8.84 7.16 16 16 16a2 2 0 0 0 2-2v-2l-5-2-2 3a14 14 0 0 1-8-8l3-2-2-5Z"/>',
   calculator: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h2m4 0h2"/>',
   chart: '<path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/><path d="M16 6h3v3"/>',
   document: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v6h5M10 13h6M10 17h6"/>',
@@ -467,11 +469,11 @@ appRoot.innerHTML = `
             <div class="pf-cta__content">
               <h2 id="pf-cta-title">PARLONS ENSEMBLE DE VOS PROJETS</h2>
               <p class="pf-cta__intro">Contactez-nous pour bénéficier d'un premier entretien gratuit et découvrir comment nous pouvons vous accompagner.</p>
-              <p class="pf-cta__phone">
-                <a href="tel:+41784012083">+ 41 078 401 20 83</a>
-                <span>ou</span>
-                <a href="tel:+41212184118">+ 41 21 218 41 18</a>
-              </p>
+              <div class="pf-cta__actions" aria-label="Nous contacter">
+                <a class="btn pf-button pf-button--champagne" href="tel:+41784012083" aria-label="Appeler le +41 78 401 20 83">${icon('phone')}<span>+41 78 401 20 83</span></a>
+                <a class="btn pf-button pf-button--champagne" href="tel:+41212184118" aria-label="Appeler le +41 21 218 41 18">${icon('phone')}<span>+41 21 218 41 18</span></a>
+                <a class="btn pf-button pf-button--light" href="mailto:info@fiduciairepfister.ch">${icon('mail')}<span>Nous écrire</span></a>
+              </div>
             </div>
           </div>
           <div class="col-lg-5">

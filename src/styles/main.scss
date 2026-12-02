@@ -505,10 +505,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   .pf-button { margin-top: 1.5rem; }
 }
 .pf-cta .pf-eyebrow > span { background: var(--pf-champagne); }
-.pf-cta__phone { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; margin: 1.2rem 0 0; color: var(--pf-ivory); font-size: 1rem; font-weight: 500; }
-.pf-cta__phone a { color: var(--pf-ivory); }
-.pf-cta__phone a:hover { color: var(--pf-champagne); }
-.pf-cta__phone span { color: var(--pf-champagne); }
+.pf-cta__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.2rem; }
+.pf-cta__actions .pf-button { gap: 0.55rem; margin-top: 0; }
+.pf-cta__actions .pf-icon { width: 18px; height: 18px; }
 .pf-cta__photo {
   position: relative;
   height: 100%;
@@ -626,7 +625,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 .pf-testimonial cite,
 .pf-cta h2,
 .pf-cta__intro,
-.pf-cta__phone,
 .pf-footer__tagline,
 .pf-footer__links {
   font-family: var(--pf-large-font-family);
@@ -714,6 +712,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   .pf-hero__actions > * { justify-content: center; }
   .pf-eyebrow { font-size: 0.7rem; }
   .pf-cta__content { min-height: 320px; }
+  .pf-cta__actions { align-items: stretch; flex-direction: column; }
+  .pf-cta__actions .pf-button { justify-content: flex-start; }
   .pf-footer__bottom { flex-direction: column; }
 }
 
