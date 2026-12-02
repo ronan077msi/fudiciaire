@@ -20,6 +20,11 @@ await build({
       input: {
         main: path.resolve(root, 'index.html'),
         contact: path.resolve(root, 'contact/index.html'),
+        fiscalite: path.resolve(root, 'fiscalite/index.html'),
+        comptabilite: path.resolve(root, 'comptabilite/index.html'),
+        audit: path.resolve(root, 'audit/index.html'),
+        creationEntreprise: path.resolve(root, 'creation-entreprise/index.html'),
+        salaryRh: path.resolve(root, 'salaires-rh.html'),
       },
     },
   },

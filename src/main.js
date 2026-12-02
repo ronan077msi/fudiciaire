@@ -18,12 +18,26 @@ import sebastienTestimonialPhoto from '../assets/temoignage/img_sebastien.jpg';
 import carlosTestimonialPhoto from '../assets/temoignage/img_carlos.jpg';
 import sophieTestimonialPhoto from '../assets/temoignage/img_sophie.jpg';
 import './styles/main.scss';
+import { renderSalaryPage } from './salaires-rh.js';
 import { setupLanguageSwitcher } from './language-switcher.js';
 import { setupContactWidget } from './contact-widget.js';
+import { createServiceTranslator } from './service-language.js';
 
 const siteBase = import.meta.env.BASE_URL;
 const isContactPage = /\/contact\/?$/.test(window.location.pathname);
+const isSalaryPage = /\/salaires-rh(?:\.html)?\/?$/.test(window.location.pathname);
+const isTaxPage = document.body.dataset.page === 'fiscalite';
+const isAccountingPage = document.body.dataset.page === 'comptabilite';
+const isAuditPage = document.body.dataset.page === 'audit';
+const isCreationPage = document.body.dataset.page === 'creation-entreprise';
+const isServicePage = isSalaryPage || isTaxPage || isAccountingPage || isAuditPage;
 const contactPageUrl = `${siteBase}contact/`;
+const salaryPageUrl = `${siteBase}salaires-rh.html`;
+const taxPageUrl = `${siteBase}fiscalite/`;
+const accountingPageUrl = `${siteBase}comptabilite/`;
+const auditPageUrl = `${siteBase}audit/`;
+const creationPageUrl = `${siteBase}creation-entreprise/`;
+let translateServicePage;
 
 const iconPaths = {
   arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
@@ -43,23 +57,25 @@ const icon = (name) => `
 `;
 
 const navigationItems = [
-  { label: 'Bienvenue', href: siteBase, current: !isContactPage },
+  { label: 'Bienvenue', href: siteBase, current: !isContactPage && !isServicePage && !isCreationPage, i18nKey: 'nav.welcome' },
   {
     label: 'Nos offres',
     href: `${siteBase}#expertises`,
     id: 'offres',
+    i18nKey: 'nav.offers',
     children: [
-      { label: 'Comptabilité', href: 'https://fiduciairepfister.ch/comptabilite/' },
-      { label: 'Fiscalité', href: 'https://fiduciairepfister.ch/fiscalite/' },
-      { label: 'Salaires', href: 'https://fiduciairepfister.ch/salaires-rh/' },
-      { label: 'Gestion', href: 'https://fiduciairepfister.ch/entrepreneurs/' },
-      { label: 'Audit', href: `${siteBase}#expertises` },
+      { label: 'Comptabilité', href: accountingPageUrl, current: isAccountingPage, i18nKey: 'nav.accounting' },
+      { label: 'Fiscalité', href: taxPageUrl, current: isTaxPage, i18nKey: 'nav.tax' },
+      { label: 'Salaires', href: salaryPageUrl, current: isSalaryPage, i18nKey: 'nav.payroll' },
+      { label: 'Gestion', href: 'https://fiduciairepfister.ch/entrepreneurs/', i18nKey: 'nav.management' },
+      { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' },
     ],
+    current: isServicePage,
   },
-  { label: 'Création d’entreprise', href: 'https://fiduciairepfister.ch/creation-liquidation/' },
-  { label: 'Domiciliation', href: 'https://fiduciairepfister.ch/entrepreneurs/' },
-  { label: 'À propos de nous', href: `${siteBase}#apropos` },
-  { label: 'Contact', href: contactPageUrl, current: isContactPage },
+  { label: 'Création d’entreprise', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' },
+  { label: 'Domiciliation', href: 'https://fiduciairepfister.ch/entrepreneurs/', i18nKey: 'nav.domiciliation' },
+  { label: 'À propos de nous', href: `${siteBase}#apropos`, i18nKey: 'nav.about' },
+  { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' },
 ];
 
 const navigationMarkup = navigationItems.map((item) => {
@@ -70,13 +86,13 @@ const navigationMarkup = navigationItems.map((item) => {
 
   const submenuId = `pf-submenu-${item.id}`;
   const children = item.children.map((child) => `
-    <li><a href="${child.href}">${child.label}</a></li>
+    <li><a href="${child.href}"${child.current ? ' aria-current="page"' : ''}>${child.label}</a></li>
   `).join('');
 
   return `
     <li class="nav-item pf-nav-item--has-submenu">
       <div class="pf-nav-parent">
-        <a class="nav-link pf-nav-link" href="${item.href}">${item.label}</a>
+        <a class="nav-link pf-nav-link${item.current ? ' active' : ''}" href="${item.href}">${item.label}</a>
         <button class="pf-submenu-toggle" type="button" aria-expanded="false"
           aria-haspopup="true" aria-controls="${submenuId}"
           aria-label="Afficher les pages ${item.label}">
@@ -91,10 +107,10 @@ const navigationMarkup = navigationItems.map((item) => {
 const footerNavigationMarkup = navigationItems.map((item) => `
   <li class="pf-footer__nav-item${item.children ? ' pf-footer__nav-item--has-submenu' : ''}">
     <div class="pf-footer__nav-parent">
-      <a href="${item.href}">${item.label}</a>
+      <a href="${item.href}" data-salary-i18n="${item.i18nKey}">${item.label}</a>
       ${item.children ? `<button class="pf-submenu-toggle pf-footer-submenu-toggle" type="button" aria-expanded="false" aria-controls="pf-footer-submenu-${item.id}" aria-label="Afficher les pages ${item.label}"><span aria-hidden="true"></span></button>` : ''}
     </div>
-    ${item.children ? `<ul class="pf-footer__sublinks" id="pf-footer-submenu-${item.id}">${item.children.map((child) => `<li><a href="${child.href}">${child.label}</a></li>`).join('')}</ul>` : ''}
+    ${item.children ? `<ul class="pf-footer__sublinks" id="pf-footer-submenu-${item.id}">${item.children.map((child) => `<li><a href="${child.href}" data-salary-i18n="${child.i18nKey}">${child.label}</a></li>`).join('')}</ul>` : ''}
   </li>
 `).join('');
 
@@ -107,11 +123,15 @@ const services = [
   {
     title: 'Comptabilité',
     image: accountingPhoto,
+    href: accountingPageUrl,
+    linkLabel: 'Découvrir la comptabilité',
     text: 'Saisie, échéancier et paiement des fournisseurs, clôture et contrôle de vos comptes.',
   },
   {
     title: 'Fiscalité',
     image: taxPhoto,
+    href: taxPageUrl,
+    linkLabel: 'Découvrir la fiscalité',
     text: 'Déclarations des personnes physiques et morales, TVA, réclamations et représentation auprès de l’administration fiscale.',
   },
   {
@@ -122,6 +142,8 @@ const services = [
   {
     title: 'Audit et comptabilité analytique',
     image: auditPhoto,
+    href: auditPageUrl,
+    linkLabel: 'Découvrir nos prestations d’audit',
     text: 'Au-delà des chiffres, nous traduisons vos données financières en leviers de croissance. Obtenez une vision claire pour piloter votre entreprise avec précision.',
   },
   {
@@ -144,7 +166,7 @@ const serviceCards = services.map((service) => `
       <div class="pf-expertise-card__content">
         <h3>${service.title}</h3>
         <p>${service.text}</p>
-        <a class="pf-text-link" href="#contact">Parlons de ce service</a>
+        <a class="pf-text-link" href="${service.href || '#contact'}">${service.linkLabel || 'Parlons de ce service'}</a>
       </div>
     </article>
   </div>
@@ -317,6 +339,61 @@ if (isContactPage) {
       </div>
     </footer>
   `;
+} else if (isServicePage || isCreationPage) {
+  const taxPage = isTaxPage ? await import('./fiscalite.js') : null;
+  const accountingPage = isAccountingPage ? await import('./comptabilite.js') : null;
+  const auditPage = isAuditPage ? await import('./audit.js') : null;
+  const creationPage = isCreationPage ? await import('./creation-entreprise.js') : null;
+  const renderServicePage = creationPage?.renderCreationPage ?? auditPage?.renderAuditPage ?? taxPage?.renderTaxPage ?? accountingPage?.renderAccountingPage ?? renderSalaryPage;
+  appRoot.innerHTML = `
+    <header class="pf-header">
+      <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
+        <div class="container pf-container">
+          <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
+            <img src="${navbarLogo}" alt="Fiduciaire Pfister" width="64" height="48" />
+          </a>
+          <button class="navbar-toggler pf-menu-toggle" type="button" aria-controls="pfNavigation" aria-expanded="false" aria-label="Ouvrir le menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="pfNavigation">
+            <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}
+              <li class="nav-item pf-language-item">
+                <label class="visually-hidden" for="pfLanguage">Changer de langue</label>
+                <select class="pf-language-select" id="pfLanguage" aria-label="Changer de langue">
+                  <option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="es">Español</option><option value="pt">Português</option><option value="ru">Русский</option>
+                </select>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    ${renderServicePage(contactPageUrl, { accountingPageUrl, taxPageUrl, salaryPageUrl })}
+    <footer class="pf-footer">
+      <div class="container pf-container">
+        <div class="row gy-4 align-items-start">
+          <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister et Fiduciaire A–Z Solutions Sàrl</p></div>
+          <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
+          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012083">+41 78 401 20 83</a></li><li><a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a></li><li>Lausanne, Suisse</li></ul></div>
+        </div>
+        <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
+      </div>
+    </footer>
+  `;
+  taxPage?.setupTaxChecklist();
+  const localeFiles = {
+    fiscalite: () => import('./fiscalite-locales.json'),
+    comptabilite: () => import('./comptabilite-locales.json'),
+    audit: () => import('./audit-locales.json'),
+    'creation-entreprise': () => import('./creation-entreprise-locales.json'),
+  };
+  const loadLocales = localeFiles[document.body.dataset.page];
+  if (loadLocales) {
+    const { default: dictionary } = await loadLocales();
+    const translator = createServiceTranslator(appRoot.querySelector('main'), dictionary);
+    translateServicePage = translator.apply;
+    creationPage?.setupCreationPage(translator.translate);
+  }
 } else {
 appRoot.innerHTML = `
   <header class="pf-header">
@@ -514,7 +591,7 @@ appRoot.innerHTML = `
 }
 
 if (!isContactPage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const revealTargets = [...document.querySelectorAll([
+  const revealSelector = isCreationPage ? '.pf-creation-reveal' : isAuditPage ? '.pf-audit-reveal' : isAccountingPage ? '.pf-accounting-reveal' : isTaxPage ? '.pf-tax-reveal' : isSalaryPage ? '.pf-salary-reveal' : [
     '.pf-trust__photo',
     '.pf-trust__content',
     '.pf-section-heading',
@@ -527,9 +604,11 @@ if (!isContactPage && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
     '.pf-testimonials__cta',
     '.pf-cta__content',
     '.pf-cta__photo',
-  ].join(','))];
+  ].join(',');
+  const revealTargets = [...document.querySelectorAll(revealSelector)];
 
-  document.documentElement.classList.add('pf-home-motion', 'pf-motion-ready');
+  document.documentElement.classList.add('pf-motion-ready');
+  if (!isServicePage && !isCreationPage) document.documentElement.classList.add('pf-home-motion');
 
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -549,7 +628,7 @@ if (!isContactPage && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
   }
 }
 
-setupLanguageSwitcher();
+setupLanguageSwitcher(translateServicePage);
 setupContactWidget();
 
 const contactForm = document.querySelector('#pfContactForm');
@@ -587,13 +666,23 @@ const menuToggle = document.querySelector('.pf-menu-toggle');
 const header = document.querySelector('.pf-header');
 const submenuToggles = [...navigation.querySelectorAll('.pf-submenu-toggle')];
 const footerSubmenuToggles = [...document.querySelectorAll('.pf-footer-submenu-toggle')];
+const navigationLabels = {
+  fr: { open: 'Ouvrir le menu', close: 'Fermer le menu', show: 'Afficher les pages', hide: 'Masquer les pages' },
+  en: { open: 'Open menu', close: 'Close menu', show: 'Show pages', hide: 'Hide pages' },
+  de: { open: 'Menü öffnen', close: 'Menü schließen', show: 'Seiten anzeigen', hide: 'Seiten ausblenden' },
+  it: { open: 'Apri il menu', close: 'Chiudi il menu', show: 'Mostra le pagine', hide: 'Nascondi le pagine' },
+  es: { open: 'Abrir el menú', close: 'Cerrar el menú', show: 'Mostrar páginas', hide: 'Ocultar páginas' },
+  pt: { open: 'Abrir o menu', close: 'Fechar o menu', show: 'Mostrar páginas', hide: 'Ocultar páginas' },
+  ru: { open: 'Открыть меню', close: 'Закрыть меню', show: 'Показать страницы', hide: 'Скрыть страницы' },
+};
+const currentNavigationLabels = () => navigationLabels[document.documentElement.lang] ?? navigationLabels.fr;
 
 const closeSubmenus = () => {
   submenuToggles.forEach((toggle) => {
     const item = toggle.closest('.pf-nav-item--has-submenu');
     item.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', `Afficher les pages ${item.querySelector('.pf-nav-link').textContent.trim()}`);
+    toggle.setAttribute('aria-label', `${currentNavigationLabels().show} ${item.querySelector('.pf-nav-link').textContent.trim()}`);
   });
 };
 
@@ -606,9 +695,10 @@ window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
 
 menuToggle.addEventListener('click', () => {
   const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+  const labels = currentNavigationLabels();
   if (isExpanded) closeSubmenus();
   menuToggle.setAttribute('aria-expanded', String(!isExpanded));
-  menuToggle.setAttribute('aria-label', isExpanded ? 'Ouvrir le menu' : 'Fermer le menu');
+  menuToggle.setAttribute('aria-label', isExpanded ? labels.open : labels.close);
   navigation.classList.toggle('show', !isExpanded);
 });
 
@@ -616,11 +706,12 @@ submenuToggles.forEach((toggle) => {
   toggle.addEventListener('click', () => {
     const item = toggle.closest('.pf-nav-item--has-submenu');
     const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    const labels = currentNavigationLabels();
     closeSubmenus();
     if (!isExpanded) {
       item.classList.add('is-open');
       toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-label', `Masquer les pages ${item.querySelector('.pf-nav-link').textContent.trim()}`);
+      toggle.setAttribute('aria-label', `${labels.hide} ${item.querySelector('.pf-nav-link').textContent.trim()}`);
     }
   });
 });
@@ -629,16 +720,17 @@ footerSubmenuToggles.forEach((toggle) => {
   toggle.addEventListener('click', () => {
     const item = toggle.closest('.pf-footer__nav-item');
     const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    const labels = currentNavigationLabels();
     footerSubmenuToggles.forEach((otherToggle) => {
       const otherItem = otherToggle.closest('.pf-footer__nav-item');
       otherItem.classList.remove('is-open');
       otherToggle.setAttribute('aria-expanded', 'false');
-      otherToggle.setAttribute('aria-label', `Afficher les pages ${otherItem.querySelector('.pf-footer__nav-parent > a').textContent.trim()}`);
+      otherToggle.setAttribute('aria-label', `${labels.show} ${otherItem.querySelector('.pf-footer__nav-parent > a').textContent.trim()}`);
     });
     if (!isExpanded) {
       item.classList.add('is-open');
       toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-label', `Masquer les pages ${item.querySelector('.pf-footer__nav-parent > a').textContent.trim()}`);
+      toggle.setAttribute('aria-label', `${labels.hide} ${item.querySelector('.pf-footer__nav-parent > a').textContent.trim()}`);
     }
   });
 });

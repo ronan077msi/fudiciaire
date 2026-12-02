@@ -101,3 +101,15 @@ Reconcevoir progressivement la page d’accueil du site de Fiduciaire Pfister à
 - `node --check` exécuté sur les scripts JavaScript concernés.
 - `npm.cmd run build` réussi après les derniers changements ; les deux entrées `index.html` et `contact/index.html` sont compilées.
 - Modifications récentes poussées sur `main`, jusqu’au commit `84dd849` inclus.
+
+## Nouvelle page Salaires & RH — 2 décembre 2026
+
+- Page dédiée ajoutée à `salaires-rh.html` et intégrée au build multipage Vite.
+- Lien « Salaires » de la navigation raccordé à la nouvelle page ; le sous-menu et le footer partagent cette destination.
+- Sections créées : Hero, avantages, prestations de paie et RH, démarches administratives et assurances sociales, grille de six services RH et CTA Contact.
+- Images fournies téléchargées dans `assets/salaires-rh/images/` ; taille cumulée inférieure à 180 Ko.
+- Les six URL d’icônes fournies renvoyaient des pages 404 ; elles ont été remplacées par des pictogrammes SVG locaux dédiés aux prestations.
+- Terminologie des accidents vérifiée : assurance-accidents professionnels (AAP) et non professionnels (AANP), conformément à [la page officielle PME de la Confédération](https://www.kmu.admin.ch/fr/assurance-accidents-professionnels-aap-et-assurance-accidents-non-professionnels-aanp).
+- `npm.cmd run build` réussi ; la route `/salaires-rh.html` et les destinations Contact, téléphone et e-mail ont été vérifiées dans le build local.
+- Page Salaires & RH traduite dans les six langues du sélecteur ; titres, contenus, listes, liens de navigation et textes alternatifs sont localisés.
+- Object Sans est déclaré en première préférence pour cette page ; Montserrat sert de repli si la police n’est pas disponible sur l’appareil.

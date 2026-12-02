@@ -1,0 +1,162 @@
+.pf-audit {
+  font-family: "Object Sans", "PP Object Sans", var(--pf-large-font-family), sans-serif;
+  font-style: normal;
+  color: var(--pf-charcoal);
+  overflow-wrap: anywhere;
+
+  .container { max-width: 1216px; padding-inline: clamp(1rem, 3vw, 2rem); }
+  .pf-eyebrow, .pf-audit-steps > li > span { font-family: var(--pf-font-family); }
+  .pf-button, .pf-text-link { font-family: inherit; font-size: 0.9rem; }
+  .pf-text-link { min-height: 44px; }
+  h1, h2, h3 { font-family: inherit; font-style: normal; font-weight: 600; line-height: 1.16; }
+  h1, h2 { letter-spacing: -0.045em; text-wrap: balance; }
+  h1 { margin-bottom: 1.15rem; font-size: clamp(2.25rem, 4.4vw, 4.25rem); }
+  h2 { margin-bottom: 1rem; font-size: clamp(1.85rem, 3.45vw, 3rem); }
+  h3 { margin-bottom: 0.5rem; font-size: clamp(1rem, 1.65vw, 1.25rem); }
+  p { color: var(--pf-text-muted); line-height: 1.7; }
+  :is(a, summary):focus-visible { outline: 3px solid var(--pf-burgundy); outline-offset: 4px; }
+}
+
+.pf-audit-ivory, .pf-audit-hero { background: var(--pf-ivory); }
+.pf-audit-hero { padding-block: clamp(7rem, 10.5vw, 9.4rem) clamp(3rem, 6vw, 5rem); }
+.pf-audit-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(1.8rem, 5vw, 4.8rem);
+  align-items: center;
+}
+.pf-audit-lead { font-size: clamp(1rem, 1.5vw, 1.12rem); }
+.pf-audit-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem 1.2rem; margin-top: 1.5rem; }
+.pf-audit-photo {
+  margin: 0;
+  aspect-ratio: 1.35;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--pf-border);
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.pf-audit-section { padding-block: clamp(3.25rem, 7vw, 6.4rem); }
+.pf-audit-heading { max-width: 43rem; margin-bottom: 1.75rem; }
+.pf-audit-benefits, .pf-audit-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.pf-audit-rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem clamp(1.35rem, 4vw, 3.2rem);
+
+  > * { padding-block: 1.05rem; border-top: 1px solid var(--pf-border); }
+  h3 { color: var(--pf-burgundy-dark); }
+  p { margin: 0; }
+}
+.pf-audit-services {
+  ul { margin: 0; padding-left: 1.1rem; color: var(--pf-text-muted); }
+  li + li { margin-top: 0.28rem; }
+  li::marker { color: var(--pf-burgundy); }
+}
+.pf-audit .pf-audit-scope {
+  max-width: 58rem;
+  margin: 1.05rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--pf-champagne);
+  background: var(--pf-white);
+  font-size: 0.9rem;
+}
+
+.pf-audit-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li { display: grid; align-content: start; gap: 0.8rem; border-top: 1px solid var(--pf-champagne); padding-top: 0.85rem; }
+  > li > span { width: fit-content; color: var(--pf-burgundy); font-size: 0.8rem; font-weight: 700; }
+  p { margin-bottom: 0; }
+}
+.pf-audit-audiences { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pf-audit-value { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
+.pf-audit-commitments {
+  margin-top: 1.25rem;
+
+  > div { padding: 0.7rem 0; border-top: 1px solid var(--pf-border); }
+  h3 { margin-bottom: 0.25rem; color: var(--pf-burgundy-dark); font-size: 1rem; }
+  p { margin: 0; }
+}
+
+.pf-audit-faq {
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+
+  details { border-top: 1px solid var(--pf-border); }
+  details:last-child { border-bottom: 1px solid var(--pf-border); }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 54px;
+    padding-block: 0.8rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+    transition: color 180ms ease;
+
+    &::-webkit-details-marker { display: none; }
+    &:hover { color: var(--pf-burgundy); }
+  }
+
+  summary span { width: 0.55rem; height: 0.55rem; flex: 0 0 auto; margin-inline: 0.45rem; border-right: 2px solid var(--pf-burgundy); border-bottom: 2px solid var(--pf-burgundy); transform: rotate(45deg); transition: transform 180ms ease; }
+  details[open] summary span { transform: rotate(225deg); }
+  details p { max-width: 42rem; margin: 0; padding: 0 1.5rem 1.1rem 0; }
+}
+
+.pf-audit-related {
+  border-top: 1px solid var(--pf-border);
+  background: var(--pf-white);
+
+  .container { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.75rem; padding-block: 0.45rem; }
+}
+.pf-audit .pf-audit-cta {
+  background: var(--pf-burgundy-dark);
+  color: var(--pf-white);
+  border-top: 2px solid var(--pf-champagne);
+
+  .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2rem; }
+  p { max-width: 44rem; margin: 0; color: var(--pf-ivory); }
+  a:focus-visible { outline-color: var(--pf-white); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .pf-audit-faq details { interpolate-size: allow-keywords; }
+    .pf-audit-faq details::details-content { block-size: 0; overflow: hidden; transition: block-size 220ms ease, content-visibility 220ms allow-discrete; }
+    .pf-audit-faq details[open]::details-content { block-size: auto; }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .pf-audit-benefits, .pf-audit-faq { grid-template-columns: minmax(0, 1fr); }
+  .pf-audit-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767.98px) {
+  .pf-audit-split, .pf-audit-audiences, .pf-audit .pf-audit-cta .container { grid-template-columns: minmax(0, 1fr); }
+  .pf-audit-value .pf-audit-photo { order: 1; }
+  .pf-audit-cta .pf-button { justify-self: start; }
+}
+
+@media (max-width: 575.98px) {
+  .pf-audit-rule-grid, .pf-audit-steps { grid-template-columns: minmax(0, 1fr); }
+  .pf-audit-steps > li { grid-template-columns: 1.65rem minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(body[data-page="audit"]) { scroll-behavior: auto; }
+  .pf-audit * { transition: none !important; }
+}

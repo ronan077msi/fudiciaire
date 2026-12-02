@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as sass from 'sass';
 import { createServer } from 'vite';
 import { createSassPlugin } from './sass-plugin.mjs';
 
@@ -9,6 +10,7 @@ const server = await createServer({
   configFile: false,
   root,
   plugins: [createSassPlugin(root)],
+  css: { preprocessorOptions: { scss: { implementation: sass } } },
   esbuild: false,
   resolve: { preserveSymlinks: true },
   optimizeDeps: { noDiscovery: true, include: [] },

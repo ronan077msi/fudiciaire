@@ -1,0 +1,134 @@
+.pf-accounting {
+  font-family: "Object Sans", "PP Object Sans", var(--pf-large-font-family), sans-serif;
+  font-style: normal;
+  color: var(--pf-charcoal);
+  overflow-wrap: anywhere;
+
+  .container { max-width: 1216px; padding-inline: clamp(1rem, 3vw, 2rem); }
+  .pf-eyebrow, .pf-accounting-services__number { font-family: var(--pf-font-family); }
+  .pf-button { font-family: inherit; font-size: 0.9rem; }
+  h1, h2, h3 { font-family: inherit; font-style: normal; font-weight: 600; line-height: 1.15; }
+  h1, h2 { letter-spacing: -0.045em; text-wrap: balance; }
+  h1 { margin: 0 0 1.1rem; font-size: clamp(2.4rem, 4.65vw, 4.5rem); }
+  h2 { margin: 0 0 1.1rem; font-size: clamp(1.85rem, 3.5vw, 3.05rem); }
+  h3 { margin: 0 0 0.45rem; font-size: clamp(1.05rem, 1.6vw, 1.26rem); }
+  p { color: var(--pf-text-muted); line-height: 1.7; }
+  a:focus-visible { outline: 3px solid var(--pf-burgundy); outline-offset: 4px; }
+  .pf-accounting-lead { font-size: clamp(1rem, 1.6vw, 1.16rem); }
+}
+
+.pf-accounting-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+  gap: clamp(2rem, 5vw, 4.6rem);
+  align-items: center;
+}
+
+.pf-accounting-hero {
+  padding-block: clamp(7rem, 11vw, 9.4rem) clamp(3rem, 7vw, 5rem);
+  background: var(--pf-ivory);
+
+  .pf-button { margin-top: 0.6rem; }
+}
+
+.pf-accounting-photo {
+  aspect-ratio: 1.35;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--pf-border);
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.pf-accounting-section { padding-block: clamp(3.25rem, 7vw, 6rem); }
+.pf-accounting-about {
+  display: grid;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  align-items: start;
+  gap: clamp(1.35rem, 6vw, 5rem);
+}
+
+.pf-accounting .pf-accounting-statement {
+  max-width: 23rem;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--pf-champagne);
+  color: var(--pf-burgundy-dark);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 600;
+}
+
+.pf-accounting-copy p:last-child { margin-bottom: 0; }
+.pf-accounting .pf-accounting-contact {
+  padding-block: clamp(2.6rem, 5vw, 4rem);
+  border-top: 2px solid var(--pf-champagne);
+  background: var(--pf-burgundy-dark);
+  color: var(--pf-white);
+
+  h2 { margin-bottom: 0.7rem; }
+  p { max-width: 43rem; margin-bottom: 0; color: var(--pf-ivory); }
+  a:focus-visible { outline-color: var(--pf-white); }
+}
+
+.pf-accounting-contact__layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; }
+.pf-accounting-contact__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
+.pf-accounting-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--pf-white);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover { color: var(--pf-ivory); }
+}
+
+.pf-accounting-services { background: var(--pf-ivory); }
+.pf-accounting-services__intro { max-width: 41rem; margin-bottom: 2rem; }
+.pf-accounting-services__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.75rem, 5vw, 4.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; align-items: start; border-top: 1px solid var(--pf-border); padding-block: 1.3rem; }
+  p { margin: 0; }
+}
+
+.pf-accounting-services__number {
+  display: grid;
+  place-items: center;
+  min-width: 2.45rem;
+  height: 2.45rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 5px;
+  background: var(--pf-white);
+  color: var(--pf-burgundy);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pf-accounting .pf-accounting-services__conclusion {
+  margin: 1.2rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--pf-border);
+  color: var(--pf-burgundy-dark);
+  font-weight: 600;
+}
+
+.pf-accounting-team { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
+.pf-accounting .pf-accounting-team__prompt { margin: 1rem 0; color: var(--pf-burgundy-dark); font-weight: 600; }
+
+@media (max-width: 767.98px) {
+  .pf-accounting-split, .pf-accounting-about, .pf-accounting-contact__layout, .pf-accounting-services__list { grid-template-columns: minmax(0, 1fr); }
+  .pf-accounting-team .pf-accounting-photo { order: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(body[data-page="comptabilite"]) { scroll-behavior: auto; }
+  .pf-accounting * { transition: none !important; }
+}

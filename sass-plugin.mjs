@@ -1,31 +1,52 @@
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as sass from 'sass';
 
 const silentDeprecations = ['import', 'global-builtin', 'if-function', 'color-functions', 'slash-div'];
 const normalizePath = (value) => path.resolve(value).replaceAll('\\', '/');
 
 export function createSassPlugin(root, style = 'expanded') {
-  const sourceFile = path.join(root, 'src', 'styles', 'main.scss');
-  const virtualCssFile = normalizePath(path.join(root, 'src', 'styles', 'main.compiled.css'));
+  const stylesDir = path.join(root, 'src', 'styles');
+  const sourceEntries = new Map(['main', 'fiscalite', 'comptabilite', 'audit', 'creation-entreprise'].map((entry) => [
+    normalizePath(path.join(stylesDir, `${entry}.scss`)),
+    normalizePath(path.join(stylesDir, `${entry}.compiled.css`)),
+  ]));
+  const virtualEntries = new Map([...sourceEntries].map(([source, virtual]) => [virtual, source]));
 
   return {
     name: 'fiduciaire-scss-in-memory',
     enforce: 'pre',
 
     resolveId(source, importer) {
-      if (!importer || !source.endsWith('.scss')) return null;
-      const resolved = path.resolve(path.dirname(importer.split('?')[0]), source);
-      return normalizePath(resolved) === normalizePath(sourceFile) ? virtualCssFile : null;
+      const cleanSource = source.split('?')[0];
+      if (!cleanSource.endsWith('.scss')) return null;
+      const candidates = [path.resolve(root, 'src', cleanSource)];
+      if (importer) candidates.push(path.resolve(path.dirname(importer.split('?')[0]), cleanSource));
+      if (path.isAbsolute(cleanSource)) candidates.push(path.resolve(cleanSource));
+      return candidates.map((candidate) => sourceEntries.get(normalizePath(candidate))).find(Boolean) ?? null;
     },
 
     load(id) {
-      if (normalizePath(id.split('?')[0]) !== virtualCssFile) return null;
-      this.addWatchFile(sourceFile);
-      return sass.compile(sourceFile, {
+      const sourceFile = virtualEntries.get(normalizePath(id.split('?')[0]));
+      if (!sourceFile) return null;
+      const result = sass.compile(sourceFile, {
         loadPaths: [path.join(root, 'node_modules')],
         style,
         silenceDeprecations: silentDeprecations,
-      }).css;
+      });
+
+      // Sass partials are compiled in memory, so Vite cannot discover their
+      // dependencies from a normal CSS import. Watch local stylesheets too.
+      for (const url of result.loadedUrls) {
+        if (url.protocol !== 'file:') continue;
+        const file = fileURLToPath(url);
+        const relative = path.relative(stylesDir, file);
+        if (relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative))) {
+          this.addWatchFile(file);
+        }
+      }
+
+      return result.css;
     },
   };
 }

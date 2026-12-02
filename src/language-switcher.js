@@ -1,3 +1,5 @@
+import { salaryPageTranslations } from './salaires-rh-translations.js';
+
 const translations = {
   en: {
     '.pf-nav-link': ['Welcome', 'Our offers', 'Company formation', 'Domiciliation', 'About us', 'Contact'],
@@ -490,10 +492,26 @@ const translations = {
 };
 
 const originalMarkup = new Map();
+const originalSalaryMarkup = new Map();
+const originalSalaryAttributes = new Map();
 const originalTitle = document.title;
+const originalLang = document.documentElement.lang;
 const originalDescription = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
 
 const rememberOriginalMarkup = () => {
+  document.querySelectorAll('[data-salary-i18n]').forEach((element) => {
+    if (!originalSalaryMarkup.has(element)) originalSalaryMarkup.set(element, element.innerHTML);
+  });
+  document.querySelectorAll('[data-salary-i18n-attr]').forEach((element) => {
+    if (originalSalaryAttributes.has(element)) return;
+    const attributes = new Map();
+    element.dataset.salaryI18nAttr.split(';').forEach((entry) => {
+      const [name] = entry.trim().split(':', 1);
+      if (name) attributes.set(name, element.getAttribute(name));
+    });
+    originalSalaryAttributes.set(element, attributes);
+  });
+
   Object.values(translations).forEach((dictionary) => {
     Object.keys(dictionary).forEach((selector) => {
       if (!selector.startsWith('.')) return;
@@ -504,12 +522,20 @@ const rememberOriginalMarkup = () => {
   });
 };
 
-const applyLanguage = (language) => {
+const applyLanguage = (language, translatePage) => {
   if (language === 'fr') {
     originalMarkup.forEach((markup, element) => { element.innerHTML = markup; });
-    document.documentElement.lang = 'fr';
+    originalSalaryMarkup.forEach((markup, element) => { element.innerHTML = markup; });
+    originalSalaryAttributes.forEach((attributes, element) => {
+      attributes.forEach((value, name) => {
+        if (value === null) element.removeAttribute(name);
+        else element.setAttribute(name, value);
+      });
+    });
+    document.documentElement.lang = originalLang;
     document.title = originalTitle;
     document.querySelector('meta[name="description"]')?.setAttribute('content', originalDescription);
+    translatePage?.(language);
     const contactMap = document.querySelector('.pf-contact-map iframe');
     if (contactMap) contactMap.title = 'Carte Google Maps – Fiduciaire Pfister à Lausanne';
     document.querySelector('.pf-language-select')?.setAttribute('aria-label', 'Changer de langue');
@@ -518,7 +544,9 @@ const applyLanguage = (language) => {
     menuButton?.setAttribute('aria-label', menuButton?.getAttribute('aria-expanded') === 'true' ? 'Fermer le menu' : 'Ouvrir le menu');
     document.querySelectorAll('.pf-submenu-toggle').forEach((button) => {
       const expanded = button.getAttribute('aria-expanded') === 'true';
-      const label = button.closest('.pf-nav-item--has-submenu')?.querySelector('.pf-nav-link')?.textContent.trim() ?? '';
+      const label = button.closest('.pf-nav-item--has-submenu')?.querySelector('.pf-nav-link')?.textContent.trim()
+        ?? button.closest('.pf-footer__nav-item--has-submenu')?.querySelector('.pf-footer__nav-parent > a')?.textContent.trim()
+        ?? '';
       button.setAttribute('aria-label', `${expanded ? 'Masquer' : 'Afficher'} les pages ${label}`);
     });
     localStorage.setItem('pf-language', 'fr');
@@ -543,10 +571,28 @@ const applyLanguage = (language) => {
     });
   });
 
+  if (document.body.dataset.page === 'salary-rh' || translatePage) {
+    const salaryDictionary = salaryPageTranslations[language];
+    document.querySelectorAll('[data-salary-i18n]').forEach((element) => {
+      const value = salaryDictionary?.[element.dataset.salaryI18n];
+      if (value !== undefined) element.innerHTML = value;
+    });
+    document.querySelectorAll('[data-salary-i18n-attr]').forEach((element) => {
+      element.dataset.salaryI18nAttr.split(';').forEach((entry) => {
+        const [name, key] = entry.trim().split(':');
+        const value = salaryDictionary?.[key];
+        if (value !== undefined) element.setAttribute(name, value);
+      });
+    });
+  }
+
   document.documentElement.lang = language;
   const isContactPage = document.body.dataset.page === 'contact';
-  document.title = isContactPage ? dictionary.contactPageTitle[0] : dictionary.htmlTitle[0];
-  document.querySelector('meta[name="description"]')?.setAttribute('content', isContactPage ? dictionary.contactPageDescription[0] : dictionary.htmlDescription[0]);
+  const isSalaryPage = document.body.dataset.page === 'salary-rh';
+  const salaryDictionary = salaryPageTranslations[language];
+  document.title = isContactPage ? dictionary.contactPageTitle[0] : isSalaryPage ? salaryDictionary.title : dictionary.htmlTitle[0];
+  document.querySelector('meta[name="description"]')?.setAttribute('content', isContactPage ? dictionary.contactPageDescription[0] : isSalaryPage ? salaryDictionary.description : dictionary.htmlDescription[0]);
+  translatePage?.(language);
   const map = document.querySelector('.pf-contact-map iframe');
   if (map) map.title = dictionary.mapTitle[0];
 
@@ -559,7 +605,9 @@ const applyLanguage = (language) => {
 
   document.querySelectorAll('.pf-submenu-toggle').forEach((button) => {
     const expanded = button.getAttribute('aria-expanded') === 'true';
-    const label = button.closest('.pf-nav-item--has-submenu')?.querySelector('.pf-nav-link')?.textContent.trim() ?? '';
+    const label = button.closest('.pf-nav-item--has-submenu')?.querySelector('.pf-nav-link')?.textContent.trim()
+      ?? button.closest('.pf-footer__nav-item--has-submenu')?.querySelector('.pf-footer__nav-parent > a')?.textContent.trim()
+      ?? '';
     button.setAttribute('aria-label', `${dictionary.showPages[expanded ? 1 : 0]} ${label}`);
   });
 
@@ -567,15 +615,15 @@ const applyLanguage = (language) => {
   document.dispatchEvent(new CustomEvent('pf:language-change', { detail: { language } }));
 };
 
-export const setupLanguageSwitcher = () => {
+export const setupLanguageSwitcher = (translatePage) => {
   const select = document.querySelector('.pf-language-select');
   if (!select) return;
   rememberOriginalMarkup();
-  select.addEventListener('change', () => applyLanguage(select.value));
+  select.addEventListener('change', () => applyLanguage(select.value, translatePage));
 
   const savedLanguage = localStorage.getItem('pf-language');
   if (savedLanguage && translations[savedLanguage]) {
     select.value = savedLanguage;
-    applyLanguage(savedLanguage);
+    applyLanguage(savedLanguage, translatePage);
   }
 };

@@ -1,0 +1,159 @@
+.pf-salary-page {
+  --pf-salary-font: "Object Sans", var(--pf-large-font-family), sans-serif;
+  color: var(--pf-charcoal);
+
+  h1, h2, h3, h4, p, li, .pf-button { font-family: var(--pf-salary-font); }
+  h1, h2, h3, h4 { font-style: normal; }
+  p { line-height: 1.7; }
+}
+
+.pf-salary-kicker {
+  margin: 0 0 0.9rem;
+  color: var(--pf-burgundy);
+  font-family: var(--pf-font-family) !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.pf-salary-kicker--light { color: var(--pf-champagne); }
+
+.pf-salary-hero {
+  padding: 8.4rem 0 3.75rem;
+  overflow: hidden;
+  background: linear-gradient(120deg, #faf8f4 0%, #f7f5f1 58%, #f0e8dc 100%);
+}
+
+.pf-salary-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.pf-salary-hero__copy { max-width: 600px; padding-block: 1rem; }
+.pf-salary-hero h1 { margin: 0 0 1.15rem; font-size: clamp(2.25rem, 4vw, 3.65rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.08; }
+.pf-salary-hero__lead { max-width: 500px; margin: 0 0 1.7rem; color: var(--pf-text-muted); font-size: 1.06rem; }
+.pf-salary-hero .pf-button { min-height: 50px; }
+.pf-salary-hero__visual { position: relative; aspect-ratio: 1.3 / 1; overflow: hidden; margin: 0; border-radius: 12px; background: var(--pf-border); box-shadow: 0 18px 42px rgba(41, 39, 41, 0.12); }
+.pf-salary-hero__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.pf-salary-hero__visual figcaption { position: absolute; right: 1rem; bottom: 1rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 5px; padding: 0.45rem 0.7rem; background: rgba(75,23,36,0.78); color: var(--pf-white); font-family: var(--pf-font-family); font-size: 0.72rem; letter-spacing: 0.04em; }
+
+.pf-salary-section { padding-block: clamp(4rem, 7vw, 6.5rem); }
+.pf-salary-why { background: var(--pf-white); }
+.pf-salary-section-heading { max-width: 1040px; margin: 0 auto 2.6rem; }
+.pf-salary-section-heading__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.pf-salary-section-heading h2 { max-width: 620px; margin: 0; font-size: clamp(1.9rem, 3vw, 2.7rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.13; }
+.pf-salary-section-heading__grid > div p { margin: 0 0 0.75rem; color: var(--pf-text-muted); font-size: 0.96rem; }
+.pf-salary-section-heading__grid > div p:last-child { margin-bottom: 0; }
+.pf-salary-why__layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(230px, 0.75fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: stretch; }
+.pf-salary-advantages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+.pf-salary-advantage { display: flex; gap: 0.95rem; border-top: 1px solid var(--pf-border); padding: 1.25rem 0 1.35rem; }
+.pf-salary-advantage__icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 50%; background: #f7f2e9; color: var(--pf-burgundy); }
+.pf-salary-icon { width: 21px; height: 21px; }
+.pf-salary-advantage h3 { margin: 0 0 0.35rem; color: var(--pf-charcoal); font-size: 1.02rem; font-weight: 600; line-height: 1.35; }
+.pf-salary-advantage p { margin: 0; color: var(--pf-text-muted); font-size: 0.88rem; line-height: 1.6; }
+.pf-salary-why__visual { display: flex; min-height: 250px; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; margin: 0; border-radius: 10px; padding: 1.5rem; background: var(--pf-ivory); text-align: center; }
+.pf-salary-why__visual::before { width: 32px; height: 1px; background: var(--pf-champagne); content: ""; }
+.pf-salary-why__visual figcaption { display: grid; gap: 0.35rem; }
+.pf-salary-why__visual figcaption span { color: var(--pf-text-muted); font-family: var(--pf-font-family); font-size: 0.76rem; letter-spacing: 0.04em; }
+.pf-salary-why__visual figcaption strong { color: var(--pf-burgundy-dark); font-family: var(--pf-salary-font); font-size: 1.15rem; font-weight: 600; }
+
+.pf-salary-services { background: var(--pf-ivory); }
+.pf-salary-section-heading--center { max-width: 760px; text-align: center; }
+.pf-salary-section-heading--center .pf-salary-kicker { display: flex; justify-content: center; }
+.pf-salary-section-heading--center > p:last-child { max-width: 590px; margin: 0.9rem auto 0; color: var(--pf-text-muted); }
+.pf-salary-service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.pf-salary-service { display: grid; min-width: 0; grid-template-columns: minmax(150px, 0.78fr) minmax(0, 1.22fr); overflow: hidden; border: 1px solid rgba(75,23,36,0.08); border-radius: 10px; background: var(--pf-white); }
+.pf-salary-service__visual { position: relative; min-height: 100%; overflow: hidden; margin: 0; background: var(--pf-border); }
+.pf-salary-service__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.pf-salary-service__visual--illustration { display: grid; min-height: 100%; place-items: center; background: #f2eee7; }
+.pf-salary-service__visual--illustration img { position: static; width: min(68%, 140px); height: auto; max-height: 140px; object-fit: contain; }
+.pf-salary-service__visual > span { position: absolute; top: 0.75rem; left: 0.75rem; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255,255,255,0.6); border-radius: 50%; background: rgba(75,23,36,0.78); color: var(--pf-white); font-family: var(--pf-font-family); font-size: 0.68rem; }
+.pf-salary-service__content { min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); }
+.pf-salary-service h3 { margin: 0 0 0.85rem; color: var(--pf-charcoal); font-size: 1.2rem; font-weight: 600; line-height: 1.22; }
+.pf-salary-service ul { display: grid; gap: 0.55rem; margin: 0; padding: 0; color: var(--pf-text-muted); font-size: 0.84rem; line-height: 1.55; list-style: none; }
+.pf-salary-service li { position: relative; padding-left: 1rem; }
+.pf-salary-service li::before { position: absolute; top: 0.55em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--pf-champagne); content: ""; }
+.pf-salary-service--wide { grid-column: 1 / -1; grid-template-columns: minmax(190px, 0.52fr) minmax(0, 1.48fr); }
+.pf-salary-service--wide .pf-salary-service__visual { min-height: 330px; }
+.pf-salary-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+.pf-salary-admin-grid h4 { margin: 0 0 0.6rem; color: var(--pf-burgundy-dark); font-size: 0.95rem; font-weight: 600; }
+.pf-salary-admin-note { grid-column: 1 / -1; margin: 0.2rem 0 0; border-top: 1px solid var(--pf-border); padding-top: 0.75rem; color: var(--pf-text-muted); font-size: 0.78rem; }
+
+.pf-salary-rh { background: var(--pf-white); }
+.pf-salary-rh .pf-salary-section-heading { max-width: 680px; margin-left: 0; }
+.pf-salary-rh-card { min-height: 250px; border: 1px solid var(--pf-border); border-radius: 9px; padding: 1.45rem; background: var(--pf-white); transition: transform 300ms ease, border-color 300ms ease, background-color 300ms ease; }
+.pf-salary-rh-card:hover { transform: translateY(-3px); border-color: rgba(194,164,107,0.72); background: #fffdfa; }
+.pf-salary-rh-card__icon { display: grid; width: 54px; height: 54px; place-items: center; border-radius: 8px; background: var(--pf-ivory); }
+.pf-salary-rh-card__icon img { width: 32px; height: 32px; object-fit: contain; }
+.pf-salary-rh-card__number { margin: 1rem 0 0.25rem; color: var(--pf-champagne); font-family: var(--pf-font-family) !important; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; }
+.pf-salary-rh-card h3 { margin: 0 0 0.55rem; color: var(--pf-burgundy-dark); font-size: 1.13rem; font-weight: 600; line-height: 1.3; }
+.pf-salary-rh-card > p:last-child { margin: 0; color: var(--pf-text-muted); font-size: 0.88rem; line-height: 1.65; }
+
+.pf-salary-final-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 3px solid var(--pf-champagne);
+  padding-block: clamp(4.5rem, 7vw, 6.75rem);
+  background: linear-gradient(112deg, #f1e7de 0%, #fbf8f3 58%, #eee2df 100%);
+  color: var(--pf-charcoal);
+}
+.pf-salary-final-cta::after {
+  position: absolute;
+  z-index: -1;
+  top: -10rem;
+  right: max(-5rem, calc((100vw - 1320px) / 2 - 8rem));
+  width: clamp(18rem, 35vw, 32rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(134, 4, 28, 0.09);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem rgba(134, 4, 28, 0.025), 0 0 0 5rem rgba(134, 4, 28, 0.018);
+  content: "";
+  pointer-events: none;
+}
+.pf-salary-final-cta__inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.pf-salary-final-cta__inner > div { max-width: 760px; }
+.pf-salary-final-cta .pf-salary-kicker { color: var(--pf-burgundy); }
+.pf-salary-final-cta h2 { margin: 0 0 0.8rem; color: var(--pf-burgundy-dark); font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; }
+.pf-salary-final-cta p:not(.pf-salary-kicker) { max-width: 660px; margin: 0; color: var(--pf-text-muted); font-size: 0.96rem; }
+.pf-salary-final-cta .pf-button { flex: 0 0 auto; }
+
+@media (max-width: 991.98px) {
+  .pf-salary-hero { padding-top: 7.8rem; }
+  .pf-salary-hero__grid { gap: 2rem; }
+  .pf-salary-why__layout { grid-template-columns: 1fr; }
+  .pf-salary-why__visual { min-height: 210px; flex-direction: row; }
+  .pf-salary-service-grid { grid-template-columns: 1fr; }
+  .pf-salary-service--wide { grid-column: auto; }
+  .pf-salary-rh .pf-salary-section-heading { margin-left: auto; }
+}
+
+@media (max-width: 767.98px) {
+  .pf-salary-hero { padding: 7.5rem 0 2.75rem; }
+  .pf-salary-hero__grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .pf-salary-hero h1 { font-size: clamp(2.1rem, 8vw, 2.8rem); }
+  .pf-salary-hero__visual { aspect-ratio: 1.45 / 1; }
+  .pf-salary-section-heading__grid { grid-template-columns: 1fr; gap: 1rem; }
+  .pf-salary-advantages { grid-template-columns: 1fr; }
+  .pf-salary-advantage { padding-block: 1rem; }
+  .pf-salary-why__visual { align-items: center; flex-direction: column; }
+  .pf-salary-service { grid-template-columns: minmax(110px, 0.7fr) minmax(0, 1.3fr); }
+  .pf-salary-service--wide { grid-template-columns: 1fr; }
+  .pf-salary-service--wide .pf-salary-service__visual { min-height: 220px; }
+  .pf-salary-admin-grid { grid-template-columns: 1fr; }
+  .pf-salary-admin-note { grid-column: auto; }
+  .pf-salary-final-cta__inner { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 575.98px) {
+  .pf-salary-hero .pf-button { width: 100%; }
+  .pf-salary-service { grid-template-columns: 1fr; }
+  .pf-salary-service__visual { min-height: 210px; aspect-ratio: 16 / 9; }
+  .pf-salary-service__content { padding: 1.2rem; }
+  .pf-salary-final-cta .pf-button { width: 100%; }
+}
+
