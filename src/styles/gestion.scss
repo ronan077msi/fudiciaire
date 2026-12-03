@@ -1,0 +1,188 @@
+/*! Hallmark · genre éditorial · Fiduciaire Pfister · gestion et conseil */
+// La photo ancre le propos. Les lignes et les espaces structurent la lecture des prestations.
+html:has(body[data-page="gestion"]),
+body[data-page="gestion"] { overflow-x: clip; }
+body[data-page="gestion"] { min-width: 0; }
+
+body[data-page="gestion"] .pf-dom-skip:focus {
+  position: fixed;
+  z-index: 1100;
+  inset: 0 auto auto 0;
+  padding: 0.75rem 1rem;
+  color: var(--pf-burgundy);
+  background: var(--pf-white);
+}
+
+.pf-gestion {
+  --gestion-font: "Object Sans", "PP Object Sans", var(--pf-large-font-family);
+  --gestion-gap: clamp(1.65rem, 4.8vw, 4.75rem);
+  --gestion-radius: 0.65rem;
+  --gestion-shadow: 0 15px 34px -24px rgb(75 23 36 / 45%);
+
+  font-family: var(--gestion-font);
+  font-style: normal;
+  overflow-wrap: anywhere;
+  color: var(--pf-charcoal);
+
+  .pf-container { padding-inline: clamp(1rem, 3vw, 2rem); }
+  h1, h2, h3 { font-family: inherit; font-style: normal; font-weight: 600; line-height: 1.13; min-width: 0; }
+  h1, h2 { text-wrap: balance; letter-spacing: -0.045em; }
+  h1 { font-size: clamp(2.1rem, 4.25vw, 3.8rem); margin-bottom: 1.15rem; }
+  h2 { font-size: clamp(1.85rem, 3.4vw, 3.1rem); max-width: 27ch; margin-bottom: 1.1rem; }
+  h3 { font-size: 1.17rem; margin-bottom: 0.5rem; }
+  p { color: var(--pf-text-muted); line-height: 1.65; }
+  .pf-eyebrow { color: var(--pf-burgundy); font-family: var(--pf-font-family); }
+  .pf-button, .pf-text-link { font-family: inherit; font-size: 0.9rem; }
+  .pf-button { text-align: center; }
+  .pf-text-link { min-height: 44px; }
+  .pf-button:active, summary:active { box-shadow: inset 0 0 0 2px currentColor; }
+  :is(a, summary) { touch-action: manipulation; }
+  :is(a, summary):focus-visible { outline: 3px solid var(--pf-burgundy); outline-offset: 4px; }
+  a:not(.pf-button) { text-decoration: underline; text-underline-offset: 0.2em; }
+  [id] { scroll-margin-block-start: 1rem; }
+}
+
+.pf-gestion-hero, .pf-gestion-ivory { background: var(--pf-ivory); }
+.pf-gestion-hero { padding-block: clamp(6.5rem, 9vw, 8.5rem) clamp(2.75rem, 5vw, 4.5rem); }
+.pf-gestion-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: var(--gestion-gap);
+  align-items: center;
+}
+.pf-gestion-split--photo-first { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); }
+.pf-gestion-editorial { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: start; }
+.pf-gestion-intro { max-width: 70ch; margin-bottom: 2rem; }
+.pf-gestion-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.3rem; margin-top: 1.4rem; }
+
+.pf-gestion-photo {
+  margin: 0;
+  aspect-ratio: 1.14;
+  background: var(--pf-border);
+  border-radius: var(--gestion-radius);
+  box-shadow: var(--gestion-shadow);
+  overflow: clip;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.pf-gestion-photo--hero {
+  aspect-ratio: 1.16;
+  position: relative;
+
+  img { object-position: 54% center; }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 28%;
+    height: 3px;
+    background: var(--pf-champagne);
+  }
+}
+.pf-gestion-checks {
+  margin: 1rem 0;
+  padding-inline-start: 1.15rem;
+  li::marker { color: var(--pf-burgundy); }
+  li + li { margin-top: 0.2rem; }
+}
+.pf-gestion-lines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1rem, 3vw, 2.2rem);
+
+  article { padding-block: 0.95rem; border-top: 1px solid var(--pf-border); }
+  p { margin-bottom: 0; }
+}
+.pf-gestion-editorial .pf-gestion-lines article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pf-gestion-service {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--pf-white);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--gestion-radius);
+
+  ul { margin: 0; padding-inline-start: 1.15rem; }
+  li + li { margin-top: 0.35rem; }
+  li::marker { color: var(--pf-burgundy); }
+}
+.pf-gestion-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li { padding: 1.15rem 1.15rem 0 0; border-top: 2px solid var(--pf-champagne); }
+  span { display: block; margin-bottom: 0.65rem; color: var(--pf-burgundy); font: 700 0.8rem var(--pf-font-family); }
+  p { margin-bottom: 0; }
+}
+.pf-gestion-related {
+  background: var(--pf-burgundy-dark);
+  h2, p, a { color: var(--pf-white); }
+  a:focus-visible { outline-color: var(--pf-white); }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; padding: 0; margin: 0; list-style: none; }
+  a { display: flex; align-items: center; min-height: 48px; padding: 0.6rem 0; border-bottom: 1px solid var(--pf-champagne); font-weight: 600; }
+  p:last-child { margin-bottom: 0; }
+}
+.pf-gestion-faq {
+  border-bottom: 1px solid var(--pf-border);
+
+  details { border-top: 1px solid var(--pf-border); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    gap: 0.9rem;
+    padding: 0.9rem 0;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: "";
+      flex: 0 0 0.55rem;
+      height: 0.55rem;
+      margin-inline-end: 0.4rem;
+      border: solid var(--pf-burgundy);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      transition: transform 160ms ease-out;
+    }
+  }
+  [open] summary::after { transform: rotate(225deg); }
+  p { max-width: 62ch; padding-bottom: 0.3rem; }
+}
+.pf-gestion-final {
+  background: var(--pf-burgundy);
+  color: var(--pf-white);
+  p { color: var(--pf-white); }
+  h2 { margin-bottom: 0; }
+  .pf-gestion-outline { color: var(--pf-white); border-color: var(--pf-white); }
+  a:focus-visible { outline-color: var(--pf-white); }
+
+  @media (hover: hover) {
+    .pf-gestion-outline:hover { background: var(--pf-white); color: var(--pf-burgundy); }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .pf-gestion-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; }
+}
+@media (max-width: 767.98px) {
+  .pf-gestion-split, .pf-gestion-editorial, .pf-gestion-split--photo-first { grid-template-columns: minmax(0, 1fr); }
+  .pf-gestion-split--photo-first figure { order: 1; }
+  .pf-gestion-photo { aspect-ratio: 1.45; }
+}
+@media (max-width: 575.98px) {
+  .pf-gestion-lines, .pf-gestion-steps { grid-template-columns: minmax(0, 1fr); }
+  .pf-gestion-steps li { border-top: 0; border-inline-start: 2px solid var(--pf-champagne); padding: 0 0 0 1rem; }
+  .pf-gestion-actions .pf-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body[data-page="gestion"]) { scroll-behavior: auto; }
+  .pf-gestion .pf-button, .pf-gestion summary::after { transition: none; }
+}

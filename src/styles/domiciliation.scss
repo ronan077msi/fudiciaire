@@ -1,0 +1,193 @@
+// Hallmark — composition éditoriale dans la palette Fiduciaire Pfister.
+// Revue — repères de lecture, offres alignées et navigation au clavier.
+html:has(body[data-page="domiciliation"]),
+body[data-page="domiciliation"] { overflow-x: clip; }
+body[data-page="domiciliation"] { min-width: 0; }
+
+.pf-dom {
+  --dom-font: "Object Sans", "PP Object Sans", var(--pf-large-font-family);
+  --dom-shadow: 0 14px 32px -22px rgb(75 23 36 / 32%);
+  --dom-radius: 0.65rem;
+
+  font-family: var(--dom-font);
+  font-style: normal;
+  overflow-wrap: anywhere;
+
+  h1, h2, h3 { font-family: inherit; font-style: normal; font-weight: 600; line-height: 1.15; }
+  h1, h2 { text-wrap: balance; letter-spacing: -0.045em; }
+  h1 { font-size: clamp(2.1rem, 3.8vw, 3.55rem); margin-bottom: 1.25rem; }
+  h2 { font-size: clamp(1.85rem, 3.35vw, 3.15rem); max-width: 25ch; margin-bottom: 1.25rem; }
+  h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+  p, li { line-height: 1.6; }
+  .pf-button, .pf-text-link { font-family: inherit; }
+  .pf-button:active { box-shadow: inset 0 0 0 2px currentColor; }
+  .pf-text-link { min-height: 48px; }
+  a:not(.pf-button) { text-decoration: underline; text-underline-offset: 0.16em; }
+  :is(a, summary) { touch-action: manipulation; }
+  :is(a, summary):focus-visible { outline: 3px solid var(--pf-burgundy); outline-offset: 4px; }
+  [id] { scroll-margin-block-start: 1rem; }
+}
+
+.pf-dom-hero, .pf-dom-ivory { background: var(--pf-ivory); }
+.pf-dom-skip:focus {
+  position: fixed;
+  z-index: 1100;
+  inset: 0 auto auto 0;
+  padding: 0.75rem 1rem;
+  background: var(--pf-white);
+  color: var(--pf-burgundy);
+}
+.pf-dom-hero { padding-block: clamp(6.5rem, 8.5vw, 8rem) clamp(2.75rem, 5vw, 4.5rem); }
+.pf-dom-section { padding-block: clamp(3.5rem, 7vw, 6.25rem); }
+.pf-dom-intro { max-width: 72ch; margin-bottom: 2rem; }
+
+.pf-dom-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+.pf-dom-editorial { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.pf-dom-photo {
+  margin: 0;
+  border-radius: var(--dom-radius);
+  aspect-ratio: 1.25;
+  background: var(--pf-border);
+  overflow: clip;
+  box-shadow: var(--dom-shadow);
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.pf-dom-checks {
+  list-style: none;
+  padding: 0;
+  margin-block: 1.25rem;
+
+  li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+    margin-bottom: 0.25rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0.4em auto auto 0.15em;
+      width: 0.4em;
+      height: 0.7em;
+      border: solid var(--pf-burgundy);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+.pf-dom-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.4rem; margin-top: 1.5rem; }
+.pf-dom-lines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.75rem, 5vw, 4rem);
+  margin-top: 2rem;
+
+  article { border-top: 1px solid var(--pf-border); padding-block: 1.3rem; }
+  p { margin-bottom: 0; }
+}
+.pf-dom-panel {
+  height: 100%;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--pf-white);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--dom-radius);
+
+  ul { padding-inline-start: 1.2rem; }
+  li + li { margin-top: 0.4rem; }
+  li::marker { color: var(--pf-burgundy); }
+  ul:last-child { margin-bottom: 0; }
+}
+.pf-dom-note {
+  max-width: 82ch;
+  margin: 1.5rem 0 0;
+  padding: 0.8rem 1rem;
+  border-inline-start: 2px solid var(--pf-champagne);
+  background: var(--pf-ivory);
+}
+.pf-dom-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li { border-top: 2px solid var(--pf-champagne); padding: 1.1rem 1.25rem 0 0; }
+  span { display: block; margin-bottom: 0.75rem; color: var(--pf-burgundy); font: 700 0.8rem var(--pf-font-family); }
+  p { margin-bottom: 0; }
+}
+.pf-dom-plan {
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--dom-shadow);
+  border-top: 3px solid var(--pf-burgundy);
+
+  .pf-button { align-self: stretch; margin-top: auto; text-align: center; }
+  ul { margin-bottom: 1.75rem; }
+  .pf-dom-price { color: var(--pf-burgundy); font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; }
+  .pf-dom-plan-label { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.45rem; }
+}
+.pf-dom-faq {
+  max-width: 58rem;
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--pf-border);
+
+  details { border-top: 1px solid var(--pf-border); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    min-height: 52px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: "";
+      flex: 0 0 0.55rem;
+      height: 0.55rem;
+      margin-inline-end: 0.35rem;
+      border: solid var(--pf-burgundy);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      transition: transform 160ms ease;
+    }
+  }
+  details[open] summary::after { transform: rotate(225deg); }
+  p { max-width: 74ch; padding-bottom: 0.5rem; }
+}
+.pf-dom-final {
+  background: var(--pf-burgundy);
+  color: var(--pf-white);
+
+  .pf-dom-contact { color: var(--pf-white); border-color: var(--pf-white); text-align: center; }
+  @media (hover: hover) {
+    .pf-dom-contact:hover { background: var(--pf-white); color: var(--pf-burgundy); }
+  }
+  & .pf-button:focus-visible { outline-color: var(--pf-white); }
+}
+
+@media (max-width: 991.98px) {
+  .pf-dom-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
+}
+@media (max-width: 767.98px) {
+  .pf-dom-split, .pf-dom-lines { grid-template-columns: minmax(0, 1fr); }
+  .pf-dom-editorial figure { order: 1; }
+  .pf-dom-photo { aspect-ratio: 1.5; }
+}
+@media (max-width: 575.98px) {
+  .pf-dom-timeline { grid-template-columns: minmax(0, 1fr); }
+  .pf-dom-timeline li { border-top: 0; border-inline-start: 2px solid var(--pf-champagne); padding: 0 0 0 1rem; }
+  .pf-dom-actions .pf-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body[data-page="domiciliation"]) { scroll-behavior: auto; }
+  .pf-dom .pf-button, .pf-dom summary::after { transition: none; }
+}

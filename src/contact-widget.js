@@ -77,7 +77,7 @@ const renderWidget = () => {
   widget.innerHTML = `
     <div class="pf-contact-widget__menu" id="pfContactChoices" role="group" hidden>
       <p class="pf-contact-widget__title"></p>
-      <a class="pf-contact-widget__choice" href="tel:+41784012083" data-choice="phone"><img class="pf-contact-widget__icon pf-contact-widget__icon--phone" src="${phoneLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>
+      <a class="pf-contact-widget__choice" href="tel:+41784012089" data-choice="phone"><img class="pf-contact-widget__icon pf-contact-widget__icon--phone" src="${phoneLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>
       <a class="pf-contact-widget__choice" href="https://wa.me/41784012083" target="_blank" rel="noopener noreferrer" data-choice="whatsapp"><img class="pf-contact-widget__icon" src="${whatsappLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>
       <a class="pf-contact-widget__choice" href="https://imo.im/" target="_blank" rel="noopener noreferrer" aria-label="IMO, +41 78 401 20 83" data-choice="imo"><img class="pf-contact-widget__icon" src="${imoLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__text"><span class="pf-contact-widget__label"></span><small class="pf-contact-widget__hint">+41 78 401 20 83</small></span></a>
       <a class="pf-contact-widget__choice" href="https://t.me/+41784012083" target="_blank" rel="noopener noreferrer" data-choice="telegram"><img class="pf-contact-widget__icon" src="${telegramLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>

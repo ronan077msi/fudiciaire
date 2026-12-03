@@ -30,6 +30,10 @@ const isTaxPage = document.body.dataset.page === 'fiscalite';
 const isAccountingPage = document.body.dataset.page === 'comptabilite';
 const isAuditPage = document.body.dataset.page === 'audit';
 const isCreationPage = document.body.dataset.page === 'creation-entreprise';
+const isDomiciliationPage = document.body.dataset.page === 'domiciliation';
+const isAboutPage = document.body.dataset.page === 'a-propos';
+const isGestionPage = document.body.dataset.page === 'gestion';
+const isStaticPage = isDomiciliationPage || isAboutPage || isGestionPage;
 const isServicePage = isSalaryPage || isTaxPage || isAccountingPage || isAuditPage;
 const contactPageUrl = `${siteBase}contact/`;
 const salaryPageUrl = `${siteBase}salaires-rh.html`;
@@ -57,7 +61,7 @@ const icon = (name) => `
 `;
 
 const navigationItems = [
-  { label: 'Bienvenue', href: siteBase, current: !isContactPage && !isServicePage && !isCreationPage, i18nKey: 'nav.welcome' },
+  { label: 'Bienvenue', href: siteBase, current: !isContactPage && !isServicePage && !isCreationPage && !isStaticPage, i18nKey: 'nav.welcome' },
   {
     label: 'Nos offres',
     href: `${siteBase}#expertises`,
@@ -67,14 +71,14 @@ const navigationItems = [
       { label: 'Comptabilité', href: accountingPageUrl, current: isAccountingPage, i18nKey: 'nav.accounting' },
       { label: 'Fiscalité', href: taxPageUrl, current: isTaxPage, i18nKey: 'nav.tax' },
       { label: 'Salaires', href: salaryPageUrl, current: isSalaryPage, i18nKey: 'nav.payroll' },
-      { label: 'Gestion', href: 'https://fiduciairepfister.ch/entrepreneurs/', i18nKey: 'nav.management' },
+      { label: 'Gestion', href: `${siteBase}gestion/`, current: isGestionPage, i18nKey: 'nav.management' },
       { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' },
     ],
-    current: isServicePage,
+    current: isServicePage || isGestionPage,
   },
   { label: 'Création d’entreprise', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' },
-  { label: 'Domiciliation', href: 'https://fiduciairepfister.ch/entrepreneurs/', i18nKey: 'nav.domiciliation' },
-  { label: 'À propos de nous', href: `${siteBase}#apropos`, i18nKey: 'nav.about' },
+  { label: 'Domiciliation', href: `${siteBase}domiciliation/`, current: isDomiciliationPage, i18nKey: 'nav.domiciliation' },
+  { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' },
   { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' },
 ];
 
@@ -316,7 +320,7 @@ if (isContactPage) {
                 <h2>Fiduciaire Pfister</h2>
                 <address>Chemin de la Vallombreuse 5<br />1004 Lausanne<br />Suisse</address>
                 <a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a>
-                <a href="tel:+41784012083">+41 78 401 20 83</a>
+                <a href="tel:+41784012089">+41 78 401 20 89</a>
                 <a href="tel:+41212184118">+41 21 218 41 18</a>
                 <a class="pf-contact-details__directions" href="https://www.google.com/maps/search/?api=1&query=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse" target="_blank" rel="noreferrer">Ouvrir l’itinéraire sur Google Maps</a>
               </div>
@@ -331,21 +335,23 @@ if (isContactPage) {
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
-          <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister et Fiduciaire A–Z Solutions Sàrl</p></div>
+          <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister Solutions Sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
-          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012083">+41 78 401 20 83</a></li><li>Lausanne, Suisse</li></ul></div>
+          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012089">+41 78 401 20 89</a></li><li>Lausanne, Suisse</li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
       </div>
     </footer>
   `;
-} else if (isServicePage || isCreationPage) {
+} else if (isServicePage || isCreationPage || isStaticPage) {
+  const staticContent = isStaticPage ? appRoot.querySelector('main') : null;
   const taxPage = isTaxPage ? await import('./fiscalite.js') : null;
   const accountingPage = isAccountingPage ? await import('./comptabilite.js') : null;
   const auditPage = isAuditPage ? await import('./audit.js') : null;
   const creationPage = isCreationPage ? await import('./creation-entreprise.js') : null;
   const renderServicePage = creationPage?.renderCreationPage ?? auditPage?.renderAuditPage ?? taxPage?.renderTaxPage ?? accountingPage?.renderAccountingPage ?? renderSalaryPage;
   appRoot.innerHTML = `
+    ${isStaticPage ? '<a class="visually-hidden-focusable pf-dom-skip" href="#contenu">Aller au contenu</a>' : ''}
     <header class="pf-header">
       <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
         <div class="container pf-container">
@@ -368,24 +374,32 @@ if (isContactPage) {
         </div>
       </nav>
     </header>
-    ${renderServicePage(contactPageUrl, { accountingPageUrl, taxPageUrl, salaryPageUrl })}
+    ${isStaticPage ? '<div id="pfStaticContent"></div>' : renderServicePage(contactPageUrl, { accountingPageUrl, taxPageUrl, salaryPageUrl })}
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
-          <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister et Fiduciaire A–Z Solutions Sàrl</p></div>
+          <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister Solutions Sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
-          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012083">+41 78 401 20 83</a></li><li><a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a></li><li>Lausanne, Suisse</li></ul></div>
+          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012089">+41 78 401 20 89</a></li><li><a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a></li><li>Lausanne, Suisse</li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
       </div>
     </footer>
   `;
+  if (staticContent) appRoot.querySelector('#pfStaticContent').replaceWith(staticContent);
+  if (isDomiciliationPage && staticContent) {
+    const { setupDomiciliationPricing } = await import('./domiciliation-offres.js');
+    setupDomiciliationPricing(staticContent);
+  }
   taxPage?.setupTaxChecklist();
   const localeFiles = {
     fiscalite: () => import('./fiscalite-locales.json'),
     comptabilite: () => import('./comptabilite-locales.json'),
     audit: () => import('./audit-locales.json'),
     'creation-entreprise': () => import('./creation-entreprise-locales.json'),
+    domiciliation: () => import('./domiciliation-locales.json'),
+    'a-propos': () => import('./a-propos-locales.json'),
+    gestion: () => import('./gestion-locales.json'),
   };
   const loadLocales = localeFiles[document.body.dataset.page];
   if (loadLocales) {
@@ -434,8 +448,8 @@ appRoot.innerHTML = `
         <div class="container pf-container">
           <div class="pf-hero__content">
             <p class="pf-eyebrow">BIENVENUE CHEZ FIDUCIAIRE PFISTER ET FIDUCIAIRE A – Z SOLUTIONS SÀRL</p>
-            <h1 id="pf-hero-title">Maîtrisez les règles fiscales suisses et anticipez chaque mouvement pour sécuriser votre croissance.</h1>
-            <blockquote class="pf-hero__quote">« En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne. »</blockquote>
+            <h1 id="pf-hero-title">Votre fiduciaire à Lausanne</h1>
+            <p class="pf-hero__quote">Nous accompagnons les particuliers, les indépendants et les PME dans leur comptabilité, leur fiscalité et la gestion des salaires. Nous vous conseillons aussi pour créer et piloter votre entreprise en Suisse.</p>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="#expertises">Découvrir nos services</a>
               <a class="pf-text-link pf-text-link--dark" href="#apropos">En savoir plus</a>
@@ -461,9 +475,9 @@ appRoot.innerHTML = `
           <div class="col-lg-7">
             <div class="pf-trust__content">
               <h2 id="pf-trust-title">L’expertise et la conformité au service de votre tranquillité d’esprit.</h2>
-              <p class="pf-trust__promise">Votre croissance, notre rigueur. Zéro amende, 100% optimisé.</p>
+              <p class="pf-trust__promise">Suivez vos dossiers et identifiez les points qui méritent votre attention.</p>
               <h3>Pourquoi nous choisir ?</h3>
-              <p>Une comptabilité automatisée, mais <strong>100% contrôlée par nos experts</strong>.</p>
+              <p>Nous utilisons des outils comptables numériques pour organiser et examiner vos pièces.</p>
             </div>
           </div>
         </div>
@@ -545,9 +559,9 @@ appRoot.innerHTML = `
           <div class="col-lg-7">
             <div class="pf-cta__content">
               <h2 id="pf-cta-title">PARLONS ENSEMBLE DE VOS PROJETS</h2>
-              <p class="pf-cta__intro">Contactez-nous pour bénéficier d'un premier entretien gratuit et découvrir comment nous pouvons vous accompagner.</p>
+              <p class="pf-cta__intro">Présentez-nous votre projet et échangez avec notre équipe sur vos besoins.</p>
               <div class="pf-cta__actions" aria-label="Nous contacter">
-                <a class="btn pf-button pf-button--champagne" href="tel:+41784012083" aria-label="Appeler le +41 78 401 20 83">${icon('phone')}<span>+41 78 401 20 83</span></a>
+                <a class="btn pf-button pf-button--champagne" href="tel:+41784012089" aria-label="Appeler le +41 78 401 20 89">${icon('phone')}<span>+41 78 401 20 89</span></a>
                 <a class="btn pf-button pf-button--champagne" href="tel:+41212184118" aria-label="Appeler le +41 21 218 41 18">${icon('phone')}<span>+41 21 218 41 18</span></a>
                 <a class="btn pf-button pf-button--light" href="mailto:info@fiduciairepfister.ch">${icon('mail')}<span>Nous écrire</span></a>
               </div>
@@ -569,7 +583,7 @@ appRoot.innerHTML = `
             <img src="${navbarLogo}"
               alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" />
           </a>
-          <p class="pf-footer__tagline">Fiduciaire Pfister et Fiduciaire A–Z Solutions Sàrl</p>
+          <p class="pf-footer__tagline">Fiduciaire Pfister Solutions Sàrl</p>
         </div>
         <div class="col-md-4">
           <h2>Navigation</h2>
@@ -578,8 +592,8 @@ appRoot.innerHTML = `
         <div class="col-md-4">
           <h2>Contact</h2>
           <ul class="pf-footer__links">
-            <li><a href="tel:+41212184128">+41 21 218 41 28</a></li>
-            <li><a href="tel:+41784012083">+41 78 401 20 83</a></li>
+              <li><a href="tel:+41212184118">+41 21 218 41 18</a></li>
+            <li><a href="tel:+41784012089">+41 78 401 20 89</a></li>
             <li>Lausanne, Suisse</li>
           </ul>
         </div>
@@ -590,7 +604,7 @@ appRoot.innerHTML = `
 `;
 }
 
-if (!isContactPage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (!isContactPage && !isStaticPage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const revealSelector = isCreationPage ? '.pf-creation-reveal' : isAuditPage ? '.pf-audit-reveal' : isAccountingPage ? '.pf-accounting-reveal' : isTaxPage ? '.pf-tax-reveal' : isSalaryPage ? '.pf-salary-reveal' : [
     '.pf-trust__photo',
     '.pf-trust__content',
@@ -632,6 +646,13 @@ setupLanguageSwitcher(translateServicePage);
 setupContactWidget();
 
 const contactForm = document.querySelector('#pfContactForm');
+const contactParams = new URLSearchParams(window.location.search);
+if (contactForm && contactParams.get('sujet') === 'domiciliation') {
+  const { getDomiciliationContactTopic } = await import('./domiciliation-offres.js');
+  const topic = contactForm.elements.namedItem('service');
+  const label = getDomiciliationContactTopic(contactParams);
+  topic.add(new Option(label, label, true, true));
+}
 contactForm?.addEventListener('submit', (event) => {
   event.preventDefault();
   if (!contactForm.reportValidity()) return;

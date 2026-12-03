@@ -2,14 +2,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 import { createSassPlugin } from './sass-plugin.mjs';
+import { createSeoPlugin, getSeoSiteUrl, sitePages } from './seo.mjs';
+import { prerenderPages } from './prerender.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+const seoSiteUrl = getSeoSiteUrl(process.env.SEO_SITE_URL || 'https://ronan077msi.github.io/fudiciaire/');
+const base = process.env.VITE_BASE_PATH || (process.env.SEO_SITE_URL ? seoSiteUrl.pathname : '/');
 
 await build({
   configFile: false,
   root,
-  base: process.env.VITE_BASE_PATH || '/',
-  plugins: [createSassPlugin(root, 'compressed')],
+  base,
+  plugins: [createSassPlugin(root, 'compressed'), createSeoPlugin(root, seoSiteUrl)],
   esbuild: false,
   resolve: { preserveSymlinks: true },
   optimizeDeps: { noDiscovery: true, include: [] },
@@ -17,15 +21,9 @@ await build({
     minify: false,
     cssMinify: false,
     rollupOptions: {
-      input: {
-        main: path.resolve(root, 'index.html'),
-        contact: path.resolve(root, 'contact/index.html'),
-        fiscalite: path.resolve(root, 'fiscalite/index.html'),
-        comptabilite: path.resolve(root, 'comptabilite/index.html'),
-        audit: path.resolve(root, 'audit/index.html'),
-        creationEntreprise: path.resolve(root, 'creation-entreprise/index.html'),
-        salaryRh: path.resolve(root, 'salaires-rh.html'),
-      },
+      input: Object.fromEntries(Object.entries(sitePages).map(([key, { file }]) => [key, path.resolve(root, file)])),
     },
   },
 });
+
+await prerenderPages(root, base, sitePages);

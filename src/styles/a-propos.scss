@@ -1,0 +1,179 @@
+/*! Hallmark · genre éditorial · palette Fiduciaire Pfister · compositions asymétriques */
+// Les photos accompagnent le propos. Les services se lisent rapidement et restent accessibles au clavier.
+html:has(body[data-page="a-propos"]),
+body[data-page="a-propos"] { overflow-x: clip; }
+body[data-page="a-propos"] { min-width: 0; }
+
+body[data-page="a-propos"] .pf-dom-skip:focus {
+  position: fixed;
+  z-index: 1100;
+  inset: 0 auto auto 0;
+  padding: 0.75rem 1rem;
+  color: var(--pf-burgundy);
+  background: var(--pf-white);
+}
+
+.pf-institution {
+  --institution-font: "Object Sans", "PP Object Sans", var(--pf-large-font-family);
+  --institution-radius: 0.65rem;
+  --institution-gap: clamp(1.75rem, 5vw, 5rem);
+  --institution-shadow: 0 14px 32px -24px rgb(75 23 36 / 45%);
+
+  color: var(--pf-charcoal);
+  font-family: var(--institution-font);
+  font-style: normal;
+  overflow-wrap: anywhere;
+
+  .pf-container { padding-inline: clamp(1rem, 3vw, 2rem); }
+  h1, h2, h3 { font-family: inherit; font-weight: 600; font-style: normal; line-height: 1.12; min-width: 0; }
+  h1, h2 { letter-spacing: -0.045em; text-wrap: balance; }
+  h1 { margin-bottom: 1.25rem; font-size: clamp(2.2rem, 4.2vw, 4.1rem); }
+  h2 { margin-bottom: 1.2rem; font-size: clamp(1.9rem, 3.5vw, 3.2rem); max-width: 26ch; }
+  h3 { margin-bottom: 0.5rem; font-size: 1.19rem; }
+  p { margin-bottom: 1rem; color: var(--pf-text-muted); line-height: 1.65; }
+  .pf-eyebrow { font-family: var(--pf-font-family); color: var(--pf-burgundy); }
+  .pf-button, .pf-text-link { font-family: inherit; font-size: 0.9rem; }
+  .pf-button { text-align: center; }
+  .pf-button:active { box-shadow: inset 0 0 0 2px currentColor; }
+  a { touch-action: manipulation; }
+  a:not(.pf-button) { text-decoration: underline; text-underline-offset: 0.2em; }
+  a:focus-visible { outline: 3px solid var(--pf-burgundy); outline-offset: 4px; }
+  [id] { scroll-margin-block-start: 1rem; }
+}
+
+.pf-institution-hero, .pf-institution-ivory { background: var(--pf-ivory); }
+.pf-institution-hero { padding-block: clamp(6.5rem, 10vw, 9rem) clamp(3rem, 6vw, 5rem); }
+.pf-institution-hero p:not(.pf-eyebrow) { max-width: 58ch; }
+
+.pf-institution-split,
+.pf-institution-values,
+.pf-institution-profiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: var(--institution-gap);
+}
+.pf-institution-split--photo-first { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+.pf-institution-values, .pf-institution-profiles {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+}
+.pf-institution-intro { max-width: 65ch; }
+.pf-institution-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem 1.3rem; margin-top: 1.5rem; }
+.pf-institution .pf-text-link, .pf-institution-service a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.pf-institution-photo {
+  margin: 0;
+  overflow: clip;
+  aspect-ratio: 1.45;
+  border-radius: var(--institution-radius);
+  background: var(--pf-border);
+  box-shadow: var(--institution-shadow);
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.pf-institution-photo--hero {
+  aspect-ratio: 1.16;
+  img { object-position: 55% center; }
+}
+
+.pf-institution-vision blockquote {
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--institution-radius);
+  border-inline-start: 3px solid var(--pf-champagne);
+  background: var(--pf-burgundy-dark);
+  color: var(--pf-white);
+  font-size: clamp(1.36rem, 2.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pf-institution-value-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1rem, 3vw, 2rem);
+
+  article { display: flex; gap: 0.75rem; border-top: 1px solid var(--pf-border); padding-block: 1.15rem; }
+  p { margin-bottom: 0; }
+}
+.pf-institution-mark {
+  position: relative;
+  flex: 0 0 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.12rem;
+  color: var(--pf-burgundy);
+
+  &::before, &::after { position: absolute; content: ""; }
+  &--rigueur::before { inset: 0.08rem; border: 1px solid currentColor; border-radius: 0.12rem; }
+  &--rigueur::after, &--confiance::after { inset: 0.33rem 0.29rem 0.46rem; border: solid currentColor; border-width: 0 0 1px 1px; transform: rotate(-45deg); }
+  &--confiance::before { inset: 0.08rem; border: 1px solid currentColor; border-radius: 50%; }
+  &--proximite::before { inset: 0.12rem 0.12rem 0.25rem; border: 1px solid currentColor; border-radius: 0.2rem 0.2rem 0.2rem 0; }
+  &--proximite::after { inset: 0.46rem 0.34rem auto; border-top: 1px solid currentColor; }
+  &--engagement::before { inset: 0.21rem; border: 1px solid currentColor; transform: rotate(45deg); }
+  &--engagement::after { inset: 0.52rem; background: currentColor; }
+}
+
+.pf-institution-service {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--institution-radius);
+  background: var(--pf-white);
+
+  a { margin-top: auto; font-weight: 600; }
+}
+.pf-institution-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+
+  li { border-top: 2px solid var(--pf-champagne); padding: 1.1rem 1.25rem 0 0; }
+  span { display: block; margin-bottom: 0.75rem; color: var(--pf-burgundy); font: 700 0.8rem var(--pf-font-family); }
+  p { margin-bottom: 0; }
+}
+.pf-institution-profiles {
+  article { border-top: 1px solid var(--pf-border); padding-block: 1rem; }
+  p { margin-bottom: 0; }
+}
+.pf-institution-team {
+  padding-block: 0 clamp(3rem, 6vw, 5rem);
+
+  > .container { border-top: 1px solid var(--pf-border); padding-top: clamp(1.75rem, 4vw, 3rem); }
+  h2 { margin-bottom: 0; }
+}
+.pf-institution-final {
+  background: var(--pf-burgundy);
+  color: var(--pf-white);
+
+  h2 { margin-bottom: 0; }
+  p { color: var(--pf-white); }
+  .pf-institution-outline { color: var(--pf-white); border-color: var(--pf-white); }
+  a:focus-visible { outline-color: var(--pf-white); }
+
+  @media (hover: hover) {
+    .pf-institution-outline:hover { background: var(--pf-white); color: var(--pf-burgundy); }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .pf-institution-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; }
+}
+@media (max-width: 767.98px) {
+  .pf-institution-split, .pf-institution-values, .pf-institution-profiles { grid-template-columns: minmax(0, 1fr); }
+  .pf-institution-split--photo-first figure { order: 1; }
+  .pf-institution-photo--hero { aspect-ratio: 1.45; }
+}
+@media (max-width: 575.98px) {
+  .pf-institution-value-list, .pf-institution-steps { grid-template-columns: minmax(0, 1fr); }
+  .pf-institution-steps li { border-top: 0; border-inline-start: 2px solid var(--pf-champagne); padding: 0 0 0 1rem; }
+  .pf-institution-actions .pf-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body[data-page="a-propos"]) { scroll-behavior: auto; }
+  .pf-institution .pf-button { transition: none; }
+}
