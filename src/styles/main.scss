@@ -8,6 +8,7 @@ $pf-charcoal: #292729;
 $pf-text-muted: #686368;
 $pf-border: #e8e2dc;
 $pf-large-font: "Montserrat", sans-serif;
+$pf-heading-font: Georgia, "Times New Roman", serif;
 
 $primary: $pf-burgundy;
 $body-bg: $pf-white;
@@ -57,6 +58,8 @@ em, i, cite, dfn, var { font-style: normal; }
 img { display: block; max-width: 100%; }
 a { text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); outline-offset: 4px; }
+#app main :is(h1, h2, h3, h4, h5, h6) { font-family: $pf-heading-font; }
+
 .pf-container { max-width: 1240px; }
 .pf-icon { width: 20px; height: 20px; flex: 0 0 auto; }
 .pf-section { padding-block: clamp(4.25rem, 7vw, 6.75rem); }
@@ -268,7 +271,6 @@ $logo-height-footer: 96px;
 
 // Hero de la page d’accueil
 $pf-hero-grid-width: 1240px;
-$pf-hero-display-font: Georgia, "Times New Roman", serif;
 $pf-hero-column-gap: clamp(1.75rem, 4.25vw, 4rem);
 $pf-hero-inline-gutter: max(1.75rem, calc((100% - #{$pf-hero-grid-width}) / 2));
 $pf-hero-photo-bleed: max(1.75rem, calc((100vw - #{$pf-hero-grid-width}) / 2));
@@ -305,7 +307,6 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
     max-width: 15ch;
     margin: 0;
     color: var(--pf-charcoal);
-    font-family: $pf-hero-display-font;
     font-size: clamp(2.625rem, 5.1vw, 4.875rem);
     font-weight: 400;
     letter-spacing: -0.046em;
