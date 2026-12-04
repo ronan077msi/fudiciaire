@@ -116,6 +116,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 }
 
 // Header
+$logo-height-navbar: 68px;
+$logo-height-navbar-sticky: 62px;
+$logo-height-navbar-mobile: 52px;
+$logo-height-navbar-mobile-sticky: 48px;
+$logo-height-footer: 96px;
+
 .pf-header {
   position: fixed;
   z-index: 1030;
@@ -124,7 +130,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   pointer-events: none;
   transition: padding 220ms ease;
 
-  .navbar { min-height: 76px; padding: 0.65rem 1.25rem; }
+  .navbar { min-height: 84px; padding: 0.5rem 1.25rem; }
   .pf-container {
     border: 1px solid rgba($pf-ivory, 0.24);
     border-radius: 16px;
@@ -139,6 +145,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 
   &.is-scrolled {
     padding-top: 0.5rem;
+    .navbar { min-height: 78px; }
     .pf-container {
       border-color: rgba($pf-ivory, 0.3);
       background: rgba($pf-burgundy-dark, 0.88);
@@ -151,28 +158,24 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 
 .pf-brand {
   display: inline-flex;
-  width: 210px;
-  min-height: 46px;
   align-items: center;
-  justify-content: flex-start;
+  flex-shrink: 0;
 
-  img { width: 100%; height: auto; border-radius: 6px; object-fit: contain; }
+  img { display: block; width: auto; border-radius: 6px; object-fit: contain; }
   &--footer {
-    width: 96px;
-    min-height: 72px;
     margin-bottom: 1rem;
 
-    img { width: 100%; height: auto; }
+    img { height: $logo-height-footer; }
   }
 }
 
 .pf-header .pf-brand--navbar {
-  width: 64px;
-  min-height: 48px;
-  margin-left: 0.5rem;
+  margin-inline-start: clamp(1rem, 1.8vw, 1.75rem);
 
-  img { width: auto; height: 48px; }
+  img { height: $logo-height-navbar; }
 }
+
+.pf-header.is-scrolled .pf-brand--navbar img { height: $logo-height-navbar-sticky; }
 
 .pf-nav-link {
   position: relative;
@@ -591,7 +594,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
 // Footer
 .pf-footer { padding: 3.5rem 0 1rem; background: var(--pf-burgundy-dark); color: var(--pf-ivory); }
 .pf-footer h2 { margin: 0 0 0.9rem; color: var(--pf-champagne); font-family: var(--pf-font-family); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-.pf-footer__tagline { max-width: 290px; margin: 0; color: var(--pf-ivory); font-size: 0.9rem; }
+.pf-footer__identity { text-align: center; }
+.pf-footer__tagline { margin: 0; color: var(--pf-ivory); font-size: 0.9rem; }
 .pf-footer__links { display: grid; gap: 0.4rem; margin: 0; padding: 0; color: var(--pf-ivory); font-size: 0.88rem; list-style: none; }
 .pf-footer__links a { color: inherit; }
 .pf-footer__nav-parent { display: flex; align-items: center; gap: 0.15rem; }
@@ -642,6 +646,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   .pf-testimonials__layout { grid-template-columns: minmax(0, 1fr); }
   .pf-testimonials__heading { width: calc(100% + 0.75rem); }
   .pf-header .navbar { min-height: 68px; padding-inline: 1rem; }
+  .pf-header.is-scrolled .navbar { min-height: 60px; }
+  .pf-header .pf-brand--navbar {
+    margin-inline-start: 0.75rem;
+
+    img { height: $logo-height-navbar-mobile; }
+  }
+  .pf-header.is-scrolled .pf-brand--navbar img { height: $logo-height-navbar-mobile-sticky; }
   .pf-header .navbar-collapse { padding: 0.75rem 0 0.5rem; }
   .pf-header .navbar-collapse.show { max-height: calc(100svh - 7rem); overflow-y: auto; }
   .pf-header .navbar-nav { align-items: stretch !important; gap: 0.2rem; }
@@ -707,7 +718,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pf-champagne); 
   .pf-header .navbar { min-height: 60px; padding-inline: 0.75rem; }
   .pf-header .pf-container { border-radius: 13px; }
   .pf-header.is-scrolled { padding-top: 0.35rem; }
-  .pf-brand { width: 180px; min-height: 40px; }
   .pf-hero__actions { align-items: stretch; flex-direction: column; }
   .pf-hero__actions > * { justify-content: center; }
   .pf-eyebrow { font-size: 0.7rem; }

@@ -258,7 +258,7 @@ if (isContactPage) {
       <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
         <div class="container pf-container">
           <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
-            <img src="${navbarLogo}" alt="Fiduciaire Pfister" width="64" height="48" />
+            <img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" />
           </a>
           <button class="navbar-toggler pf-menu-toggle" type="button" aria-controls="pfNavigation" aria-expanded="false" aria-label="Ouvrir le menu">
             <span class="navbar-toggler-icon"></span>
@@ -335,7 +335,7 @@ if (isContactPage) {
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
-          <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister Solutions Sàrl</p></div>
+          <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciare A – Z Solutions sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
           <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012089">+41 78 401 20 89</a></li><li>Lausanne, Suisse</li></ul></div>
         </div>
@@ -356,7 +356,7 @@ if (isContactPage) {
       <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
         <div class="container pf-container">
           <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
-            <img src="${navbarLogo}" alt="Fiduciaire Pfister" width="64" height="48" />
+            <img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" />
           </a>
           <button class="navbar-toggler pf-menu-toggle" type="button" aria-controls="pfNavigation" aria-expanded="false" aria-label="Ouvrir le menu">
             <span class="navbar-toggler-icon"></span>
@@ -378,7 +378,7 @@ if (isContactPage) {
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
-          <div class="col-md-4"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister Solutions Sàrl</p></div>
+          <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciare A – Z Solutions sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
           <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012089">+41 78 401 20 89</a></li><li><a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a></li><li>Lausanne, Suisse</li></ul></div>
         </div>
@@ -415,7 +415,7 @@ appRoot.innerHTML = `
       <div class="container pf-container">
         <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
           <img src="${navbarLogo}"
-            alt="Fiduciaire Pfister" width="64" height="48" />
+            alt="Fiduciaire Pfister" width="498" height="410" />
         </a>
         <button class="navbar-toggler pf-menu-toggle" type="button"
           aria-controls="pfNavigation" aria-expanded="false"
@@ -448,7 +448,7 @@ appRoot.innerHTML = `
         <div class="container pf-container">
           <div class="pf-hero__content">
             <p class="pf-eyebrow">BIENVENUE CHEZ FIDUCIAIRE PFISTER ET FIDUCIAIRE A – Z SOLUTIONS SÀRL</p>
-            <h1 id="pf-hero-title">Votre fiduciaire à Lausanne</h1>
+            <h1 id="pf-hero-title">Fiduciaire Pfister</h1>
             <p class="pf-hero__quote">Nous accompagnons les particuliers, les indépendants et les PME dans leur comptabilité, leur fiscalité et la gestion des salaires. Nous vous conseillons aussi pour créer et piloter votre entreprise en Suisse.</p>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="#expertises">Découvrir nos services</a>
@@ -578,12 +578,12 @@ appRoot.innerHTML = `
   <footer class="pf-footer">
     <div class="container pf-container">
       <div class="row gy-4 align-items-start">
-        <div class="col-md-4">
+        <div class="col-md-4 pf-footer__identity">
           <a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
             <img src="${navbarLogo}"
-              alt="Fiduciaire Pfister" width="96" height="72" loading="lazy" />
+              alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" />
           </a>
-          <p class="pf-footer__tagline">Fiduciaire Pfister Solutions Sàrl</p>
+          <p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciare A – Z Solutions sàrl</p>
         </div>
         <div class="col-md-4">
           <h2>Navigation</h2>

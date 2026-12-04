@@ -7,11 +7,7 @@ const normalizePath = (value) => path.resolve(value).replaceAll('\\', '/');
 
 export function createSassPlugin(root, style = 'expanded') {
   const stylesDir = path.join(root, 'src', 'styles');
-  const sourceEntries = new Map(['main', 'fiscalite', 'comptabilite', 'audit', 'creation-entreprise'].map((entry) => [
-    normalizePath(path.join(stylesDir, `${entry}.scss`)),
-    normalizePath(path.join(stylesDir, `${entry}.compiled.css`)),
-  ]));
-  const virtualEntries = new Map([...sourceEntries].map(([source, virtual]) => [virtual, source]));
+  const virtualEntries = new Map();
 
   return {
     name: 'fiduciaire-scss-in-memory',
@@ -23,7 +19,13 @@ export function createSassPlugin(root, style = 'expanded') {
       const candidates = [path.resolve(root, 'src', cleanSource)];
       if (importer) candidates.push(path.resolve(path.dirname(importer.split('?')[0]), cleanSource));
       if (path.isAbsolute(cleanSource)) candidates.push(path.resolve(cleanSource));
-      return candidates.map((candidate) => sourceEntries.get(normalizePath(candidate))).find(Boolean) ?? null;
+      if (cleanSource.startsWith('/')) candidates.push(path.resolve(root, `.${cleanSource}`));
+
+      const sourceFile = candidates.find((candidate) => path.dirname(candidate) === stylesDir);
+      if (!sourceFile) return null;
+      const virtualId = normalizePath(sourceFile).replace(/\.scss$/, '.compiled.css');
+      virtualEntries.set(virtualId, sourceFile);
+      return virtualId + source.slice(cleanSource.length);
     },
 
     load(id) {

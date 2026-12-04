@@ -3,13 +3,30 @@ import { fileURLToPath } from 'node:url';
 import * as sass from 'sass';
 import { createServer } from 'vite';
 import { createSassPlugin } from './sass-plugin.mjs';
+import { sitePages } from './seo.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+
+const directoryRoutes = new Set(Object.values(sitePages)
+  .filter(({ file }) => file.endsWith('/index.html'))
+  .map(({ file }) => '/' + file.slice(0, -'/index.html'.length)));
+
+const directoryRedirects = {
+  name: 'fiduciaire-directory-redirects',
+  configureServer(server) {
+    server.middlewares.use((request, response, next) => {
+      const url = new URL(request.url, 'http://localhost');
+      if (!directoryRoutes.has(url.pathname)) return next();
+      response.writeHead(302, { Location: url.pathname + '/' + url.search });
+      response.end();
+    });
+  },
+};
 
 const server = await createServer({
   configFile: false,
   root,
-  plugins: [createSassPlugin(root)],
+  plugins: [directoryRedirects, createSassPlugin(root)],
   css: { preprocessorOptions: { scss: { implementation: sass } } },
   esbuild: false,
   resolve: { preserveSymlinks: true },
