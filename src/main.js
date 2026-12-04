@@ -1,5 +1,7 @@
 import navbarLogo from '../assets/logo_bg_blanc.png';
-import lausannePhoto from '../assets/img_hero.jpg';
+import heroLausanneSmall from '../assets/hero-lausanne-480.webp?no-inline';
+import heroLausanne from '../assets/hero-lausanne-960.webp?no-inline';
+import heroLausanneLarge from '../assets/hero-lausanne-1400.webp?no-inline';
 import trustPhoto from '../assets/13384.jpg';
 import contactPhoto from '../assets/img_entretien.jpg';
 import testimonialPhoto from '../assets/temoignage/img_section_temoignage.jpg';
@@ -447,20 +449,23 @@ appRoot.innerHTML = `
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <p class="pf-eyebrow">BIENVENUE CHEZ FIDUCIAIRE PFISTER ET FIDUCIAIRE A – Z SOLUTIONS SÀRL</p>
-            <h1 id="pf-hero-title">Fiduciaire Pfister</h1>
-            <p class="pf-hero__quote">Nous accompagnons les particuliers, les indépendants et les PME dans leur comptabilité, leur fiscalité et la gestion des salaires. Nous vous conseillons aussi pour créer et piloter votre entreprise en Suisse.</p>
+            <h1 id="pf-hero-title">Des comptes clairs pour décider sereinement</h1>
+            <p class="pf-hero__quote">À Lausanne, nous suivons votre comptabilité, vos impôts et vos salaires.</p>
             <div class="pf-hero__actions">
-              <a class="btn pf-button pf-button--primary" href="#expertises">Découvrir nos services</a>
-              <a class="pf-text-link pf-text-link--dark" href="#apropos">En savoir plus</a>
+              <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
+              <a class="pf-text-link pf-text-link--dark" href="#expertises">Nos services</a>
             </div>
           </div>
         </div>
       </div>
+      <!-- Photo de Lausanne provisoire, à remplacer par une photo de rendez-vous en Suisse. -->
       <figure class="pf-hero__photo">
-        <img src="${lausannePhoto}"
-          alt="Vue de Lausanne, Suisse" fetchpriority="high" />
-        <figcaption>Fiduciaire Pfister <span>Lausanne</span></figcaption>
+        <img src="${heroLausanne}"
+          srcset="${heroLausanneSmall} 480w, ${heroLausanne} 960w, ${heroLausanneLarge} 1400w"
+          sizes="(max-width: 767px) 100vw, (max-width: 1296px) 52vw, calc(50vw + 24px)"
+          width="1400" height="935"
+          alt="Cathédrale et toits de Lausanne, avec le lac Léman en arrière-plan"
+          fetchpriority="high" />
       </figure>
     </section>
 
