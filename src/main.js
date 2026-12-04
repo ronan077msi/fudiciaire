@@ -1,7 +1,5 @@
 import navbarLogo from '../assets/logo_bg_blanc.png';
-import heroLausanneSmall from '../assets/hero-lausanne-480.webp?no-inline';
-import heroLausanne from '../assets/hero-lausanne-960.webp?no-inline';
-import heroLausanneLarge from '../assets/hero-lausanne-1400.webp?no-inline';
+import heroTeamPhoto from '../assets/img_heros.jpeg';
 import trustPhoto from '../assets/13384.jpg';
 import contactPhoto from '../assets/img_entretien.jpg';
 import testimonialPhoto from '../assets/temoignage/img_section_temoignage.jpg';
@@ -15,7 +13,7 @@ import bexioLogo from '../assets/outils/img_bexio.png';
 import cresusLogo from '../assets/outils/img_cresus.jpg';
 import odooLogo from '../assets/outils/img_odoo.png';
 import swissSalaryDocsLogo from '../assets/outils/img_suisse_doc.png';
-import winbizLogo from '../assets/outils/img_winbiz.png';
+import winbizLogo from '../assets/outils/winbiz.png';
 import sebastienTestimonialPhoto from '../assets/temoignage/img_sebastien.jpg';
 import carlosTestimonialPhoto from '../assets/temoignage/img_carlos.jpg';
 import sophieTestimonialPhoto from '../assets/temoignage/img_sophie.jpg';
@@ -62,26 +60,37 @@ const icon = (name) => `
   </svg>
 `;
 
-const navigationItems = [
-  { label: 'Bienvenue', href: siteBase, current: !isContactPage && !isServicePage && !isCreationPage && !isStaticPage, i18nKey: 'nav.welcome' },
-  {
-    label: 'Nos offres',
-    href: `${siteBase}#expertises`,
-    id: 'offres',
-    i18nKey: 'nav.offers',
-    children: [
-      { label: 'Comptabilité', href: accountingPageUrl, current: isAccountingPage, i18nKey: 'nav.accounting' },
-      { label: 'Fiscalité', href: taxPageUrl, current: isTaxPage, i18nKey: 'nav.tax' },
-      { label: 'Salaires', href: salaryPageUrl, current: isSalaryPage, i18nKey: 'nav.payroll' },
-      { label: 'Gestion', href: `${siteBase}gestion/`, current: isGestionPage, i18nKey: 'nav.management' },
-      { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' },
-    ],
-    current: isServicePage || isGestionPage,
-  },
+const welcomeNavItem = { label: 'Bienvenue', href: siteBase, current: !isContactPage && !isServicePage && !isCreationPage && !isStaticPage, i18nKey: 'nav.welcome' };
+const accountingNavItem = { label: 'Comptabilité', href: accountingPageUrl, current: isAccountingPage, i18nKey: 'nav.accounting' };
+const taxNavItem = { label: 'Fiscalité', href: taxPageUrl, current: isTaxPage, i18nKey: 'nav.tax' };
+const payrollNavItem = { label: 'Salaires', href: salaryPageUrl, current: isSalaryPage, i18nKey: 'nav.payroll' };
+const managementNavItem = { label: 'Gestion', href: `${siteBase}gestion/`, current: isGestionPage, i18nKey: 'nav.management' };
+const auditNavItem = { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' };
+const additionalPages = [
   { label: 'Création d’entreprise', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' },
   { label: 'Domiciliation', href: `${siteBase}domiciliation/`, current: isDomiciliationPage, i18nKey: 'nav.domiciliation' },
   { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' },
   { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' },
+];
+const offersNavItem = { label: 'Nos offres', href: `${siteBase}#expertises`, id: 'offres', i18nKey: 'nav.offers' };
+const navigationItems = [
+  welcomeNavItem,
+  accountingNavItem,
+  taxNavItem,
+  { label: 'Déclaration d’impôts', href: `${taxPageUrl}#particuliers` },
+  { ...payrollNavItem, label: 'RH Salaires' },
+  auditNavItem,
+  {
+    ...offersNavItem,
+    label: 'Offres',
+    children: [managementNavItem, ...additionalPages],
+    current: [managementNavItem, ...additionalPages].some(({ current }) => current),
+  },
+];
+const footerNavigationItems = [
+  welcomeNavItem,
+  { ...offersNavItem, children: [accountingNavItem, taxNavItem, payrollNavItem, managementNavItem, auditNavItem] },
+  ...additionalPages,
 ];
 
 const navigationMarkup = navigationItems.map((item) => {
@@ -110,7 +119,7 @@ const navigationMarkup = navigationItems.map((item) => {
   `;
 }).join('');
 
-const footerNavigationMarkup = navigationItems.map((item) => `
+const footerNavigationMarkup = footerNavigationItems.map((item) => `
   <li class="pf-footer__nav-item${item.children ? ' pf-footer__nav-item--has-submenu' : ''}">
     <div class="pf-footer__nav-parent">
       <a href="${item.href}" data-salary-i18n="${item.i18nKey}">${item.label}</a>
@@ -449,8 +458,7 @@ appRoot.innerHTML = `
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <h1 id="pf-hero-title">Des comptes clairs pour décider sereinement</h1>
-            <p class="pf-hero__quote">À Lausanne, nous suivons votre comptabilité, vos impôts et vos salaires.</p>
+            <h1 id="pf-hero-title">L’équipe de la Fiduciaire Pfister vous souhaite la bienvenue.</h1>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
               <a class="pf-text-link pf-text-link--dark" href="#expertises">Nos services</a>
@@ -458,14 +466,11 @@ appRoot.innerHTML = `
           </div>
         </div>
       </div>
-      <!-- Photo de Lausanne provisoire, à remplacer par une photo de rendez-vous en Suisse. -->
       <figure class="pf-hero__photo">
-        <img src="${heroLausanne}"
-          srcset="${heroLausanneSmall} 480w, ${heroLausanne} 960w, ${heroLausanneLarge} 1400w"
-          sizes="(max-width: 767px) 100vw, (max-width: 1296px) 52vw, calc(50vw + 24px)"
-          width="1400" height="935"
-          alt="Cathédrale et toits de Lausanne, avec le lac Léman en arrière-plan"
-          fetchpriority="high" />
+        <img src="${heroTeamPhoto}"
+          width="1408" height="768"
+          alt="Photo de groupe dans les bureaux de la Fiduciaire Pfister"
+          loading="lazy" />
       </figure>
     </section>
 
@@ -648,6 +653,11 @@ if (!isContactPage && !isStaticPage && !window.matchMedia('(prefers-reduced-moti
 }
 
 setupLanguageSwitcher(translateServicePage);
+
+// The tax section is mounted by JavaScript, after the browser's initial anchor lookup.
+if (isTaxPage && window.location.hash === '#particuliers') {
+  document.getElementById('particuliers')?.scrollIntoView({ behavior: 'instant' });
+}
 setupContactWidget();
 
 const contactForm = document.querySelector('#pfContactForm');

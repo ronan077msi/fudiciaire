@@ -2,10 +2,11 @@ import { salaryPageTranslations } from './salaires-rh-translations.js';
 
 const translations = {
   en: {
-    '.pf-nav-link': ['Welcome', 'Our offers', 'Company formation', 'Domiciliation', 'About us', 'Contact'],
-    '.pf-submenu a': ['Accounting', 'Taxation', 'Payroll', 'Business management', 'Audit'],
-    '.pf-hero h1': ["Clear accounts for decisions you can trust"],
-    '.pf-hero__quote': ["Our Lausanne team handles your accounting, taxes and payroll."],
+    '.pf-nav-link': ["Welcome", "Accounting", "Taxation", "Tax returns", "HR and Payroll", "Audit", "Offers"],
+    '.pf-submenu a': ["Business management", "Company formation", "Domiciliation", "About us", "Contact"],
+    '.pf-footer__nav-parent > a': ['Welcome', 'Our offers', 'Company formation', 'Domiciliation', 'About us', 'Contact'],
+    '.pf-footer__sublinks a': ['Accounting', 'Taxation', 'Payroll', 'Business management', 'Audit'],
+    '.pf-hero h1': ["The Fiduciaire Pfister team welcomes you."],
     '.pf-hero__actions .pf-button': ['Book an appointment'],
     '.pf-hero__actions .pf-text-link': ['Our services'],
     '.pf-trust h2': ['Expertise and compliance for your peace of mind.'],
@@ -83,10 +84,11 @@ const translations = {
     'showPages': ['Show pages', 'Hide pages']
   },
   de: {
-    '.pf-nav-link': ['Willkommen', 'Unsere Angebote', 'Unternehmensgründung', 'Domizilierung', 'Über uns', 'Kontakt'],
-    '.pf-submenu a': ['Buchhaltung', 'Steuern', 'Lohnbuchhaltung', 'Unternehmensführung', 'Revision'],
-    '.pf-hero h1': ["Klare Zahlen für Entscheidungen mit Weitblick"],
-    '.pf-hero__quote': ["In Lausanne kümmern wir uns um Ihre Buchhaltung, Steuern und Löhne."],
+    '.pf-nav-link': ["Willkommen", "Buchhaltung", "Steuern", "Steuererklärung", "Personal und Löhne", "Revision", "Angebote"],
+    '.pf-submenu a': ["Unternehmensführung", "Unternehmensgründung", "Domizilierung", "Über uns", "Kontakt"],
+    '.pf-footer__nav-parent > a': ['Willkommen', 'Unsere Angebote', 'Unternehmensgründung', 'Domizilierung', 'Über uns', 'Kontakt'],
+    '.pf-footer__sublinks a': ['Buchhaltung', 'Steuern', 'Lohnbuchhaltung', 'Unternehmensführung', 'Revision'],
+    '.pf-hero h1': ["Das Team von Fiduciaire Pfister heisst Sie willkommen."],
     '.pf-hero__actions .pf-button': ['Termin vereinbaren'],
     '.pf-hero__actions .pf-text-link': ['Unsere Leistungen'],
     '.pf-trust h2': ['Fachkompetenz und Compliance für Ihre sorgenfreie Zukunft.'],
@@ -164,10 +166,11 @@ const translations = {
     'showPages': ['Seiten anzeigen', 'Seiten ausblenden']
   },
   it: {
-    '.pf-nav-link': ['Benvenuti', 'Le nostre offerte', 'Creazione d’impresa', 'Domiciliazione', 'Chi siamo', 'Contatti'],
-    '.pf-submenu a': ['Contabilità', 'Fiscalità', 'Salari', 'Gestione aziendale', 'Revisione'],
-    '.pf-hero h1': ["Conti chiari per decidere con serenità"],
-    '.pf-hero__quote': ["A Losanna seguiamo la vostra contabilità, le imposte e i salari."],
+    '.pf-nav-link': ["Benvenuti", "Contabilità", "Fiscalità", "Dichiarazione dei redditi", "Risorse umane e paghe", "Revisione", "Offerte"],
+    '.pf-submenu a': ["Gestione aziendale", "Creazione d’impresa", "Domiciliazione", "Chi siamo", "Contatti"],
+    '.pf-footer__nav-parent > a': ['Benvenuti', 'Le nostre offerte', 'Creazione d’impresa', 'Domiciliazione', 'Chi siamo', 'Contatti'],
+    '.pf-footer__sublinks a': ['Contabilità', 'Fiscalità', 'Salari', 'Gestione aziendale', 'Revisione'],
+    '.pf-hero h1': ["Il team di Fiduciaire Pfister vi dà il benvenuto."],
     '.pf-hero__actions .pf-button': ['Fissa un appuntamento'],
     '.pf-hero__actions .pf-text-link': ['I nostri servizi'],
     '.pf-trust h2': ['Competenza e conformità per la vostra tranquillità.'],
@@ -241,10 +244,11 @@ const translations = {
     'showPages': ['Mostra le pagine', 'Nascondi le pagine']
   },
   es: {
-    '.pf-nav-link': ['Bienvenida', 'Nuestros servicios', 'Creación de empresas', 'Domiciliación', 'Sobre nosotros', 'Contacto'],
-    '.pf-submenu a': ['Contabilidad', 'Fiscalidad', 'Nóminas', 'Gestión empresarial', 'Auditoría'],
-    '.pf-hero h1': ["Cuentas claras para decidir con tranquilidad"],
-    '.pf-hero__quote': ["En Lausana nos ocupamos de su contabilidad, sus impuestos y sus nóminas."],
+    '.pf-nav-link': ["Bienvenida", "Contabilidad", "Fiscalidad", "Declaración de impuestos", "RR. HH. y nóminas", "Auditoría", "Ofertas"],
+    '.pf-submenu a': ["Gestión empresarial", "Creación de empresas", "Domiciliación", "Sobre nosotros", "Contacto"],
+    '.pf-footer__nav-parent > a': ['Bienvenida', 'Nuestros servicios', 'Creación de empresas', 'Domiciliación', 'Sobre nosotros', 'Contacto'],
+    '.pf-footer__sublinks a': ['Contabilidad', 'Fiscalidad', 'Nóminas', 'Gestión empresarial', 'Auditoría'],
+    '.pf-hero h1': ["El equipo de Fiduciaire Pfister les da la bienvenida."],
     '.pf-hero__actions .pf-button': ['Pide cita'],
     '.pf-hero__actions .pf-text-link': ['Nuestros servicios'],
     '.pf-trust h2': ['Experiencia y cumplimiento al servicio de su tranquilidad.'],
@@ -318,10 +322,11 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   pt: {
-    '.pf-nav-link': ['Bem-vindo', 'As nossas ofertas', 'Criação de empresa', 'Domiciliação', 'Sobre nós', 'Contacto'],
-    '.pf-submenu a': ['Contabilidade', 'Fiscalidade', 'Salários', 'Gestão empresarial', 'Auditoria'],
-    '.pf-hero h1': ["Contas claras para decidir com tranquilidade"],
-    '.pf-hero__quote': ["Em Lausana, tratamos da sua contabilidade, dos seus impostos e dos seus salários."],
+    '.pf-nav-link': ["Bem-vindo", "Contabilidade", "Fiscalidade", "Declaração de impostos", "RH e salários", "Auditoria", "Ofertas"],
+    '.pf-submenu a': ["Gestão empresarial", "Criação de empresa", "Domiciliação", "Sobre nós", "Contacto"],
+    '.pf-footer__nav-parent > a': ['Bem-vindo', 'As nossas ofertas', 'Criação de empresa', 'Domiciliação', 'Sobre nós', 'Contacto'],
+    '.pf-footer__sublinks a': ['Contabilidade', 'Fiscalidade', 'Salários', 'Gestão empresarial', 'Auditoria'],
+    '.pf-hero h1': ["A equipa da Fiduciaire Pfister dá-lhe as boas-vindas."],
     '.pf-hero__actions .pf-button': ['Marcar reunião'],
     '.pf-hero__actions .pf-text-link': ['Os nossos serviços'],
     '.pf-trust h2': ['Experiência e conformidade ao serviço da sua tranquilidade.'],
@@ -395,10 +400,11 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   ru: {
-    '.pf-nav-link': ['Главная', 'Наши услуги', 'Создание компании', 'Юридический адрес', 'О нас', 'Контакты'],
-    '.pf-submenu a': ['Бухгалтерия', 'Налогообложение', 'Зарплата', 'Управление бизнесом', 'Аудит'],
-    '.pf-hero h1': ["Ясная картина финансов для взвешенных решений"],
-    '.pf-hero__quote': ["В Лозанне мы ведём бухгалтерию, занимаемся налогами и рассчитываем зарплаты."],
+    '.pf-nav-link': ["Главная", "Бухгалтерия", "Налогообложение", "Налоговая декларация", "Кадры и зарплата", "Аудит", "Услуги"],
+    '.pf-submenu a': ["Управление бизнесом", "Создание компании", "Юридический адрес", "О нас", "Контакты"],
+    '.pf-footer__nav-parent > a': ['Главная', 'Наши услуги', 'Создание компании', 'Юридический адрес', 'О нас', 'Контакты'],
+    '.pf-footer__sublinks a': ['Бухгалтерия', 'Налогообложение', 'Зарплата', 'Управление бизнесом', 'Аудит'],
+    '.pf-hero h1': ["Команда Fiduciaire Pfister приветствует вас."],
     '.pf-hero__actions .pf-button': ['Записаться на встречу'],
     '.pf-hero__actions .pf-text-link': ['Наши услуги'],
     '.pf-trust h2': ['Профессионализм и соблюдение требований для вашего спокойствия.'],
@@ -479,10 +485,6 @@ const originalSalaryAttributes = new Map();
 const originalTitle = document.title;
 const originalLang = document.documentElement.lang;
 
-for (const dictionary of Object.values(translations)) {
-  dictionary['.pf-footer__nav-parent > a'] = dictionary['.pf-nav-link'];
-  dictionary['.pf-footer__sublinks a'] = dictionary['.pf-submenu a'];
-}
 const originalDescription = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
 
 const rememberOriginalMarkup = () => {
