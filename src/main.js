@@ -69,9 +69,10 @@ const auditNavItem = { label: 'Audit', href: auditPageUrl, current: isAuditPage,
 const additionalPages = [
   { label: 'Création d’entreprise', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' },
   { label: 'Domiciliation', href: `${siteBase}domiciliation/`, current: isDomiciliationPage, i18nKey: 'nav.domiciliation' },
-  { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' },
-  { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' },
 ];
+const aboutNavItem = { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' };
+const contactNavItem = { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' };
+const offersPages = [managementNavItem, ...additionalPages, contactNavItem];
 const offersNavItem = { label: 'Nos offres', href: `${siteBase}#expertises`, id: 'offres', i18nKey: 'nav.offers' };
 const navigationItems = [
   welcomeNavItem,
@@ -83,14 +84,16 @@ const navigationItems = [
   {
     ...offersNavItem,
     label: 'Offres',
-    children: [managementNavItem, ...additionalPages],
-    current: [managementNavItem, ...additionalPages].some(({ current }) => current),
+    children: offersPages,
+    current: offersPages.some(({ current }) => current),
   },
 ];
 const footerNavigationItems = [
   welcomeNavItem,
   { ...offersNavItem, children: [accountingNavItem, taxNavItem, payrollNavItem, managementNavItem, auditNavItem] },
   ...additionalPages,
+  aboutNavItem,
+  contactNavItem,
 ];
 
 const navigationMarkup = navigationItems.map((item) => {
@@ -529,10 +532,9 @@ appRoot.innerHTML = `
     <section class="pf-about pf-section" id="apropos" aria-labelledby="pf-about-title">
       <div class="container pf-container">
         <div class="pf-about__content text-center">
-          <p class="pf-eyebrow pf-eyebrow--center"><span></span> À propos <span></span></p>
-          <h2 id="pf-about-title">Un accompagnement attentif, <em>à chaque étape.</em></h2>
-          <p class="pf-about__copy">Notre équipe réunit expertise technique et compréhension de vos enjeux. Nous vous accompagnons en audit, comptabilité, paie, fiscalité et conseil stratégique, que vous lanciez votre entreprise ou souhaitiez mieux piloter votre activité.</p>
-          <a class="pf-text-link pf-text-link--dark" href="#contact">Échangeons sur vos besoins</a>
+          <h2 id="pf-about-title">À propos de nous</h2>
+          <p class="pf-about__copy">Fiduciaire Pfister et Fiduciaire A – Z Solutions sàrl accompagnent les particuliers, les indépendants et les entreprises en Suisse. Nous prenons le temps de comprendre votre situation avant de vous conseiller sur la comptabilité, la fiscalité, les salaires ou les démarches de création et de domiciliation d’entreprise.</p>
+          <a class="btn pf-button pf-button--primary" href="${aboutNavItem.href}">En savoir plus</a>
         </div>
       </div>
     </section>
@@ -614,25 +616,34 @@ appRoot.innerHTML = `
 `;
 }
 
-if (!isContactPage && !isStaticPage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const revealSelector = isCreationPage ? '.pf-creation-reveal' : isAuditPage ? '.pf-audit-reveal' : isAccountingPage ? '.pf-accounting-reveal' : isTaxPage ? '.pf-tax-reveal' : isSalaryPage ? '.pf-salary-reveal' : [
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cardSelector = [
+    'main article',
+    '.pf-audit-rule-grid > div',
+    '.pf-audit-commitments > div',
+    '.pf-accounting-services__list > li',
+    '.pf-contact-form',
+    '.pf-contact-details',
+  ].join(',');
+  const revealSelector = isContactPage || isStaticPage ? null : isCreationPage ? '.pf-creation-reveal' : isAuditPage ? '.pf-audit-reveal' : isAccountingPage ? '.pf-accounting-reveal' : isTaxPage ? '.pf-tax-reveal' : isSalaryPage ? '.pf-salary-reveal' : [
     '.pf-trust__photo',
     '.pf-trust__content',
     '.pf-section-heading',
-    '.pf-expertise-card',
     '.pf-tools__marquee',
     '.pf-tools__capabilities li',
     '.pf-about__content',
     '.pf-testimonials__intro',
-    '.pf-testimonial',
     '.pf-testimonials__cta',
     '.pf-cta__content',
     '.pf-cta__photo',
   ].join(',');
-  const revealTargets = [...document.querySelectorAll(revealSelector)];
+  const revealTargets = revealSelector
+    ? Array.from(document.querySelectorAll(revealSelector)).filter((target) =>
+      !target.matches(cardSelector) && !target.querySelector(cardSelector))
+    : [];
 
   document.documentElement.classList.add('pf-motion-ready');
-  if (!isServicePage && !isCreationPage) document.documentElement.classList.add('pf-home-motion');
+  if (!isContactPage && !isStaticPage && !isServicePage && !isCreationPage) document.documentElement.classList.add('pf-home-motion');
 
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -643,6 +654,10 @@ if (!isContactPage && !isStaticPage && !window.matchMedia('(prefers-reduced-moti
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
 
+    document.querySelectorAll(cardSelector).forEach((card) => {
+      card.classList.add('pf-card-reveal');
+      revealObserver.observe(card);
+    });
     revealTargets.forEach((target) => {
       target.classList.add('pf-reveal');
       revealObserver.observe(target);

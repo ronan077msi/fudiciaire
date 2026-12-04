@@ -40,11 +40,10 @@ const rhServices = [
   { key: 'rh.documents', icon: documentsIcon, title: 'Documents & certificats', text: 'Nous fournissons fiches de paie, certificats et attestations pour vos besoins administratifs, en plusieurs langues.' },
 ];
 
-const serviceCard = ({ key, number, title, image, alt, bullets, wide = false, illustration = false }) => `
+const serviceCard = ({ key, title, image, alt, bullets, wide = false, illustration = false }) => `
   <article class="pf-salary-service${wide ? ' pf-salary-service--wide' : ''} pf-salary-reveal">
     <figure class="pf-salary-service__visual${illustration ? ' pf-salary-service__visual--illustration' : ''}">
       <img src="${image}" alt="${alt}" data-salary-i18n-attr="alt:${key}.alt" loading="lazy" />
-      <span>${number}</span>
     </figure>
     <div class="pf-salary-service__content">
       <h3 data-salary-i18n="${key}.title">${title}</h3>
@@ -109,22 +108,22 @@ export const renderSalaryPage = (contactPageUrl) => `
         </div>
         <div class="pf-salary-service-grid">
           ${serviceCard({
-            key: 'service.payroll', number: '01', title: 'Gestion complète et RH', image: payrollPhoto,
+            key: 'service.payroll', title: 'Gestion complète et RH', image: payrollPhoto,
             alt: 'Échange professionnel lors d’une réunion de conseil',
             bullets: '<ul><li>Intégration des heures supplémentaires, primes, commissions, bonus et indemnités.</li><li>Calcul des congés payés et suivi des absences : maladie, maternité et paternité.</li><li>Déclarations aux assurances sociales : AVS, AC, APG et LAA.</li><li>Préparation du paiement des salaires et des cotisations aux autorités compétentes.</li></ul>',
           })}
           ${serviceCard({
-            key: 'service.compliance', number: '02', title: 'Conformité et accompagnement RH', image: compliancePhoto,
+            key: 'service.compliance', title: 'Conformité et accompagnement RH', image: compliancePhoto,
             alt: 'Deux collègues travaillant ensemble sur un projet au bureau',
             bullets: '<ul><li>Veille législative et prise en compte des évolutions réglementaires.</li><li>Conseils RH : contrats de travail, licenciements et optimisation des charges.</li><li>Gestion des avantages en nature et des déductions fiscales.</li></ul>',
           })}
           ${serviceCard({
-            key: 'service.documents', number: '03', title: 'Documents et certificats', image: documentsPhoto, illustration: true,
+            key: 'service.documents', title: 'Documents et certificats', image: documentsPhoto, illustration: true,
             alt: 'Illustration de la conformité et des documents administratifs',
             bullets: '<ul><li>Fiches de paie disponibles en français, anglais, allemand et italien.</li><li>Certificats de salaire en fin d’année ou lors d’un départ.</li><li>Préparation des documents nécessaires aux contrôles de chantier.</li><li>Attestations et demandes de numéro AVS.</li></ul>',
           })}
           ${serviceCard({
-            key: 'service.admin', number: '04', title: 'Services administratifs et assurances sociales', image: adminPhoto, wide: true,
+            key: 'service.admin', title: 'Services administratifs et assurances sociales', image: adminPhoto, wide: true,
             alt: 'Préparation de documents et suivi administratif d’une entreprise',
             bullets: `<div class="pf-salary-admin-grid">
               <div><h4>Démarches administratives</h4><ul><li>Domiciliation dès CHF 50.</li><li>Demande d’autorisation de travail pour indépendants.</li><li>Déclaration d’activité indépendante auprès de la caisse AVS, PC Fam ou OCAS, selon le canton.</li><li>Inscription de votre entreprise à l’impôt à la source.</li><li>Accompagnement concernant l’assurance responsabilité civile (RC).</li></ul></div>
@@ -143,11 +142,10 @@ export const renderSalaryPage = (contactPageUrl) => `
           <h2 id="pf-salary-rh-title" data-salary-i18n="rh.title">Un accompagnement qui suit la vie de votre entreprise</h2>
         </div>
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 g-xl-4">
-          ${rhServices.map((service, index) => `
+          ${rhServices.map((service) => `
             <div class="col pf-salary-reveal">
               <article class="pf-salary-rh-card h-100">
                 <span class="pf-salary-rh-card__icon"><img src="${service.icon}" alt="" loading="lazy" /></span>
-                <p class="pf-salary-rh-card__number">0${index + 1}</p>
                 <h3 data-salary-i18n="${service.key}.title">${service.title}</h3>
                 <p data-salary-i18n="${service.key}.text">${service.text}</p>
               </article>

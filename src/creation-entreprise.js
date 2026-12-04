@@ -66,7 +66,7 @@ const renderList = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).joi
 const renderBenefits = (items) => items.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('');
 
 const renderOffer = (offer) => `
-  <article class="pf-creation-offer${offer.id === 'sarl' ? ' pf-creation-offer--featured' : ''}${offer.chf === null ? ' pf-creation-offer--custom' : ''}">
+  <article class="pf-creation-offer${offer.chf === null ? ' pf-creation-offer--custom' : ''}">
     <div class="pf-creation-offer__intro">
       <p class="pf-creation-offer__profile">${offer.profile}</p>
       <h3>${offer.name}</h3>

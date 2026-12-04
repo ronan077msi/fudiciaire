@@ -118,15 +118,14 @@
   transition: border-color 180ms ease;
 
   &:hover, &:focus-within { border-color: var(--pf-champagne); }
-  h3 { margin-top: 0.6rem; }
+  h3 { margin: 0 0 0.55rem; }
   &__details { margin-top: auto; border-top: 1px solid var(--pf-border); padding-top: 0.85rem; }
   &__details ul { margin: 0; padding-left: 1.15rem; font-size: 0.92rem; }
   &__details li + li { margin-top: 0.3rem; }
   &__details li::marker { color: var(--pf-burgundy); }
   &__details small { display: block; margin: 0.45rem 0 0.9rem; color: var(--pf-text-muted); font-size: 0.82rem; }
 }
-.pf-creation-offer--featured { border: 1px solid var(--pf-burgundy); box-shadow: inset 0 3px 0 var(--pf-burgundy); }
-.pf-creation .pf-creation-offer__profile { display: inline-block; margin: 0; padding: 0.23rem 0.55rem; border-radius: 4px; background: var(--pf-ivory); color: var(--pf-burgundy-dark); font-size: 0.79rem; font-weight: 700; }
+.pf-creation .pf-creation-offer__profile { margin: 0 0 0.45rem; color: var(--pf-text-muted); font-size: 0.85rem; font-weight: 600; }
 .pf-creation .pf-creation-offer__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.45rem; margin: 0.6rem 0; color: var(--pf-burgundy-dark); }
 .pf-creation-offer__price strong { font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .pf-creation .pf-creation-offer__reference { margin: -0.15rem 0 0.7rem; font-size: 0.875rem; }
