@@ -88,7 +88,7 @@ const renderWidget = () => {
     <div class="pf-contact-widget__menu" id="pfContactChoices" role="group" aria-labelledby="pfContactChoicesTitle" hidden inert>
       <p class="pf-contact-widget__title" id="pfContactChoicesTitle"></p>
       <a class="pf-contact-widget__choice" href="tel:+41784012089" data-choice="phone"><img class="pf-contact-widget__icon pf-contact-widget__icon--phone" src="${phoneLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>
-      <a class="pf-contact-widget__choice" href="https://wa.me/41784012083" target="_blank" rel="noopener noreferrer" data-choice="whatsapp"><img class="pf-contact-widget__icon" src="${whatsappLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>
+      <a class="pf-contact-widget__choice" href="https://wa.me/417834925543" target="_blank" rel="noopener noreferrer" data-choice="whatsapp"><img class="pf-contact-widget__icon" src="${whatsappLogo}" alt="" aria-hidden="true" /><span class="pf-contact-widget__label"></span></a>
       <a class="pf-contact-widget__choice" href="https://imo.im/" target="_blank" rel="noopener noreferrer" data-choice="imo">
         <img class="pf-contact-widget__icon" src="${imoLogo}" alt="" aria-hidden="true" />
         <span class="pf-contact-widget__text">
