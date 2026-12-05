@@ -45,6 +45,15 @@ const auditPageUrl = `${siteBase}audit/`;
 const creationPageUrl = `${siteBase}creation-entreprise/`;
 let translateServicePage;
 
+const facebookLinkMarkup = `
+  <a class="pf-facebook-link" href="https://share.google/hjp2CLOCj6ywocZeA" target="_blank" rel="noopener noreferrer">
+    <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <circle cx="8" cy="8" r="8" fill="#fff" />
+      <path fill="#0866ff" d="M16 8.049c0-4.446-3.582-8.05-8-8.05S0 3.603 0 8.05c0 4.017 2.925 7.347 6.75 7.951v-5.625H4.719V8.05H6.75V6.275c0-2.017 1.194-3.131 3.022-3.131.875 0 1.791.157 1.791.157V5.28h-1.01c-.994 0-1.303.62-1.303 1.257v1.51h2.219l-.355 2.326H9.25V16c3.825-.604 6.75-3.934 6.75-7.951" />
+    </svg>
+    <span>Facebook</span>
+  </a>`;
+
 const iconPaths = {
   arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
@@ -342,6 +351,7 @@ if (isContactPage) {
                 <a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a>
                 <a href="tel:+41784012089">+41 78 401 20 89</a>
                 <a href="tel:+41212184118">+41 21 218 41 18</a>
+                ${facebookLinkMarkup}
                 <a class="pf-contact-details__directions" href="https://www.google.com/maps/search/?api=1&query=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse" target="_blank" rel="noreferrer">Ouvrir l’itinéraire sur Google Maps</a>
               </div>
               <div class="pf-contact-map">
@@ -357,7 +367,7 @@ if (isContactPage) {
         <div class="row gy-4 align-items-start">
           <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciare A – Z Solutions sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
-          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012089">+41 78 401 20 89</a></li><li>Lausanne, Suisse</li></ul></div>
+          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012089">+41 78 401 20 89</a></li><li>${facebookLinkMarkup}</li><li>Lausanne, Suisse</li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
       </div>
@@ -398,7 +408,7 @@ if (isContactPage) {
         <div class="row gy-4 align-items-start">
           <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciare A – Z Solutions sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
-          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012089">+41 78 401 20 89</a></li><li><a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a></li><li>Lausanne, Suisse</li></ul></div>
+          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012089">+41 78 401 20 89</a></li><li><a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a></li><li>${facebookLinkMarkup}</li><li>Lausanne, Suisse</li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
       </div>
@@ -611,6 +621,7 @@ appRoot.innerHTML = `
           <ul class="pf-footer__links">
               <li><a href="tel:+41212184118">+41 21 218 41 18</a></li>
             <li><a href="tel:+41784012089">+41 78 401 20 89</a></li>
+            <li>${facebookLinkMarkup}</li>
             <li>Lausanne, Suisse</li>
           </ul>
         </div>

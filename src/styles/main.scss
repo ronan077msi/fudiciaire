@@ -302,13 +302,13 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   }
 
   h1 {
-    max-width: 15ch;
+    max-width: 18ch;
     margin: 0;
     color: var(--pf-charcoal);
-    font-size: clamp(2.375rem, 4.65vw, 4.5rem);
+    font-size: clamp(1.875rem, 3.6vw, 3.5rem);
     font-weight: 400;
     letter-spacing: -0.046em;
-    line-height: 1.01;
+    line-height: 1.1;
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
@@ -688,6 +688,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 .pf-contact-details h2 { margin-bottom: 1rem; color: var(--pf-white); }
 .pf-contact-details address { margin: 0 0 0.85rem; color: rgba($pf-ivory, 0.86); font-style: normal; line-height: 1.6; }
 .pf-contact-details__copy > a:not(.pf-contact-details__directions) { display: block; width: fit-content; margin-top: 0.45rem; color: var(--pf-ivory); }
+.pf-contact-details__copy > a.pf-facebook-link { display: flex; }
 .pf-contact-details a:hover { color: var(--pf-champagne) !important; }
 .pf-contact-details__directions { display: inline-block; margin-top: 1.2rem; color: var(--pf-champagne); font-size: 0.88rem; font-weight: 600; }
 .pf-contact-map { min-height: 260px; flex: 1 1 260px; background: #e7e2da; }
@@ -709,6 +710,10 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 .pf-footer__tagline { margin: 0; color: var(--pf-ivory); font-size: 0.9rem; }
 .pf-footer__links { display: grid; gap: 0.4rem; margin: 0; padding: 0; color: var(--pf-ivory); font-size: 0.88rem; list-style: none; }
 .pf-footer__links a { color: inherit; }
+.pf-facebook-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+.pf-facebook-link svg { flex-shrink: 0; }
+.pf-facebook-link:hover span { text-decoration: underline; }
+.pf-facebook-link:focus-visible { outline: 2px solid var(--pf-champagne); outline-offset: 3px; }
 .pf-footer__nav-parent { display: flex; align-items: center; gap: 0.15rem; }
 .pf-footer-submenu-toggle { height: 28px; }
 .pf-footer__sublinks { display: grid; max-height: 0; gap: 0.3rem; overflow: hidden; margin: 0; padding: 0 0 0 0.85rem; color: rgba($pf-ivory, 0.76); font-size: 0.82rem; list-style: none; opacity: 0; visibility: hidden; transition: max-height 320ms ease, margin 220ms ease, opacity 220ms ease, visibility 320ms ease; }
@@ -925,7 +930,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
     padding: calc(max(68px, #{$logo-height-navbar-mobile} + 1rem) + 1px)
       $pf-hero-mobile-gutter 2.25rem;
 
-    h1 { font-size: clamp(2.25rem, 8vw, 3.625rem); }
+    h1 { font-size: clamp(1.75rem, 5.6vw, 2.375rem); }
     &__photo {
       grid-row: 1;
       inline-size: calc(100% + 2 * #{$pf-hero-mobile-gutter});
