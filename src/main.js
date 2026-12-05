@@ -1,5 +1,7 @@
 import navbarLogo from '../assets/logo_bg_blanc.png';
 import heroTeamPhoto from '../assets/img_heros.jpeg';
+import aboutLausannePhoto from '../assets/hero-lausanne-960.webp';
+import aboutLausannePhotoSmall from '../assets/hero-lausanne-480.webp';
 import trustPhoto from '../assets/13384.jpg';
 import contactPhoto from '../assets/img_entretien.jpg';
 import testimonialPhoto from '../assets/temoignage/img_section_temoignage.jpg';
@@ -95,6 +97,12 @@ const footerNavigationItems = [
   aboutNavItem,
   contactNavItem,
 ];
+
+const menuToggleMarkup = `
+  <button class="navbar-toggler pf-menu-toggle" type="button"
+    aria-controls="pfNavigation" aria-expanded="false" aria-label="Ouvrir le menu">
+    <span class="pf-menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>`;
 
 const navigationMarkup = navigationItems.map((item) => {
   const current = item.current ? ' active" aria-current="page' : '';
@@ -274,9 +282,7 @@ if (isContactPage) {
           <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
             <img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" />
           </a>
-          <button class="navbar-toggler pf-menu-toggle" type="button" aria-controls="pfNavigation" aria-expanded="false" aria-label="Ouvrir le menu">
-            <span class="navbar-toggler-icon"></span>
-          </button>
+          ${menuToggleMarkup}
           <div class="collapse navbar-collapse" id="pfNavigation">
             <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}
               <li class="nav-item pf-language-item">
@@ -372,9 +378,7 @@ if (isContactPage) {
           <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
             <img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" />
           </a>
-          <button class="navbar-toggler pf-menu-toggle" type="button" aria-controls="pfNavigation" aria-expanded="false" aria-label="Ouvrir le menu">
-            <span class="navbar-toggler-icon"></span>
-          </button>
+          ${menuToggleMarkup}
           <div class="collapse navbar-collapse" id="pfNavigation">
             <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}
               <li class="nav-item pf-language-item">
@@ -431,11 +435,7 @@ appRoot.innerHTML = `
           <img src="${navbarLogo}"
             alt="Fiduciaire Pfister" width="498" height="410" />
         </a>
-        <button class="navbar-toggler pf-menu-toggle" type="button"
-          aria-controls="pfNavigation" aria-expanded="false"
-          aria-label="Ouvrir le menu">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+        ${menuToggleMarkup}
         <div class="collapse navbar-collapse" id="pfNavigation">
           <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}
             <li class="nav-item pf-language-item">
@@ -473,7 +473,7 @@ appRoot.innerHTML = `
         <img src="${heroTeamPhoto}"
           width="1408" height="768"
           alt="Photo de groupe dans les bureaux de la Fiduciaire Pfister"
-          loading="lazy" />
+          fetchpriority="high" />
       </figure>
     </section>
 
@@ -530,12 +530,17 @@ appRoot.innerHTML = `
     </section>
 
     <section class="pf-about pf-section" id="apropos" aria-labelledby="pf-about-title">
-      <div class="container pf-container">
-        <div class="pf-about__content text-center">
-          <h2 id="pf-about-title">À propos de nous</h2>
-          <p class="pf-about__copy">Fiduciaire Pfister et Fiduciaire A – Z Solutions sàrl accompagnent les particuliers, les indépendants et les entreprises en Suisse. Nous prenons le temps de comprendre votre situation avant de vous conseiller sur la comptabilité, la fiscalité, les salaires ou les démarches de création et de domiciliation d’entreprise.</p>
-          <a class="btn pf-button pf-button--primary" href="${aboutNavItem.href}">En savoir plus</a>
+      <div class="container pf-container pf-about__layout">
+        <div class="pf-about__content">
+          <h2 id="pf-about-title">Votre fiduciaire à Lausanne</h2>
+          <p class="pf-about__copy">Nous accompagnons les particuliers, les indépendants et les entreprises en Suisse. Lors du premier échange, nous prenons le temps de comprendre votre situation.</p>
+          <p class="pf-about__detail">Nous vous aidons à tenir vos comptes ou à préparer votre déclaration d’impôts. Ensemble, nous définissons le suivi dont vous avez besoin.</p>
+          <a class="btn pf-button pf-button--primary" href="${aboutNavItem.href}">Découvrir notre fiduciaire</a>
         </div>
+        <figure class="pf-about__photo">
+          <img src="${aboutLausannePhoto}" srcset="${aboutLausannePhotoSmall} 480w, ${aboutLausannePhoto} 960w"
+            sizes="(min-width: 768px) 42vw, 94vw" alt="" loading="lazy" decoding="async" />
+        </figure>
       </div>
     </section>
 
@@ -715,15 +720,17 @@ contactForm?.addEventListener('submit', (event) => {
 const navigation = document.querySelector('#pfNavigation');
 const menuToggle = document.querySelector('.pf-menu-toggle');
 const header = document.querySelector('.pf-header');
+const mobileNavigation = window.matchMedia('(max-width: 991.98px)');
+const supportsCssInert = CSS.supports('interactivity', 'inert');
 const submenuToggles = [...navigation.querySelectorAll('.pf-submenu-toggle')];
 const footerSubmenuToggles = [...document.querySelectorAll('.pf-footer-submenu-toggle')];
 const navigationLabels = {
   fr: { open: 'Ouvrir le menu', close: 'Fermer le menu', show: 'Afficher les pages', hide: 'Masquer les pages' },
   en: { open: 'Open menu', close: 'Close menu', show: 'Show pages', hide: 'Hide pages' },
-  de: { open: 'Menü öffnen', close: 'Menü schließen', show: 'Seiten anzeigen', hide: 'Seiten ausblenden' },
+  de: { open: 'Menü öffnen', close: 'Menü schliessen', show: 'Seiten anzeigen', hide: 'Seiten ausblenden' },
   it: { open: 'Apri il menu', close: 'Chiudi il menu', show: 'Mostra le pagine', hide: 'Nascondi le pagine' },
-  es: { open: 'Abrir el menú', close: 'Cerrar el menú', show: 'Mostrar páginas', hide: 'Ocultar páginas' },
-  pt: { open: 'Abrir o menu', close: 'Fechar o menu', show: 'Mostrar páginas', hide: 'Ocultar páginas' },
+  es: { open: 'Abrir menú', close: 'Cerrar menú', show: 'Mostrar páginas', hide: 'Ocultar páginas' },
+  pt: { open: 'Abrir menu', close: 'Fechar menu', show: 'Mostrar páginas', hide: 'Ocultar páginas' },
   ru: { open: 'Открыть меню', close: 'Закрыть меню', show: 'Показать страницы', hide: 'Скрыть страницы' },
 };
 const currentNavigationLabels = () => navigationLabels[document.documentElement.lang] ?? navigationLabels.fr;
@@ -744,13 +751,38 @@ const updateHeaderOnScroll = () => {
 updateHeaderOnScroll();
 window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
 
-menuToggle.addEventListener('click', () => {
-  const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+const isMobileMenuOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
+const setMobileMenu = (expanded, restoreFocus = false) => {
   const labels = currentNavigationLabels();
-  if (isExpanded) closeSubmenus();
-  menuToggle.setAttribute('aria-expanded', String(!isExpanded));
-  menuToggle.setAttribute('aria-label', isExpanded ? labels.open : labels.close);
-  navigation.classList.toggle('show', !isExpanded);
+  menuToggle.setAttribute('aria-expanded', String(expanded));
+  menuToggle.setAttribute('aria-label', expanded ? labels.close : labels.open);
+  if (restoreFocus) menuToggle.focus({ preventScroll: true });
+  if (!supportsCssInert) navigation.inert = mobileNavigation.matches && !expanded;
+  navigation.classList.toggle('show', expanded);
+};
+
+setMobileMenu(false);
+mobileNavigation.addEventListener('change', () => {
+  setMobileMenu(false, mobileNavigation.matches && navigation.contains(document.activeElement));
+  closeSubmenus();
+});
+
+menuToggle.addEventListener('click', () => {
+  const opening = !isMobileMenuOpen();
+  if (opening) closeSubmenus();
+  setMobileMenu(opening, !opening && navigation.contains(document.activeElement));
+});
+
+document.addEventListener('click', (event) => {
+  if (isMobileMenuOpen() && !header.contains(event.target)) {
+    setMobileMenu(false, navigation.contains(document.activeElement));
+  }
+});
+
+header.addEventListener('focusout', (event) => {
+  if (isMobileMenuOpen() && event.relatedTarget && !header.contains(event.relatedTarget)) {
+    setMobileMenu(false);
+  }
 });
 
 submenuToggles.forEach((toggle) => {
@@ -786,25 +818,23 @@ footerSubmenuToggles.forEach((toggle) => {
   });
 });
 
-navigation.addEventListener('keydown', (event) => {
+header.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  const expandedToggle = submenuToggles.find((toggle) => toggle.getAttribute('aria-expanded') === 'true');
+  const expandedToggle = navigation.contains(event.target)
+    && submenuToggles.find((toggle) => toggle.getAttribute('aria-expanded') === 'true');
   if (expandedToggle) {
+    event.preventDefault();
     closeSubmenus();
     expandedToggle.focus();
-  } else if (menuToggle.getAttribute('aria-expanded') === 'true') {
-    navigation.classList.remove('show');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
-    menuToggle.focus();
+  } else if (isMobileMenuOpen()) {
+    event.preventDefault();
+    setMobileMenu(false, true);
   }
 });
 
 navigation.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
-    closeSubmenus();
-    navigation.classList.remove('show');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
+    if (isMobileMenuOpen()) setMobileMenu(false, navigation.contains(document.activeElement));
+    else closeSubmenus();
   });
 });
