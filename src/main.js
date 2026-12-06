@@ -24,6 +24,9 @@ import './styles/main.scss';
 import { renderSalaryPage } from './salaires-rh.js';
 import { setupLanguageSwitcher } from './language-switcher.js';
 import { setupContactWidget } from './contact-widget.js';
+import { setupChatbot } from '../assets/chatbot.js';
+import './styles/chatbot.scss';
+import { newsletterMarkup, setupPrivacyFeatures } from './privacy-features.js';
 import { createServiceTranslator } from './service-language.js';
 
 const siteBase = import.meta.env.BASE_URL;
@@ -37,7 +40,7 @@ const isCreationPage = document.body.dataset.page === 'creation-entreprise';
 const isDomiciliationPage = document.body.dataset.page === 'domiciliation';
 const isAboutPage = document.body.dataset.page === 'a-propos';
 const isGestionPage = document.body.dataset.page === 'gestion';
-const isStaticPage = isDomiciliationPage || isAboutPage || isGestionPage;
+const isStaticPage = isDomiciliationPage || isAboutPage || isGestionPage || document.body.dataset.page === 'politique-de-confidentialite';
 const isServicePage = isSalaryPage || isTaxPage || isTaxReturnPage || isAccountingPage || isAuditPage;
 const contactPageUrl = `${siteBase}contact/`;
 const salaryPageUrl = `${siteBase}salaires-rh.html`;
@@ -368,7 +371,7 @@ if (isContactPage) {
                 <a class="pf-contact-details__directions" href="https://www.google.com/maps/search/?api=1&query=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse" target="_blank" rel="noreferrer">Ouvrir l’itinéraire sur Google Maps</a>
               </div>
               <div class="pf-contact-map">
-                <iframe title="Carte Google Maps – Fiduciaire Pfister à Lausanne" src="https://www.google.com/maps?q=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <iframe title="Carte Google Maps – Fiduciaire Pfister à Lausanne" data-map-src="https://www.google.com/maps?q=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
               </div>
             </aside>
           </div>
@@ -615,6 +618,7 @@ appRoot.innerHTML = `
         </div>
       </div>
     </section>
+    ${newsletterMarkup}
   </main>
 
   <footer class="pf-footer">
@@ -700,6 +704,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
 }
 
+setupPrivacyFeatures(siteBase);
 setupLanguageSwitcher(translateServicePage);
 
 // Keep links to sections of the previous tax page working after the route split.
@@ -714,6 +719,7 @@ if (isAccountingPage && window.location.hash === '#controles-officiels') {
   document.getElementById('controles-officiels')?.scrollIntoView({ behavior: 'instant' });
 }
 setupContactWidget();
+setupChatbot(siteBase);
 
 const contactForm = document.querySelector('#pfContactForm');
 const contactParams = new URLSearchParams(window.location.search);

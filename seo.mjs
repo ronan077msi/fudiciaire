@@ -1,6 +1,7 @@
 import path from 'node:path';
 
 export const sitePages = {
+  privacy: { file: 'politique-de-confidentialite/index.html', label: 'Politique de confidentialité', summary: 'Cookies, services tiers et préférences de confidentialité.' },
   main: { file: 'index.html', label: 'Bienvenue', summary: 'Présentation des services fiduciaires du cabinet.' },
   aPropos: { file: 'a-propos/index.html', label: 'À propos de nous', summary: 'Approche, valeurs et domaines d’expertise.' },
   contact: { file: 'contact/index.html', label: 'Contact', summary: 'Coordonnées à Lausanne et formulaire de contact.' },
