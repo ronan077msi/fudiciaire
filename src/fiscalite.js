@@ -1,11 +1,11 @@
-import heroPhoto from '../assets/img_fiscalité.jpg';
-import advicePhoto from '../assets/fiscalite/conseil.jpg';
-import adviceDetail from '../assets/img_audit.jpg';
+import heroPhoto from '../assets/fiscalite/entretien.avif';
+import advicePhoto from '../assets/img_fiscalité.jpg';
+import adviceDetail from '../assets/gestion-analyse.webp';
 import personalPhoto from '../assets/fiscalite/particuliers.jpg';
 import auditPhoto from '../assets/fiscalite/analyse.jpg';
-import checklistPhoto from '../assets/img_droit_des_affaires.jpg';
+import checklistPhoto from '../assets/gestion-conseil.webp';
 import businessPhoto from '../assets/img_facturation.jpg';
-import meetingPhoto from '../assets/fiscalite/entretien.avif';
+import meetingPhoto from '../assets/salaires-rh/images/conformite-rh.avif';
 import { taxChecklist } from './fiscalite-checklist.js';
 import './styles/fiscalite.scss';
 
@@ -37,15 +37,15 @@ const expertise = [
 ];
 
 const personalServices = [
-  ['Prestation complète', 'Analyse des pièces, saisie de la déclaration, examen des déductions applicables (3e pilier, frais professionnels, immobilier) et vérification de la taxation finale.'],
+  ['Prestation complète', 'Nous examinons vos pièces, saisissons la déclaration et vérifions la taxation finale. Nous contrôlons les déductions applicables, dont le 3e pilier, les frais professionnels et l’immobilier.'],
   ['Une approche adaptée à votre canton', 'Votre canton de domicile détermine les règles et les démarches à prendre en compte pour traiter votre dossier.'],
-  ['Un expert dédié', 'Selon votre canton, un spécialiste local prend en charge votre dossier et l’examine à la lumière de votre situation personnelle.'],
+  ['Un expert dédié', 'Nous confions votre dossier à un spécialiste selon votre canton. Il examine les règles applicables à votre situation.'],
 ];
 
 const businessServices = [
   ['compliance', 'Conformité cantonale et fédérale', 'Déclarations fiscales des SA et des Sàrl, et traitement des revenus et de la fortune professionnels dans la déclaration du titulaire d’une raison individuelle.'],
-  ['chart', 'Gestion des provisions', 'Examen des provisions et planification fiscale des investissements et des amortissements.'],
-  ['document', 'Clôture des comptes', 'Analyse de la charge fiscale et des possibilités d’optimisation avant la clôture de l’exercice comptable.'],
+  ['chart', 'Gestion des provisions', 'Nous examinons vos provisions et planifions le traitement fiscal de vos investissements et amortissements.'],
+  ['document', 'Clôture des comptes', 'Avant la clôture de l’exercice, nous analysons votre charge fiscale et les possibilités d’optimisation.'],
 ];
 
 const itemCount = taxChecklist.reduce((total, category) => total + category.items.length, 0);
@@ -85,18 +85,18 @@ const renderCategory = ({ id, title, icon: symbol, items, note }, index) => `
 export const renderTaxPage = (contactPageUrl) => `
   <main class="pf-tax-page">
     <section class="pf-tax-hero" aria-labelledby="pf-tax-title">
-      <div class="container pf-container pf-tax-split pf-tax-hero__layout">
+      <div class="container pf-container pf-tax-split pf-tax-hero__layout" data-motion-intro>
         <div class="pf-tax-hero__copy">
           <p class="pf-eyebrow"><span></span> Expertise fiscale</p>
-          <h1 id="pf-tax-title">Fiscalité suisse</h1>
-          <p class="pf-tax-lead">La fiscalité suisse se distingue par sa complexité et ses spécificités cantonales. Notre équipe pluridisciplinaire vous accompagne pour assurer votre conformité réglementaire et optimiser votre situation fiscale, quel que soit votre canton de résidence.</p>
+          <h1 id="pf-tax-title">Déclaration d'impôt</h1>
+          <p class="pf-tax-lead">Nous traitons votre dossier selon les règles fiscales de votre canton. Notre équipe vérifie vos obligations et examine les déductions et les possibilités d’optimisation qui s’appliquent à votre situation.</p>
           <div class="pf-tax-actions">
             <a class="btn pf-button pf-button--primary" href="#services-fiscaux">Nos services fiscaux ${icon('down')}</a>
             <a class="pf-text-link" href="${contactPageUrl}">Demander un accompagnement ${icon('arrow')}</a>
           </div>
         </div>
         <figure class="pf-tax-photo pf-tax-hero__photo">
-          <img src="${heroPhoto}" alt="Un conseiller examine des documents financiers avec deux clients" fetchpriority="high" />
+          <img src="${heroPhoto}" alt="Poignée de main lors d’un rendez-vous au bureau" width="626" height="417" fetchpriority="high" />
         </figure>
       </div>
     </section>
@@ -136,7 +136,7 @@ export const renderTaxPage = (contactPageUrl) => `
       <div class="container pf-container pf-tax-split pf-tax-reveal">
         <div>
           <h2 id="pf-tax-personal-title">Déclaration fiscale des particuliers</h2>
-          <p class="pf-tax-lead">Simplifiez votre déclaration annuelle et identifiez les déductions fiscales auxquelles vous pouvez prétendre.</p>
+          <p class="pf-tax-lead">Nous préparons votre déclaration annuelle et vérifions les déductions auxquelles vous pouvez prétendre.</p>
           <div class="pf-tax-feature-list">
             ${personalServices.map(([title, text]) => `<div><h3>${title}</h3><p>${text}</p></div>`).join('')}
           </div>
@@ -157,7 +157,7 @@ export const renderTaxPage = (contactPageUrl) => `
           <div class="pf-tax-audit__copy">
             <p class="pf-eyebrow pf-eyebrow--light"><span></span> Audit personnalisé</p>
             <h2 id="pf-tax-audit-title">Votre situation mérite une analyse fiscale personnalisée.</h2>
-            <p>La fiscalité suisse possède ses spécificités cantonales. Notre équipe pluridisciplinaire vous accompagne pour assurer votre conformité fiscale et identifier les possibilités d’optimisation adaptées à votre situation.</p>
+            <p>Nous analysons votre situation fiscale et vérifions les règles cantonales et fédérales applicables. Nous examinons les possibilités d’optimisation pour votre dossier.</p>
             <ul class="pf-tax-audit__list">
               <li>Fiscalité et optimisation</li><li>Analyse personnalisée</li>
               <li>Conformité cantonale et fédérale</li><li>Accompagnement par des spécialistes</li>
@@ -171,10 +171,10 @@ export const renderTaxPage = (contactPageUrl) => `
       <div class="container pf-container">
         <div class="pf-tax-checklist__layout">
           <div class="pf-tax-checklist__intro">
-            <h2 id="pf-tax-checklist-title">Préparez votre déclaration fiscale en toute simplicité</h2>
-            <p>Pour établir votre déclaration fiscale dans les meilleures conditions, rassemblez les documents correspondant à votre situation. Cette checklist vous permet de vérifier les pièces nécessaires avant de nous transmettre votre dossier.</p>
+            <h2 id="pf-tax-checklist-title" data-motion-reveal>Préparez votre déclaration fiscale en toute simplicité</h2>
+            <p>Rassemblez les justificatifs qui correspondent à votre situation. La checklist vous aide à vérifier votre dossier avant de nous le transmettre.</p>
             <div class="pf-tax-checklist__helper">
-              <figure class="pf-tax-photo"><img src="${checklistPhoto}" alt="Préparation de pièces comptables à l’aide d’une calculatrice et de relevés" loading="lazy" decoding="async" /></figure>
+              <figure class="pf-tax-photo"><img src="${checklistPhoto}" alt="Deux personnes examinent des documents ensemble" loading="lazy" decoding="async" /></figure>
               <p class="pf-tax-checklist__privacy">Cochez uniquement les pièces et démarches qui vous concernent. Vos coches restent sur cet appareil pendant 30 jours.</p>
             </div>
           </div>
@@ -210,11 +210,11 @@ export const renderTaxPage = (contactPageUrl) => `
       <div class="container pf-container pf-tax-reveal">
         <div class="pf-tax-business__header">
           <h2 id="pf-tax-business-title">Fiscalité des entreprises</h2>
-          <p class="pf-tax-lead">Sécurisez la fiscalité de votre entreprise et optimisez vos résultats financiers.</p>
+          <p class="pf-tax-lead">Nous suivons la fiscalité de votre entreprise et examinons la charge fiscale avant la clôture.</p>
         </div>
         <div class="pf-tax-business__images">
           <figure class="pf-tax-photo"><img src="${businessPhoto}" alt="Séance de travail dans un bureau professionnel" loading="lazy" decoding="async" /></figure>
-          <figure class="pf-tax-photo"><img src="${meetingPhoto}" alt="Poignée de main à l’issue d’un entretien au bureau" loading="lazy" decoding="async" /></figure>
+          <figure class="pf-tax-photo"><img src="${meetingPhoto}" alt="Deux personnes relisent des documents sur un bureau" loading="lazy" decoding="async" /></figure>
         </div>
         <div class="row g-4 pf-tax-business__services">
           ${businessServices.map(([symbol, title, text]) => `
@@ -230,9 +230,9 @@ export const renderTaxPage = (contactPageUrl) => `
       <div class="container pf-container pf-tax-cta__layout">
         <div>
           <h2 id="pf-tax-cta-title">Votre fiscalité mérite une expertise sur mesure.</h2>
-          <p>Particulier, indépendant ou entrepreneur, bénéficiez d’un accompagnement adapté à votre situation et aux spécificités de votre canton.</p>
+          <p>Nous examinons votre situation de particulier, d’indépendant ou d’entrepreneur. Nous définissons le suivi fiscal en tenant compte des règles de votre canton.</p>
         </div>
-        <a class="btn pf-button pf-button--light" href="https://fiduciairepfister.ch/contact/">Parlons de votre situation fiscale ${icon('arrow')}</a>
+        <a class="btn pf-button pf-button--light" href="${contactPageUrl}">Parlons de votre situation fiscale ${icon('arrow')}</a>
       </div>
     </section>
   </main>

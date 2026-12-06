@@ -3,14 +3,15 @@ import heroTeamPhoto from '../assets/img_heros.jpeg';
 import aboutLausannePhoto from '../assets/hero-lausanne-960.webp';
 import aboutLausannePhotoSmall from '../assets/hero-lausanne-480.webp';
 import trustPhoto from '../assets/13384.jpg';
-import contactPhoto from '../assets/img_entretien.jpg';
+import contactPhoto from '../assets/2patron.jpeg';
 import testimonialPhoto from '../assets/temoignage/img_section_temoignage.jpg';
 import salaryPhoto from '../assets/img_salaire.jpg';
 import accountingPhoto from '../assets/img_comptabilité.jpg';
-import taxPhoto from '../assets/img_fiscalité.jpg';
-import legalPhoto from '../assets/img_droit_des_affaires.jpg';
-import auditPhoto from '../assets/img_audit.jpg';
+import taxPhoto from '../assets/fiscalite/conseil.jpg';
+import legalPhoto from '../assets/img_droit_des_affaires.jpeg';
+import auditPhoto from '../assets/fiscalite/analyse.jpg';
 import billingPhoto from '../assets/img_facturation.jpg';
+import controlsPhoto from '../assets/gestion-analyse.webp';
 import bexioLogo from '../assets/outils/img_bexio.png';
 import cresusLogo from '../assets/outils/img_cresus.jpg';
 import odooLogo from '../assets/outils/img_odoo.png';
@@ -29,6 +30,7 @@ const siteBase = import.meta.env.BASE_URL;
 const isContactPage = /\/contact\/?$/.test(window.location.pathname);
 const isSalaryPage = /\/salaires-rh(?:\.html)?\/?$/.test(window.location.pathname);
 const isTaxPage = document.body.dataset.page === 'fiscalite';
+const isTaxReturnPage = document.body.dataset.page === 'declaration-impot';
 const isAccountingPage = document.body.dataset.page === 'comptabilite';
 const isAuditPage = document.body.dataset.page === 'audit';
 const isCreationPage = document.body.dataset.page === 'creation-entreprise';
@@ -36,10 +38,11 @@ const isDomiciliationPage = document.body.dataset.page === 'domiciliation';
 const isAboutPage = document.body.dataset.page === 'a-propos';
 const isGestionPage = document.body.dataset.page === 'gestion';
 const isStaticPage = isDomiciliationPage || isAboutPage || isGestionPage;
-const isServicePage = isSalaryPage || isTaxPage || isAccountingPage || isAuditPage;
+const isServicePage = isSalaryPage || isTaxPage || isTaxReturnPage || isAccountingPage || isAuditPage;
 const contactPageUrl = `${siteBase}contact/`;
 const salaryPageUrl = `${siteBase}salaires-rh.html`;
 const taxPageUrl = `${siteBase}fiscalite/`;
+const taxReturnPageUrl = `${siteBase}declaration-impot/`;
 const accountingPageUrl = `${siteBase}comptabilite/`;
 const auditPageUrl = `${siteBase}audit/`;
 const creationPageUrl = `${siteBase}creation-entreprise/`;
@@ -74,6 +77,7 @@ const icon = (name) => `
 const welcomeNavItem = { label: 'Bienvenue', href: siteBase, current: !isContactPage && !isServicePage && !isCreationPage && !isStaticPage, i18nKey: 'nav.welcome' };
 const accountingNavItem = { label: 'Comptabilité', href: accountingPageUrl, current: isAccountingPage, i18nKey: 'nav.accounting' };
 const taxNavItem = { label: 'Fiscalité', href: taxPageUrl, current: isTaxPage, i18nKey: 'nav.tax' };
+const taxReturnNavItem = { label: "Déclaration d'impôt", href: taxReturnPageUrl, current: isTaxReturnPage, i18nKey: 'nav.taxReturn' };
 const payrollNavItem = { label: 'Salaires', href: salaryPageUrl, current: isSalaryPage, i18nKey: 'nav.payroll' };
 const managementNavItem = { label: 'Gestion', href: `${siteBase}gestion/`, current: isGestionPage, i18nKey: 'nav.management' };
 const auditNavItem = { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' };
@@ -89,7 +93,7 @@ const navigationItems = [
   welcomeNavItem,
   accountingNavItem,
   taxNavItem,
-  { label: 'Déclaration d’impôts', href: `${taxPageUrl}#particuliers` },
+  { ...taxReturnNavItem, label: 'Déclaration d’impôts' },
   { ...payrollNavItem, label: 'RH Salaires' },
   auditNavItem,
   {
@@ -101,7 +105,7 @@ const navigationItems = [
 ];
 const footerNavigationItems = [
   welcomeNavItem,
-  { ...offersNavItem, children: [accountingNavItem, taxNavItem, payrollNavItem, managementNavItem, auditNavItem] },
+  { ...offersNavItem, children: [accountingNavItem, taxNavItem, taxReturnNavItem, payrollNavItem, managementNavItem, auditNavItem] },
   ...additionalPages,
   aboutNavItem,
   contactNavItem,
@@ -145,7 +149,7 @@ const footerNavigationMarkup = footerNavigationItems.map((item) => `
       <a href="${item.href}" data-salary-i18n="${item.i18nKey}">${item.label}</a>
       ${item.children ? `<button class="pf-submenu-toggle pf-footer-submenu-toggle" type="button" aria-expanded="false" aria-controls="pf-footer-submenu-${item.id}" aria-label="Afficher les pages ${item.label}"><span aria-hidden="true"></span></button>` : ''}
     </div>
-    ${item.children ? `<ul class="pf-footer__sublinks" id="pf-footer-submenu-${item.id}">${item.children.map((child) => `<li><a href="${child.href}" data-salary-i18n="${child.i18nKey}">${child.label}</a></li>`).join('')}</ul>` : ''}
+    ${item.children ? `<ul class="pf-footer__sublinks" id="pf-footer-submenu-${item.id}">${item.children.map((child) => `<li><a href="${child.href}" data-salary-i18n="${child.i18nKey}"${child.current ? ' aria-current="page"' : ''}>${child.label}</a></li>`).join('')}</ul>` : ''}
   </li>
 `).join('');
 
@@ -153,44 +157,53 @@ const services = [
   {
     title: 'Salaires',
     image: salaryPhoto,
-    text: 'Gestion des fiches de paie. Externalisez l’administration RH : déclarations, calculs et certificats.',
+    text: 'Nous établissons les fiches de paie et prenons en charge les calculs, les déclarations et les certificats.',
   },
   {
     title: 'Comptabilité',
     image: accountingPhoto,
     href: accountingPageUrl,
     linkLabel: 'Découvrir la comptabilité',
-    text: 'Saisie, échéancier et paiement des fournisseurs, clôture et contrôle de vos comptes.',
+    text: 'Nous saisissons vos opérations et suivons les échéances et paiements fournisseurs. Nous contrôlons et clôturons vos comptes.',
   },
   {
     title: 'Fiscalité',
     image: taxPhoto,
+    imageClass: 'pf-service-art--portrait',
     href: taxPageUrl,
     linkLabel: 'Découvrir la fiscalité',
-    text: 'Déclarations des personnes physiques et morales, TVA, réclamations et représentation auprès de l’administration fiscale.',
+    text: 'Nous préparons les déclarations des personnes physiques et morales ainsi que les décomptes de TVA. Nous traitons les réclamations et vous représentons auprès de l’administration fiscale selon le mandat.',
   },
   {
     title: 'Droit des affaires',
     image: legalPhoto,
-    text: 'Conseil et cadre légal, salaires et contrats. Soutien lors des contrôles fiscaux, des démarches auprès des services de l’emploi et des chantiers.',
+    text: 'Nous vous conseillons sur le cadre légal des salaires et des contrats. Nous vous accompagnons lors des contrôles fiscaux, des démarches auprès des services de l’emploi et des contrôles de chantier.',
   },
   {
     title: 'Audit et comptabilité analytique',
     image: auditPhoto,
     href: auditPageUrl,
     linkLabel: 'Découvrir nos prestations d’audit',
-    text: 'Au-delà des chiffres, nous traduisons vos données financières en leviers de croissance. Obtenez une vision claire pour piloter votre entreprise avec précision.',
+    text: 'Nous analysons vos données financières et vous expliquons ce qui pèse sur vos résultats. Vous disposez de repères pour piloter votre entreprise.',
   },
   {
     title: 'Facturation & administration',
     image: billingPhoto,
-    text: 'Factures QR sur mesure avec votre logo, organisation et mise en place de logiciels.',
+    text: 'Nous préparons vos factures QR à votre logo et mettons en place les logiciels convenus pour organiser votre facturation.',
+  },
+  {
+    title: 'Accompagnement & Sérénité lors de vos contrôles officiels',
+    image: controlsPhoto,
+    imageAlt: 'Des graphiques financiers imprimés à côté d’un ordinateur portable',
+    href: `${accountingPageUrl}#controles-officiels`,
+    linkLabel: 'Découvrir notre accompagnement',
+    text: 'En cas de contrôle cantonal ou fédéral, nous préparons vos dossiers, vous représentons et défendons vos intérêts auprès des autorités compétentes.',
   },
 ];
 
 const serviceArtwork = (service) => `
-  <figure class="pf-service-art">
-    <img src="${service.image}" alt="Illustration du service ${service.title}" loading="lazy" />
+  <figure class="pf-service-art${service.imageClass ? ` ${service.imageClass}` : ''}">
+    <img src="${service.image}" alt="${service.imageAlt ?? `Illustration du service ${service.title}`}" loading="lazy" />
   </figure>
 `;
 
@@ -310,7 +323,7 @@ if (isContactPage) {
         <div class="container pf-container">
           <p class="pf-eyebrow pf-contact-page__eyebrow">À votre écoute</p>
           <h1 class="pf-contact-page__title">Parlons de votre situation</h1>
-          <p class="pf-contact-page__lead">Contactez notre équipe pour échanger sur vos besoins et convenir d’un premier entretien.</p>
+          <p class="pf-contact-page__lead">Présentez votre demande à notre équipe. Nous faisons le point sur vos besoins lors d’un premier entretien.</p>
         </div>
       </section>
       <section class="container pf-container pf-contact-page__content" aria-label="Formulaire et coordonnées de contact">
@@ -375,11 +388,12 @@ if (isContactPage) {
   `;
 } else if (isServicePage || isCreationPage || isStaticPage) {
   const staticContent = isStaticPage ? appRoot.querySelector('main') : null;
-  const taxPage = isTaxPage ? await import('./fiscalite.js') : null;
+  const taxOverviewPage = isTaxPage ? await import('./tax-overview.js') : null;
+  const taxReturnPage = isTaxReturnPage ? await import('./fiscalite.js') : null;
   const accountingPage = isAccountingPage ? await import('./comptabilite.js') : null;
   const auditPage = isAuditPage ? await import('./audit.js') : null;
   const creationPage = isCreationPage ? await import('./creation-entreprise.js') : null;
-  const renderServicePage = creationPage?.renderCreationPage ?? auditPage?.renderAuditPage ?? taxPage?.renderTaxPage ?? accountingPage?.renderAccountingPage ?? renderSalaryPage;
+  const renderServicePage = creationPage?.renderCreationPage ?? auditPage?.renderAuditPage ?? taxOverviewPage?.renderTaxOverviewPage ?? taxReturnPage?.renderTaxPage ?? accountingPage?.renderAccountingPage ?? renderSalaryPage;
   appRoot.innerHTML = `
     ${isStaticPage ? '<a class="visually-hidden-focusable pf-dom-skip" href="#contenu">Aller au contenu</a>' : ''}
     <header class="pf-header">
@@ -402,7 +416,7 @@ if (isContactPage) {
         </div>
       </nav>
     </header>
-    ${isStaticPage ? '<div id="pfStaticContent"></div>' : renderServicePage(contactPageUrl, { accountingPageUrl, taxPageUrl, salaryPageUrl })}
+    ${isStaticPage ? '<div id="pfStaticContent"></div>' : renderServicePage(contactPageUrl, { accountingPageUrl, taxPageUrl, taxReturnPageUrl, salaryPageUrl })}
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
@@ -419,9 +433,10 @@ if (isContactPage) {
     const { setupDomiciliationPricing } = await import('./domiciliation-offres.js');
     setupDomiciliationPricing(staticContent);
   }
-  taxPage?.setupTaxChecklist();
+  taxReturnPage?.setupTaxChecklist();
   const localeFiles = {
-    fiscalite: () => import('./fiscalite-locales.json'),
+    fiscalite: () => import('./tax-overview-locales.json'),
+    'declaration-impot': () => import('./fiscalite-locales.json'),
     comptabilite: () => import('./comptabilite-locales.json'),
     audit: () => import('./audit-locales.json'),
     'creation-entreprise': () => import('./creation-entreprise-locales.json'),
@@ -471,7 +486,7 @@ appRoot.innerHTML = `
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <h1 id="pf-hero-title">L’équipe de la Fiduciaire Pfister vous souhaite la bienvenue.</h1>
+            <h1 id="pf-hero-title">Fiduciaire Pfister prend en charge vos dossiers comptables, fiscaux et administratifs.</h1>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
               <a class="pf-text-link pf-text-link--dark" href="#expertises">Nos services</a>
@@ -497,10 +512,10 @@ appRoot.innerHTML = `
           </div>
           <div class="col-lg-7">
             <div class="pf-trust__content">
-              <h2 id="pf-trust-title">L’expertise et la conformité au service de votre tranquillité d’esprit.</h2>
-              <p class="pf-trust__promise">Suivez vos dossiers et identifiez les points qui méritent votre attention.</p>
+              <h2 id="pf-trust-title">Des dossiers suivis et des démarches claires</h2>
+              <p class="pf-trust__promise">Nous suivons vos dossiers et vous indiquons les pièces à fournir ou à vérifier.</p>
               <h3>Pourquoi nous choisir ?</h3>
-              <p>Nous utilisons des outils comptables numériques pour organiser et examiner vos pièces.</p>
+              <p>Nous classons et vérifions vos pièces dans nos outils comptables numériques. Vous retrouvez plus facilement vos documents.</p>
             </div>
           </div>
         </div>
@@ -512,7 +527,7 @@ appRoot.innerHTML = `
         <div class="pf-section-heading text-center">
           <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos services <span></span></p>
           <h2 id="pf-expertise-title">Une expertise complète <em>à votre service</em></h2>
-          <p>Un accompagnement rigoureux pour vos besoins comptables, fiscaux, salariaux et administratifs.</p>
+          <p>Nous prenons en charge vos dossiers comptables, fiscaux, salariaux et administratifs selon les prestations convenues.</p>
         </div>
         <div class="row g-3 g-xl-4">${serviceCards}</div>
       </div>
@@ -522,7 +537,7 @@ appRoot.innerHTML = `
       <div class="container pf-container">
         <div class="pf-section-heading text-center">
           <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos outils <span></span></p>
-          <h2 id="pf-tools-title">Des logiciels performants à votre service</h2>
+          <h2 id="pf-tools-title">Vos outils pour la comptabilité, la facturation et les RH</h2>
         </div>
         <div class="pf-tools__marquee" role="region" aria-label="Logos des outils logiciels">
           <div class="pf-tools__track">
@@ -543,8 +558,8 @@ appRoot.innerHTML = `
       <div class="container pf-container pf-about__layout">
         <div class="pf-about__content">
           <h2 id="pf-about-title">Votre fiduciaire à Lausanne</h2>
-          <p class="pf-about__copy">Nous accompagnons les particuliers, les indépendants et les entreprises en Suisse. Lors du premier échange, nous prenons le temps de comprendre votre situation.</p>
-          <p class="pf-about__detail">Nous vous aidons à tenir vos comptes ou à préparer votre déclaration d’impôts. Ensemble, nous définissons le suivi dont vous avez besoin.</p>
+          <p class="pf-about__copy">Nous accompagnons les particuliers, les indépendants et les entreprises en Suisse. Dès le premier échange, nous examinons votre situation et vos priorités.</p>
+          <p class="pf-about__detail">Nous tenons vos comptes ou préparons votre déclaration d’impôts selon le mandat. Nous fixons avec vous les modalités du suivi.</p>
           <a class="btn pf-button pf-button--primary" href="${aboutNavItem.href}">Découvrir notre fiduciaire</a>
         </div>
         <figure class="pf-about__photo">
@@ -571,7 +586,7 @@ appRoot.innerHTML = `
             <div class="pf-testimonials__cta">
               <div>
                 <h3>Et si nous parlions de votre projet ?</h3>
-                <p>Notre équipe vous accompagne avec des solutions adaptées à votre situation et à vos objectifs.</p>
+                <p>Nous faisons le point sur votre situation et vos objectifs pour définir les démarches à engager.</p>
               </div>
               <a class="btn pf-button pf-button--light" href="#contact">Nous contacter</a>
             </div>
@@ -586,7 +601,7 @@ appRoot.innerHTML = `
           <div class="col-lg-7">
             <div class="pf-cta__content">
               <h2 id="pf-cta-title">PARLONS ENSEMBLE DE VOS PROJETS</h2>
-              <p class="pf-cta__intro">Présentez-nous votre projet et échangez avec notre équipe sur vos besoins.</p>
+              <p class="pf-cta__intro">Présentez-nous votre projet. Nous examinons vos besoins et précisons avec vous le suivi à prévoir.</p>
               <div class="pf-cta__actions" aria-label="Nous contacter">
                 <a class="btn pf-button pf-button--champagne" href="tel:+41784012089" aria-label="Appeler le +41 78 401 20 89">${icon('phone')}<span>+41 78 401 20 89</span></a>
                 <a class="btn pf-button pf-button--champagne" href="tel:+41212184118" aria-label="Appeler le +41 21 218 41 18">${icon('phone')}<span>+41 21 218 41 18</span></a>
@@ -635,13 +650,15 @@ appRoot.innerHTML = `
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const cardSelector = [
     'main article',
+    'main [data-motion-intro] > figure',
+    'main [data-motion-reveal]',
     '.pf-audit-rule-grid > div',
     '.pf-audit-commitments > div',
     '.pf-accounting-services__list > li',
     '.pf-contact-form',
     '.pf-contact-details',
   ].join(',');
-  const revealSelector = isContactPage || isStaticPage ? null : isCreationPage ? '.pf-creation-reveal' : isAuditPage ? '.pf-audit-reveal' : isAccountingPage ? '.pf-accounting-reveal' : isTaxPage ? '.pf-tax-reveal' : isSalaryPage ? '.pf-salary-reveal' : [
+  const revealSelector = isContactPage || isStaticPage ? null : isCreationPage ? '.pf-creation-reveal' : isAuditPage ? '.pf-audit-reveal' : isAccountingPage ? '.pf-accounting-reveal' : isTaxPage || isTaxReturnPage ? '.pf-tax-reveal' : isSalaryPage ? '.pf-salary-reveal' : [
     '.pf-trust__photo',
     '.pf-trust__content',
     '.pf-section-heading',
@@ -685,9 +702,16 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 setupLanguageSwitcher(translateServicePage);
 
-// The tax section is mounted by JavaScript, after the browser's initial anchor lookup.
-if (isTaxPage && window.location.hash === '#particuliers') {
-  document.getElementById('particuliers')?.scrollIntoView({ behavior: 'instant' });
+// Keep links to sections of the previous tax page working after the route split.
+const taxReturnAnchors = ['#services-fiscaux', '#particuliers', '#checklist-fiscale', '#entreprises'];
+if (isTaxPage && taxReturnAnchors.includes(window.location.hash)) {
+  window.location.replace(taxReturnPageUrl + window.location.search + window.location.hash);
+}
+if (isTaxReturnPage && window.location.hash) {
+  document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+}
+if (isAccountingPage && window.location.hash === '#controles-officiels') {
+  document.getElementById('controles-officiels')?.scrollIntoView({ behavior: 'instant' });
 }
 setupContactWidget();
 

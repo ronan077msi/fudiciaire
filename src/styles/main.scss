@@ -388,6 +388,25 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   to { opacity: 1; }
 }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  main:has([data-motion-intro]) {
+    --pf-card-enter-duration: 620ms;
+    --pf-card-enter-ease: ease-out;
+  }
+
+  .pf-motion-ready [data-motion-intro] > :first-child {
+    animation: pf-card-enter 760ms ease-out;
+  }
+
+  .pf-motion-ready [data-motion-intro] > figure.is-visible {
+    animation: pf-card-enter 880ms ease-out 60ms backwards;
+  }
+
+  .pf-motion-ready [data-motion-intro] > :first-child:focus-within {
+    animation-duration: 0s;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .pf-home-motion .pf-hero__content > * {
     animation: pf-home-enter $pf-hero-motion-duration $pf-hero-motion-ease both;
@@ -401,7 +420,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   .pf-home-motion .pf-hero__actions:focus-within { animation: none; }
 
   .pf-card-reveal.is-visible {
-    animation: pf-card-enter 340ms $pf-hero-motion-ease;
+    animation: pf-card-enter var(--pf-card-enter-duration, 340ms) var(--pf-card-enter-ease, #{$pf-hero-motion-ease});
   }
 
   .pf-motion-ready .pf-reveal { opacity: 0; transform: translateY(12px); transition: opacity 1200ms cubic-bezier(0.2, 0.7, 0.25, 1), transform 1200ms cubic-bezier(0.2, 0.7, 0.25, 1); }
@@ -474,6 +493,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   margin: 0;
   background: var(--pf-border);
   img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  &--portrait img { object-position: center 25%; }
 }
 
 // Outils numériques

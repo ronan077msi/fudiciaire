@@ -25,19 +25,19 @@ const lineIcon = (name) => `
 `;
 
 const advantages = [
-  { key: 'advantage.accuracy', icon: 'compliance', title: 'Exactitude et conformité légale', text: 'Maîtrise des réglementations en vigueur : AVS, LPP, APG, impôt à la source et autres obligations sociales.' },
-  { key: 'advantage.time', icon: 'time', title: 'Gain de temps et d’efficacité', text: 'Libérez-vous des tâches administratives chronophages et bénéficiez d’un accompagnement dans la préparation des contrôles.' },
-  { key: 'advantage.costs', icon: 'costs', title: 'Réduction des coûts', text: 'Le tarif de l’externalisation de la paie peut être inférieur au coût d’une gestion interne complète.' },
-  { key: 'advantage.tools', icon: 'tools', title: 'Outils performants', text: 'Des outils adaptés pour simplifier le traitement des salaires et assurer un suivi efficace.' },
+  { key: 'advantage.accuracy', icon: 'compliance', title: 'Exactitude et conformité légale', text: 'Nous appliquons les règles en vigueur pour l’AVS, la LPP, les APG, l’impôt à la source et les autres obligations sociales.' },
+  { key: 'advantage.time', icon: 'time', title: 'Gain de temps et d’efficacité', text: 'Nous prenons en charge les tâches administratives convenues et préparons avec vous les pièces nécessaires aux contrôles.' },
+  { key: 'advantage.costs', icon: 'costs', title: 'Réduction des coûts', text: 'Comparez le tarif de la paie externalisée au coût complet de votre gestion interne.' },
+  { key: 'advantage.tools', icon: 'tools', title: 'Outils performants', text: 'Nos outils centralisent le traitement des salaires et le suivi des dossiers.' },
 ];
 
 const rhServices = [
-  { key: 'rh.payroll', icon: payrollIcon, title: 'Gestion des salaires', text: 'Nous gérons vos salaires avec précision, incluant primes, congés et déclarations, pour un suivi sans souci.' },
-  { key: 'rh.compliance', icon: complianceIcon, title: 'Conformité & optimisation', text: 'Nous assurons votre conformité légale et vous conseillons sur l’optimisation de vos charges et contrats.' },
-  { key: 'rh.absences', icon: absencesIcon, title: 'Gestion des absences', text: 'Nous gérons les congés, maladies et autres absences pour garantir un suivi clair et précis de vos équipes.' },
-  { key: 'rh.insurance', icon: socialInsuranceIcon, title: 'Assurances sociales', text: 'Nous gérons vos déclarations d’assurances sociales pour assurer conformité et tranquillité d’esprit.' },
-  { key: 'rh.advice', icon: hrAdviceIcon, title: 'Conseils RH personnalisés', text: 'Nous vous accompagnons dans vos contrats de travail et la gestion de vos ressources humaines pour optimiser votre organisation.' },
-  { key: 'rh.documents', icon: documentsIcon, title: 'Documents & certificats', text: 'Nous fournissons fiches de paie, certificats et attestations pour vos besoins administratifs, en plusieurs langues.' },
+  { key: 'rh.payroll', icon: payrollIcon, title: 'Gestion des salaires', text: 'Nous calculons vos salaires et vos primes, suivons les congés et préparons les déclarations.' },
+  { key: 'rh.compliance', icon: complianceIcon, title: 'Conformité & optimisation', text: 'Nous vérifions les obligations applicables à votre entreprise et vous conseillons sur vos charges et vos contrats.' },
+  { key: 'rh.absences', icon: absencesIcon, title: 'Gestion des absences', text: 'Nous enregistrons les congés, les absences pour maladie et les autres absences pour tenir votre suivi à jour.' },
+  { key: 'rh.insurance', icon: socialInsuranceIcon, title: 'Assurances sociales', text: 'Nous préparons vos déclarations d’assurances sociales et vérifions les éléments à transmettre.' },
+  { key: 'rh.advice', icon: hrAdviceIcon, title: 'Conseils RH personnalisés', text: 'Nous vous conseillons sur vos contrats de travail et l’organisation de vos ressources humaines.' },
+  { key: 'rh.documents', icon: documentsIcon, title: 'Documents & certificats', text: 'Nous préparons vos fiches de paie, certificats et attestations en plusieurs langues.' },
 ];
 
 const serviceCard = ({ key, title, image, alt, bullets, wide = false, illustration = false }) => `
@@ -56,11 +56,11 @@ export const renderSalaryPage = (contactPageUrl) => `
   <main class="pf-salary-page">
     <section class="pf-salary-hero" aria-labelledby="pf-salary-hero-title">
       <div class="container pf-container">
-        <div class="pf-salary-hero__grid">
+        <div class="pf-salary-hero__grid" data-motion-intro>
           <div class="pf-salary-hero__copy">
             <p class="pf-salary-kicker" data-salary-i18n="hero.kicker">Gestion salariale & accompagnement RH en Suisse romande</p>
-            <h1 id="pf-salary-hero-title" data-salary-i18n="hero.title">Confiez votre gestion des salaires à des experts et concentrez-vous sur votre entreprise !</h1>
-            <p class="pf-salary-hero__lead" data-salary-i18n="hero.lead">Externalisez vos traitements salariaux et vos démarches RH avec un accompagnement adapté à votre entreprise.</p>
+            <h1 id="pf-salary-hero-title" data-salary-i18n="hero.title">Nous prenons en charge vos salaires. Vous vous concentrez sur votre entreprise.</h1>
+            <p class="pf-salary-hero__lead" data-salary-i18n="hero.lead">Nous traitons vos salaires et les démarches RH convenues avec votre entreprise.</p>
             <a class="btn pf-button pf-button--primary" href="${contactPageUrl}" data-salary-i18n="hero.button">Demander un accompagnement</a>
           </div>
           <figure class="pf-salary-hero__visual">
@@ -78,8 +78,8 @@ export const renderSalaryPage = (contactPageUrl) => `
           <div class="pf-salary-section-heading__grid">
             <h2 id="pf-salary-why-title" data-salary-i18n="why.title">Pourquoi confier votre gestion salariale à nos experts ?</h2>
             <div>
-              <p data-salary-i18n="why.intro">Salaires horaires, journaliers, à la commission, mensuels ou forfaitaires : confiez leur traitement à des experts dédiés.</p>
-              <p data-salary-i18n="why.context">En Suisse romande, la gestion des salaires et des assurances sociales représente un domaine complexe et en constante évolution. Pour éviter les erreurs coûteuses et les pénalités, il est essentiel de s’entourer de professionnels qualifiés.</p>
+              <p data-salary-i18n="why.intro">Nos spécialistes traitent vos salaires horaires, journaliers, à la commission, mensuels ou forfaitaires.</p>
+              <p data-salary-i18n="why.context">Nous suivons les règles applicables aux salaires et aux assurances sociales en Suisse romande. Nous vérifions vos calculs et vos déclarations pour limiter les risques d’erreur et de pénalité.</p>
             </div>
           </div>
         </div>
@@ -104,7 +104,7 @@ export const renderSalaryPage = (contactPageUrl) => `
         <div class="pf-salary-section-heading pf-salary-section-heading--center pf-salary-reveal">
           <p class="pf-salary-kicker" data-salary-i18n="services.kicker">Une gestion complète</p>
           <h2 id="pf-salary-services-title" data-salary-i18n="services.title">Salaires, obligations sociales et accompagnement RH</h2>
-          <p data-salary-i18n="services.lead">Un soutien concret pour gérer les tâches courantes, préparer vos documents et suivre vos démarches.</p>
+          <p data-salary-i18n="services.lead">Nous traitons les tâches courantes, préparons vos documents et suivons les démarches prévues par votre mandat.</p>
         </div>
         <div class="pf-salary-service-grid">
           ${serviceCard({
@@ -161,7 +161,7 @@ export const renderSalaryPage = (contactPageUrl) => `
           <div>
             <p class="pf-salary-kicker" data-salary-i18n="cta.kicker">Fiduciaire Pfister</p>
             <h2 id="pf-salary-final-title" data-salary-i18n="cta.title">Simplifiez votre gestion salariale dès aujourd’hui.</h2>
-            <p data-salary-i18n="cta.text">Confiez vos obligations salariales et administratives à nos experts. Nous vous accompagnons avec rigueur et des solutions adaptées à votre entreprise.</p>
+            <p data-salary-i18n="cta.text">Nous prenons en charge les obligations salariales et administratives prévues par votre mandat. Nous définissons avec vous le suivi dont votre entreprise a besoin.</p>
           </div>
           <a class="btn pf-button pf-button--primary" href="${contactPageUrl}" data-salary-i18n="cta.button">Contactez nos experts</a>
         </div>

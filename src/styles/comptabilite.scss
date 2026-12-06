@@ -29,6 +29,7 @@
   background: var(--pf-ivory);
 
   .pf-button { margin-top: 0.6rem; }
+  img { object-position: 75% center; }
 }
 
 .pf-accounting-photo {
@@ -70,6 +71,8 @@
   p { max-width: 43rem; margin-bottom: 0; color: var(--pf-ivory); }
   a:focus-visible { outline-color: var(--pf-white); }
 }
+
+.pf-accounting .pf-accounting-integrations { background: var(--pf-burgundy); }
 
 .pf-accounting-contact__layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; }
 .pf-accounting-contact__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
@@ -122,6 +125,18 @@
 
 .pf-accounting-team { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
 .pf-accounting .pf-accounting-team__prompt { margin: 1rem 0; color: var(--pf-burgundy-dark); font-weight: 600; }
+
+.pf-accounting-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1rem, 3vw, 2.25rem);
+
+  .pf-service-art { border-radius: 10px; }
+  ul { padding-inline-start: 1.3rem; line-height: 1.6; }
+  li + li { margin-top: 0.55rem; }
+  li::marker { color: var(--pf-burgundy); }
+}
 
 @media (max-width: 767.98px) {
   .pf-accounting-split, .pf-accounting-about, .pf-accounting-contact__layout, .pf-accounting-services__list { grid-template-columns: minmax(0, 1fr); }

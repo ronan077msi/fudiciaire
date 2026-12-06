@@ -1,46 +1,19 @@
-import auditPhoto from '../assets/img_audit.jpg';
-import reviewPhoto from '../assets/img_droit_des_affaires.jpg';
+import auditPhoto from '../assets/img_audit.jpeg';
+import reviewPhoto from '../assets/gestion-analyse.webp';
 import './styles/audit.scss';
 
 const benefits = [
-  ['Fiabiliser vos informations financières', 'Examiner la cohérence des données comptables et la qualité des informations sur lesquelles vous fondez vos décisions.'],
-  ['Identifier les risques et les anomalies', 'Repérer les incohérences, les erreurs potentielles et les fragilités dans vos processus financiers et administratifs.'],
-  ['Améliorer votre organisation interne', 'Évaluer vos procédures, vos méthodes de travail et la répartition des responsabilités pour rendre votre gestion plus efficace.'],
-  ['Prendre des décisions éclairées', 'Mieux comprendre votre situation financière, vos points forts et les améliorations à envisager.'],
-];
-
-const services = [
-  ['Audit comptable et financier', [
-    'Examiner la cohérence des écritures et des opérations comptables.',
-    'Analyser les principaux postes du bilan et du compte de résultat.',
-    'Identifier les anomalies et les points qui méritent une attention particulière.',
-    'Apprécier la qualité des informations financières disponibles.',
-  ]],
-  ['Analyse des procédures internes', [
-    'Examiner les processus administratifs et comptables.',
-    'Analyser la circulation et le traitement des documents.',
-    'Identifier les éventuelles faiblesses organisationnelles.',
-    'Recommander des améliorations dans les méthodes de travail.',
-  ]],
-  ['Contrôle et suivi de gestion', [
-    'Analyser les dépenses et les principales charges.',
-    'Examiner l’évolution des résultats.',
-    'Analyser les écarts entre prévisions et réalisations lorsque les données le permettent.',
-    'Identifier les possibilités d’améliorer le suivi de gestion.',
-  ]],
-  ['Évaluation des risques', [
-    'Identifier les zones de vulnérabilité financière et administrative.',
-    'Examiner les pratiques de contrôle interne.',
-    'Repérer les risques liés aux procédures et à l’organisation.',
-    'Proposer des mesures pour limiter les risques identifiés.',
-  ]],
+  ['Fiabiliser vos informations financières', 'Nous vérifions la cohérence des données comptables sur lesquelles vous fondez vos décisions.'],
+  ['Identifier les risques et les anomalies', 'Nous relevons les incohérences et les fragilités dans vos processus financiers et administratifs.'],
+  ['Améliorer votre organisation interne', 'Nous évaluons vos procédures, vos méthodes de travail et la répartition des responsabilités. Vous savez où ajuster votre organisation.'],
+  ['Prendre des décisions éclairées', 'Nous clarifions votre situation financière, les pratiques solides et les améliorations à engager.'],
 ];
 
 const steps = [
-  ['Comprendre votre organisation', 'Échanger avec vous pour comprendre votre activité, vos objectifs, votre fonctionnement et les enjeux auxquels vous faites face.'],
-  ['Examiner les informations', 'Étudier les documents et les données disponibles, analyser les processus concernés et relever les points de vigilance.'],
-  ['Présenter les constats', 'Expliquer les observations de façon structurée et faire ressortir les pratiques solides ainsi que les éléments à améliorer.'],
-  ['Recommander des améliorations', 'Proposer des actions adaptées à votre situation pour renforcer votre organisation et améliorer le suivi de votre activité.'],
+  ['Comprendre votre organisation', 'Nous échangeons avec vous sur votre activité, vos objectifs, votre organisation et vos contraintes.'],
+  ['Examiner les informations', 'Nous étudions les documents disponibles et les processus convenus. Nous relevons les écarts et les risques.'],
+  ['Présenter les constats', 'Nous vous expliquons nos constats. Vous voyez quelles pratiques conserver et lesquelles améliorer.'],
+  ['Recommander des améliorations', 'Nous recommandons des actions adaptées à votre organisation pour renforcer le suivi de votre activité.'],
 ];
 
 const audiences = [
@@ -58,8 +31,8 @@ const commitments = [
 const questions = [
   ['Quelle est la différence entre un audit et une tenue comptable ?', 'La tenue comptable consiste à enregistrer et à organiser les opérations financières. Un examen analytique étudie la cohérence de ces informations, vos procédures et les éventuels points de vigilance.'],
   ['Une petite entreprise a-t-elle besoin d’un audit ?', 'Même une petite structure peut bénéficier d’un examen de sa gestion pour mieux comprendre ses résultats, vérifier certaines procédures et repérer des améliorations possibles.'],
-  ['Quels documents faut-il préparer ?', 'Selon la mission, il peut s’agir des comptes annuels, des journaux comptables, des justificatifs, des relevés financiers et des procédures internes. La liste est définie en fonction de votre situation.'],
-  ['Combien de temps dure un audit ?', 'La durée dépend de la taille de votre entreprise, de la complexité de son organisation et du périmètre de l’intervention. Elle est déterminée après un premier échange.'],
+  ['Quels documents faut-il préparer ?', 'Nous précisons les pièces à réunir selon la mission. Il peut s’agir des comptes annuels, des journaux comptables, des justificatifs, des relevés financiers ou des procédures internes.'],
+  ['Combien de temps dure un audit ?', 'Nous précisons la durée après un premier échange. Elle dépend de la taille de votre entreprise, de son organisation et du périmètre de la mission.'],
   ['L’accompagnement comprend-il des recommandations ?', 'Oui. Nous présentons les constats de manière compréhensible et proposons des pistes d’amélioration adaptées aux besoins identifiés.'],
 ];
 
@@ -68,18 +41,18 @@ const renderExplanations = (items) => items.map(([title, text]) => `<div><h3>${t
 export const renderAuditPage = (contactPageUrl, { accountingPageUrl, taxPageUrl, salaryPageUrl }) => `
   <main class="pf-audit">
     <section class="pf-audit-hero" aria-labelledby="pf-audit-title">
-      <div class="container pf-container pf-audit-split">
+      <div class="container pf-container pf-audit-split" data-motion-intro>
         <div>
           <p class="pf-eyebrow"><span></span> Audit et analyse</p>
           <h1 id="pf-audit-title">Un regard indépendant pour mieux maîtriser votre entreprise</h1>
-          <p class="pf-audit-lead">Analysez vos pratiques, identifiez les risques et renforcez la fiabilité de votre organisation. Nous vous accompagnons dans l’examen de vos processus comptables, financiers et administratifs afin de vous apporter une vision plus claire de votre activité.</p>
+          <p class="pf-audit-lead">Nous examinons vos processus comptables, financiers et administratifs. Nous relevons les risques et les incohérences pour vous donner une lecture claire de votre organisation.</p>
           <div class="pf-audit-actions">
             <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Demander un accompagnement</a>
             <a class="pf-text-link" href="#prestations-audit">Découvrir nos prestations <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure class="pf-audit-photo">
-          <img src="${auditPhoto}" alt="Examen de documents financiers à une table de travail équipée d’un ordinateur et d’une calculatrice" width="740" height="493" fetchpriority="high" />
+          <img src="${auditPhoto}" alt="Quatre personnes examinent des graphiques autour d’une table de réunion" width="1376" height="768" fetchpriority="high" />
         </figure>
       </div>
     </section>
@@ -89,7 +62,7 @@ export const renderAuditPage = (contactPageUrl, { accountingPageUrl, taxPageUrl,
         <div>
           <p class="pf-eyebrow"><span></span> Pourquoi réaliser un audit ?</p>
           <h2 id="pf-audit-benefits">Mieux comprendre votre entreprise pour mieux la piloter</h2>
-          <p>Avec le développement de votre activité, les opérations financières et administratives deviennent plus nombreuses et parfois plus complexes. Un examen structuré de votre organisation permet de prendre du recul, de détecter les points de vigilance et d’identifier les améliorations possibles.</p>
+          <p>Quand votre activité se développe, les opérations financières et administratives se multiplient. Nous examinons vos pratiques pour repérer les risques et définir les améliorations à engager.</p>
         </div>
         <div class="pf-audit-rule-grid">${renderExplanations(benefits)}</div>
       </div>
@@ -99,15 +72,23 @@ export const renderAuditPage = (contactPageUrl, { accountingPageUrl, taxPageUrl,
       <div class="container pf-container pf-audit-reveal">
         <div class="pf-audit-heading">
           <p class="pf-eyebrow"><span></span> Nos prestations d’audit et d’analyse</p>
-          <h2 id="pf-audit-services">Des analyses adaptées aux réalités de votre entreprise</h2>
-          <p>Nous définissons le périmètre de la mission avec vous, en fonction de votre structure, de vos contraintes et de vos objectifs. L’examen porte sur les aspects de votre gestion qui méritent le plus d’attention.</p>
+          <h2 id="pf-audit-services" data-motion-reveal>Des analyses adaptées aux réalités de votre entreprise</h2>
+          <p>Nous fixons avec vous le périmètre de la mission selon votre structure, vos contraintes et vos objectifs. Nous concentrons l’analyse sur les risques et les procédures qui influent sur votre gestion.</p>
         </div>
-        <div class="pf-audit-rule-grid pf-audit-services">
-          ${services.map(([title, items]) => `
-            <article>
-              <h3>${title}</h3>
-              <ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>
-            </article>`).join('')}
+        <div class="pf-audit-services">
+          <article class="pf-expertise-card">
+            <h3>Audit fiscal et patrimonial gratuit</h3>
+            <p>Nous analysons vos impôts, votre prévoyance et vos liquidités pour dégager des pistes d’optimisation. Nous vous mettons en relation avec des banques privées suisses de premier plan pour valoriser durablement votre capital.</p>
+          </article>
+          <article class="pf-expertise-card">
+            <h3>Analyse de gestion &amp; optimisation des coûts <small>(tarif horaire)</small></h3>
+            <p>Nous examinons vos comptes, vos charges et votre organisation en toute indépendance. Notre analyse vous indique où réduire vos dépenses et comment améliorer la rentabilité et le suivi de votre activité.</p>
+          </article>
+          <article class="pf-expertise-card">
+            <h3>Financement &amp; hypothèques</h3>
+            <p><em>Votre hypothèque arrive à échéance dans les 18 prochains mois ?</em></p>
+            <p>Pour un achat immobilier, des locaux commerciaux ou un renouvellement d’hypothèque, nous vous mettons directement en relation avec des banques privées suisses pour rechercher des conditions privilégiées.</p>
+          </article>
         </div>
         <p class="pf-audit-scope"><strong>Périmètre des missions.</strong> Fiduciaire Pfister et Fiduciaire A – Z Solutions sàrl proposent ici des prestations d’analyse et de conseil. Pour une révision légale ou un contrôle restreint, adressez-vous à un organe de révision disposant de l’agrément requis.</p>
       </div>
@@ -136,12 +117,12 @@ export const renderAuditPage = (contactPageUrl, { accountingPageUrl, taxPageUrl,
     <section class="pf-audit-section" aria-labelledby="pf-audit-value">
       <div class="container pf-container pf-audit-split pf-audit-value pf-audit-reveal">
         <figure class="pf-audit-photo">
-          <img src="${reviewPhoto}" alt="Des professionnels comparent des relevés et vérifient des chiffres avec une calculatrice" width="740" height="493" loading="lazy" decoding="async" />
+          <img src="${reviewPhoto}" alt="Des graphiques financiers imprimés à côté d’un ordinateur portable" width="880" height="880" loading="lazy" decoding="async" />
         </figure>
         <div>
           <h2 id="pf-audit-value">La rigueur de l’analyse, la proximité du conseil</h2>
-          <p>Nous prenons le temps de comprendre votre activité afin de traduire les observations en améliorations concrètes pour votre organisation et vos priorités.</p>
-          <p>Nous privilégions les échanges directs, la clarté des explications et des recommandations que vous pouvez mettre en pratique.</p>
+          <p>Nous partons de vos pratiques et de vos priorités. Nos constats débouchent sur des actions concrètes pour votre organisation.</p>
+          <p>Nous expliquons nos constats lors d’échanges directs et vous proposons des recommandations que vous pouvez mettre en pratique.</p>
           <div class="pf-audit-commitments">${renderExplanations(commitments)}</div>
         </div>
       </div>
@@ -170,7 +151,7 @@ export const renderAuditPage = (contactPageUrl, { accountingPageUrl, taxPageUrl,
       <div class="container pf-container">
         <div>
           <h2 id="pf-audit-contact">Donnez à votre entreprise une vision plus claire de sa gestion</h2>
-          <p>Vous souhaitez examiner vos pratiques comptables, améliorer vos procédures ou mieux maîtriser votre organisation financière ? Échangeons sur vos besoins et identifions ensemble l’accompagnement adapté à votre entreprise.</p>
+          <p>Parlons de vos pratiques comptables, de vos procédures ou de votre organisation financière. Nous définissons avec vous le périmètre de l’analyse.</p>
         </div>
         <a class="btn pf-button pf-button--light" href="${contactPageUrl}">Contactez-nous</a>
       </div>

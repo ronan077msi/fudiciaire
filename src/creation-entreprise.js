@@ -1,5 +1,5 @@
-import heroPhoto from '../assets/img_entretien.jpg';
-import planningPhoto from '../assets/img_droit_des_affaires.jpg';
+import heroPhoto from '../assets/parle.jpeg';
+import planningPhoto from '../assets/gestion-analyse.webp';
 import structureIcon from '../assets/salaires-rh/icons/conseils-rh.svg';
 import documentsIcon from '../assets/salaires-rh/icons/documents.svg';
 import complianceIcon from '../assets/salaires-rh/icons/conformite.svg';
@@ -10,8 +10,8 @@ import { exchangeRates, tariffsConfirmed, offers, formatOfferPrice } from './cre
 import './styles/creation-entreprise.scss';
 
 const benefits = [
-  ['Choisir la bonne structure', 'Comparez les formes juridiques selon votre activité, vos objectifs, vos associés et votre situation.'],
-  ['Simplifier les démarches', 'Appuyez-vous sur un interlocuteur pour préparer le dossier et coordonner les principales formalités de constitution.'],
+  ['Choisir la bonne structure', 'Nous comparons avec vous les formes juridiques selon votre activité, vos objectifs, vos associés et votre situation.'],
+  ['Simplifier les démarches', 'Votre interlocuteur prépare le dossier avec vous et coordonne les principales formalités de constitution.'],
   ['Préparer l’avenir', 'Anticipez les besoins comptables, fiscaux, administratifs et sociaux de votre future entreprise.'],
 ];
 
@@ -20,7 +20,7 @@ const services = [
   [documentsIcon, 'Préparation du dossier de constitution', ['Accompagnement dans le choix de la raison sociale', 'Collecte des informations et préparation ou coordination des documents selon le mandat', 'Coordination avec les interlocuteurs concernés']],
   [complianceIcon, 'Formalités administratives', ['Préparation du dossier pour le Registre du commerce', 'Coordination avec le notaire lorsqu’il doit intervenir', 'Suivi des formalités et accompagnement jusqu’à l’inscription selon le mandat']],
   [financeIcon, 'Capital et démarches bancaires', ['Présentation des exigences de capital', 'Accompagnement dans les démarches liées au compte de consignation', 'Coordination des étapes de libération du capital']],
-  [insuranceIcon, 'Mise en place administrative et fiscale', ['Orientation sur l’assujettissement à la TVA', 'Informations sur les assurances sociales et les obligations administratives et fiscales', 'Conseils pour organiser les premières étapes de gestion']],
+  [insuranceIcon, 'Mise en place administrative et fiscale', ['Orientation sur l’assujettissement à la TVA', 'Informations sur les assurances sociales et les obligations administratives et fiscales', 'Nous vous indiquons comment organiser les premières étapes de votre gestion.']],
   [followupIcon, 'Accompagnement après la création', ['Mise en place de la comptabilité et du suivi administratif', 'Accompagnement en salaires et gestion RH', 'Suivi comptable et fiscal selon vos besoins']],
 ];
 
@@ -31,10 +31,10 @@ const companyTypes = [
 ];
 
 const stages = [
-  ['Échange et analyse du projet', 'Nous examinons votre activité, vos objectifs et vos besoins pour identifier la structure adaptée.'],
+  ['Échange et analyse du projet', 'Nous examinons votre activité, vos objectifs et vos besoins pour vous orienter vers la structure adaptée.'],
   ['Préparation du dossier', 'Nous rassemblons les informations nécessaires, préparons les documents et coordonnons les démarches convenues.'],
-  ['Constitution et formalités', 'Nous vous accompagnons dans la constitution, les démarches notariales nécessaires et l’inscription au Registre du commerce.'],
-  ['Démarrage de votre activité', 'Nous pouvons vous aider à organiser le suivi comptable, fiscal et administratif après la constitution.'],
+  ['Constitution et formalités', 'Nous coordonnons avec vous les démarches de constitution, les formalités notariales nécessaires et l’inscription au Registre du commerce.'],
+  ['Démarrage de votre activité', 'Après la constitution, nous organisons avec vous le suivi comptable, fiscal et administratif si cette prestation est prévue dans le mandat.'],
 ];
 
 const values = [
@@ -47,10 +47,10 @@ const values = [
 const questions = [
   ['Combien coûte la création d’une entreprise en Suisse ?', 'Le coût dépend de la forme juridique, de la complexité du projet et des formalités. Aux honoraires d’accompagnement peuvent s’ajouter les frais du notaire, du Registre du commerce, de la banque ou d’autres tiers.'],
   ['Quel capital faut-il pour créer une entreprise ?', 'L’entreprise individuelle n’a pas de capital minimum. La Sàrl requiert CHF 20’000 entièrement libérés. La SA requiert CHF 100’000 de capital-actions, dont au moins CHF 50’000 doivent être libérés à la constitution, avec au moins 20 % de la valeur nominale de chaque action.'],
-  ['Combien de temps faut-il pour créer une société ?', 'Le délai varie selon la forme juridique, l’état du dossier, les démarches bancaires, les disponibilités du notaire et le traitement au Registre du commerce. Nous pouvons établir un calendrier indicatif après un premier échange.'],
-  ['Puis-je créer une entreprise si je découvre les démarches administratives ?', 'Oui. Nous pouvons vous expliquer les étapes, vous aider à réunir les pièces et coordonner les démarches liées à votre projet.'],
+  ['Combien de temps faut-il pour créer une société ?', 'Nous établissons un calendrier indicatif après le premier échange. Le délai dépend de la forme juridique, de l’état du dossier, des démarches bancaires, des disponibilités du notaire et du traitement au Registre du commerce.'],
+  ['Puis-je créer une entreprise si je découvre les démarches administratives ?', 'Oui. Nous vous expliquons les étapes, préparons avec vous les pièces et coordonnons les démarches prévues.'],
   ['Les frais de notaire et du Registre du commerce sont-ils compris ?', 'Les frais externes sont précisés dans le devis. Leur montant dépend notamment de la forme juridique et de votre dossier.'],
-  ['Pouvez-vous également gérer la comptabilité après la création ?', 'Oui. Selon le mandat convenu, le cabinet peut vous accompagner dans le suivi comptable, fiscal et administratif de votre activité.'],
+  ['Pouvez-vous également gérer la comptabilité après la création ?', 'Oui. Nous assurons le suivi comptable, fiscal et administratif prévu dans le mandat convenu.'],
   ['Puis-je consulter les tarifs dans une autre devise ?', 'Le sélecteur affiche une conversion indicative des prix de référence en CHF vers l’EUR ou l’USD. Le devis confirme les honoraires définitifs.'],
 ];
 
@@ -94,24 +94,24 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
         <div>
           <p class="pf-eyebrow"><span></span> Création d’entreprise</p>
           <h1 id="pf-creation-title">Donnez vie à votre projet entrepreneurial en Suisse</h1>
-          <p class="pf-creation-lead">De la première idée à l’inscription de votre entreprise, nous vous accompagnons dans les démarches essentielles pour créer votre activité sur des bases solides. Bénéficiez de conseils adaptés à votre situation et d’un suivi à chaque étape.</p>
+          <p class="pf-creation-lead">Nous vous conseillons sur votre projet dès le premier échange. Nous préparons votre dossier et coordonnons les démarches convenues jusqu’à l’inscription de votre entreprise.</p>
           <ul class="pf-creation-hero__points"><li>Un accompagnement personnalisé</li><li>Des démarches structurées</li><li>Des solutions adaptées à votre projet</li></ul>
           <div class="pf-creation-actions">
             <a class="btn pf-button pf-button--primary" href="#demande-devis">Créer mon entreprise</a>
             <a class="pf-text-link" href="#tarifs-creation">Découvrir nos tarifs <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="pf-creation-photo"><img src="${heroPhoto}" alt="Deux professionnelles échangent sur un dossier lors d’un rendez-vous" width="740" height="493" fetchpriority="high" /></figure>
+        <figure class="pf-creation-photo"><img src="${heroPhoto}" alt="Deux personnes discutent devant une baie vitrée" width="1376" height="768" fetchpriority="high" /></figure>
       </div>
     </section>
 
     <section class="pf-creation-section" aria-labelledby="pf-creation-start">
       <div class="container pf-container pf-creation-reveal">
         <div class="pf-creation-split pf-creation-intro">
-          <h2 id="pf-creation-start">Créer une entreprise ne devrait pas être un parcours compliqué</h2>
+          <h2 id="pf-creation-start">Préparez votre création d’entreprise étape par étape</h2>
           <div>
             <p>Choisir la structure, réunir les pièces, organiser le capital et accomplir les formalités sont des décisions qui influencent la gestion de votre future entreprise.</p>
-            <p>Nous vous aidons à mesurer les conséquences administratives, financières et fiscales de vos choix. Vous avancez avec un plan clair, gagnez du temps et pouvez vous concentrer sur le développement de votre activité.</p>
+            <p>Nous vous expliquons les conséquences administratives, financières et fiscales de vos choix. Vous avancez avec un plan clair et gagnez du temps pour développer votre activité.</p>
           </div>
         </div>
         <div class="pf-creation-rule-grid pf-creation-rule-grid--three">${renderBenefits(benefits)}</div>
@@ -120,7 +120,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
 
     <section class="pf-creation-section pf-creation-ivory" aria-labelledby="pf-creation-services">
       <div class="container pf-container pf-creation-reveal">
-        <div class="pf-creation-heading"><h2 id="pf-creation-services">Un accompagnement complet, de votre idée à votre lancement</h2></div>
+        <div class="pf-creation-heading"><h2 id="pf-creation-services">Du choix de la structure aux formalités de constitution</h2></div>
         <div class="pf-creation-rule-grid pf-creation-rule-grid--three pf-creation-services">
           ${services.map(([icon, title, items]) => `<article>
             <img src="${icon}" width="32" height="32" alt="" loading="lazy" />
@@ -156,7 +156,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
         <div class="pf-creation-pricing__header">
           <div class="pf-creation-heading">
             <h2 id="pf-creation-pricing">Des offres transparentes pour concrétiser votre projet</h2>
-            <p>De l’activité indépendante à la constitution d’une société, comparez le périmètre de chaque formule et échangez avec nous sur les besoins de votre projet.</p>
+            <p>Comparez les prestations prévues dans chaque formule, du lancement d’une activité indépendante à la constitution d’une société. Nous faisons le point avec vous sur les démarches propres à votre projet.</p>
           </div>
           <fieldset class="pf-creation-currencies">
             <legend>Devise d’affichage</legend>
@@ -185,7 +185,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
 
     <section class="pf-creation-section pf-creation-ivory" aria-labelledby="pf-creation-values">
       <div class="container pf-container pf-creation-split pf-creation-reveal">
-        <figure class="pf-creation-photo pf-creation-values-photo"><img src="${planningPhoto}" alt="Examen de relevés et préparation d’un dossier à l’aide d’une calculatrice" width="740" height="493" loading="lazy" decoding="async" /></figure>
+        <figure class="pf-creation-photo pf-creation-values-photo"><img src="${planningPhoto}" alt="Des graphiques financiers imprimés à côté d’un ordinateur portable" width="880" height="880" loading="lazy" decoding="async" /></figure>
         <div>
           <h2 id="pf-creation-values">Un partenaire de confiance pour entreprendre en Suisse</h2>
           <p>Le choix de votre structure et l’organisation du démarrage préparent les prochaines étapes de votre activité. Chez Fiduciaire Pfister et Fiduciaire A – Z Solutions sàrl, nous privilégions les échanges directs et un accompagnement adapté à vos priorités.</p>
@@ -238,7 +238,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
       <div class="container pf-container pf-creation-split">
         <div>
           <h2 id="pf-creation-final">Votre projet commence aujourd’hui. Construisons-le ensemble.</h2>
-          <p>Présentez-nous votre projet. Nous échangerons sur vos besoins et vous orienterons vers les démarches et la formule d’accompagnement les mieux adaptées.</p>
+          <p>Présentez-nous votre projet. Nous examinons vos besoins et vous indiquons les démarches et les prestations adaptées.</p>
         </div>
         <div class="pf-creation-actions">
           <a class="btn pf-button pf-button--light" href="#demande-devis">Parler de mon projet</a>

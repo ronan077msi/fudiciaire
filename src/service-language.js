@@ -1,4 +1,4 @@
-export function createServiceTranslator(main, dictionary) {
+export function createContentTranslator(main, dictionary) {
   const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
   const sources = new Map(dictionary.source.map((text, index) => [text, index]));
   const nodes = [];
@@ -14,10 +14,6 @@ export function createServiceTranslator(main, dictionary) {
       return sources.has(original) ? [{ element, attribute, original }] : [];
     })
   );
-  const title = document.title;
-  const descriptionElement = document.querySelector('meta[name="description"]');
-  const description = descriptionElement.content;
-
   const translate = (language, text) => dictionary[language]?.[sources.get(text)] ?? text;
   const apply = (language) => {
     const translated = (text) => translate(language, text);
@@ -27,8 +23,22 @@ export function createServiceTranslator(main, dictionary) {
     attributes.forEach(({ element, attribute, original }) => {
       element.setAttribute(attribute, translated(original));
     });
-    document.title = translated(title);
-    descriptionElement.content = translated(description);
   };
   return { apply, translate };
+}
+
+export function createServiceTranslator(main, dictionary) {
+  const { apply, translate } = createContentTranslator(main, dictionary);
+  const title = document.title;
+  const descriptionElement = document.querySelector('meta[name="description"]');
+  const description = descriptionElement.content;
+
+  return {
+    translate,
+    apply(language) {
+      apply(language);
+      document.title = translate(language, title);
+      descriptionElement.content = translate(language, description);
+    },
+  };
 }

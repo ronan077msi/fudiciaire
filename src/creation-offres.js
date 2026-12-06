@@ -15,7 +15,7 @@ export const offers = [
     name: 'Entreprise individuelle',
     profile: 'Pour démarrer simplement',
     chf: 490,
-    description: 'Les démarches essentielles pour lancer votre activité indépendante avec un accompagnement structuré.',
+    description: 'Nous vous guidons dans les démarches essentielles pour lancer votre activité indépendante.',
     items: [
       'Premier échange sur votre projet',
       'Orientation sur la forme juridique',
@@ -66,7 +66,7 @@ export const offers = [
     name: 'Projet sur mesure',
     profile: 'Pour les dossiers particuliers',
     chf: null,
-    description: 'Vous avez des besoins particuliers ? Nous étudions votre projet pour définir le périmètre du mandat et établir un devis.',
+    description: 'Nous examinons les besoins particuliers de votre projet. Nous définissons le périmètre du mandat et préparons un devis.',
     items: [
       'Création avec plusieurs associés ou structure particulière',
       'Projet avec apport en nature',

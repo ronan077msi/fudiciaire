@@ -54,10 +54,22 @@
   h3 { color: var(--pf-burgundy-dark); }
   p { margin: 0; }
 }
-.pf-audit-services {
-  ul { margin: 0; padding-left: 1.1rem; color: var(--pf-text-muted); }
-  li + li { margin-top: 0.28rem; }
-  li::marker { color: var(--pf-burgundy); }
+.pf-audit .pf-audit-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(1rem, 2vw, 1.5rem);
+
+  .pf-expertise-card {
+    padding: clamp(1.1rem, 2.1vw, 1.6rem);
+    box-shadow: 0 12px 30px rgba(41, 39, 41, 0.08);
+  }
+
+  h3 { font-family: inherit; }
+  small { font-size: 0.75em; font-weight: 400; }
+  em { font-style: italic; }
+  p { margin: 0; }
+  p + p { margin-top: 0.65rem; }
 }
 .pf-audit .pf-audit-scope {
   max-width: 58rem;
@@ -146,6 +158,7 @@
 }
 
 @media (max-width: 767.98px) {
+  .pf-audit .pf-audit-services { grid-template-columns: minmax(0, 1fr); }
   .pf-audit-split, .pf-audit-audiences, .pf-audit .pf-audit-cta .container { grid-template-columns: minmax(0, 1fr); }
   .pf-audit-value .pf-audit-photo { order: 1; }
   .pf-audit-cta .pf-button { justify-self: start; }

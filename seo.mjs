@@ -5,7 +5,8 @@ export const sitePages = {
   aPropos: { file: 'a-propos/index.html', label: 'À propos de nous', summary: 'Approche, valeurs et domaines d’expertise.' },
   contact: { file: 'contact/index.html', label: 'Contact', summary: 'Coordonnées à Lausanne et formulaire de contact.' },
   comptabilite: { file: 'comptabilite/index.html', label: 'Comptabilité', summary: 'Tenue comptable, suivi et comptes annuels.', service: true },
-  fiscalite: { file: 'fiscalite/index.html', label: 'Fiscalité', summary: 'Déclarations et conseil fiscal pour particuliers et entreprises.', service: true },
+  fiscalite: { file: 'fiscalite/index.html', label: 'Fiscalité', summary: 'Déclarations, TVA, réclamations et représentation fiscale en Suisse.', image: 'assets/fiduciaire.webp', service: true },
+  declarationImpot: { file: 'declaration-impot/index.html', label: "Déclaration d'impôt", summary: 'Déclarations des particuliers et des entreprises, conseil et checklist fiscale.', image: 'assets/fiscalite/entretien.avif', service: true },
   audit: { file: 'audit/index.html', label: 'Audit et analyse', summary: 'Examen des informations financières et des procédures internes.', service: true },
   gestion: { file: 'gestion/index.html', label: 'Gestion', summary: 'Suivi des résultats, budget, trésorerie et organisation selon le mandat.', service: true },
   salaryRh: { file: 'salaires-rh.html', label: 'Salaires et RH', summary: 'Gestion salariale, obligations sociales et administration du personnel.', service: true },
@@ -78,6 +79,11 @@ export function createSeoPlugin(root, siteUrl) {
       ];
       if (title) tags.push({ tag: 'meta', attrs: { property: 'og:title', content: title } });
       if (description) tags.push({ tag: 'meta', attrs: { property: 'og:description', content: description } });
+      if (page.image) {
+        const image = Object.values(context.bundle ?? {}).find((entry) =>
+          entry.type === 'asset' && entry.originalFileNames?.includes(page.image));
+        if (image) tags.push({ tag: 'meta', attrs: { property: 'og:image', content: new URL(image.fileName, siteUrl).href } });
+      }
       if (page.file === 'index.html') {
         tags.push({
           tag: 'script',
@@ -104,7 +110,7 @@ export function createSeoPlugin(root, siteUrl) {
           source: [
             'RedirectMatch 301 ^/creation-liquidation/?$ /creation-entreprise/',
             'RedirectMatch 301 ^/salaires-rh/?$ /salaires-rh.html',
-            'RedirectMatch 301 ^/declaration-dimpots/?$ /fiscalite/',
+            'RedirectMatch 301 ^/declaration-dimpots/?$ /declaration-impot/',
             '',
           ].join('\n'),
         });
