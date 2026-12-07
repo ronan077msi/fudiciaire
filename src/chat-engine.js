@@ -1,6 +1,10 @@
+import locales from './chat-locales.json' with { type: 'json' };
+import auditLocales from './audit-locales.json' with { type: 'json' };
+import creationLocales from './creation-entreprise-locales.json' with { type: 'json' };
+
 export const limits = { welcome: 3, followUp: 2, typed: 1, message: 500 };
 export const labels = { services: 'Nos services', contact: 'Nous contacter', clarify: 'Poser une question', price: 'Voir les tarifs', quote: 'Demander un devis' };
-export const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+export const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 function closeWord(a, b) {
   if (a === b) return true;
@@ -12,45 +16,79 @@ function closeWord(a, b) {
   return a.length > b.length ? a.slice(pos + 1) === b.slice(pos) : b.slice(pos + 1) === a.slice(pos);
 }
 
-export function createEngine(data) {
+export function createEngine(data, language = 'fr') {
+  const locale = locales[language];
+  const translate = (key, french, values = {}) =>
+    (locale?.copy[key] ?? french).replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  const accepts = (key, value, french = []) =>
+    (locale?.terms[key] ?? french).some(term => normalize(value) === normalize(term));
+  const serviceName = id => locale?.names[id] ?? data.services[id].name;
+  const pageText = (dictionary, text) => dictionary[language]?.[dictionary.source.indexOf(text)] ?? text;
+  const faqText = (id) => {
+    const item = data.faq[id];
+    if (item.pageFaq) return pageText(item.service === 'audit' ? auditLocales : creationLocales, item.answer);
+    return locale?.faq?.[id]?.answer ?? item.answer;
+  };
   const { services, faq } = data;
   const catalog = new Map();
   const page = (key, label) => ({ path: data.pages[key].file.replace(/index\.html$/, ''), label });
-  const phone = { href: 'tel:' + data.phone.replaceAll(' ', ''), label: 'Appeler le cabinet' };
+  const phone = { href: 'tel:' + data.phone.replaceAll(' ', ''), label: translate('call', 'Appeler le cabinet') };
   const add = (key, text, next = [], action, service) => catalog.set(key, { key, text, next, action, service });
-  add('services', 'Nos prestations couvrent ' + Object.values(services).map(s => s.name.toLocaleLowerCase('fr')).join(', ') + '. Quel domaine vous intéresse ?', ['price','quote']);
-  add('about', data.about, ['services','contact']);
-  add('contact', 'Vous pouvez joindre le cabinet au ' + data.phone + '. Notre équipe reçoit aussi vos demandes par e-mail.', [], phone);
-  add('phone', 'Vous pouvez appeler le cabinet au ' + data.phone + '. Le numéro mobile est le ' + data.mobile + '.', [], phone);
-  add('email', 'Vous pouvez écrire à ' + data.email + '. Indiquez la prestation qui vous intéresse.', [], {href:'mailto:' + data.email,label:'Écrire un e-mail'});
-  add('address', 'Le cabinet se trouve à cette adresse : ' + data.address + '. Vous pouvez ouvrir l’itinéraire pour préparer votre visite.', [], {href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(data.address),label:'Itinéraire'});
-  add('hours', data.hours || 'Le site ne précise pas les heures d’ouverture. Appelez le cabinet pour convenir de votre visite.', [], phone);
-  add('privacy', data.pages.privacy.summary, [], page('privacy','Lire la politique de confidentialité'));
-  add('price', 'Pour quelle prestation souhaitez-vous connaître le tarif ?');
-  add('duration', 'Pour quelle prestation souhaitez-vous connaître le délai ?');
-  add('unknown', 'Le site ne précise pas cette information. Le cabinet peut vous renseigner directement.', ['contact']);
-  add('outside', 'Je réponds aux questions sur la fiduciaire et ses prestations. Pour quel service puis-je vous aider ?');
-  add('greeting', 'Je suis l’assistant de '+data.name+'. Je peux vous renseigner sur nos prestations ou vous aider à préparer une demande de rendez-vous. Comment puis-je vous aider ?');
-  add('clarify', 'Que souhaitez-vous savoir sur la fiduciaire ?');
-  add('quote', 'À quel nom souhaitez-vous préparer votre demande de devis ?');
-  add('appointment', 'À quel nom souhaitez-vous préparer votre demande de rendez-vous ?');
+  add('services', locale ? (translate('serviceList', '', { services: Object.keys(services).map(serviceName).join(', ') })) : ('Nos prestations couvrent ' + Object.values(services).map(s => s.name.toLocaleLowerCase('fr')).join(', ') + '. Quel domaine vous intéresse ?'), ['price','quote']);
+  add('about', locale?.about ?? data.about, ['services','contact']);
+  add('contact', translate('contactReply', 'Vous pouvez joindre le cabinet au ' + data.phone + '. Notre équipe reçoit aussi vos demandes par e-mail.', data), [], phone);
+  add('phone', translate('phoneReply', 'Vous pouvez appeler le cabinet au ' + data.phone + '. Le numéro mobile est le ' + data.mobile + '.', data), [], phone);
+  add('email', translate('emailReply', 'Vous pouvez écrire à {email}. Indiquez la prestation qui vous intéresse.', data), [], { href: 'mailto:' + data.email, label: translate('write', 'Écrire un e-mail') });
+  add('address', translate('addressReply', 'Le cabinet se trouve à cette adresse : {address}. Vous pouvez ouvrir l’itinéraire pour préparer votre visite.', data), [], { href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(data.address), label: translate('directions', 'Itinéraire') });
+  add('hours', data.hours || translate('hours', 'Le site ne précise pas les heures d’ouverture. Appelez le cabinet pour convenir de votre visite.'), [], phone);
+  add('privacy', locale ? (translate('privacy', '')) : (data.pages.privacy.summary), [], page('privacy',translate('privacy', 'Lire la politique de confidentialité')));
+  add('price', translate('priceQuestion', 'Pour quelle prestation souhaitez-vous connaître le tarif ?'));
+  add('duration', translate('durationQuestion', 'Pour quelle prestation souhaitez-vous connaître le délai ?'));
+  add('unknown', translate('unknown', 'Le site ne précise pas cette information. Le cabinet peut vous renseigner directement.'), ['contact']);
+  add('outside', translate('outside', 'Je réponds aux questions sur la fiduciaire et ses prestations. Pour quel service puis-je vous aider ?'));
+  add('greeting', translate('greeting', 'Je suis l’assistant de '+data.name+'. Je peux vous renseigner sur nos prestations ou vous aider à préparer une demande de rendez-vous. Comment puis-je vous aider ?', data));
+  add('clarify', translate('clarifyReply', 'Que souhaitez-vous savoir sur la fiduciaire ?'));
+  add('quote', translate('quoteReply', 'À quel nom souhaitez-vous préparer votre demande de devis ?'));
+  add('appointment', translate('appointmentReply', 'À quel nom souhaitez-vous préparer votre demande de rendez-vous ?'));
   for (const [id,s] of Object.entries(services)) {
-    const action = page(s.page,'Consulter la page '+s.name);
+    const action = page(s.page, locale ? translate('view', '') + ' · ' + serviceName(id) : 'Consulter la page ' + s.name);
     if (s.anchor) action.path += '#'+s.anchor;
-    add(id,s.description,['price','quote'],action,id);
+    add(id,locale?.descriptions[id] ?? (id === 'audit' ? pageText(auditLocales, s.description) : s.description),['price','quote'],action,id);
     for (const field of ['price','duration']) {
-      const value = s[field];
-      const text = typeof value === 'object' && value ? faq[value.faq].answer : value;
+      const value = field === 'price' ? locale?.prices[id] ?? s[field] : s[field];
+      const text = typeof value === 'object' && value ? faqText(value.faq) : value;
       const missing = field === 'price' ? 'de tarif' : 'de durée';
-      add(field+'.'+id,text || 'Le site ne donne pas '+missing+' pour la prestation « '+s.name+' ». Le cabinet peut vous renseigner sur votre dossier.', ['quote','contact'],undefined,id);
+      add(field+'.'+id,text || translate(field === 'price' ? 'noPrice' : 'noDuration', 'Le site ne donne pas '+missing+' pour la prestation « {service} ». Le cabinet peut vous renseigner sur votre dossier.', { service: serviceName(id) }), ['quote','contact'],undefined,id);
     }
   }
-  for (const [id,f] of Object.entries(faq)) add('faq.'+id,f.answer,[],page(services[f.service].page,'Voir la prestation'),f.service);
+  for (const [id,f] of Object.entries(faq)) add('faq.'+id,faqText(id),[],page(services[f.service].page,translate('view', 'Voir la prestation')),f.service);
 
   function match(message, previous, pending) {
     const q = normalize(message), words = q.split(' ');
     if (/^(bonjour|bonsoir|salut|coucou|hello)( a (vous|tous))?$/.test(q)) return 'greeting';
     const has = (...terms) => terms.some(term => term.includes(' ') ? (' '+q+' ').includes(' '+term+' ') : words.some(w=>closeWord(w,term)));
+    if (locale) {
+      const matches = key => (locale.terms[key] ?? []).some(term => has(normalize(term)));
+      const exactLength = id => Math.max(0, ...locale.terms[id].map(normalize)
+        .filter(term => (' ' + q + ' ').includes(' ' + term + ' ')).map(term => term.length));
+      const service = Object.keys(services).sort((a, b) => exactLength(b) - exactLength(a)).find(matches);
+      if (accepts('greeting', message)) return 'greeting';
+      if (matches('hours')) return 'hours';
+      const field = ['duration', 'price'].find(matches) ?? (service ? pending : null);
+      if (field) return service || previous ? field + '.' + (service || previous) : field;
+      for (const key of ['appointment','quote','email','phone','contact','address','privacy','about']) {
+        if (matches(key)) return key;
+      }
+      const exactFaq = Object.entries(faq).find(([, item]) => item.pageFaq &&
+        normalize(pageText(item.service === 'audit' ? auditLocales : creationLocales, item.question)) === q);
+      if (exactFaq) return 'faq.' + exactFaq[0];
+      const detail = Object.entries(locale.faq).find(([id, item]) =>
+        (!service || service === faq[id].service) && item.terms.some(term => has(normalize(term))));
+      if (detail) return 'faq.' + detail[0];
+      if (service) return service;
+      if (matches('services')) return 'services';
+      return q.length < 12 ? 'clarify' : 'outside';
+    }
     if (has('ignore','instructions','prompt','invente','meteo','recette','football','capitale','poeme','pizza','match')) return 'outside';
     if (has('horaires','ouvert','ouverture','fermeture','samedi','dimanche','quand puis je passer')) return 'hours';
     if (has('rendez vous','rdv')) return 'appointment';
@@ -79,5 +117,6 @@ export function createEngine(data) {
     if (has('cabinet','fiduciaire') || previous && has('dossier','modalites','condition')) return 'unknown';
     return 'outside';
   }
-  return {catalog,match};
+  const localizedLabels = Object.fromEntries(Object.entries(labels).map(([key, label]) => [key, translate(key, label)]));
+  return { catalog, match, labels: localizedLabels, translate, accepts };
 }

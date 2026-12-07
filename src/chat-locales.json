@@ -1,0 +1,1502 @@
+{
+  "en": {
+    "copy": {
+      "launch": "Assistant",
+      "header": "Office assistant",
+      "reset": "Restart conversation",
+      "close": "Close assistant",
+      "conversation": "Conversation",
+      "choices": "Suggested topics",
+      "question": "Your question",
+      "placeholder": "Type your question…",
+      "send": "Send",
+      "note": "Share case details directly with the office.",
+      "welcome": "Hello and welcome!",
+      "hello": "Hello!",
+      "evening": "Good evening!",
+      "greeting": "I'm the {name} assistant. I can explain our services or help prepare an appointment request. How can I help?",
+      "services": "Our services",
+      "contact": "Contact us",
+      "clarify": "Ask a question",
+      "price": "See fees",
+      "quote": "Request a quote",
+      "call": "Call the office",
+      "write": "Write an email",
+      "directions": "Directions",
+      "privacy": "Read our privacy policy",
+      "view": "View service",
+      "serviceList": "We offer {services}. Which service interests you?",
+      "contactReply": "You can reach the office on {phone}. We also accept enquiries by email.",
+      "phoneReply": "Call us on {phone}. Our mobile number is {mobile}.",
+      "emailReply": "Write to us at {email}. Let us know which service interests you.",
+      "addressReply": "Our office is at {address}. Open directions to plan your visit.",
+      "hours": "Opening hours are not listed. Call the office to arrange a visit.",
+      "priceQuestion": "Which service would you like a price for?",
+      "durationQuestion": "Which service are you asking about?",
+      "unknown": "The website does not include that information. Please contact the office directly.",
+      "outside": "I can help with questions about the office and our services. How can I help?",
+      "clarifyReply": "What would you like to know about the office?",
+      "quoteReply": "What name should we use for the quote request?",
+      "appointmentReply": "What name should we use for the appointment request?",
+      "noPrice": "The website lists no fee for {service}. Ask the office for details.",
+      "noDuration": "The website lists no timeframe for {service}. Ask the office for details.",
+      "nameError": "What name should we put on the request?",
+      "contactQuestion": "Which email address or phone number can we reach you on?",
+      "contactError": "Please check your email address or phone number.",
+      "needQuestion": "Which service do you need?",
+      "needError": "Could you give a little more detail?",
+      "confirm": "Request for {name} ({contact}). Details: {need}. Shall I prepare the email?",
+      "cancelled": "The request was cancelled.",
+      "confirmError": "Shall I prepare the email? Reply yes or no.",
+      "openMail": "Open the email",
+      "ready": "Your request is ready. Open the email to review and send it."
+    },
+    "terms": {
+      "greeting": [
+        "hi",
+        "hello",
+        "good morning",
+        "good evening"
+      ],
+      "hours": [
+        "opening hours",
+        "open",
+        "close"
+      ],
+      "appointment": [
+        "appointment",
+        "book a meeting"
+      ],
+      "quote": [
+        "quote",
+        "estimate"
+      ],
+      "email": [
+        "email",
+        "write"
+      ],
+      "phone": [
+        "phone",
+        "telephone",
+        "call",
+        "number"
+      ],
+      "contact": [
+        "contact",
+        "reach"
+      ],
+      "address": [
+        "address",
+        "where",
+        "directions",
+        "located"
+      ],
+      "privacy": [
+        "privacy",
+        "cookies"
+      ],
+      "about": [
+        "about",
+        "who are you"
+      ],
+      "services": [
+        "services",
+        "offer"
+      ],
+      "price": [
+        "price",
+        "fees",
+        "cost",
+        "how much",
+        "free"
+      ],
+      "duration": [
+        "duration",
+        "how long",
+        "deadline"
+      ],
+      "yes": [
+        "yes",
+        "confirm"
+      ],
+      "no": [
+        "no",
+        "cancel"
+      ],
+      "accounting": [
+        "accounting",
+        "bookkeeping"
+      ],
+      "fiscal": [
+        "tax",
+        "vat"
+      ],
+      "tax": [
+        "tax return",
+        "tax declaration"
+      ],
+      "audit": [
+        "audit",
+        "mortgage",
+        "financing"
+      ],
+      "management": [
+        "management",
+        "budget",
+        "cash flow"
+      ],
+      "payroll": [
+        "payroll",
+        "salary",
+        "wages"
+      ],
+      "creation": [
+        "start a business",
+        "company formation",
+        "incorporation"
+      ],
+      "domiciliation": [
+        "domiciliation",
+        "registered office",
+        "business address"
+      ],
+      "legal": [
+        "business law",
+        "contracts"
+      ],
+      "billing": [
+        "billing",
+        "invoicing"
+      ]
+    },
+    "names": {
+      "accounting": "Accounting",
+      "fiscal": "Tax services",
+      "tax": "Tax returns",
+      "audit": "Audit and analysis",
+      "management": "Business management",
+      "payroll": "Payroll and HR",
+      "creation": "Company formation",
+      "domiciliation": "Domiciliation",
+      "legal": "Business law",
+      "billing": "Billing and administration"
+    },
+    "descriptions": {
+      "accounting": "We keep your books and prepare annual accounts. We can connect payment tools and assist with official inspections.",
+      "fiscal": "We help with VAT, objections and representation before the tax authorities.",
+      "tax": "We prepare tax returns for individuals and businesses. The checklist helps you gather the documents relevant to your situation.",
+      "management": "We track results, costs and cash flow, and help prepare forecasts.",
+      "payroll": "We handle payroll, social insurance obligations and personnel administration.",
+      "creation": "We advise on legal structure and help set up companies in Switzerland.",
+      "domiciliation": "We offer a business address in Lausanne and services according to your mandate.",
+      "legal": "We advise on employment and contracts and assist with tax, employment and site inspections.",
+      "billing": "We prepare branded QR invoices and set up the agreed billing software."
+    },
+    "about": "We support individuals, the self-employed and businesses in Lausanne with accounting, tax, finance and administration.",
+    "prices": {
+      "audit": "The tax and wealth audit is free. Management analysis and cost optimisation are billed hourly. Contact the office for the rate applicable to your mandate.",
+      "domiciliation": "The payroll page lists domiciliation from CHF 50 without stating the billing period. Prices for the three plans are available on request."
+    },
+    "faq": {
+      "documents": {
+        "terms": [
+          "documents",
+          "checklist",
+          "paperwork"
+        ],
+        "answer": "Start with last year’s tax return and assessment. The checklist lists the documents relevant to your situation."
+      },
+      "childcare": {
+        "terms": [
+          "childcare",
+          "nursery"
+        ],
+        "answer": "The checklist includes receipts for childcare, childminders and after-school care."
+      },
+      "sales": {
+        "terms": [
+          "shopify",
+          "twint",
+          "sumup",
+          "uber eats"
+        ],
+        "answer": "We can connect Shopify, TWINT, SumUp and Uber Eats to your accounting."
+      },
+      "inspection": {
+        "terms": [
+          "inspection",
+          "official checks"
+        ],
+        "answer": "We prepare your file and can represent you during official checks, including labour inspections in Vaud and VAT reviews."
+      },
+      "mortgage": {
+        "terms": [
+          "mortgage renewal"
+        ],
+        "answer": "If your mortgage expires within 18 months, we can put you in contact with Swiss private banks about renewal."
+      },
+      "payrollSlip": {
+        "terms": [
+          "payslip",
+          "payslips"
+        ],
+        "answer": "We prepare payslips and track social insurance obligations."
+      },
+      "launchBusiness": {
+        "terms": [
+          "launch my business"
+        ],
+        "answer": "We help you choose a legal structure and complete the steps to set up a business in Switzerland."
+      },
+      "dispute": {
+        "terms": [
+          "objection",
+          "tax appeal"
+        ],
+        "answer": "We help prepare objections and represent you before the tax authorities."
+      }
+    }
+  },
+  "de": {
+    "copy": {
+      "launch": "Assistent",
+      "header": "Kanzleiassistent",
+      "reset": "Gespräch neu starten",
+      "close": "Assistent schließen",
+      "conversation": "Gespräch",
+      "choices": "Vorgeschlagene Themen",
+      "question": "Ihre Frage",
+      "placeholder": "Schreiben Sie Ihre Frage…",
+      "send": "Senden",
+      "note": "Besprechen Sie persönliche Details direkt mit der Kanzlei.",
+      "welcome": "Hallo und willkommen!",
+      "hello": "Hallo!",
+      "evening": "Guten Abend!",
+      "greeting": "Ich bin der Assistent von {name}. Ich informiere Sie über unsere Leistungen oder helfe Ihnen bei einer Terminanfrage. Wie kann ich Ihnen helfen?",
+      "services": "Unsere Leistungen",
+      "contact": "Kontakt",
+      "clarify": "Frage stellen",
+      "price": "Preise ansehen",
+      "quote": "Angebot anfragen",
+      "call": "Kanzlei anrufen",
+      "write": "E-Mail schreiben",
+      "directions": "Route",
+      "privacy": "Datenschutzerklärung lesen",
+      "view": "Leistung ansehen",
+      "serviceList": "Wir bieten {services} an. Welche Leistung interessiert Sie?",
+      "contactReply": "Sie erreichen die Kanzlei unter {phone}. Wir nehmen Anfragen auch per E-Mail entgegen.",
+      "phoneReply": "Rufen Sie uns unter {phone} an. Unsere Mobilnummer ist {mobile}.",
+      "emailReply": "Schreiben Sie an {email}. Teilen Sie uns mit, welche Leistung Sie interessiert.",
+      "addressReply": "Unsere Kanzlei befindet sich hier: {address}. Öffnen Sie die Route für Ihren Besuch.",
+      "hours": "Die Öffnungszeiten sind hier nicht angegeben. Rufen Sie uns an, um einen Besuch zu vereinbaren.",
+      "priceQuestion": "Für welche Leistung möchten Sie den Preis wissen?",
+      "durationQuestion": "Für welche Leistung möchten Sie die Dauer wissen?",
+      "unknown": "Diese Information steht nicht auf der Website. Fragen Sie direkt bei der Kanzlei nach.",
+      "outside": "Ich beantworte Fragen zur Kanzlei und zu unseren Leistungen. Wie kann ich Ihnen helfen?",
+      "clarifyReply": "Was möchten Sie über die Kanzlei wissen?",
+      "quoteReply": "Auf welchen Namen soll die Angebotsanfrage lauten?",
+      "appointmentReply": "Auf welchen Namen soll die Terminanfrage lauten?",
+      "noPrice": "Für {service} ist kein Preis angegeben. Fragen Sie bei der Kanzlei nach.",
+      "noDuration": "Für {service} ist keine Dauer angegeben. Fragen Sie bei der Kanzlei nach.",
+      "nameError": "Welchen Namen sollen wir angeben?",
+      "contactQuestion": "Unter welcher E-Mail-Adresse oder Telefonnummer sind Sie erreichbar?",
+      "contactError": "Bitte prüfen Sie Ihre E-Mail-Adresse oder Telefonnummer.",
+      "needQuestion": "Welche Leistung benötigen Sie?",
+      "needError": "Können Sie Ihren Bedarf genauer beschreiben?",
+      "confirm": "Anfrage für {name} ({contact}). Anliegen: {need}. Soll ich die E-Mail vorbereiten?",
+      "cancelled": "Die Anfrage wurde abgebrochen.",
+      "confirmError": "Soll ich die E-Mail vorbereiten? Antworten Sie mit Ja oder Nein.",
+      "openMail": "E-Mail öffnen",
+      "ready": "Ihre Anfrage ist bereit. Öffnen Sie die E-Mail zum Prüfen und Senden."
+    },
+    "terms": {
+      "greeting": [
+        "hallo",
+        "guten tag",
+        "guten morgen",
+        "guten abend"
+      ],
+      "hours": [
+        "öffnungszeiten",
+        "geöffnet"
+      ],
+      "appointment": [
+        "termin"
+      ],
+      "quote": [
+        "angebot",
+        "kostenvoranschlag"
+      ],
+      "email": [
+        "mail",
+        "e mail",
+        "schreiben"
+      ],
+      "phone": [
+        "telefon",
+        "anrufen",
+        "nummer"
+      ],
+      "contact": [
+        "kontakt",
+        "erreichen"
+      ],
+      "address": [
+        "adresse",
+        "wo",
+        "anfahrt"
+      ],
+      "privacy": [
+        "datenschutz",
+        "cookies"
+      ],
+      "about": [
+        "über uns",
+        "wer seid ihr"
+      ],
+      "services": [
+        "leistungen",
+        "dienstleistungen"
+      ],
+      "price": [
+        "preis",
+        "kosten",
+        "gebühr",
+        "kostet",
+        "kostenlos"
+      ],
+      "duration": [
+        "dauer",
+        "wie lange",
+        "frist"
+      ],
+      "yes": [
+        "ja",
+        "bestätigen"
+      ],
+      "no": [
+        "nein",
+        "abbrechen"
+      ],
+      "accounting": [
+        "buchhaltung",
+        "buchführung"
+      ],
+      "fiscal": [
+        "steuern",
+        "mehrwertsteuer"
+      ],
+      "tax": [
+        "steuererklärung"
+      ],
+      "audit": [
+        "audit",
+        "prüfung",
+        "hypothek"
+      ],
+      "management": [
+        "verwaltung",
+        "budget"
+      ],
+      "payroll": [
+        "lohn",
+        "gehalt",
+        "personal"
+      ],
+      "creation": [
+        "firmengründung",
+        "gründung"
+      ],
+      "domiciliation": [
+        "domizil",
+        "firmensitz"
+      ],
+      "legal": [
+        "wirtschaftsrecht",
+        "vertrag"
+      ],
+      "billing": [
+        "rechnungsstellung",
+        "fakturierung"
+      ]
+    },
+    "names": {
+      "accounting": "Buchhaltung",
+      "fiscal": "Steuerberatung",
+      "tax": "Steuererklärungen",
+      "audit": "Audit und Analyse",
+      "management": "Unternehmensführung",
+      "payroll": "Lohn und Personal",
+      "creation": "Firmengründung",
+      "domiciliation": "Domizil",
+      "legal": "Wirtschaftsrecht",
+      "billing": "Rechnungsstellung und Verwaltung"
+    },
+    "descriptions": {
+      "accounting": "Wir führen Ihre Bücher und erstellen Jahresabschlüsse. Wir binden Zahlungssysteme an und begleiten Sie bei behördlichen Kontrollen.",
+      "fiscal": "Wir unterstützen Sie bei Mehrwertsteuer, Einsprachen und der Vertretung vor Steuerbehörden.",
+      "tax": "Wir erstellen Steuererklärungen für Privatpersonen und Unternehmen. Die Checkliste hilft beim Zusammenstellen der Unterlagen.",
+      "management": "Wir helfen Ihnen, Ergebnisse, Kosten und Liquidität zu verfolgen und Prognosen zu erstellen.",
+      "payroll": "Wir übernehmen die Lohnabrechnung, Sozialversicherungspflichten und Personalverwaltung.",
+      "creation": "Wir beraten Sie zur Rechtsform und begleiten Ihre Firmengründung in der Schweiz.",
+      "domiciliation": "Wir bieten eine Geschäftsadresse in Lausanne und Leistungen nach Mandat.",
+      "legal": "Wir beraten zu Löhnen und Verträgen und begleiten Steuer-, Arbeits- und Baustellenkontrollen.",
+      "billing": "Wir erstellen QR-Rechnungen mit Ihrem Logo und richten die vereinbarte Software ein."
+    },
+    "about": "Wir unterstützen Privatpersonen, Selbstständige und Unternehmen in Lausanne bei Buchhaltung, Steuern, Finanzen und Verwaltung.",
+    "prices": {
+      "audit": "Das Steuer- und Vermögensaudit ist kostenlos. Managementanalyse und Kostenoptimierung werden nach Stunden abgerechnet. Fragen Sie nach dem Tarif für Ihr Mandat.",
+      "domiciliation": "Die Lohnseite nennt ein Domizil ab CHF 50 ohne Abrechnungszeitraum. Die Preise der drei Domizilpakete erhalten Sie auf Anfrage."
+    },
+    "faq": {
+      "documents": {
+        "terms": [
+          "unterlagen",
+          "checkliste"
+        ],
+        "answer": "Beginnen Sie mit der Steuererklärung und dem Steuerbescheid des Vorjahres. Die Checkliste nennt die Unterlagen für Ihre Situation."
+      },
+      "childcare": {
+        "terms": [
+          "kinderbetreuung",
+          "kita"
+        ],
+        "answer": "Die Checkliste nennt Belege für Kita, Tageseltern und Betreuung nach der Schule."
+      },
+      "sales": {
+        "terms": [
+          "shopify",
+          "twint",
+          "sumup",
+          "uber eats"
+        ],
+        "answer": "Wir können Shopify, TWINT, SumUp und Uber Eats mit Ihrer Buchhaltung verbinden."
+      },
+      "inspection": {
+        "terms": [
+          "kontrolle",
+          "arbeitsinspektion"
+        ],
+        "answer": "Wir bereiten Ihre Unterlagen vor und vertreten Sie bei Kontrollen, etwa bei Arbeitsinspektionen im Kanton Waadt oder Mehrwertsteuerprüfungen."
+      },
+      "mortgage": {
+        "terms": [
+          "hypothek verlängern"
+        ],
+        "answer": "Läuft Ihre Hypothek innerhalb von 18 Monaten aus, können wir Sie für die Verlängerung mit Schweizer Privatbanken in Kontakt bringen."
+      },
+      "payrollSlip": {
+        "terms": [
+          "lohnabrechnung"
+        ],
+        "answer": "Wir erstellen Lohnabrechnungen und begleiten die Erfüllung der Sozialversicherungspflichten."
+      },
+      "launchBusiness": {
+        "terms": [
+          "firma gründen"
+        ],
+        "answer": "Wir helfen bei der Wahl der Rechtsform und den Schritten zur Firmengründung in der Schweiz."
+      },
+      "dispute": {
+        "terms": [
+          "einsprache"
+        ],
+        "answer": "Wir helfen bei Einsprachen und vertreten Sie gegenüber der Steuerverwaltung."
+      }
+    }
+  },
+  "it": {
+    "copy": {
+      "launch": "Assistente",
+      "header": "Assistente dello studio",
+      "reset": "Ricomincia la conversazione",
+      "close": "Chiudi l’assistente",
+      "conversation": "Conversazione",
+      "choices": "Argomenti suggeriti",
+      "question": "La tua domanda",
+      "placeholder": "Scrivi la tua domanda…",
+      "send": "Invia",
+      "note": "Condividi i dettagli della tua pratica direttamente con lo studio.",
+      "welcome": "Ciao e benvenuto!",
+      "hello": "Buongiorno!",
+      "evening": "Buonasera!",
+      "greeting": "Sono l’assistente di {name}. Posso illustrarti i nostri servizi o aiutarti a preparare una richiesta di appuntamento. Come posso aiutarti?",
+      "services": "I nostri servizi",
+      "contact": "Contattaci",
+      "clarify": "Fai una domanda",
+      "price": "Vedi le tariffe",
+      "quote": "Richiedi un preventivo",
+      "call": "Chiama lo studio",
+      "write": "Scrivi un’e-mail",
+      "directions": "Indicazioni",
+      "privacy": "Leggi l’informativa sulla privacy",
+      "view": "Vedi il servizio",
+      "serviceList": "Offriamo {services}. Quale servizio ti interessa?",
+      "contactReply": "Puoi contattare lo studio al {phone}. Riceviamo richieste anche via e-mail.",
+      "phoneReply": "Chiamaci al {phone}. Il nostro cellulare è {mobile}.",
+      "emailReply": "Scrivi a {email}. Indica il servizio che ti interessa.",
+      "addressReply": "Lo studio si trova a questo indirizzo: {address}. Apri le indicazioni per pianificare la visita.",
+      "hours": "Gli orari non sono pubblicati. Chiama lo studio per concordare la visita.",
+      "priceQuestion": "Per quale servizio vuoi conoscere il prezzo?",
+      "durationQuestion": "Per quale servizio vuoi conoscere i tempi?",
+      "unknown": "Il sito non riporta questa informazione. Chiedi direttamente allo studio.",
+      "outside": "Rispondo alle domande sullo studio e sui nostri servizi. Come posso aiutarti?",
+      "clarifyReply": "Che cosa vuoi sapere sullo studio?",
+      "quoteReply": "A quale nome preparo la richiesta di preventivo?",
+      "appointmentReply": "A quale nome preparo la richiesta di appuntamento?",
+      "noPrice": "Il sito non indica la tariffa per {service}. Chiedi allo studio.",
+      "noDuration": "Il sito non indica i tempi per {service}. Chiedi allo studio.",
+      "nameError": "Quale nome dobbiamo indicare nella richiesta?",
+      "contactQuestion": "A quale e-mail o numero possiamo contattarti?",
+      "contactError": "Controlla l’indirizzo e-mail o il numero di telefono.",
+      "needQuestion": "Di quale servizio hai bisogno?",
+      "needError": "Puoi descrivere meglio ciò di cui hai bisogno?",
+      "confirm": "Richiesta per {name} ({contact}). Esigenza: {need}. Preparo l’e-mail?",
+      "cancelled": "La richiesta è stata annullata.",
+      "confirmError": "Vuoi preparare l’e-mail? Rispondi sì o no.",
+      "openMail": "Apri l’e-mail",
+      "ready": "La richiesta è pronta. Apri l’e-mail per rileggerla e inviarla."
+    },
+    "terms": {
+      "greeting": [
+        "ciao",
+        "buongiorno",
+        "buonasera",
+        "salve"
+      ],
+      "hours": [
+        "orari",
+        "aperto"
+      ],
+      "appointment": [
+        "appuntamento"
+      ],
+      "quote": [
+        "preventivo"
+      ],
+      "email": [
+        "email",
+        "scrivere"
+      ],
+      "phone": [
+        "telefono",
+        "chiamare",
+        "numero"
+      ],
+      "contact": [
+        "contatto",
+        "contattare"
+      ],
+      "address": [
+        "indirizzo",
+        "dove",
+        "indicazioni"
+      ],
+      "privacy": [
+        "privacy",
+        "cookie"
+      ],
+      "about": [
+        "chi siete",
+        "chi siamo"
+      ],
+      "services": [
+        "servizi",
+        "offrite"
+      ],
+      "price": [
+        "prezzo",
+        "tariffa",
+        "costo",
+        "costa",
+        "quanto costa",
+        "gratuito"
+      ],
+      "duration": [
+        "durata",
+        "quanto tempo",
+        "tempi"
+      ],
+      "yes": [
+        "si",
+        "confermo"
+      ],
+      "no": [
+        "no",
+        "annulla"
+      ],
+      "accounting": [
+        "contabilità",
+        "contabile"
+      ],
+      "fiscal": [
+        "fiscalità",
+        "iva"
+      ],
+      "tax": [
+        "dichiarazione dei redditi"
+      ],
+      "audit": [
+        "audit",
+        "revisione",
+        "ipoteca"
+      ],
+      "management": [
+        "gestione",
+        "bilancio"
+      ],
+      "payroll": [
+        "stipendi",
+        "paghe"
+      ],
+      "creation": [
+        "costituzione",
+        "creare un impresa"
+      ],
+      "domiciliation": [
+        "domiciliazione",
+        "sede legale"
+      ],
+      "legal": [
+        "diritto commerciale",
+        "contratti"
+      ],
+      "billing": [
+        "fatturazione"
+      ]
+    },
+    "names": {
+      "accounting": "Contabilità",
+      "fiscal": "Fiscalità",
+      "tax": "Dichiarazioni fiscali",
+      "audit": "Audit e analisi",
+      "management": "Gestione aziendale",
+      "payroll": "Stipendi e risorse umane",
+      "creation": "Costituzione di imprese",
+      "domiciliation": "Domiciliazione",
+      "legal": "Diritto commerciale",
+      "billing": "Fatturazione e amministrazione"
+    },
+    "descriptions": {
+      "accounting": "Teniamo la contabilità e prepariamo i conti annuali. Possiamo integrare gli strumenti di incasso e assisterti durante i controlli ufficiali.",
+      "fiscal": "Ti assistiamo con l’IVA, i reclami e la rappresentanza presso le autorità fiscali.",
+      "tax": "Prepariamo le dichiarazioni fiscali di privati e imprese. La lista di controllo aiuta a raccogliere i documenti pertinenti.",
+      "management": "Ti aiutiamo a seguire risultati, costi e liquidità e a preparare previsioni.",
+      "payroll": "Gestiamo stipendi, obblighi sociali e amministrazione del personale.",
+      "creation": "Ti aiutiamo a scegliere la forma giuridica e a costituire la tua impresa in Svizzera.",
+      "domiciliation": "Offriamo un indirizzo professionale a Losanna e servizi secondo il mandato.",
+      "legal": "Forniamo consulenza su stipendi e contratti e assistenza durante controlli fiscali, del lavoro e di cantiere.",
+      "billing": "Prepariamo fatture QR con il tuo logo e configuriamo il software concordato."
+    },
+    "about": "Assistiamo privati, indipendenti e imprese a Losanna in contabilità, fiscalità, finanza e amministrazione.",
+    "prices": {
+      "audit": "L’audit fiscale e patrimoniale è gratuito. L’analisi gestionale e l’ottimizzazione dei costi sono fatturate a ore. Chiedi allo studio la tariffa applicabile.",
+      "domiciliation": "La pagina degli stipendi indica una domiciliazione da CHF 50 senza precisare il periodo. Le tariffe delle tre formule sono disponibili su richiesta."
+    },
+    "faq": {
+      "documents": {
+        "terms": [
+          "documenti",
+          "lista di controllo"
+        ],
+        "answer": "Inizia con la dichiarazione e l’avviso di tassazione dell’anno precedente. La lista indica i giustificativi per la tua situazione."
+      },
+      "childcare": {
+        "terms": [
+          "asilo",
+          "doposcuola"
+        ],
+        "answer": "La lista comprende fatture e ricevute per asilo nido, custodia e doposcuola."
+      },
+      "sales": {
+        "terms": [
+          "shopify",
+          "twint",
+          "sumup",
+          "uber eats"
+        ],
+        "answer": "Possiamo collegare Shopify, TWINT, SumUp e Uber Eats alla tua contabilità."
+      },
+      "inspection": {
+        "terms": [
+          "controlli",
+          "ispezione"
+        ],
+        "answer": "Prepariamo il dossier e possiamo rappresentarti durante controlli ufficiali, anche per ispezioni del lavoro nel Canton Vaud e verifiche IVA."
+      },
+      "mortgage": {
+        "terms": [
+          "rinnovo ipoteca"
+        ],
+        "answer": "Se l’ipoteca scade entro 18 mesi, possiamo metterti in contatto con banche private svizzere per il rinnovo."
+      },
+      "payrollSlip": {
+        "terms": [
+          "busta paga",
+          "buste paga"
+        ],
+        "answer": "Prepariamo le buste paga e seguiamo gli obblighi sociali."
+      },
+      "launchBusiness": {
+        "terms": [
+          "avviare un impresa"
+        ],
+        "answer": "Ti aiutiamo a scegliere la forma giuridica e a costituire l’impresa in Svizzera."
+      },
+      "dispute": {
+        "terms": [
+          "reclamo"
+        ],
+        "answer": "Ti aiutiamo a preparare reclami e ti rappresentiamo presso le autorità fiscali."
+      }
+    }
+  },
+  "es": {
+    "copy": {
+      "launch": "Asistente",
+      "header": "Asistente del despacho",
+      "reset": "Reiniciar conversación",
+      "close": "Cerrar asistente",
+      "conversation": "Conversación",
+      "choices": "Temas sugeridos",
+      "question": "Tu pregunta",
+      "placeholder": "Escribe tu pregunta…",
+      "send": "Enviar",
+      "note": "Comparte los detalles de tu caso directamente con el despacho.",
+      "welcome": "¡Hola y bienvenido!",
+      "hello": "¡Hola!",
+      "evening": "¡Buenas noches!",
+      "greeting": "Soy el asistente de {name}. Puedo informarte sobre nuestros servicios o ayudarte a preparar una solicitud de cita. ¿En qué puedo ayudarte?",
+      "services": "Nuestros servicios",
+      "contact": "Contáctanos",
+      "clarify": "Haz una pregunta",
+      "price": "Ver tarifas",
+      "quote": "Pedir presupuesto",
+      "call": "Llamar al despacho",
+      "write": "Escribir un correo",
+      "directions": "Cómo llegar",
+      "privacy": "Leer la política de privacidad",
+      "view": "Ver el servicio",
+      "serviceList": "Ofrecemos {services}. ¿Qué servicio te interesa?",
+      "contactReply": "Puedes llamar al despacho al {phone}. También atendemos consultas por correo electrónico.",
+      "phoneReply": "Llámanos al {phone}. Nuestro móvil es {mobile}.",
+      "emailReply": "Escribe a {email}. Indica qué servicio te interesa.",
+      "addressReply": "El despacho está en {address}. Consulta cómo llegar para preparar tu visita.",
+      "hours": "El horario no está publicado. Llama al despacho para acordar una visita.",
+      "priceQuestion": "¿De qué servicio quieres conocer el precio?",
+      "durationQuestion": "¿De qué servicio quieres conocer el plazo?",
+      "unknown": "El sitio no publica esa información. Consulta directamente al despacho.",
+      "outside": "Respondo preguntas sobre el despacho y nuestros servicios. ¿En qué puedo ayudarte?",
+      "clarifyReply": "¿Qué te gustaría saber sobre el despacho?",
+      "quoteReply": "¿A nombre de quién preparo la solicitud de presupuesto?",
+      "appointmentReply": "¿A nombre de quién preparo la solicitud de cita?",
+      "noPrice": "El sitio no indica la tarifa de {service}. Consulta al despacho.",
+      "noDuration": "El sitio no indica el plazo de {service}. Consulta al despacho.",
+      "nameError": "¿Qué nombre debemos indicar en la solicitud?",
+      "contactQuestion": "¿A qué correo o número podemos contactarte?",
+      "contactError": "Comprueba el correo electrónico o el número de teléfono.",
+      "needQuestion": "¿Qué servicio necesitas?",
+      "needError": "¿Puedes dar algún detalle más?",
+      "confirm": "Solicitud de {name} ({contact}). Motivo: {need}. ¿Preparo el correo?",
+      "cancelled": "La solicitud se ha cancelado.",
+      "confirmError": "¿Quieres preparar el correo? Responde sí o no.",
+      "openMail": "Abrir el correo",
+      "ready": "La solicitud está lista. Abre el correo para revisarlo y enviarlo."
+    },
+    "terms": {
+      "greeting": [
+        "hola",
+        "buenos días",
+        "buenas tardes",
+        "buenas noches"
+      ],
+      "hours": [
+        "horario",
+        "abierto"
+      ],
+      "appointment": [
+        "cita"
+      ],
+      "quote": [
+        "presupuesto"
+      ],
+      "email": [
+        "correo",
+        "email",
+        "escribir"
+      ],
+      "phone": [
+        "teléfono",
+        "llamar",
+        "número"
+      ],
+      "contact": [
+        "contacto",
+        "contactar"
+      ],
+      "address": [
+        "dirección",
+        "dónde",
+        "ubicación"
+      ],
+      "privacy": [
+        "privacidad",
+        "cookies"
+      ],
+      "about": [
+        "quiénes sois",
+        "quiénes son"
+      ],
+      "services": [
+        "servicios",
+        "ofrecen"
+      ],
+      "price": [
+        "precio",
+        "tarifa",
+        "coste",
+        "costo",
+        "cuánto cuesta",
+        "gratis"
+      ],
+      "duration": [
+        "duración",
+        "plazo",
+        "cuánto tarda"
+      ],
+      "yes": [
+        "sí",
+        "confirmar"
+      ],
+      "no": [
+        "no",
+        "cancelar"
+      ],
+      "accounting": [
+        "contabilidad",
+        "contable"
+      ],
+      "fiscal": [
+        "fiscalidad",
+        "iva",
+        "impuestos"
+      ],
+      "tax": [
+        "declaración de impuestos"
+      ],
+      "audit": [
+        "auditoría",
+        "hipoteca"
+      ],
+      "management": [
+        "gestión",
+        "tesorería"
+      ],
+      "payroll": [
+        "nóminas",
+        "salarios"
+      ],
+      "creation": [
+        "crear una empresa",
+        "constitución"
+      ],
+      "domiciliation": [
+        "domiciliación",
+        "domicilio social"
+      ],
+      "legal": [
+        "derecho mercantil",
+        "contratos"
+      ],
+      "billing": [
+        "facturación"
+      ]
+    },
+    "names": {
+      "accounting": "Contabilidad",
+      "fiscal": "Fiscalidad",
+      "tax": "Declaraciones de impuestos",
+      "audit": "Auditoría y análisis",
+      "management": "Gestión empresarial",
+      "payroll": "Nóminas y recursos humanos",
+      "creation": "Creación de empresas",
+      "domiciliation": "Domiciliación",
+      "legal": "Derecho mercantil",
+      "billing": "Facturación y administración"
+    },
+    "descriptions": {
+      "accounting": "Llevamos la contabilidad y preparamos las cuentas anuales. Podemos conectar las herramientas de cobro y ayudarte en las inspecciones oficiales.",
+      "fiscal": "Te ayudamos con el IVA, las reclamaciones y la representación ante la administración tributaria.",
+      "tax": "Preparamos declaraciones de particulares y empresas. La lista te ayuda a reunir los justificantes pertinentes.",
+      "management": "Te ayudamos a seguir resultados, gastos y tesorería y a preparar previsiones.",
+      "payroll": "Gestionamos nóminas, obligaciones sociales y administración de personal.",
+      "creation": "Te asesoramos sobre la forma jurídica y la constitución de tu empresa en Suiza.",
+      "domiciliation": "Ofrecemos un domicilio profesional en Lausana y servicios según el encargo.",
+      "legal": "Asesoramos sobre salarios y contratos y acompañamos en inspecciones fiscales, laborales y de obra.",
+      "billing": "Preparamos facturas QR con tu logotipo y configuramos los programas acordados."
+    },
+    "about": "Asistimos a particulares, autónomos y empresas en Lausana en contabilidad, fiscalidad, finanzas y administración.",
+    "prices": {
+      "audit": "La auditoría fiscal y patrimonial es gratuita. El análisis de gestión y la optimización de costes se facturan por horas. Consulta con el despacho la tarifa aplicable.",
+      "domiciliation": "La página de nóminas indica una domiciliación desde CHF 50 sin especificar la periodicidad. Las tarifas de las tres modalidades se facilitan previa solicitud."
+    },
+    "faq": {
+      "documents": {
+        "terms": [
+          "documentos",
+          "justificantes"
+        ],
+        "answer": "Empieza por la declaración y la resolución fiscal del año anterior. La lista indica los justificantes de tu situación."
+      },
+      "childcare": {
+        "terms": [
+          "guardería",
+          "cuidado infantil"
+        ],
+        "answer": "La lista incluye facturas y justificantes de guardería, cuidadores y atención extraescolar."
+      },
+      "sales": {
+        "terms": [
+          "shopify",
+          "twint",
+          "sumup",
+          "uber eats"
+        ],
+        "answer": "Podemos conectar Shopify, TWINT, SumUp y Uber Eats con tu contabilidad."
+      },
+      "inspection": {
+        "terms": [
+          "inspección"
+        ],
+        "answer": "Preparamos tu expediente y podemos representarte en inspecciones oficiales, incluidas las laborales en Vaud y las revisiones del IVA."
+      },
+      "mortgage": {
+        "terms": [
+          "renovar hipoteca"
+        ],
+        "answer": "Si tu hipoteca vence en los próximos 18 meses, podemos ponerte en contacto con bancos privados suizos para renovarla."
+      },
+      "payrollSlip": {
+        "terms": [
+          "recibo de nómina"
+        ],
+        "answer": "Preparamos las nóminas y hacemos seguimiento de las obligaciones sociales."
+      },
+      "launchBusiness": {
+        "terms": [
+          "montar una empresa"
+        ],
+        "answer": "Te ayudamos a elegir la forma jurídica y a constituir tu empresa en Suiza."
+      },
+      "dispute": {
+        "terms": [
+          "reclamación",
+          "recurso fiscal"
+        ],
+        "answer": "Te ayudamos a preparar reclamaciones y te representamos ante las autoridades fiscales."
+      }
+    }
+  },
+  "pt": {
+    "copy": {
+      "launch": "Assistente",
+      "header": "Assistente do gabinete",
+      "reset": "Recomeçar conversa",
+      "close": "Fechar assistente",
+      "conversation": "Conversa",
+      "choices": "Temas sugeridos",
+      "question": "A sua pergunta",
+      "placeholder": "Escreva a sua pergunta…",
+      "send": "Enviar",
+      "note": "Partilhe os detalhes do seu caso diretamente com o gabinete.",
+      "welcome": "Olá e boas-vindas!",
+      "hello": "Olá!",
+      "evening": "Boa noite!",
+      "greeting": "Sou o assistente da {name}. Posso explicar os nossos serviços ou ajudar a preparar um pedido de marcação. Como posso ajudar?",
+      "services": "Os nossos serviços",
+      "contact": "Contacte-nos",
+      "clarify": "Fazer uma pergunta",
+      "price": "Ver preços",
+      "quote": "Pedir orçamento",
+      "call": "Ligar para o gabinete",
+      "write": "Escrever um e-mail",
+      "directions": "Como chegar",
+      "privacy": "Ler a política de privacidade",
+      "view": "Ver o serviço",
+      "serviceList": "Prestamos serviços de {services}. Qual lhe interessa?",
+      "contactReply": "Pode contactar o gabinete pelo {phone}. Também recebemos pedidos por e-mail.",
+      "phoneReply": "Ligue para {phone}. O nosso número de telemóvel é {mobile}.",
+      "emailReply": "Escreva para {email}. Indique o serviço que lhe interessa.",
+      "addressReply": "O gabinete fica em {address}. Abra o itinerário para planear a visita.",
+      "hours": "O horário não está publicado. Ligue para o gabinete para combinar uma visita.",
+      "priceQuestion": "De que serviço pretende saber o preço?",
+      "durationQuestion": "De que serviço pretende saber o prazo?",
+      "unknown": "O site não disponibiliza essa informação. Contacte diretamente o gabinete.",
+      "outside": "Respondo a perguntas sobre o gabinete e os nossos serviços. Como posso ajudar?",
+      "clarifyReply": "O que pretende saber sobre o gabinete?",
+      "quoteReply": "Em que nome preparo o pedido de orçamento?",
+      "appointmentReply": "Em que nome preparo o pedido de marcação?",
+      "noPrice": "O site não indica o preço de {service}. Consulte o gabinete.",
+      "noDuration": "O site não indica o prazo de {service}. Consulte o gabinete.",
+      "nameError": "Que nome devemos indicar no pedido?",
+      "contactQuestion": "Por que e-mail ou número podemos contactá-lo?",
+      "contactError": "Verifique o e-mail ou o número de telefone.",
+      "needQuestion": "De que serviço precisa?",
+      "needError": "Pode descrever melhor o que precisa?",
+      "confirm": "Pedido de {name} ({contact}). Motivo: {need}. Devo preparar o e-mail?",
+      "cancelled": "O pedido foi cancelado.",
+      "confirmError": "Pretende preparar o e-mail? Responda sim ou não.",
+      "openMail": "Abrir o e-mail",
+      "ready": "O pedido está pronto. Abra o e-mail para o rever e enviar."
+    },
+    "terms": {
+      "greeting": [
+        "olá",
+        "bom dia",
+        "boa tarde",
+        "boa noite"
+      ],
+      "hours": [
+        "horário",
+        "aberto"
+      ],
+      "appointment": [
+        "marcação",
+        "reunião",
+        "agendamento"
+      ],
+      "quote": [
+        "orçamento"
+      ],
+      "email": [
+        "email",
+        "correio",
+        "escrever"
+      ],
+      "phone": [
+        "telefone",
+        "ligar",
+        "número"
+      ],
+      "contact": [
+        "contacto",
+        "contactar"
+      ],
+      "address": [
+        "morada",
+        "endereço",
+        "onde"
+      ],
+      "privacy": [
+        "privacidade",
+        "cookies"
+      ],
+      "about": [
+        "quem são",
+        "sobre nós"
+      ],
+      "services": [
+        "serviços",
+        "oferecem"
+      ],
+      "price": [
+        "preço",
+        "tarifa",
+        "custo",
+        "quanto custa",
+        "gratuito"
+      ],
+      "duration": [
+        "duração",
+        "prazo",
+        "quanto tempo"
+      ],
+      "yes": [
+        "sim",
+        "confirmar"
+      ],
+      "no": [
+        "não",
+        "cancelar"
+      ],
+      "accounting": [
+        "contabilidade",
+        "contabilista"
+      ],
+      "fiscal": [
+        "fiscalidade",
+        "iva",
+        "impostos"
+      ],
+      "tax": [
+        "declaração de impostos"
+      ],
+      "audit": [
+        "auditoria",
+        "hipoteca"
+      ],
+      "management": [
+        "gestão",
+        "tesouraria"
+      ],
+      "payroll": [
+        "salários",
+        "folha de pagamento"
+      ],
+      "creation": [
+        "criação de empresas",
+        "constituir empresa"
+      ],
+      "domiciliation": [
+        "domiciliação",
+        "sede social"
+      ],
+      "legal": [
+        "direito empresarial",
+        "contratos"
+      ],
+      "billing": [
+        "faturação"
+      ]
+    },
+    "names": {
+      "accounting": "Contabilidade",
+      "fiscal": "Fiscalidade",
+      "tax": "Declarações fiscais",
+      "audit": "Auditoria e análise",
+      "management": "Gestão empresarial",
+      "payroll": "Salários e recursos humanos",
+      "creation": "Criação de empresas",
+      "domiciliation": "Domiciliação",
+      "legal": "Direito empresarial",
+      "billing": "Faturação e administração"
+    },
+    "descriptions": {
+      "accounting": "Tratamos da contabilidade e preparamos as contas anuais. Podemos ligar as ferramentas de pagamento e acompanhar inspeções oficiais.",
+      "fiscal": "Apoiamos em questões de IVA, reclamações e representação perante as autoridades fiscais.",
+      "tax": "Preparamos declarações de particulares e empresas. A lista ajuda a reunir os documentos necessários.",
+      "management": "Ajudamos a acompanhar resultados, despesas e tesouraria e a preparar previsões.",
+      "payroll": "Tratamos dos salários, obrigações sociais e administração de pessoal.",
+      "creation": "Ajudamos a escolher a forma jurídica e a criar empresas na Suíça.",
+      "domiciliation": "Disponibilizamos uma morada profissional em Lausana e serviços segundo o mandato.",
+      "legal": "Aconselhamos sobre salários e contratos e apoiamos em inspeções fiscais, laborais e de obra.",
+      "billing": "Preparamos faturas QR com o seu logótipo e configuramos o software acordado."
+    },
+    "about": "Apoiamos particulares, trabalhadores independentes e empresas em Lausana nas áreas de contabilidade, fiscalidade, finanças e administração.",
+    "prices": {
+      "audit": "A auditoria fiscal e patrimonial é gratuita. A análise de gestão e otimização de custos é cobrada à hora. Consulte o gabinete sobre o preço aplicável.",
+      "domiciliation": "A página de salários indica domiciliação a partir de CHF 50 sem indicar a periodicidade. Os preços dos três planos estão disponíveis mediante pedido."
+    },
+    "faq": {
+      "documents": {
+        "terms": [
+          "documentos",
+          "comprovativos"
+        ],
+        "answer": "Comece pela declaração e pela notificação de liquidação do ano anterior. A lista indica os documentos para a sua situação."
+      },
+      "childcare": {
+        "terms": [
+          "creche",
+          "guarda de crianças"
+        ],
+        "answer": "A lista inclui faturas e comprovativos de creche, guarda de crianças e atividades pós-escolares."
+      },
+      "sales": {
+        "terms": [
+          "shopify",
+          "twint",
+          "sumup",
+          "uber eats"
+        ],
+        "answer": "Podemos ligar Shopify, TWINT, SumUp e Uber Eats à sua contabilidade."
+      },
+      "inspection": {
+        "terms": [
+          "inspeção"
+        ],
+        "answer": "Preparamos o processo e podemos representá-lo em inspeções oficiais, incluindo inspeções laborais no cantão de Vaud e revisões de IVA."
+      },
+      "mortgage": {
+        "terms": [
+          "renovar hipoteca"
+        ],
+        "answer": "Se a hipoteca vencer nos próximos 18 meses, podemos pô-lo em contacto com bancos privados suíços para a renovação."
+      },
+      "payrollSlip": {
+        "terms": [
+          "recibo de vencimento"
+        ],
+        "answer": "Preparamos os recibos de vencimento e acompanhamos as obrigações sociais."
+      },
+      "launchBusiness": {
+        "terms": [
+          "abrir empresa"
+        ],
+        "answer": "Ajudamos a escolher a forma jurídica e a constituir a empresa na Suíça."
+      },
+      "dispute": {
+        "terms": [
+          "reclamação",
+          "recurso fiscal"
+        ],
+        "answer": "Ajudamos a preparar reclamações e representamos os clientes perante as autoridades fiscais."
+      }
+    }
+  },
+  "ru": {
+    "copy": {
+      "launch": "Помощник",
+      "header": "Помощник бюро",
+      "reset": "Начать разговор заново",
+      "close": "Закрыть помощника",
+      "conversation": "Диалог",
+      "choices": "Предлагаемые темы",
+      "question": "Ваш вопрос",
+      "placeholder": "Напишите свой вопрос…",
+      "send": "Отправить",
+      "note": "Обсуждайте детали вашего дела напрямую с бюро.",
+      "welcome": "Здравствуйте! Добро пожаловать!",
+      "hello": "Здравствуйте!",
+      "evening": "Добрый вечер!",
+      "greeting": "Я помощник {name}. Расскажу об услугах бюро или помогу подготовить запрос на встречу. Чем могу помочь?",
+      "services": "Наши услуги",
+      "contact": "Связаться с нами",
+      "clarify": "Задать вопрос",
+      "price": "Узнать цены",
+      "quote": "Запросить смету",
+      "call": "Позвонить в бюро",
+      "write": "Написать письмо",
+      "directions": "Маршрут",
+      "privacy": "Читать политику конфиденциальности",
+      "view": "Подробнее об услуге",
+      "serviceList": "Наши услуги: {services}. Какая услуга вас интересует?",
+      "contactReply": "Связаться с бюро можно по номеру {phone}. Мы также принимаем запросы по электронной почте.",
+      "phoneReply": "Позвоните по номеру {phone}. Мобильный номер: {mobile}.",
+      "emailReply": "Напишите на {email}. Укажите, какая услуга вас интересует.",
+      "addressReply": "Наше бюро находится по адресу {address}. Откройте маршрут, чтобы спланировать визит.",
+      "hours": "Часы работы не опубликованы. Позвоните в бюро, чтобы договориться о визите.",
+      "priceQuestion": "Стоимость какой услуги вас интересует?",
+      "durationQuestion": "Сроки какой услуги вас интересуют?",
+      "unknown": "Этой информации на сайте нет. Уточните её напрямую в бюро.",
+      "outside": "Я отвечаю на вопросы о бюро и его услугах. Чем могу помочь?",
+      "clarifyReply": "Что вы хотите узнать о бюро?",
+      "quoteReply": "На чьё имя подготовить запрос сметы?",
+      "appointmentReply": "На чьё имя подготовить запрос на встречу?",
+      "noPrice": "Тариф на услугу «{service}» на сайте не указан. Уточните его в бюро.",
+      "noDuration": "Сроки услуги «{service}» на сайте не указаны. Уточните их в бюро.",
+      "nameError": "Какое имя указать в запросе?",
+      "contactQuestion": "По какой электронной почте или телефону с вами можно связаться?",
+      "contactError": "Проверьте адрес электронной почты или номер телефона.",
+      "needQuestion": "Какая услуга вам нужна?",
+      "needError": "Можете уточнить, что вам нужно?",
+      "confirm": "Запрос от {name} ({contact}). Задача: {need}. Подготовить письмо?",
+      "cancelled": "Запрос отменён.",
+      "confirmError": "Подготовить письмо? Ответьте «да» или «нет».",
+      "openMail": "Открыть письмо",
+      "ready": "Запрос готов. Откройте письмо, чтобы проверить и отправить его."
+    },
+    "terms": {
+      "greeting": [
+        "привет",
+        "здравствуйте",
+        "добрый день",
+        "доброе утро",
+        "добрый вечер"
+      ],
+      "hours": [
+        "график",
+        "часы работы",
+        "открыто"
+      ],
+      "appointment": [
+        "встреча",
+        "встречу",
+        "записаться"
+      ],
+      "quote": [
+        "смета",
+        "смету"
+      ],
+      "email": [
+        "почта",
+        "почту",
+        "email"
+      ],
+      "phone": [
+        "телефон",
+        "позвонить",
+        "номер"
+      ],
+      "contact": [
+        "контакты",
+        "связаться"
+      ],
+      "address": [
+        "адрес",
+        "где",
+        "маршрут"
+      ],
+      "privacy": [
+        "конфиденциальность",
+        "куки"
+      ],
+      "about": [
+        "кто вы",
+        "о компании"
+      ],
+      "services": [
+        "услуги",
+        "предлагаете"
+      ],
+      "price": [
+        "цена",
+        "цену",
+        "стоимость",
+        "стоит",
+        "бесплатно"
+      ],
+      "duration": [
+        "срок",
+        "сроки",
+        "как долго",
+        "сколько времени"
+      ],
+      "yes": [
+        "да",
+        "подтверждаю"
+      ],
+      "no": [
+        "нет",
+        "отмена"
+      ],
+      "accounting": [
+        "бухгалтерия",
+        "бухгалтерский учет"
+      ],
+      "fiscal": [
+        "налоги",
+        "ндс"
+      ],
+      "tax": [
+        "налоговая декларация",
+        "декларация"
+      ],
+      "audit": [
+        "аудит",
+        "аудита",
+        "ипотека"
+      ],
+      "management": [
+        "управление",
+        "бюджет"
+      ],
+      "payroll": [
+        "зарплата",
+        "зарплаты",
+        "кадры"
+      ],
+      "creation": [
+        "создание компании",
+        "регистрация компании"
+      ],
+      "domiciliation": [
+        "юридический адрес",
+        "домициляция"
+      ],
+      "legal": [
+        "договоры",
+        "коммерческое право"
+      ],
+      "billing": [
+        "счета",
+        "выставление счетов"
+      ]
+    },
+    "names": {
+      "accounting": "Бухгалтерский учёт",
+      "fiscal": "Налоговые услуги",
+      "tax": "Налоговые декларации",
+      "audit": "Аудит и анализ",
+      "management": "Управление бизнесом",
+      "payroll": "Зарплата и кадры",
+      "creation": "Создание компании",
+      "domiciliation": "Предоставление адреса",
+      "legal": "Коммерческое право",
+      "billing": "Счета и администрирование"
+    },
+    "descriptions": {
+      "accounting": "Ведём бухгалтерию и готовим годовую отчётность. Можем подключить платёжные инструменты и помочь при официальных проверках.",
+      "fiscal": "Помогаем с НДС, возражениями и представительством перед налоговыми органами.",
+      "tax": "Готовим налоговые декларации для частных лиц и компаний. Чек-лист поможет собрать нужные документы.",
+      "management": "Помогаем отслеживать результаты, расходы и денежные потоки и готовить прогнозы.",
+      "payroll": "Занимаемся начислением зарплаты, обязательствами по социальному страхованию и кадровым учётом.",
+      "creation": "Помогаем выбрать юридическую форму и создать компанию в Швейцарии.",
+      "domiciliation": "Предлагаем деловой адрес в Лозанне и услуги в рамках договора.",
+      "legal": "Консультируем по зарплатам и договорам и сопровождаем налоговые, трудовые и строительные проверки.",
+      "billing": "Готовим счета с QR-кодом и вашим логотипом и настраиваем согласованное ПО."
+    },
+    "about": "Помогаем частным лицам, самозанятым и компаниям в Лозанне с бухгалтерией, налогами, финансами и администрированием.",
+    "prices": {
+      "audit": "Налоговый и имущественный аудит бесплатен. Управленческий анализ и оптимизация расходов оплачиваются почасово. Уточните ставку в бюро.",
+      "domiciliation": "На странице расчёта зарплаты указан адрес от CHF 50 без уточнения периода оплаты. Тарифы трёх пакетов предоставляются по запросу."
+    },
+    "faq": {
+      "documents": {
+        "terms": [
+          "документы",
+          "чек лист"
+        ],
+        "answer": "Начните с декларации и налогового уведомления за прошлый год. В чек-листе указаны документы для вашей ситуации."
+      },
+      "childcare": {
+        "terms": [
+          "детский сад",
+          "няня"
+        ],
+        "answer": "В чек-листе указаны счета и подтверждения расходов на ясли, няню и продлёнку."
+      },
+      "sales": {
+        "terms": [
+          "shopify",
+          "twint",
+          "sumup",
+          "uber eats"
+        ],
+        "answer": "Мы можем подключить Shopify, TWINT, SumUp и Uber Eats к вашей бухгалтерии."
+      },
+      "inspection": {
+        "terms": [
+          "проверка",
+          "инспекция"
+        ],
+        "answer": "Мы готовим документы и можем представлять вас при официальных проверках, включая трудовые проверки в кантоне Во и проверки НДС."
+      },
+      "mortgage": {
+        "terms": [
+          "продление ипотеки"
+        ],
+        "answer": "Если ипотека истекает в течение 18 месяцев, мы можем связать вас со швейцарскими частными банками для обсуждения продления."
+      },
+      "payrollSlip": {
+        "terms": [
+          "расчетный листок"
+        ],
+        "answer": "Мы готовим расчётные листки и отслеживаем обязательства по социальному страхованию."
+      },
+      "launchBusiness": {
+        "terms": [
+          "открыть компанию"
+        ],
+        "answer": "Помогаем выбрать правовую форму и зарегистрировать компанию в Швейцарии."
+      },
+      "dispute": {
+        "terms": [
+          "возражение",
+          "обжаловать"
+        ],
+        "answer": "Помогаем подготовить возражения и представляем клиентов перед налоговыми органами."
+      }
+    }
+  }
+}

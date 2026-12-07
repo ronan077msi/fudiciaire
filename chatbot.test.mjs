@@ -21,3 +21,22 @@ for(const [question,previous,key,expected] of examples) test(question,()=>{
   assert.equal(match(question,previous),key);
   assert.match(catalog.get(key).text,expected);
 });
+
+test('Matches questions and contextual prices in every site language', () => {
+  const samples = {
+    fr: ['Où se trouve le cabinet ?', 'Et le prix ?'],
+    en: ['What is your address?', 'And the price?'],
+    de: ['Wie lautet Ihre Adresse?', 'Und der Preis?'],
+    it: ['Qual è il vostro indirizzo?', 'E il prezzo?'],
+    es: ['¿Cuál es la dirección?', '¿Y el precio?'],
+    pt: ['Qual é a sua morada?', 'E o preço?'],
+    ru: ['Какой у вас адрес?', 'Какая цена?'],
+  };
+  for (const [language, [address, price]] of Object.entries(samples)) {
+    const engine = createEngine(data, language);
+    assert.equal(engine.match(address), 'address', language);
+    assert.equal(engine.match(price, 'audit'), 'price.audit', language);
+    assert.ok(engine.catalog.get('address').text.includes(data.address), language);
+    if (language !== 'fr') assert.notEqual(engine.catalog.get('price.audit').text, catalog.get('price.audit').text);
+  }
+});

@@ -1,16 +1,15 @@
 import siteData from '../site-data.json';
-import { createEngine, labels, limits } from '../src/chat-engine.js';
+import { createEngine, limits } from '../src/chat-engine.js';
 
 export function setupChatbot(siteBase) {
   const root = document.createElement('div');
   root.className = 'pf-chat';
-  root.lang = 'fr';
   root.innerHTML = `
     <button class="pf-chat__launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pf-chat-dialog">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 10h7M9 14h5"/>
       </svg>
-      Assistant
+      <span>Assistant</span>
     </button>
     <dialog class="pf-chat__dialog" id="pf-chat-dialog" aria-labelledby="pf-chat-title">
       <header class="pf-chat__header">
@@ -38,13 +37,16 @@ export function setupChatbot(siteBase) {
   const choices = dialog.querySelector('.pf-chat__choices');
   const form = dialog.querySelector('form');
   const input = form.elements.question;
-  const engine = createEngine(siteData);
+  let engine;
+  let renderActions;
+  const t = (key, french, values) => engine.translate(key, french, values);
   let seen, previous, pending, flow;
 
   function bubble(text, type) {
     const el = document.createElement('div');
     el.className = 'pf-chat__message pf-chat__message--' + type;
     el.textContent = text;
+    el.lang = root.lang;
     messages.append(el);
     return el;
   }
@@ -54,7 +56,7 @@ export function setupChatbot(siteBase) {
     for (const key of keys.filter(k => !seen.has(k)).slice(0,max)) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = labels[key];
+      button.textContent = engine.labels[key];
       button.onclick = () => submit(button.textContent,key);
       choices.append(button);
     }
@@ -66,6 +68,44 @@ export function setupChatbot(siteBase) {
     a.href=action.href ?? siteBase+action.path;
     choices.append(a);
   }
+
+  function updateWelcome() {
+    const welcome = messages.querySelector('.pf-chat__welcome');
+    if (!welcome) return;
+    const salutation = document.createElement('strong');
+    salutation.textContent = t('welcome', 'Bonjour et bienvenue !');
+    welcome.lang = root.lang;
+    welcome.replaceChildren(salutation, engine.catalog.get('greeting').text);
+  }
+
+  function applyLanguage(language) {
+    root.lang = language;
+    engine = createEngine(siteData, language);
+    launch.querySelector('span').textContent = t('launch', 'Assistant');
+    heading.querySelector('span').textContent = t('header', 'Assistant du cabinet');
+    const controls = [
+      [dialog.querySelector('.pf-chat__reset'), 'reset', 'Recommencer la conversation'],
+      [dialog.querySelector('.pf-chat__close'), 'close', 'Fermer l’assistant'],
+      [form.querySelector('button'), 'send', 'Envoyer'],
+    ];
+    for (const [button, key, french] of controls) {
+      button.title = t(key, french);
+      button.setAttribute('aria-label', button.title);
+    }
+    input.setAttribute('aria-label', t('question', 'Votre question'));
+    input.placeholder = t('placeholder', 'Écrivez votre question…');
+    messages.setAttribute('aria-label', t('conversation', 'Conversation'));
+    choices.setAttribute('aria-label', t('choices', 'Sujets proposés'));
+    dialog.querySelector('.pf-chat__note').textContent = t('note', 'Gardez les détails de votre dossier pour le cabinet.');
+    updateWelcome();
+    for (const message of messages.querySelectorAll('[data-answer]')) {
+      renderAnswer(message, message.dataset.answer, message.dataset.evening === 'true');
+    }
+    renderActions?.();
+  }
+
+  applyLanguage(document.documentElement.lang.split('-')[0]);
+  document.addEventListener('pf:language-change', event => applyLanguage(event.detail.language));
 
   function reset(restore = false) {
     seen=new Set();
@@ -79,43 +119,54 @@ export function setupChatbot(siteBase) {
     flow=null;
     input.value='';
     messages.replaceChildren();
-    const welcome = bubble(engine.catalog.get('greeting').text, 'answer');
-    welcome.classList.add('pf-chat__welcome');
-    const salutation = document.createElement('strong');
-    salutation.textContent = 'Bonjour et bienvenue !';
-    welcome.prepend(salutation);
-    showChoices(['services','contact','clarify'],limits.welcome);
+    bubble('', 'answer').classList.add('pf-chat__welcome');
+    updateWelcome();
+    renderActions = () => showChoices(['services', 'contact', 'clarify'], limits.welcome);
+    renderActions();
   }
 
   function handleContact(value) {
     switch (flow.step) {
       case 'name':
-        if (!/^[\p{L}][\p{L}\p{M} ’'’-]{1,79}$/u.test(value)) return 'Quel nom devons-nous indiquer dans la demande ?';
+        if (!/^[\p{L}][\p{L}\p{M} ’'’-]{1,79}$/u.test(value)) return t('nameError', 'Quel nom devons-nous indiquer dans la demande ?');
         flow.name=value;
         flow.step='contact';
-        return 'À quelle adresse e-mail ou à quel numéro peut-on vous joindre ?';
+        return t('contactQuestion', 'À quelle adresse e-mail ou à quel numéro peut-on vous joindre ?');
       case 'contact':
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && !(/^\+?[\d ()-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g,'')))) return 'Pouvez-vous vérifier votre e-mail ou votre numéro de téléphone ?';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && !(/^\+?[\d ()-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g,'')))) return t('contactError', 'Pouvez-vous vérifier votre e-mail ou votre numéro de téléphone ?');
         flow.contact=value;
         flow.step='need';
-        return 'En quelques mots, de quelle prestation avez-vous besoin ?';
+        return t('needQuestion', 'En quelques mots, de quelle prestation avez-vous besoin ?');
       case 'need':
-        if (value.length<4) return 'Pouvez-vous préciser la prestation souhaitée ?';
+        if (value.length<4) return t('needError', 'Pouvez-vous préciser la prestation souhaitée ?');
         flow.need=value;
         flow.step='confirm';
-        return 'Demande de '+flow.kind+' pour '+flow.name+' ('+flow.contact+'). Votre besoin : '+value+'. Confirmez-vous la préparation du courriel ?';
+        return t('confirm', 'Demande de {kind} pour {name} ({contact}). Votre besoin : {need}. Confirmez-vous la préparation du courriel ?', flow);
       case 'confirm':
-        if (/^(non|annuler)$/i.test(value)) { flow=null; return 'Votre demande a été annulée.'; }
-        if (!/^(oui|confirmer|je confirme)$/i.test(value)) return 'Souhaitez-vous préparer ce courriel ? Répondez oui ou non.';
+        if (engine.accepts('no', value, ['non', 'annuler'])) { flow=null; return t('cancelled', 'Votre demande a été annulée.'); }
+        if (!engine.accepts('yes', value, ['oui', 'confirmer', 'je confirme'])) return t('confirmError', 'Souhaitez-vous préparer ce courriel ? Répondez oui ou non.');
         const body='Bonjour,\n\nJe souhaite un '+flow.kind+'.\n'+flow.need+'\n\n'+flow.name+'\n'+flow.contact;
-        link({label:'Ouvrir le courriel',href:'mailto:'+siteData.email+'?subject='+encodeURIComponent('Demande de '+flow.kind)+'&body='+encodeURIComponent(body)});
+        const mail = 'mailto:'+siteData.email+'?subject='+encodeURIComponent('Demande de '+flow.kind)+'&body='+encodeURIComponent(body);
+        renderActions = () => {
+          choices.replaceChildren();
+          link({ label: t('openMail', 'Ouvrir le courriel'), href: mail });
+        };
+        renderActions();
         flow=null;
-        return 'Votre demande est prête. Ouvrez le courriel pour le relire et l’envoyer au cabinet.';
+        return t('ready', 'Votre demande est prête. Ouvrez le courriel pour le relire et l’envoyer au cabinet.');
     }
+  }
+
+  function renderAnswer(message, key, evening) {
+    const greeting = evening ? t('evening', 'Bonsoir !') : t('hello', 'Bonjour !');
+    const text = engine.catalog.get(key).text;
+    message.lang = root.lang;
+    message.textContent = key === 'greeting' ? greeting + ' ' + text : text;
   }
 
   function submit(value, choice) {
     choices.replaceChildren();
+    renderActions = null;
     bubble(value,'user');
     input.focus({preventScroll:true});
     if (flow) {
@@ -135,10 +186,19 @@ export function setupChatbot(siteBase) {
     else if (['services','about','outside'].includes(key)) previous=null;
     pending=['duration','price'].includes(key)?key:null;
     if (['quote','appointment'].includes(key)) flow={kind:key==='quote'?'devis':'rendez-vous',step:'name'};
-    const greeting = /^bonsoir/i.test(value) ? 'Bonsoir ! ' : 'Bonjour ! ';
-    bubble(key === 'greeting' ? greeting + answer.text : answer.text, 'answer');
-    if (answer.action) link(answer.action);
-    else showChoices(answer.next,choice?limits.followUp:limits.typed);
+    const evening = /^(bonsoir|good evening|guten abend|buonasera|buenas noches|boa noite|добрый вечер)/iu.test(value);
+    const message = bubble('', 'answer');
+    message.dataset.answer = key;
+    message.dataset.evening = evening;
+    renderAnswer(message, key, evening);
+    renderActions = () => {
+      const localized = engine.catalog.get(key);
+      if (localized.action) {
+        choices.replaceChildren();
+        link(localized.action);
+      } else showChoices(localized.next, choice ? limits.followUp : limits.typed);
+    };
+    renderActions();
     body.scrollTop=body.scrollHeight;
   }
 
