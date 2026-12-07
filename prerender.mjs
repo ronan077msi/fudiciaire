@@ -22,6 +22,13 @@ export async function prerenderPages(root, base, pages) {
   try {
     browser = await puppeteer.launch({ executablePath, headless: true });
     const page = await browser.newPage();
+    // Keep static HTML in the site's source language regardless of the build machine.
+    await page.evaluateOnNewDocument(() => {
+      Object.defineProperties(navigator, {
+        languages: { value: ['fr-CH'] },
+        language: { value: 'fr-CH' },
+      });
+    });
     const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await page.setRequestInterception(true);

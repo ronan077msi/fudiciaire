@@ -2,6 +2,8 @@ import locales from './chat-locales.json' with { type: 'json' };
 import auditLocales from './audit-locales.json' with { type: 'json' };
 import creationLocales from './creation-entreprise-locales.json' with { type: 'json' };
 
+export const chatPageLocales = { audit: auditLocales, 'creation-entreprise': creationLocales };
+
 export const limits = { welcome: 3, followUp: 2, typed: 1, message: 500 };
 export const labels = { services: 'Nos services', contact: 'Nous contacter', clarify: 'Poser une question', price: 'Voir les tarifs', quote: 'Demander un devis' };
 export const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();

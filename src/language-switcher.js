@@ -529,7 +529,6 @@ const applyLanguage = (language, translatePage) => {
         ?? '';
       button.setAttribute('aria-label', `${expanded ? 'Masquer' : 'Afficher'} les pages ${label}`);
     });
-    localStorage.setItem('pf-language', 'fr');
     document.dispatchEvent(new CustomEvent('pf:language-change', { detail: { language: 'fr' } }));
     return;
   }
@@ -591,7 +590,6 @@ const applyLanguage = (language, translatePage) => {
     button.setAttribute('aria-label', `${dictionary.showPages[expanded ? 1 : 0]} ${label}`);
   });
 
-  localStorage.setItem('pf-language', language);
   document.dispatchEvent(new CustomEvent('pf:language-change', { detail: { language } }));
 };
 
@@ -604,11 +602,30 @@ export const setupLanguageSwitcher = (translatePage) => {
     sharedContent.apply(language);
     applyLanguage(language, translatePage);
   };
-  select.addEventListener('change', () => switchLanguage(select.value));
-
-  const savedLanguage = localStorage.getItem('pf-language');
-  if (savedLanguage && translations[savedLanguage]) {
-    select.value = savedLanguage;
-    switchLanguage(savedLanguage);
+  const supported = new Set([...select.options].map(option => option.value)
+    .filter(language => language === 'fr' || Object.hasOwn(translations, language)));
+  let savedLanguage;
+  try {
+    savedLanguage = localStorage.getItem('pf-language');
+  } catch {
+    // The browser may block access to local storage.
   }
+
+  select.addEventListener('change', () => {
+    if (!supported.has(select.value)) return;
+    try {
+      localStorage.setItem('pf-language', select.value);
+    } catch {
+      // The manual selection still applies to the current page.
+    }
+    switchLanguage(select.value);
+  });
+
+  const preferredLanguages = [...(navigator.languages ?? []), navigator.language];
+  const detectedLanguage = preferredLanguages
+    .map(locale => locale?.toLowerCase().split('-')[0])
+    .find(language => supported.has(language));
+  const initialLanguage = supported.has(savedLanguage) ? savedLanguage : detectedLanguage ?? 'fr';
+  select.value = initialLanguage;
+  if (initialLanguage !== 'fr') switchLanguage(initialLanguage);
 };

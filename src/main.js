@@ -1,3 +1,4 @@
+import { chatPageLocales } from './chat-engine.js';
 import siteData from '../site-data.json';
 import navbarLogo from '../assets/logo_bg_blanc.png';
 import heroTeamPhoto from '../assets/img_heros.jpeg';
@@ -442,15 +443,13 @@ if (isContactPage) {
     fiscalite: () => import('./tax-overview-locales.json'),
     'declaration-impot': () => import('./fiscalite-locales.json'),
     comptabilite: () => import('./comptabilite-locales.json'),
-    audit: () => import('./audit-locales.json', { with: { type: 'json' } }),
-    'creation-entreprise': () => import('./creation-entreprise-locales.json', { with: { type: 'json' } }),
     domiciliation: () => import('./domiciliation-locales.json'),
     'a-propos': () => import('./a-propos-locales.json'),
     gestion: () => import('./gestion-locales.json'),
   };
-  const loadLocales = localeFiles[document.body.dataset.page];
-  if (loadLocales) {
-    const { default: dictionary } = await loadLocales();
+  const page = document.body.dataset.page;
+  const dictionary = chatPageLocales[page] ?? (await localeFiles[page]?.())?.default;
+  if (dictionary) {
     const translator = createServiceTranslator(appRoot.querySelector('main'), dictionary);
     translateServicePage = translator.apply;
     creationPage?.setupCreationPage(translator.translate);
