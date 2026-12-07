@@ -3,12 +3,12 @@ body:has(> .pf-chat) .pf-footer {
 }
 
 .pf-chat {
-  --chat-inset: 1rem;
-  --chat-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  --chat-inset: max(.75rem, env(safe-area-inset-left));
+  --chat-bottom: calc(.75rem + env(safe-area-inset-bottom));
   color: var(--pf-charcoal);
   font-family: var(--pf-font-family);
 
-  :focus-visible { outline: 2px solid var(--pf-burgundy); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--pf-burgundy); outline-offset: 2px; }
 }
 
 .pf-chat__launch {
@@ -18,17 +18,17 @@ body:has(> .pf-chat) .pf-footer {
   inset-block-end: var(--chat-bottom);
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: .6rem;
   min-height: 48px;
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--pf-burgundy);
+  padding: .65rem 1.1rem;
+  border: 1px solid var(--pf-burgundy-dark);
   border-radius: 999px;
-  background: var(--pf-burgundy);
-  color: var(--pf-white);
-  box-shadow: 0 4px 16px rgb(41 39 41 / 20%);
+  background: var(--pf-burgundy-dark);
+  color: white;
+  box-shadow: 0 4px 14px rgb(55 25 32 / 20%);
   font-weight: 600;
 
-  &:hover { background: var(--pf-burgundy-dark); }
+  svg { color: var(--pf-champagne); }
 }
 
 .pf-chat__dialog {
@@ -36,152 +36,170 @@ body:has(> .pf-chat) .pf-footer {
   inset: auto;
   inset-inline-start: var(--chat-inset);
   inset-block-end: var(--chat-bottom);
-  width: min(25rem, calc(100% - var(--chat-inset) * 2));
+  width: min(27rem, calc(100% - 2 * var(--chat-inset)));
   max-width: none;
-  max-height: min(37rem, calc(100dvh - var(--chat-bottom) - 0.75rem));
+  max-height: calc(100dvh - var(--chat-bottom) - max(.5rem, env(safe-area-inset-top)));
   margin: 0;
   padding: 0;
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid var(--pf-border);
-  border-radius: 1rem;
+  border-radius: 1.25rem;
   background: var(--pf-white);
   color: inherit;
-  box-shadow: 0 12px 40px rgb(41 39 41 / 24%);
+  box-shadow: 0 12px 42px rgb(49 23 31 / 22%);
 
   &[open] { display: flex; flex-direction: column; }
-  &::backdrop { background: rgb(41 39 41 / 35%); }
+  &::backdrop { background: rgb(37 27 30 / 32%); }
 }
 
 .pf-chat__header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.6rem 0.85rem 0.6rem 1rem;
+  flex-shrink: 0;
+  gap: .25rem;
+  padding: .85rem .65rem .85rem 1.15rem;
   background: var(--pf-burgundy-dark);
-  color: var(--pf-white);
+  color: white;
+  border-bottom: 2px solid var(--pf-champagne);
 
-  h2 { margin: 0; font-family: var(--pf-large-font-family); font-size: 1.15rem; }
-  :focus-visible { outline-color: var(--pf-ivory); }
+  h2 {
+    flex: 1;
+    margin: 0;
+    color: inherit;
+    font: 500 1.3rem/1.15 Georgia, serif;
+    overflow-wrap: anywhere;
+  }
+  h2 span {
+    display: block;
+    margin-bottom: .25rem;
+    color: var(--pf-ivory);
+    font: 500 .78rem/1.2 var(--pf-large-font-family);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+  }
+  :focus-visible { outline-color: white; }
 }
-
-.pf-chat__close {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: inherit;
-  font-size: 1.5rem;
-
-  &:hover { background: rgb(255 255 255 / 16%); }
-}
+.pf-chat__icon { width: 20px; height: 20px; }
 
 .pf-chat__body {
   min-height: 0;
-  padding: 1rem;
+  max-height: 27rem;
+  padding: 1.15rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--pf-ivory);
 }
-
-.pf-chat__messages {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.65rem;
-}
-
+.pf-chat__messages { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; }
 .pf-chat__message {
-  max-width: 95%;
-  padding: 0.65rem 0.85rem;
+  max-width: 94%;
+  padding: .7rem .9rem;
   border: 1px solid var(--pf-border);
-  border-radius: 0.8rem;
+  border-radius: 1rem 1rem 1rem .25rem;
   background: var(--pf-white);
-  font-size: 0.9rem;
+  font-size: 1rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
-
-  p { margin: 0; }
-  a { display: inline-block; margin-top: 0.4rem; color: var(--pf-burgundy-dark); font-weight: 600; text-decoration: underline; }
 }
-
 .pf-chat__message--user {
   align-self: flex-end;
   border-color: transparent;
+  border-radius: 1rem 1rem .25rem 1rem;
   background: var(--pf-burgundy-dark);
-  color: var(--pf-white);
+  color: white;
+}
+.pf-chat__welcome {
+  max-width: 100%;
+  padding: .15rem 0 .5rem;
+  border: 0;
+  background: transparent;
+  strong { display: block; margin-bottom: .45rem; font: 500 1.5rem/1.2 Georgia, serif; color: var(--pf-burgundy-dark); }
 }
 
 .pf-chat__choices {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.65rem;
+  gap: .45rem;
+  margin-top: .8rem;
+  &:empty { margin: 0; }
 
-  button {
+  button, a {
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
-    padding: 0.35rem 0.65rem;
-    border: 1px solid var(--pf-border);
-    border-radius: 0.55rem;
+    padding: .45rem .85rem;
+    border: 1px solid #cdbfba;
+    border-radius: 1rem;
     background: var(--pf-white);
     color: var(--pf-burgundy-dark);
-    font-size: 0.83rem;
+    font: 600 .9rem/1.2 var(--pf-font-family);
     text-align: start;
-
-    &:hover { border-color: var(--pf-burgundy); }
   }
 }
-
 .pf-chat__form {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.75rem 0.85rem 0.4rem;
+  align-items: center;
+  gap: .35rem;
+  flex-shrink: 0;
+  margin: .75rem .85rem .4rem;
+  padding: .2rem;
+  border: 1px solid #998b89;
+  border-radius: 1rem;
+  background: white;
+  &:focus-within { outline: 2px solid var(--pf-burgundy); outline-offset: 1px; }
 
   input {
-    flex: 1;
     min-width: 0;
-    min-height: 48px;
-    padding: 0.55rem;
-    border: 1px solid var(--pf-border);
-    border-radius: 0.35rem;
-    background: var(--pf-white);
-    color: inherit;
+    flex: 1;
+    height: 44px;
+    padding-inline: .65rem;
+    border: 0;
+    border-radius: .75rem;
     font-size: 1rem;
+    color: inherit;
+    background: transparent;
+    &:focus { outline: none; }
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: .8rem;
+    color: white;
+    background: var(--pf-burgundy);
   }
 }
+.pf-chat__note { flex-shrink: 0; margin: 0; padding: .15rem 1rem .85rem; color: var(--pf-text-muted); font-size: .8rem; }
 
-.pf-chat__note {
-  margin: 0;
-  padding: 0 0.85rem 0.75rem;
-  font-size: 0.75rem;
+@media (hover: hover) {
+  .pf-chat__header button:hover { background: rgb(255 255 255 / 14%); }
+  .pf-chat__choices :is(a, button):hover { border-color: var(--pf-burgundy); }
+  .pf-chat__form button:hover { background: var(--pf-burgundy-dark); }
 }
-
 @media (prefers-reduced-motion: no-preference) {
   .pf-chat__dialog {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 180ms ease-out, transform 220ms ease-out;
-    transition: opacity 180ms ease-out, transform 220ms ease-out,
-      display 220ms allow-discrete, overlay 220ms allow-discrete;
-
-    &[open] {
-      opacity: 1;
-      transform: none;
-      transition-duration: 320ms;
-    }
-
+    transform-origin: bottom left;
+    transition: opacity 140ms ease-out, transform 190ms cubic-bezier(.2,.75,.25,1), display 190ms allow-discrete, overlay 190ms allow-discrete;
+    &:not([open]) { opacity: 0; transform: translateY(7px) scale(.985); }
     @starting-style {
-      &[open] { opacity: 0; transform: translateY(12px); }
+      &[open] { opacity: 0; transform: translateY(7px) scale(.985); }
     }
   }
-
-  .pf-chat__message--answer {
-    animation: pf-chat-reply 280ms ease-out;
-  }
+  .pf-chat__message--answer:not(.pf-chat__welcome) { animation: pf-chat-reply 150ms ease-out; }
+  .pf-chat__launch, .pf-chat__form button { transition: transform 120ms ease-out; &:active { transform: scale(.97); } }
 }
-
 @keyframes pf-chat-reply {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: .4; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }

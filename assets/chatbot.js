@@ -1,195 +1,5 @@
-const topics = {
-  tax: {
-    label: 'Déclaration d’impôt',
-    keywords: /\b(declaration|impots?|checklist|justificatifs?|certificat de salaire)\b/,
-    reply: 'La fiduciaire prépare les déclarations d’impôt des particuliers et des entreprises. La checklist vous aide à réunir les justificatifs qui correspondent à votre situation.',
-    path: 'declaration-impot/#checklist-fiscale',
-    action: 'Ouvrir la checklist fiscale',
-    related: ['fiscal', 'contact'],
-  },
-  fiscal: {
-    label: 'Fiscalité et TVA',
-    keywords: /\b(fiscalite|tva|reclamations?|administration fiscale|taxation)\b/,
-    reply: 'La fiduciaire vous accompagne pour la TVA, les réclamations et la représentation auprès de l’administration fiscale.',
-    path: 'fiscalite/',
-    action: 'Voir les prestations fiscales',
-    related: ['tax', 'contact'],
-  },
-  accounting: {
-    label: 'Comptabilité',
-    keywords: /\b(compta|comptabilite|comptable|comptables|bilan|factures?|shopify|twint|sumup|uber eats|controles? officiels?)\b/,
-    reply: 'La fiduciaire tient vos comptes et prépare vos comptes annuels. Elle peut relier vos outils d’encaissement, comme Shopify, TWINT ou SumUp, à votre comptabilité et vous accompagner lors de contrôles officiels.',
-    path: 'comptabilite/',
-    action: 'Voir les services comptables',
-    related: ['management', 'contact'],
-  },
-  payroll: {
-    label: 'Salaires et RH',
-    keywords: /\b(salaires?|paie|payroll|rh|personnel|avs|lpp)\b/,
-    reply: 'La fiduciaire prend en charge la gestion salariale, les obligations sociales et l’administration du personnel.',
-    path: 'salaires-rh.html',
-    action: 'Voir les services Salaires et RH',
-    related: ['accounting', 'contact'],
-  },
-  audit: {
-    label: 'Audit et financement',
-    keywords: /\b(audit|patrimoine|hypotheques?|financement|banques? privees?)\b/,
-    reply: 'La page Audit présente l’audit fiscal et patrimonial gratuit, l’analyse de gestion au tarif horaire et l’accompagnement pour le financement ou le renouvellement d’une hypothèque.',
-    path: 'audit/',
-    action: 'Voir les prestations d’audit',
-    related: ['management', 'contact'],
-  },
-  management: {
-    label: 'Gestion d’entreprise',
-    keywords: /\b(gestion|budget|tresorerie|rentabilite|couts)\b/,
-    reply: 'La fiduciaire vous aide à suivre vos résultats, vos charges et votre trésorerie, et à préparer vos prévisions.',
-    path: 'gestion/',
-    action: 'Voir les services de gestion',
-    related: ['accounting', 'contact'],
-  },
-  creation: {
-    label: 'Création d’entreprise',
-    keywords: /\b(creation|creer|constituer|constitution|sarl|raison individuelle|startup)\b/,
-    reply: 'La fiduciaire vous accompagne dans la constitution de votre entreprise en Suisse.',
-    path: 'creation-entreprise/',
-    action: 'Voir l’accompagnement à la création',
-    related: ['domiciliation', 'contact'],
-  },
-  domiciliation: {
-    label: 'Domiciliation',
-    keywords: /\b(domiciliation|domicilier|siege social|adresse professionnelle)\b/,
-    reply: 'La fiduciaire propose une adresse professionnelle à Lausanne. La page Domiciliation présente les prestations proposées selon le mandat.',
-    path: 'domiciliation/',
-    action: 'Voir la domiciliation',
-    related: ['creation', 'contact'],
-  },
-  contact: {
-    label: 'Prendre rendez-vous',
-    keywords: /\b(rendez vous|rdv|contact|contacter|telephone|appeler|email|adresse|lausanne|prix|tarifs?|devis|horaires?)\b/,
-    reply: 'Le cabinet se trouve au chemin de la Vallombreuse 5, 1004 Lausanne. Vous pouvez appeler le +41 21 218 41 18 ou passer par la page Contact pour un rendez-vous, un devis ou une question sur votre dossier.',
-    path: 'contact/',
-    action: 'Contacter la fiduciaire',
-    related: ['tax', 'accounting'],
-  },
-};
-
-// Specific requests take precedence over the broader service keywords.
-const questions = {
-  documents: {
-    parent: 'tax', label: 'Quels documents préparer ?',
-    keywords: /\b(documents?|papiers?|pieces|justificatifs?|apporter|rassembler)\b/,
-    reply: 'Pour votre déclaration, commencez par la déclaration et l’avis de taxation de l’année précédente. La checklist détaille ensuite les pièces selon vos revenus, votre logement et votre situation familiale.',
-  },
-  childcare: {
-    parent: 'tax', label: 'Et pour les frais de garde ?',
-    keywords: /\b(creche|frais de garde|garde des enfants|parascolaire)\b/,
-    reply: 'Pour la garde des enfants, la checklist prévoit les factures et justificatifs de crèche, de maman de jour ou d’accueil parascolaire. Vous les trouverez dans la rubrique « Enfants et famille ».',
-  },
-  sales: {
-    parent: 'accounting', label: 'Puis-je relier ma caisse ?',
-    keywords: /\b(caisse|encaissements?|shopify|twint|sumup|uber eats|ressaisir|ventes en ligne)\b/,
-    reply: 'Oui. La fiduciaire relie notamment Shopify, TWINT, SumUp et Uber Eats à votre comptabilité dans son Cloud sécurisé. Vos ventes alimentent ainsi le suivi comptable.',
-  },
-  inspection: {
-    parent: 'accounting', label: 'Qui m’accompagne en cas de contrôle ?',
-    keywords: /\b(inspection|controle|controles|commission paritaire)\b/,
-    reply: 'En cas de contrôle officiel, le cabinet prépare votre dossier et vous représente auprès de l’autorité concernée, notamment pour une inspection du travail dans le canton de Vaud ou une révision TVA.',
-  },
-  mortgage: {
-    parent: 'audit', label: 'Mon hypothèque arrive à échéance',
-    keywords: /\b(hypotheques?|hypothecaire|pret immobilier)\b/,
-    reply: 'Si votre hypothèque arrive à échéance dans les 18 prochains mois, la fiduciaire peut vous mettre en relation avec des banques privées suisses pour préparer son renouvellement.',
-  },
-  payrollSlip: {
-    parent: 'payroll', label: 'Pouvez-vous préparer les fiches de paie ?',
-    keywords: /\b(fiches? de (paie|paye|salaire)|bulletins? de (paie|salaire)|premier (salarie|employe)|embauche|paye)\b/,
-    reply: 'Le cabinet prend en charge les fiches de salaire et le suivi des obligations sociales. La page Salaires et RH présente aussi les prestations d’administration du personnel.',
-  },
-  launchBusiness: {
-    parent: 'creation', label: 'Comment lancer mon entreprise ?',
-    keywords: /\b(lancer|monter|ouvrir|fonder|demarrer)\b.*\b(activite|boite|entreprise|societe|commerce)\b|mettre a mon compte/,
-    reply: 'Le cabinet vous accompagne dans le choix de la forme juridique et les démarches de constitution. La page Création d’entreprise décrit les étapes pour démarrer en Suisse.',
-  },
-  dispute: {
-    parent: 'fiscal', label: 'Comment contester ma taxation ?',
-    keywords: /\b(contester|contestation|reclamation|reclamations)\b/,
-    reply: 'Le cabinet vous accompagne pour préparer une réclamation et vous représenter auprès de l’administration fiscale. Pour faire examiner une décision reçue, contactez l’équipe.',
-  },
-  email: {
-    parent: 'contact', label: 'À quelle adresse écrire ?',
-    keywords: /\b(e mail|email|mail|courriel|ecrire|messagerie)\b/,
-    reply: 'Vous pouvez écrire au cabinet à info@fiduciairepfister.ch. La page Contact propose aussi un formulaire pour préparer votre demande.',
-  },
-  hours: {
-    parent: 'contact', label: 'Quand puis-je passer ?',
-    keywords: /\b(horaires?|ouvert|ouverts|ouverture|quand puis je passer)\b/,
-    reply: 'Pour convenir d’une heure de visite au cabinet de Lausanne, appelez le +41 21 218 41 18.',
-  },
-};
-
-for (const [key, question] of Object.entries(questions)) {
-  const service = topics[question.parent];
-  topics[key] = { ...service, ...question, related: [question.parent, ...service.related].slice(0, 3) };
-}
-topics.tax.related = ['documents', 'childcare', 'contact'];
-topics.documents.related = ['childcare', 'fiscal', 'contact'];
-topics.accounting.related = ['sales', 'inspection', 'contact'];
-topics.audit.related = ['mortgage', 'price', 'contact'];
-topics.price = {
-  ...topics.contact, label: 'Combien ça coûte ?',
-  reply: 'Pour obtenir un tarif adapté à votre demande, indiquez au cabinet la prestation souhaitée dans le formulaire de contact.',
-};
-const suggested = ['documents', 'sales', 'launchBusiness'];
-const pageTopics = {
-  'declaration-impot': 'tax', fiscalite: 'fiscal', comptabilite: 'accounting',
-  audit: 'audit', gestion: 'management', 'creation-entreprise': 'creation',
-  domiciliation: 'domiciliation', contact: 'contact',
-};
-
-function findTopic(question, previous) {
-  const normalized = question.toLowerCase().normalize('NFD')
-    .replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  if (/\b(rendez vous|rdv|contacter)\b/.test(normalized)) return 'contact';
-  const detail = Object.keys(questions).find(key => key !== 'documents' && questions[key].keywords.test(normalized));
-  const service = Object.values(pageTopics)
-    .concat('payroll').find(key => key !== 'contact' && topics[key].keywords.test(normalized));
-  const subject = questions[previous]?.parent ?? previous;
-  const activeService = questions[detail]?.parent ?? service ?? subject;
-  if (activeService === 'creation' && /\b(temps|delai|duree|semaines?)\b/.test(normalized)) return 'creationTime';
-  if (/\b(combien|prix|tarifs?|coute|cout|gratuit|payant|devis)\b/.test(normalized)) {
-    if (activeService === 'creation') return 'creationPrice';
-    return activeService === 'audit' ? 'auditPrice' : 'price';
-  }
-  if (detail) return detail;
-  if (questions.documents.keywords.test(normalized)) {
-    const documentService = service ?? subject;
-    if (documentService === 'creation') return 'creationDocs';
-    if (!documentService || documentService === 'tax' || documentService === 'documents') return 'documents';
-    return documentService;
-  }
-  if (/\btva\b/.test(normalized)) return 'fiscal';
-  if (/\b(vous trouver|situes?|coordonnees|joindre|numero|venir|situe le cabinet)\b/.test(normalized)) return 'contact';
-  if (/^(et )?(comment (faire|commencer|ca marche)|par ou commencer|plus de details)$/.test(normalized)) return subject;
-  return service ?? (topics.contact.keywords.test(normalized) ? 'contact' : undefined);
-}
-
-topics.auditPrice = {
-  ...topics.audit, parent: 'audit', label: 'Quel est le tarif de l’audit ?',
-  reply: 'L’audit fiscal et patrimonial est gratuit. Pour une analyse de gestion et d’optimisation des coûts, le cabinet facture au tarif horaire. Contactez-le pour obtenir le montant applicable à votre mandat.',
-};
-topics.creationPrice = {
-  ...topics.creation, parent: 'creation', label: 'Quels frais prévoir ?',
-  reply: 'Le coût dépend de la forme juridique et des formalités. Le devis précise les honoraires et les frais externes, comme ceux du notaire ou du Registre du commerce.',
-};
-topics.creationTime = {
-  ...topics.creation, parent: 'creation', label: 'Combien de temps faut-il ?',
-  reply: 'Le cabinet établit un calendrier après le premier échange. Il dépend notamment de la forme juridique, des pièces déjà réunies et des démarches auprès de la banque, du notaire et du Registre du commerce.',
-};
-topics.creationDocs = {
-  ...topics.creation, parent: 'creation', label: 'Comment préparer mon dossier ?',
-  reply: 'Commencez par décrire votre activité, la structure envisagée et le nom souhaité. Le cabinet vous aide ensuite à réunir les pièces et à préparer les documents de constitution.',
-};
-topics.creation.related = topics.launchBusiness.related = ['creationDocs', 'creationTime', 'creationPrice'];
+import siteData from '../site-data.json';
+import { createEngine, labels, limits } from '../src/chat-engine.js';
 
 export function setupChatbot(siteBase) {
   const root = document.createElement('div');
@@ -204,18 +14,19 @@ export function setupChatbot(siteBase) {
     </button>
     <dialog class="pf-chat__dialog" id="pf-chat-dialog" aria-labelledby="pf-chat-title">
       <header class="pf-chat__header">
-        <h2 id="pf-chat-title" tabindex="-1">Assistant Fiduciaire Pfister</h2>
-        <button class="pf-chat__close" type="button" aria-label="Fermer l’assistant">×</button>
+        <h2 id="pf-chat-title" tabindex="-1"><span>Assistant du cabinet</span>${siteData.name}</h2>
+        <button type="button" class="pf-chat__reset" aria-label="Recommencer la conversation" title="Recommencer"><svg class="pf-chat__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+        <button class="pf-chat__close" type="button" aria-label="Fermer l’assistant" title="Fermer"><svg class="pf-chat__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
       </header>
       <div class="pf-chat__body">
         <div class="pf-chat__messages" role="log" aria-label="Conversation"></div>
         <div class="pf-chat__choices" role="group" aria-label="Sujets proposés"></div>
       </div>
       <form class="pf-chat__form">
-        <input aria-label="Votre question" aria-describedby="pf-chat-note" name="question" placeholder="Écrivez votre question…" maxlength="300" autocomplete="off" required>
-        <button class="btn pf-button pf-button--primary" type="submit">Envoyer</button>
+        <input aria-label="Votre question" aria-describedby="pf-chat-note" name="question" placeholder="Écrivez votre question…" maxlength="${limits.message}" autocomplete="off" required>
+        <button type="submit" aria-label="Envoyer le message" title="Envoyer"><svg class="pf-chat__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
       </form>
-      <p class="pf-chat__note" id="pf-chat-note">Assistant automatique. Gardez vos données personnelles et fiscales pour un échange avec le cabinet.</p>
+      <p class="pf-chat__note" id="pf-chat-note">Gardez les détails de votre dossier pour le cabinet.</p>
     </dialog>`;
   document.body.append(root);
 
@@ -227,69 +38,127 @@ export function setupChatbot(siteBase) {
   const choices = dialog.querySelector('.pf-chat__choices');
   const form = dialog.querySelector('form');
   const input = form.elements.question;
-  let previous = pageTopics[document.body.dataset.page];
+  const engine = createEngine(siteData);
+  let seen, previous, pending, flow;
 
-  function addMessage(text, type, topic) {
-    const bubble = document.createElement('div');
-    bubble.className = `pf-chat__message pf-chat__message--${type}`;
-    const paragraph = document.createElement('p');
-    paragraph.textContent = text;
-    bubble.append(paragraph);
-    if (topic) {
-      const link = document.createElement('a');
-      link.href = siteBase + topic.path;
-      link.textContent = topic.action;
-      bubble.append(link);
-    }
-    messages.append(bubble);
-    return bubble;
+  function bubble(text, type) {
+    const el = document.createElement('div');
+    el.className = 'pf-chat__message pf-chat__message--' + type;
+    el.textContent = text;
+    messages.append(el);
+    return el;
   }
 
-  function renderChoices(keys) {
+  function showChoices(keys, max) {
     choices.replaceChildren();
-    for (const key of keys) {
+    for (const key of keys.filter(k => !seen.has(k)).slice(0,max)) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = topics[key].label;
-      button.addEventListener('click', () => respond(topics[key].label, key, true));
+      button.textContent = labels[key];
+      button.onclick = () => submit(button.textContent,key);
       choices.append(button);
     }
   }
 
-  function respond(question, key, fromChoice = false) {
-    addMessage(question, 'user');
-    const topic = topics[key];
-    if (topic && key !== 'price') previous = topic.parent ?? key;
-    const answer = addMessage(topic?.reply ?? 'Choisissez un sujet ci-dessous ou contactez le cabinet pour une question sur votre situation.', 'answer', topic ?? topics.contact);
-    renderChoices(topic?.related ?? suggested);
-    if (fromChoice) answer.querySelector('a').focus({ preventScroll: true });
-    body.scrollTop += answer.getBoundingClientRect().top - body.getBoundingClientRect().top - 12;
+  function link(action) {
+    const a=document.createElement('a');
+    a.textContent=action.label;
+    a.href=action.href ?? siteBase+action.path;
+    choices.append(a);
   }
 
-  launch.addEventListener('click', () => {
-    if (!messages.children.length) {
-      const current = pageTopics[document.body.dataset.page]
-        ?? (/\/salaires-rh\.html$/.test(location.pathname) ? 'payroll' : undefined);
-      addMessage('Bonjour ! Que souhaitez-vous préparer avec la fiduciaire ? Écrivez votre question ou choisissez un exemple.', 'answer');
-      renderChoices(current ? [current, ...topics[current].related].slice(0, 3) : suggested);
+  function reset(restore = false) {
+    seen=new Set();
+    try {
+      const saved=restore && JSON.parse(sessionStorage.getItem('pf-chat-seen') || '[]');
+      if (Array.isArray(saved)) seen=new Set(saved);
+      if (!restore) sessionStorage.removeItem('pf-chat-seen');
+    } catch { /* Storage is optional. Only topic identifiers are retained. */ }
+    previous=Object.keys(siteData.services).find(id=>!siteData.services[id].anchor && location.pathname.endsWith('/'+siteData.pages[siteData.services[id].page].file.replace(/index\.html$/,'')));
+    pending=null;
+    flow=null;
+    input.value='';
+    messages.replaceChildren();
+    const welcome = bubble(engine.catalog.get('greeting').text, 'answer');
+    welcome.classList.add('pf-chat__welcome');
+    const salutation = document.createElement('strong');
+    salutation.textContent = 'Bonjour et bienvenue !';
+    welcome.prepend(salutation);
+    showChoices(['services','contact','clarify'],limits.welcome);
+  }
+
+  function handleContact(value) {
+    switch (flow.step) {
+      case 'name':
+        if (!/^[\p{L}][\p{L}\p{M} ’'’-]{1,79}$/u.test(value)) return 'Quel nom devons-nous indiquer dans la demande ?';
+        flow.name=value;
+        flow.step='contact';
+        return 'À quelle adresse e-mail ou à quel numéro peut-on vous joindre ?';
+      case 'contact':
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && !(/^\+?[\d ()-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g,'')))) return 'Pouvez-vous vérifier votre e-mail ou votre numéro de téléphone ?';
+        flow.contact=value;
+        flow.step='need';
+        return 'En quelques mots, de quelle prestation avez-vous besoin ?';
+      case 'need':
+        if (value.length<4) return 'Pouvez-vous préciser la prestation souhaitée ?';
+        flow.need=value;
+        flow.step='confirm';
+        return 'Demande de '+flow.kind+' pour '+flow.name+' ('+flow.contact+'). Votre besoin : '+value+'. Confirmez-vous la préparation du courriel ?';
+      case 'confirm':
+        if (/^(non|annuler)$/i.test(value)) { flow=null; return 'Votre demande a été annulée.'; }
+        if (!/^(oui|confirmer|je confirme)$/i.test(value)) return 'Souhaitez-vous préparer ce courriel ? Répondez oui ou non.';
+        const body='Bonjour,\n\nJe souhaite un '+flow.kind+'.\n'+flow.need+'\n\n'+flow.name+'\n'+flow.contact;
+        link({label:'Ouvrir le courriel',href:'mailto:'+siteData.email+'?subject='+encodeURIComponent('Demande de '+flow.kind)+'&body='+encodeURIComponent(body)});
+        flow=null;
+        return 'Votre demande est prête. Ouvrez le courriel pour le relire et l’envoyer au cabinet.';
     }
+  }
+
+  function submit(value, choice) {
+    choices.replaceChildren();
+    bubble(value,'user');
+    input.focus({preventScroll:true});
+    if (flow) {
+      bubble(handleContact(value),'answer');
+      body.scrollTop=body.scrollHeight;
+      return;
+    }
+    let key=choice || engine.match(value,previous,pending);
+    if (key==='price' && previous) key='price.'+previous;
+    const answer=engine.catalog.get(key);
+    const group=key.split('.')[0];
+    seen.add(key);
+    seen.add(group);
+    if (['phone','address','email'].includes(key)) seen.add('contact');
+    try { sessionStorage.setItem('pf-chat-seen',JSON.stringify([...seen])); } catch {}
+    if (answer.service) previous=answer.service;
+    else if (['services','about','outside'].includes(key)) previous=null;
+    pending=['duration','price'].includes(key)?key:null;
+    if (['quote','appointment'].includes(key)) flow={kind:key==='quote'?'devis':'rendez-vous',step:'name'};
+    const greeting = /^bonsoir/i.test(value) ? 'Bonsoir ! ' : 'Bonjour ! ';
+    bubble(key === 'greeting' ? greeting + answer.text : answer.text, 'answer');
+    if (answer.action) link(answer.action);
+    else showChoices(answer.next,choice?limits.followUp:limits.typed);
+    body.scrollTop=body.scrollHeight;
+  }
+
+  dialog.querySelector('.pf-chat__reset').onclick=()=>{reset();input.focus();};
+  launch.onclick=()=>{
+    if (!seen) reset(true);
     dialog.showModal();
-    launch.setAttribute('aria-expanded', 'true');
+    launch.setAttribute('aria-expanded','true');
     heading.focus();
+  };
+  dialog.querySelector('.pf-chat__close').onclick=()=>dialog.close();
+  dialog.addEventListener('close',()=>{
+    launch.setAttribute('aria-expanded','false');
+    launch.focus({preventScroll:true});
   });
-
-  dialog.querySelector('.pf-chat__close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
-    launch.setAttribute('aria-expanded', 'false');
-    launch.focus({ preventScroll: true });
-  });
-
-  form.addEventListener('submit', event => {
+  form.onsubmit=event=>{
     event.preventDefault();
-    const question = input.value.trim();
-    if (!question) return;
-    input.value = '';
-    respond(question, findTopic(question, previous));
-    input.focus({ preventScroll: true });
-  });
+    const value=input.value.trim();
+    if (!value) return;
+    input.value='';
+    submit(value);
+  };
 }

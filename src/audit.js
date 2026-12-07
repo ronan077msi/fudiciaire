@@ -1,3 +1,4 @@
+import siteData from '../site-data.json';
 import auditPhoto from '../assets/img_audit.jpeg';
 import reviewPhoto from '../assets/gestion-analyse.webp';
 import './styles/audit.scss';
@@ -28,13 +29,9 @@ const commitments = [
   ['Des recommandations pratiques', 'Des pistes d’amélioration pensées pour être utiles à votre organisation.'],
 ];
 
-const questions = [
-  ['Quelle est la différence entre un audit et une tenue comptable ?', 'La tenue comptable consiste à enregistrer et à organiser les opérations financières. Un examen analytique étudie la cohérence de ces informations, vos procédures et les éventuels points de vigilance.'],
-  ['Une petite entreprise a-t-elle besoin d’un audit ?', 'Même une petite structure peut bénéficier d’un examen de sa gestion pour mieux comprendre ses résultats, vérifier certaines procédures et repérer des améliorations possibles.'],
-  ['Quels documents faut-il préparer ?', 'Nous précisons les pièces à réunir selon la mission. Il peut s’agir des comptes annuels, des journaux comptables, des justificatifs, des relevés financiers ou des procédures internes.'],
-  ['Combien de temps dure un audit ?', 'Nous précisons la durée après un premier échange. Elle dépend de la taille de votre entreprise, de son organisation et du périmètre de la mission.'],
-  ['L’accompagnement comprend-il des recommandations ?', 'Oui. Nous présentons les constats de manière compréhensible et proposons des pistes d’amélioration adaptées aux besoins identifiés.'],
-];
+const questions = Object.values(siteData.faq)
+  .filter(item => item.pageFaq && item.service === 'audit')
+  .map(({ question, answer }) => [question, answer]);
 
 const renderExplanations = (items) => items.map(([title, text]) => `<div><h3>${title}</h3><p>${text}</p></div>`).join('');
 

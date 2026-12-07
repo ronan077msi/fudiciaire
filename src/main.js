@@ -1,3 +1,4 @@
+import siteData from '../site-data.json';
 import navbarLogo from '../assets/logo_bg_blanc.png';
 import heroTeamPhoto from '../assets/img_heros.jpeg';
 import aboutLausannePhoto from '../assets/hero-lausanne-960.webp';
@@ -180,7 +181,7 @@ const services = [
   {
     title: 'Droit des affaires',
     image: legalPhoto,
-    text: 'Nous vous conseillons sur le cadre légal des salaires et des contrats. Nous vous accompagnons lors des contrôles fiscaux, des démarches auprès des services de l’emploi et des contrôles de chantier.',
+    text: siteData.services.legal.description,
   },
   {
     title: 'Audit et comptabilité analytique',
@@ -192,7 +193,7 @@ const services = [
   {
     title: 'Facturation & administration',
     image: billingPhoto,
-    text: 'Nous préparons vos factures QR à votre logo et mettons en place les logiciels convenus pour organiser votre facturation.',
+    text: siteData.services.billing.description,
   },
   {
     title: 'Accompagnement & Sérénité lors de vos contrôles officiels',
@@ -363,10 +364,10 @@ if (isContactPage) {
               <div class="pf-contact-details__copy">
                 <p class="pf-eyebrow">Coordonnées</p>
                 <h2>Fiduciaire Pfister</h2>
-                <address>Chemin de la Vallombreuse 5<br />1004 Lausanne<br />Suisse</address>
-                <a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a>
-                <a href="tel:+41784012089">+41 78 401 20 89</a>
-                <a href="tel:+41212184118">+41 21 218 41 18</a>
+                <address>${siteData.address.split(', ').join('<br />')}</address>
+                <a href="mailto:${siteData.email}">${siteData.email}</a>
+                <a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a>
+                <a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a>
                 ${facebookLinkMarkup}
                 <a class="pf-contact-details__directions" href="https://www.google.com/maps/search/?api=1&query=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse" target="_blank" rel="noreferrer">Ouvrir l’itinéraire sur Google Maps</a>
               </div>
@@ -383,7 +384,7 @@ if (isContactPage) {
         <div class="row gy-4 align-items-start">
           <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciare A – Z Solutions sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
-          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012089">+41 78 401 20 89</a></li><li>${facebookLinkMarkup}</li><li>Lausanne, Suisse</li></ul></div>
+          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li>${facebookLinkMarkup}</li><li>Lausanne, Suisse</li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
       </div>
@@ -425,7 +426,7 @@ if (isContactPage) {
         <div class="row gy-4 align-items-start">
           <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciare A – Z Solutions sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
-          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:+41212184118">+41 21 218 41 18</a></li><li><a href="tel:+41784012089">+41 78 401 20 89</a></li><li><a href="mailto:info@fiduciairepfister.ch">info@fiduciairepfister.ch</a></li><li>${facebookLinkMarkup}</li><li>Lausanne, Suisse</li></ul></div>
+          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li><a href="mailto:${siteData.email}">${siteData.email}</a></li><li>${facebookLinkMarkup}</li><li>Lausanne, Suisse</li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
       </div>
@@ -606,9 +607,9 @@ appRoot.innerHTML = `
               <h2 id="pf-cta-title">PARLONS ENSEMBLE DE VOS PROJETS</h2>
               <p class="pf-cta__intro">Présentez-nous votre projet. Nous examinons vos besoins et précisons avec vous le suivi à prévoir.</p>
               <div class="pf-cta__actions" aria-label="Nous contacter">
-                <a class="btn pf-button pf-button--champagne" href="tel:+41784012089" aria-label="Appeler le +41 78 401 20 89">${icon('phone')}<span>+41 78 401 20 89</span></a>
-                <a class="btn pf-button pf-button--champagne" href="tel:+41212184118" aria-label="Appeler le +41 21 218 41 18">${icon('phone')}<span>+41 21 218 41 18</span></a>
-                <a class="btn pf-button pf-button--light" href="mailto:info@fiduciairepfister.ch">${icon('mail')}<span>Nous écrire</span></a>
+                <a class="btn pf-button pf-button--champagne" href="tel:${siteData.mobile.replaceAll(' ', '')}" aria-label="Appeler le +41 78 401 20 89">${icon('phone')}<span>${siteData.mobile}</span></a>
+                <a class="btn pf-button pf-button--champagne" href="tel:${siteData.phone.replaceAll(' ', '')}" aria-label="Appeler le +41 21 218 41 18">${icon('phone')}<span>${siteData.phone}</span></a>
+                <a class="btn pf-button pf-button--light" href="mailto:${siteData.email}">${icon('mail')}<span>Nous écrire</span></a>
               </div>
             </div>
           </div>
@@ -638,8 +639,8 @@ appRoot.innerHTML = `
         <div class="col-md-4">
           <h2>Contact</h2>
           <ul class="pf-footer__links">
-              <li><a href="tel:+41212184118">+41 21 218 41 18</a></li>
-            <li><a href="tel:+41784012089">+41 78 401 20 89</a></li>
+              <li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li>
+            <li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li>
             <li>${facebookLinkMarkup}</li>
             <li>Lausanne, Suisse</li>
           </ul>
@@ -753,7 +754,7 @@ contactForm?.addEventListener('submit', (event) => {
     '',
     String(fields.get('message')),
   ].join('\n');
-  const mailto = `mailto:info@fiduciairepfister.ch?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailto = `mailto:${siteData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   document.querySelector('#contactStatus').textContent = labels.status;
   window.location.href = mailto;
 });

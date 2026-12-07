@@ -1,19 +1,8 @@
 import path from 'node:path';
 
-export const sitePages = {
-  privacy: { file: 'politique-de-confidentialite/index.html', label: 'Politique de confidentialité', summary: 'Cookies, services tiers et préférences de confidentialité.' },
-  main: { file: 'index.html', label: 'Bienvenue', summary: 'Présentation des services fiduciaires du cabinet.' },
-  aPropos: { file: 'a-propos/index.html', label: 'À propos de nous', summary: 'Approche, valeurs et domaines d’expertise.' },
-  contact: { file: 'contact/index.html', label: 'Contact', summary: 'Coordonnées à Lausanne et formulaire de contact.' },
-  comptabilite: { file: 'comptabilite/index.html', label: 'Comptabilité', summary: 'Tenue comptable, suivi et comptes annuels.', service: true },
-  fiscalite: { file: 'fiscalite/index.html', label: 'Fiscalité', summary: 'Déclarations, TVA, réclamations et représentation fiscale en Suisse.', image: 'assets/fiduciaire.webp', service: true },
-  declarationImpot: { file: 'declaration-impot/index.html', label: "Déclaration d'impôt", summary: 'Déclarations des particuliers et des entreprises, conseil et checklist fiscale.', image: 'assets/fiscalite/entretien.avif', service: true },
-  audit: { file: 'audit/index.html', label: 'Audit et analyse', summary: 'Examen des informations financières et des procédures internes.', service: true },
-  gestion: { file: 'gestion/index.html', label: 'Gestion', summary: 'Suivi des résultats, budget, trésorerie et organisation selon le mandat.', service: true },
-  salaryRh: { file: 'salaires-rh.html', label: 'Salaires et RH', summary: 'Gestion salariale, obligations sociales et administration du personnel.', service: true },
-  creationEntreprise: { file: 'creation-entreprise/index.html', label: 'Création d’entreprise', summary: 'Accompagnement dans la constitution d’une entreprise en Suisse.', service: true },
-  domiciliation: { file: 'domiciliation/index.html', label: 'Domiciliation', summary: 'Adresse professionnelle et accompagnement selon les prestations convenues.', service: true },
-};
+import siteData from './site-data.json' with { type: 'json' };
+
+export const sitePages = siteData.pages;
 
 export function getSeoSiteUrl(configuredUrl) {
   const url = new URL(configuredUrl);
@@ -92,7 +81,7 @@ export function createSeoPlugin(root, siteUrl) {
           children: JSON.stringify({
             '@context': 'https://schema.org',
             '@graph': [
-              { '@type': 'Organization', '@id': siteUrl.href + '#cabinet', name: 'Fiduciaire Pfister', url: siteUrl.href, telephone: '+41212184118' },
+              { '@type': 'Organization', '@id': siteUrl.href + '#cabinet', name: 'Fiduciaire Pfister', url: siteUrl.href, telephone: siteData.phone.replaceAll(' ', '') },
               { '@type': 'WebSite', name: 'Fiduciaire Pfister', url: siteUrl.href, inLanguage: 'fr-CH', publisher: { '@id': siteUrl.href + '#cabinet' } },
             ],
           }).replaceAll('<', '\\u003c'),

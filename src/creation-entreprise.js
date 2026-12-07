@@ -1,3 +1,4 @@
+import siteData from '../site-data.json';
 import heroPhoto from '../assets/parle.jpeg';
 import planningPhoto from '../assets/gestion-analyse.webp';
 import structureIcon from '../assets/salaires-rh/icons/conseils-rh.svg';
@@ -44,15 +45,9 @@ const values = [
   ['Continuité', 'Un suivi comptable, fiscal et administratif possible après la création.'],
 ];
 
-const questions = [
-  ['Combien coûte la création d’une entreprise en Suisse ?', 'Le coût dépend de la forme juridique, de la complexité du projet et des formalités. Aux honoraires d’accompagnement peuvent s’ajouter les frais du notaire, du Registre du commerce, de la banque ou d’autres tiers.'],
-  ['Quel capital faut-il pour créer une entreprise ?', 'L’entreprise individuelle n’a pas de capital minimum. La Sàrl requiert CHF 20’000 entièrement libérés. La SA requiert CHF 100’000 de capital-actions, dont au moins CHF 50’000 doivent être libérés à la constitution, avec au moins 20 % de la valeur nominale de chaque action.'],
-  ['Combien de temps faut-il pour créer une société ?', 'Nous établissons un calendrier indicatif après le premier échange. Le délai dépend de la forme juridique, de l’état du dossier, des démarches bancaires, des disponibilités du notaire et du traitement au Registre du commerce.'],
-  ['Puis-je créer une entreprise si je découvre les démarches administratives ?', 'Oui. Nous vous expliquons les étapes, préparons avec vous les pièces et coordonnons les démarches prévues.'],
-  ['Les frais de notaire et du Registre du commerce sont-ils compris ?', 'Les frais externes sont précisés dans le devis. Leur montant dépend notamment de la forme juridique et de votre dossier.'],
-  ['Pouvez-vous également gérer la comptabilité après la création ?', 'Oui. Nous assurons le suivi comptable, fiscal et administratif prévu dans le mandat convenu.'],
-  ['Puis-je consulter les tarifs dans une autre devise ?', 'Le sélecteur affiche une conversion indicative des prix de référence en CHF vers l’EUR ou l’USD. Le devis confirme les honoraires définitifs.'],
-];
+const questions = Object.values(siteData.faq)
+  .filter(item => item.pageFaq && item.service === 'creation')
+  .map(({ question, answer }) => [question, answer]);
 
 const currencies = [
   ['CHF', 'Franc suisse'], ['EUR', 'Euro'], ['USD', 'Dollar américain'],

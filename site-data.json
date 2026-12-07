@@ -1,0 +1,393 @@
+{
+  "name": "Fiduciaire Pfister",
+  "about": "Fiduciaire Pfister accompagne les particuliers, les indépendants et les entreprises à Lausanne. Le cabinet intervient dans les domaines comptable, fiscal, financier et administratif.",
+  "hours": null,
+  "address": "Chemin de la Vallombreuse 5, 1004 Lausanne, Suisse",
+  "phone": "+41 21 218 41 18",
+  "mobile": "+41 78 401 20 89",
+  "email": "info@fiduciairepfister.ch",
+  "pages": {
+    "privacy": {
+      "file": "politique-de-confidentialite/index.html",
+      "label": "Politique de confidentialité",
+      "summary": "Cookies, services tiers et préférences de confidentialité."
+    },
+    "main": {
+      "file": "index.html",
+      "label": "Bienvenue",
+      "summary": "Présentation des services fiduciaires du cabinet."
+    },
+    "aPropos": {
+      "file": "a-propos/index.html",
+      "label": "À propos de nous",
+      "summary": "Approche, valeurs et domaines d’expertise."
+    },
+    "contact": {
+      "file": "contact/index.html",
+      "label": "Contact",
+      "summary": "Coordonnées à Lausanne et formulaire de contact."
+    },
+    "comptabilite": {
+      "file": "comptabilite/index.html",
+      "label": "Comptabilité",
+      "summary": "Tenue comptable, suivi et comptes annuels.",
+      "service": true
+    },
+    "fiscalite": {
+      "file": "fiscalite/index.html",
+      "label": "Fiscalité",
+      "summary": "Déclarations, TVA, réclamations et représentation fiscale en Suisse.",
+      "image": "assets/fiduciaire.webp",
+      "service": true
+    },
+    "declarationImpot": {
+      "file": "declaration-impot/index.html",
+      "label": "Déclaration d'impôt",
+      "summary": "Déclarations des particuliers et des entreprises, conseil et checklist fiscale.",
+      "image": "assets/fiscalite/entretien.avif",
+      "service": true
+    },
+    "audit": {
+      "file": "audit/index.html",
+      "label": "Audit et analyse",
+      "summary": "Examen des informations financières et des procédures internes.",
+      "service": true
+    },
+    "gestion": {
+      "file": "gestion/index.html",
+      "label": "Gestion",
+      "summary": "Suivi des résultats, budget, trésorerie et organisation selon le mandat.",
+      "service": true
+    },
+    "salaryRh": {
+      "file": "salaires-rh.html",
+      "label": "Salaires et RH",
+      "summary": "Gestion salariale, obligations sociales et administration du personnel.",
+      "service": true
+    },
+    "creationEntreprise": {
+      "file": "creation-entreprise/index.html",
+      "label": "Création d’entreprise",
+      "summary": "Accompagnement dans la constitution d’une entreprise en Suisse.",
+      "service": true
+    },
+    "domiciliation": {
+      "file": "domiciliation/index.html",
+      "label": "Domiciliation",
+      "summary": "Adresse professionnelle et accompagnement selon les prestations convenues.",
+      "service": true
+    }
+  },
+  "services": {
+    "accounting": {
+      "page": "comptabilite",
+      "name": "Comptabilité",
+      "description": "La fiduciaire tient vos comptes et prépare vos comptes annuels. Elle peut relier vos outils d’encaissement, comme Shopify, TWINT ou SumUp, à votre comptabilité et vous accompagner lors de contrôles officiels.",
+      "price": null,
+      "duration": null,
+      "keywords": [
+        "comptabilité",
+        "comptable",
+        "compta",
+        "bilan",
+        "factures"
+      ]
+    },
+    "fiscal": {
+      "page": "fiscalite",
+      "name": "Fiscalité",
+      "description": "La fiduciaire vous accompagne pour la TVA, les réclamations et la représentation auprès de l’administration fiscale.",
+      "price": null,
+      "duration": null,
+      "keywords": [
+        "fiscalité",
+        "tva",
+        "taxation"
+      ]
+    },
+    "tax": {
+      "page": "declarationImpot",
+      "name": "Déclaration d'impôt",
+      "description": "La fiduciaire prépare les déclarations d’impôt des particuliers et des entreprises. La checklist vous aide à réunir les justificatifs qui correspondent à votre situation.",
+      "price": null,
+      "duration": null,
+      "keywords": [
+        "impôt",
+        "impôts",
+        "déclaration",
+        "checklist"
+      ]
+    },
+    "audit": {
+      "page": "audit",
+      "name": "Audit et analyse",
+      "description": "Nous examinons vos processus comptables, financiers et administratifs. Nous relevons les risques et les incohérences pour vous donner une lecture claire de votre organisation.",
+      "price": "L’audit fiscal et patrimonial est gratuit. Pour une analyse de gestion et d’optimisation des coûts, le cabinet facture au tarif horaire. Contactez-le pour obtenir le montant applicable à votre mandat.",
+      "duration": {
+        "faq": "audit3"
+      },
+      "keywords": [
+        "audit",
+        "patrimoine",
+        "financement",
+        "hypothèque"
+      ]
+    },
+    "management": {
+      "page": "gestion",
+      "name": "Gestion",
+      "description": "La fiduciaire vous aide à suivre vos résultats, vos charges et votre trésorerie, et à préparer vos prévisions.",
+      "price": null,
+      "duration": null,
+      "keywords": [
+        "gestion",
+        "budget",
+        "trésorerie",
+        "rentabilité"
+      ]
+    },
+    "payroll": {
+      "page": "salaryRh",
+      "name": "Salaires et RH",
+      "description": "La fiduciaire prend en charge la gestion salariale, les obligations sociales et l’administration du personnel.",
+      "price": null,
+      "duration": null,
+      "keywords": [
+        "salaires",
+        "salaire",
+        "paie",
+        "rh",
+        "personnel",
+        "avs",
+        "lpp"
+      ]
+    },
+    "creation": {
+      "page": "creationEntreprise",
+      "name": "Création d’entreprise",
+      "description": "La fiduciaire vous accompagne dans la constitution de votre entreprise en Suisse.",
+      "price": {
+        "faq": "creation0"
+      },
+      "duration": {
+        "faq": "creation2"
+      },
+      "keywords": [
+        "création",
+        "créer",
+        "constitution",
+        "sarl",
+        "société"
+      ]
+    },
+    "domiciliation": {
+      "page": "domiciliation",
+      "name": "Domiciliation",
+      "description": "La fiduciaire propose une adresse professionnelle à Lausanne. La page Domiciliation présente les prestations proposées selon le mandat.",
+      "price": "La page Salaires et RH mentionne une domiciliation dès CHF 50 sans préciser la périodicité. Les tarifs des trois formules de domiciliation sont communiqués sur demande.",
+      "duration": null,
+      "keywords": [
+        "domiciliation",
+        "domicilier",
+        "siège"
+      ]
+    },
+    "legal": {
+      "page": "main",
+      "anchor": "expertises",
+      "name": "Droit des affaires",
+      "description": "Nous vous conseillons sur le cadre légal des salaires et des contrats. Nous vous accompagnons lors des contrôles fiscaux, des démarches auprès des services de l’emploi et des contrôles de chantier.",
+      "price": null,
+      "duration": null,
+      "keywords": [
+        "contrats",
+        "droit des affaires",
+        "chantier"
+      ]
+    },
+    "billing": {
+      "page": "main",
+      "anchor": "expertises",
+      "name": "Facturation & administration",
+      "description": "Nous préparons vos factures QR à votre logo et mettons en place les logiciels convenus pour organiser votre facturation.",
+      "price": null,
+      "duration": null,
+      "keywords": [
+        "facturation",
+        "qr",
+        "factures qr"
+      ]
+    }
+  },
+  "faq": {
+    "documents": {
+      "service": "tax",
+      "question": "Quels documents préparer ?",
+      "answer": "Pour votre déclaration, commencez par la déclaration et l’avis de taxation de l’année précédente. La checklist détaille ensuite les pièces selon vos revenus, votre logement et votre situation familiale.",
+      "keywords": [
+        "justificatifs",
+        "papiers"
+      ]
+    },
+    "childcare": {
+      "service": "tax",
+      "question": "Et pour les frais de garde ?",
+      "answer": "Pour la garde des enfants, la checklist prévoit les factures et justificatifs de crèche, de maman de jour ou d’accueil parascolaire. Vous les trouverez dans la rubrique « Enfants et famille ».",
+      "keywords": [
+        "crèche",
+        "garde",
+        "parascolaire"
+      ]
+    },
+    "sales": {
+      "service": "accounting",
+      "question": "Puis-je relier ma caisse ?",
+      "answer": "Oui. La fiduciaire relie notamment Shopify, TWINT, SumUp et Uber Eats à votre comptabilité dans son Cloud sécurisé. Vos ventes alimentent ainsi le suivi comptable.",
+      "keywords": [
+        "caisse",
+        "shopify",
+        "twint",
+        "sumup"
+      ]
+    },
+    "inspection": {
+      "service": "accounting",
+      "question": "Qui m’accompagne en cas de contrôle ?",
+      "answer": "En cas de contrôle officiel, le cabinet prépare votre dossier et vous représente auprès de l’autorité concernée, notamment pour une inspection du travail dans le canton de Vaud ou une révision TVA.",
+      "keywords": [
+        "inspection",
+        "contrôle"
+      ]
+    },
+    "mortgage": {
+      "service": "audit",
+      "question": "Mon hypothèque arrive à échéance",
+      "answer": "Si votre hypothèque arrive à échéance dans les 18 prochains mois, la fiduciaire peut vous mettre en relation avec des banques privées suisses pour préparer son renouvellement.",
+      "keywords": [
+        "hypothèque"
+      ]
+    },
+    "payrollSlip": {
+      "service": "payroll",
+      "question": "Pouvez-vous préparer les fiches de paie ?",
+      "answer": "Le cabinet prend en charge les fiches de salaire et le suivi des obligations sociales. La page Salaires et RH présente aussi les prestations d’administration du personnel.",
+      "keywords": [
+        "fiche de paie",
+        "embauche"
+      ]
+    },
+    "launchBusiness": {
+      "service": "creation",
+      "question": "Comment lancer mon entreprise ?",
+      "answer": "Le cabinet vous accompagne dans le choix de la forme juridique et les démarches de constitution. La page Création d’entreprise décrit les étapes pour démarrer en Suisse.",
+      "keywords": [
+        "lancer mon entreprise",
+        "monter ma société"
+      ]
+    },
+    "dispute": {
+      "service": "fiscal",
+      "question": "Comment contester ma taxation ?",
+      "answer": "Le cabinet vous accompagne pour préparer une réclamation et vous représenter auprès de l’administration fiscale. Pour faire examiner une décision reçue, contactez l’équipe.",
+      "keywords": [
+        "contester",
+        "réclamation"
+      ]
+    },
+    "audit0": {
+      "service": "audit",
+      "question": "Quelle est la différence entre un audit et une tenue comptable ?",
+      "answer": "La tenue comptable consiste à enregistrer et à organiser les opérations financières. Un examen analytique étudie la cohérence de ces informations, vos procédures et les éventuels points de vigilance.",
+      "keywords": [],
+      "pageFaq": true
+    },
+    "audit1": {
+      "service": "audit",
+      "question": "Une petite entreprise a-t-elle besoin d’un audit ?",
+      "answer": "Même une petite structure peut bénéficier d’un examen de sa gestion pour mieux comprendre ses résultats, vérifier certaines procédures et repérer des améliorations possibles.",
+      "keywords": [],
+      "pageFaq": true
+    },
+    "audit2": {
+      "service": "audit",
+      "question": "Quels documents faut-il préparer ?",
+      "answer": "Nous précisons les pièces à réunir selon la mission. Il peut s’agir des comptes annuels, des journaux comptables, des justificatifs, des relevés financiers ou des procédures internes.",
+      "keywords": [
+        "documents audit",
+        "pièces audit"
+      ],
+      "pageFaq": true
+    },
+    "audit3": {
+      "service": "audit",
+      "question": "Combien de temps dure un audit ?",
+      "answer": "Nous précisons la durée après un premier échange. Elle dépend de la taille de votre entreprise, de son organisation et du périmètre de la mission.",
+      "keywords": [],
+      "pageFaq": true
+    },
+    "audit4": {
+      "service": "audit",
+      "question": "L’accompagnement comprend-il des recommandations ?",
+      "answer": "Oui. Nous présentons les constats de manière compréhensible et proposons des pistes d’amélioration adaptées aux besoins identifiés.",
+      "keywords": [],
+      "pageFaq": true
+    },
+    "creation0": {
+      "service": "creation",
+      "question": "Combien coûte la création d’une entreprise en Suisse ?",
+      "answer": "Le coût dépend de la forme juridique, de la complexité du projet et des formalités. Aux honoraires d’accompagnement peuvent s’ajouter les frais du notaire, du Registre du commerce, de la banque ou d’autres tiers.",
+      "keywords": [],
+      "pageFaq": true
+    },
+    "creation1": {
+      "service": "creation",
+      "question": "Quel capital faut-il pour créer une entreprise ?",
+      "answer": "L’entreprise individuelle n’a pas de capital minimum. La Sàrl requiert CHF 20’000 entièrement libérés. La SA requiert CHF 100’000 de capital-actions, dont au moins CHF 50’000 doivent être libérés à la constitution, avec au moins 20 % de la valeur nominale de chaque action.",
+      "keywords": [
+        "capital"
+      ],
+      "pageFaq": true
+    },
+    "creation2": {
+      "service": "creation",
+      "question": "Combien de temps faut-il pour créer une société ?",
+      "answer": "Nous établissons un calendrier indicatif après le premier échange. Le délai dépend de la forme juridique, de l’état du dossier, des démarches bancaires, des disponibilités du notaire et du traitement au Registre du commerce.",
+      "keywords": [],
+      "pageFaq": true
+    },
+    "creation3": {
+      "service": "creation",
+      "question": "Puis-je créer une entreprise si je découvre les démarches administratives ?",
+      "answer": "Oui. Nous vous expliquons les étapes, préparons avec vous les pièces et coordonnons les démarches prévues.",
+      "keywords": [],
+      "pageFaq": true
+    },
+    "creation4": {
+      "service": "creation",
+      "question": "Les frais de notaire et du Registre du commerce sont-ils compris ?",
+      "answer": "Les frais externes sont précisés dans le devis. Leur montant dépend notamment de la forme juridique et de votre dossier.",
+      "keywords": [
+        "notaire"
+      ],
+      "pageFaq": true
+    },
+    "creation5": {
+      "service": "creation",
+      "question": "Pouvez-vous également gérer la comptabilité après la création ?",
+      "answer": "Oui. Nous assurons le suivi comptable, fiscal et administratif prévu dans le mandat convenu.",
+      "keywords": [],
+      "pageFaq": true
+    },
+    "creation6": {
+      "service": "creation",
+      "question": "Puis-je consulter les tarifs dans une autre devise ?",
+      "answer": "Le sélecteur affiche une conversion indicative des prix de référence en CHF vers l’EUR ou l’USD. Le devis confirme les honoraires définitifs.",
+      "keywords": [
+        "devise",
+        "eur",
+        "usd"
+      ],
+      "pageFaq": true
+    }
+  }
+}
