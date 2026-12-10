@@ -4,9 +4,9 @@ import { createContentTranslator } from './service-language.js';
 
 const translations = {
   en: {
-    '.pf-nav-link': ["Welcome", "Accounting", "Taxation", "Tax returns", "HR and Payroll", "Audit", "Offers"],
-    '.pf-submenu a': ["Business management", "Company formation", "Domiciliation", "Contact"],
-    '.pf-footer__nav-parent > a': ['Welcome', 'Our offers', 'Company formation', 'Domiciliation', 'About us', 'Contact'],
+    '.pf-nav-link': ["Welcome", "Accounting", "Taxation", "Tax returns", "HR and Payroll", "Audit", "Offers", "Marketing", "Blog"],
+    '.pf-submenu a': ["Business management", "Company formation", "Domiciliation", "Contact", "Sell in Europe"],
+    '.pf-footer__nav-parent > a': ['Welcome', 'Our offers', 'Company formation', 'Domiciliation', 'About us', 'Contact', 'Marketing', 'Blog', 'Sell in Europe'],
     '.pf-footer__sublinks a': ["Accounting","Taxation","Tax return","Payroll","Business management","Audit"],
     '.pf-hero h1': ["Fiduciaire Pfister handles your accounting, tax and administrative affairs."],
     '.pf-hero__actions .pf-button': ['Book an appointment'],
@@ -84,9 +84,9 @@ const translations = {
     'showPages': ['Show pages', 'Hide pages']
   },
   de: {
-    '.pf-nav-link': ["Willkommen", "Buchhaltung", "Steuern", "Steuererklärung", "Personal und Löhne", "Revision", "Angebote"],
-    '.pf-submenu a': ["Unternehmensführung", "Unternehmensgründung", "Domizilierung", "Kontakt"],
-    '.pf-footer__nav-parent > a': ['Willkommen', 'Unsere Angebote', 'Unternehmensgründung', 'Domizilierung', 'Über uns', 'Kontakt'],
+    '.pf-nav-link': ["Willkommen", "Buchhaltung", "Steuern", "Steuererklärung", "Personal und Löhne", "Revision", "Angebote", "Marketing", "Blog"],
+    '.pf-submenu a': ["Unternehmensführung", "Unternehmensgründung", "Domizilierung", "Kontakt", "In Europa verkaufen"],
+    '.pf-footer__nav-parent > a': ['Willkommen', 'Unsere Angebote', 'Unternehmensgründung', 'Domizilierung', 'Über uns', 'Kontakt', 'Marketing', 'Blog', 'In Europa verkaufen'],
     '.pf-footer__sublinks a': ["Buchhaltung","Steuern","Steuererklärung","Lohnbuchhaltung","Unternehmensführung","Revision"],
     '.pf-hero h1': ["Fiduciaire Pfister übernimmt Ihre Buchhaltung sowie Ihre steuerlichen und administrativen Aufgaben."],
     '.pf-hero__actions .pf-button': ['Termin vereinbaren'],
@@ -164,9 +164,9 @@ const translations = {
     'showPages': ['Seiten anzeigen', 'Seiten ausblenden']
   },
   it: {
-    '.pf-nav-link': ["Benvenuti", "Contabilità", "Fiscalità", "Dichiarazione dei redditi", "Risorse umane e paghe", "Revisione", "Offerte"],
-    '.pf-submenu a': ["Gestione aziendale", "Creazione d’impresa", "Domiciliazione", "Contatti"],
-    '.pf-footer__nav-parent > a': ['Benvenuti', 'Le nostre offerte', 'Creazione d’impresa', 'Domiciliazione', 'Chi siamo', 'Contatti'],
+    '.pf-nav-link': ["Benvenuti", "Contabilità", "Fiscalità", "Dichiarazione dei redditi", "Risorse umane e paghe", "Revisione", "Offerte", "Marketing", "Blog"],
+    '.pf-submenu a': ["Gestione aziendale", "Creazione d’impresa", "Domiciliazione", "Contatti", "Vendere in Europa"],
+    '.pf-footer__nav-parent > a': ['Benvenuti', 'Le nostre offerte', 'Creazione d’impresa', 'Domiciliazione', 'Chi siamo', 'Contatti', 'Marketing', 'Blog', 'Vendere in Europa'],
     '.pf-footer__sublinks a': ["Contabilità","Fiscalità","Dichiarazione dei redditi","Salari","Gestione aziendale","Revisione"],
     '.pf-hero h1': ["Fiduciaire Pfister si occupa delle vostre pratiche contabili, fiscali e amministrative."],
     '.pf-hero__actions .pf-button': ['Fissa un appuntamento'],
@@ -240,9 +240,9 @@ const translations = {
     'showPages': ['Mostra le pagine', 'Nascondi le pagine']
   },
   es: {
-    '.pf-nav-link': ["Bienvenida", "Contabilidad", "Fiscalidad", "Declaración de impuestos", "RR. HH. y nóminas", "Auditoría", "Ofertas"],
-    '.pf-submenu a': ["Gestión empresarial", "Creación de empresas", "Domiciliación", "Contacto"],
-    '.pf-footer__nav-parent > a': ['Bienvenida', 'Nuestros servicios', 'Creación de empresas', 'Domiciliación', 'Sobre nosotros', 'Contacto'],
+    '.pf-nav-link': ["Bienvenida", "Contabilidad", "Fiscalidad", "Declaración de impuestos", "RR. HH. y nóminas", "Auditoría", "Ofertas", "Marketing", "Blog"],
+    '.pf-submenu a': ["Gestión empresarial", "Creación de empresas", "Domiciliación", "Contacto", "Vender en Europa"],
+    '.pf-footer__nav-parent > a': ['Bienvenida', 'Nuestros servicios', 'Creación de empresas', 'Domiciliación', 'Sobre nosotros', 'Contacto', 'Marketing', 'Blog', 'Vender en Europa'],
     '.pf-footer__sublinks a': ["Contabilidad","Fiscalidad","Declaración de impuestos","Nóminas","Gestión empresarial","Auditoría"],
     '.pf-hero h1': ["Fiduciaire Pfister se ocupa de sus asuntos contables, fiscales y administrativos."],
     '.pf-hero__actions .pf-button': ['Pide cita'],
@@ -316,9 +316,9 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   pt: {
-    '.pf-nav-link': ["Bem-vindo", "Contabilidade", "Fiscalidade", "Declaração de impostos", "RH e salários", "Auditoria", "Ofertas"],
-    '.pf-submenu a': ["Gestão empresarial", "Criação de empresa", "Domiciliação", "Contacto"],
-    '.pf-footer__nav-parent > a': ['Bem-vindo', 'As nossas ofertas', 'Criação de empresa', 'Domiciliação', 'Sobre nós', 'Contacto'],
+    '.pf-nav-link': ["Bem-vindo", "Contabilidade", "Fiscalidade", "Declaração de impostos", "RH e salários", "Auditoria", "Ofertas", "Marketing", "Blogue"],
+    '.pf-submenu a': ["Gestão empresarial", "Criação de empresa", "Domiciliação", "Contacto", "Vender na Europa"],
+    '.pf-footer__nav-parent > a': ['Bem-vindo', 'As nossas ofertas', 'Criação de empresa', 'Domiciliação', 'Sobre nós', 'Contacto', 'Marketing', 'Blogue', 'Vender na Europa'],
     '.pf-footer__sublinks a': ["Contabilidade","Fiscalidade","Declaração de impostos","Salários","Gestão empresarial","Auditoria"],
     '.pf-hero h1': ["A Fiduciaire Pfister trata dos seus assuntos contabilísticos, fiscais e administrativos."],
     '.pf-hero__actions .pf-button': ['Marcar reunião'],
@@ -392,9 +392,9 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   ru: {
-    '.pf-nav-link': ["Главная", "Бухгалтерия", "Налогообложение", "Налоговая декларация", "Кадры и зарплата", "Аудит", "Услуги", "Маркетинг"],
-    '.pf-submenu a': ["Управление бизнесом", "Создание компании", "Юридический адрес", "Контакты"],
-    '.pf-footer__nav-parent > a': ['Главная', 'Наши услуги', 'Создание компании', 'Юридический адрес', 'О нас', 'Контакты', 'Маркетинг'],
+    '.pf-nav-link': ["Главная", "Бухгалтерия", "Налогообложение", "Налоговая декларация", "Кадры и зарплата", "Аудит", "Услуги", "Маркетинг", "Блог"],
+    '.pf-submenu a': ["Управление бизнесом", "Создание компании", "Юридический адрес", "Контакты", "Продажи в Европе"],
+    '.pf-footer__nav-parent > a': ['Главная', 'Наши услуги', 'Создание компании', 'Юридический адрес', 'О нас', 'Контакты', 'Маркетинг', 'Блог', 'Продажи в Европе'],
     '.pf-footer__sublinks a': ["Бухгалтерия","Налогообложение","Налоговая декларация","Зарплата","Управление бизнесом","Аудит"],
     '.pf-hero h1': ["Fiduciaire Pfister ведёт ваши бухгалтерские, налоговые и административные дела."],
     '.pf-hero__actions .pf-button': ['Записаться на встречу'],
@@ -572,8 +572,10 @@ const applyLanguage = (language, translatePage) => {
   const isContactPage = document.body.dataset.page === 'contact';
   const isSalaryPage = document.body.dataset.page === 'salary-rh';
   const salaryDictionary = salaryPageTranslations[language];
-  document.title = isContactPage ? dictionary.contactPageTitle[0] : isSalaryPage ? salaryDictionary.title : dictionary.htmlTitle[0];
-  document.querySelector('meta[name="description"]')?.setAttribute('content', isContactPage ? dictionary.contactPageDescription[0] : isSalaryPage ? salaryDictionary.description : dictionary.htmlDescription[0]);
+  if (!translatePage && !document.querySelector('main[lang]')) {
+    document.title = isContactPage ? dictionary.contactPageTitle[0] : isSalaryPage ? salaryDictionary.title : dictionary.htmlTitle[0];
+    document.querySelector('meta[name="description"]')?.setAttribute('content', isContactPage ? dictionary.contactPageDescription[0] : isSalaryPage ? salaryDictionary.description : dictionary.htmlDescription[0]);
+  }
   translatePage?.(language);
   const map = document.querySelector('.pf-contact-map iframe');
   if (map) map.title = dictionary.mapTitle[0];

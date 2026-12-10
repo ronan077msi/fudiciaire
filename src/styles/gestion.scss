@@ -213,3 +213,15 @@ body[data-page="marketing"] {
   .pf-footer a { text-decoration: none; }
   :is(.pf-nav-link, .pf-footer a)[aria-current="page"] { font-weight: 600; }
 }
+
+.pf-editorial {
+  .pf-gestion-service > figure { aspect-ratio: 1.5; }
+  .form-control { max-width: 27ch; }
+
+  @media (min-width: 576px) {
+    .pf-gestion-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
+
+.pf-blog-search { display: none; }
+.pf-blog-search-ready .pf-blog-search { display: block; }

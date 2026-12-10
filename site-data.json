@@ -70,6 +70,34 @@
       "serviceName": "Nexus Marketing Digital",
       "serviceType": ["Marketing digital et acquisition client", "Automatisation des tâches pour les PME de Suisse romande"]
     },
+    "blog": {
+      "file": "blog.html",
+      "label": "Blog et guides pratiques",
+      "summary": "Articles et guides de la Fiduciaire Pfister pour lancer et développer une activité en Suisse.",
+      "lastModified": "2026-12-10",
+      "image": "assets/hero-lausanne-960.webp",
+      "imageAlt": "Vue sur la cathédrale de Lausanne, les toits de la ville et le lac Léman"
+    },
+    "blogIndependantAvs": {
+      "file": "blog-independant-avs.html",
+      "label": "Devenir indépendant en Suisse : comment réussir son affiliation à l’AVS ?",
+      "summary": "Critères de reconnaissance du statut d’indépendant, démarches d’affiliation et cotisations AVS/AI/APG en 2026 et 2027.",
+      "lastModified": "2026-12-10",
+      "image": "assets/a-propos-rencontre.webp",
+      "imageAlt": "Trois personnes examinent des documents lors d’un entretien",
+      "article": true
+    },
+    "vendreEnEurope": {
+      "file": "vendre-en-europe.html",
+      "label": "Vendre en Europe",
+      "summary": "Accompagnement TVA e-commerce pour les entreprises suisses : IOSS, OSS, exportations et règles douanières européennes.",
+      "lastModified": "2026-12-10",
+      "image": "assets/vendre-europe.webp",
+      "imageAlt": "Deux personnes préparent les colis de leur boutique en ligne",
+      "service": true,
+      "serviceName": "Accompagnement TVA e-commerce pour vendre en Europe",
+      "serviceType": ["TVA e-commerce", "IOSS", "OSS"]
+    },
     "salaryRh": {
       "file": "salaires-rh.html",
       "label": "Salaires et RH",

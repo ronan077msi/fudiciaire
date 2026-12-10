@@ -24,6 +24,8 @@ export function createSeoPlugin(root, siteUrl) {
   }));
   const pagesByFile = new Map(pages.map((page) => [path.resolve(root, page.file), page]));
   const nexusPage = pagesByFile.get(path.resolve(root, sitePages.marketing.file));
+  const blogPage = pagesByFile.get(path.resolve(root, sitePages.blog.file));
+  const blogArticles = pages.filter((page) => page.article);
   const sitemapUrl = new URL('sitemap.xml', siteUrl).href;
   const llmsUrl = new URL('llms.txt', siteUrl).href;
   const sitemap = [
@@ -55,11 +57,16 @@ export function createSeoPlugin(root, siteUrl) {
     '',
     '## Le cabinet',
     '',
-    ...pages.filter((page) => !page.service).map(formatLink),
+    ...pages.filter((page) => !page.service && !page.article && page !== blogPage).map(formatLink),
     '',
     '## Prestations',
     '',
     ...pages.filter((page) => page.service && page !== nexusPage).map(formatLink),
+    '',
+    '## Blog et guides',
+    '',
+    formatLink(blogPage),
+    ...blogArticles.map(formatLink),
     '',
     '## Nexus Marketing Digital',
     '',
@@ -100,23 +107,57 @@ export function createSeoPlugin(root, siteUrl) {
       if (!page) return;
       const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
       const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1];
+      const image = page.image && Object.values(context.bundle ?? {}).find((entry) =>
+        entry.type === 'asset' && entry.originalFileNames?.includes(page.image));
+      const imageUrl = image ? new URL(image.fileName, siteUrl).href : undefined;
       const tags = [
         { tag: 'link', attrs: { rel: 'canonical', href: page.url } },
         { tag: 'link', attrs: { rel: 'describedby', href: llmsUrl } },
         { tag: 'meta', attrs: { property: 'og:url', content: page.url } },
-        { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
+        { tag: 'meta', attrs: { property: 'og:type', content: page.article ? 'article' : 'website' } },
         { tag: 'meta', attrs: { property: 'og:locale', content: 'fr_CH' } },
         { tag: 'meta', attrs: { property: 'og:site_name', content: 'Fiduciaire Pfister' } },
       ];
       if (title) tags.push({ tag: 'meta', attrs: { property: 'og:title', content: title } });
       if (description) tags.push({ tag: 'meta', attrs: { property: 'og:description', content: description } });
-      if (page.image) {
-        const image = Object.values(context.bundle ?? {}).find((entry) =>
-          entry.type === 'asset' && entry.originalFileNames?.includes(page.image));
-        if (image) {
-          tags.push({ tag: 'meta', attrs: { property: 'og:image', content: new URL(image.fileName, siteUrl).href } });
-          if (page.imageAlt) tags.push({ tag: 'meta', attrs: { property: 'og:image:alt', content: page.imageAlt } });
-        }
+      if (imageUrl) {
+        tags.push({ tag: 'meta', attrs: { property: 'og:image', content: imageUrl } });
+        if (page.imageAlt) tags.push({ tag: 'meta', attrs: { property: 'og:image:alt', content: page.imageAlt } });
+      }
+      if (page.article) {
+        const organization = { '@type': 'Organization', '@id': siteUrl.href + '#cabinet', name: siteData.name };
+        tags.push({
+          tag: 'script',
+          attrs: { type: 'application/ld+json' },
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            '@id': page.url + '#article',
+            mainEntityOfPage: page.url,
+            headline: page.label,
+            description: page.summary,
+            image: imageUrl,
+            dateModified: page.lastModified,
+            inLanguage: 'fr-CH',
+            author: organization,
+            publisher: organization,
+          }).replaceAll('<', '\\u003c'),
+        });
+      }
+      if (page === blogPage) {
+        tags.push({
+          tag: 'script',
+          attrs: { type: 'application/ld+json' },
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Blog',
+            name: page.label,
+            description: page.summary,
+            url: page.url,
+            inLanguage: 'fr-CH',
+            blogPost: blogArticles.map(({ url }) => ({ '@id': url + '#article' })),
+          }).replaceAll('<', '\\u003c'),
+        });
       }
       if (page.serviceName) {
         tags.push({

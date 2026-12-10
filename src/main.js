@@ -43,7 +43,11 @@ const isDomiciliationPage = document.body.dataset.page === 'domiciliation';
 const isAboutPage = document.body.dataset.page === 'a-propos';
 const isGestionPage = document.body.dataset.page === 'gestion';
 const isMarketingPage = document.body.dataset.page === 'marketing';
-const isStaticPage = isDomiciliationPage || isAboutPage || isGestionPage || isMarketingPage || document.body.dataset.page === 'politique-de-confidentialite';
+const isBlogPage = document.body.dataset.page === 'blog';
+const isBlogArticle = document.body.dataset.page === 'blog-independant-avs';
+const isEuropePage = document.body.dataset.page === 'vendre-en-europe';
+const isStaticPage = isDomiciliationPage || isAboutPage || isGestionPage || isMarketingPage
+  || isBlogPage || isBlogArticle || isEuropePage || document.body.dataset.page === 'politique-de-confidentialite';
 const isServicePage = isSalaryPage || isTaxPage || isTaxReturnPage || isAccountingPage || isAuditPage;
 const contactPageUrl = `${siteBase}contact/`;
 const salaryPageUrl = `${siteBase}salaires-rh.html`;
@@ -88,13 +92,15 @@ const payrollNavItem = { label: 'Salaires', href: salaryPageUrl, current: isSala
 const managementNavItem = { label: 'Gestion', href: `${siteBase}gestion/`, current: isGestionPage, i18nKey: 'nav.management' };
 const auditNavItem = { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' };
 const marketingNavItem = { label: 'Marketing', href: `${siteBase}${siteData.pages.marketing.file}`, current: isMarketingPage, i18nKey: 'nav.marketing' };
+const blogNavItem = { label: 'Blog', href: `${siteBase}${siteData.pages.blog.file}`, current: isBlogPage || isBlogArticle, currentType: isBlogArticle ? 'location' : 'page', i18nKey: 'nav.blog' };
+const europeNavItem = { label: 'Vendre en Europe', href: `${siteBase}${siteData.pages.vendreEnEurope.file}`, current: isEuropePage, i18nKey: 'nav.sellInEurope' };
 const additionalPages = [
   { label: 'Création d’entreprise', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' },
   { label: 'Domiciliation', href: `${siteBase}domiciliation/`, current: isDomiciliationPage, i18nKey: 'nav.domiciliation' },
 ];
 const aboutNavItem = { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' };
 const contactNavItem = { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' };
-const offersPages = [managementNavItem, ...additionalPages, contactNavItem];
+const offersPages = [managementNavItem, ...additionalPages, contactNavItem, europeNavItem];
 const offersNavItem = { label: 'Nos offres', href: `${siteBase}#expertises`, id: 'offres', i18nKey: 'nav.offers' };
 const navigationItems = [
   welcomeNavItem,
@@ -110,6 +116,7 @@ const navigationItems = [
     current: offersPages.some(({ current }) => current),
   },
   marketingNavItem,
+  blogNavItem,
 ];
 const footerNavigationItems = [
   welcomeNavItem,
@@ -118,7 +125,11 @@ const footerNavigationItems = [
   aboutNavItem,
   contactNavItem,
   marketingNavItem,
+  blogNavItem,
+  europeNavItem,
 ];
+
+const currentPageAttribute = (item) => item.current ? ` aria-current="${item.currentType ?? 'page'}"` : '';
 
 const menuToggleMarkup = `
   <button class="navbar-toggler pf-menu-toggle" type="button"
@@ -128,7 +139,7 @@ const menuToggleMarkup = `
 
 const navigationMarkup = navigationItems.map((item) => {
   if (!item.children) {
-    return `<li class="nav-item"><a class="nav-link pf-nav-link${item.current ? ' active' : ''}" href="${item.href}"${item.current ? ' aria-current="page"' : ''}>${item.label}</a></li>`;
+    return `<li class="nav-item"><a class="nav-link pf-nav-link${item.current ? ' active' : ''}" href="${item.href}"${currentPageAttribute(item)}>${item.label}</a></li>`;
   }
 
   const submenuId = `pf-submenu-${item.id}`;
@@ -154,7 +165,7 @@ const navigationMarkup = navigationItems.map((item) => {
 const footerNavigationMarkup = footerNavigationItems.map((item) => `
   <li class="pf-footer__nav-item${item.children ? ' pf-footer__nav-item--has-submenu' : ''}">
     <div class="pf-footer__nav-parent">
-      <a href="${item.href}" data-salary-i18n="${item.i18nKey}"${item.current ? ' aria-current="page"' : ''}>${item.label}</a>
+      <a href="${item.href}" data-salary-i18n="${item.i18nKey}"${currentPageAttribute(item)}>${item.label}</a>
       ${item.children ? `<button class="pf-submenu-toggle pf-footer-submenu-toggle" type="button" aria-expanded="false" aria-controls="pf-footer-submenu-${item.id}" aria-label="Afficher les pages ${item.label}"><span aria-hidden="true"></span></button>` : ''}
     </div>
     ${item.children ? `<ul class="pf-footer__sublinks" id="pf-footer-submenu-${item.id}">${item.children.map((child) => `<li><a href="${child.href}" data-salary-i18n="${child.i18nKey}"${child.current ? ' aria-current="page"' : ''}>${child.label}</a></li>`).join('')}</ul>` : ''}
@@ -662,7 +673,7 @@ appRoot.innerHTML = `
 
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const cardSelector = [
-    'main article',
+    'main article:not(.pf-blog-article)',
     'main [data-motion-intro] > figure',
     'main [data-motion-reveal]',
     '.pf-audit-rule-grid > div',
