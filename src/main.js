@@ -42,7 +42,8 @@ const isCreationPage = document.body.dataset.page === 'creation-entreprise';
 const isDomiciliationPage = document.body.dataset.page === 'domiciliation';
 const isAboutPage = document.body.dataset.page === 'a-propos';
 const isGestionPage = document.body.dataset.page === 'gestion';
-const isStaticPage = isDomiciliationPage || isAboutPage || isGestionPage || document.body.dataset.page === 'politique-de-confidentialite';
+const isMarketingPage = document.body.dataset.page === 'marketing';
+const isStaticPage = isDomiciliationPage || isAboutPage || isGestionPage || isMarketingPage || document.body.dataset.page === 'politique-de-confidentialite';
 const isServicePage = isSalaryPage || isTaxPage || isTaxReturnPage || isAccountingPage || isAuditPage;
 const contactPageUrl = `${siteBase}contact/`;
 const salaryPageUrl = `${siteBase}salaires-rh.html`;
@@ -86,6 +87,7 @@ const taxReturnNavItem = { label: "Déclaration d'impôt", href: taxReturnPageUr
 const payrollNavItem = { label: 'Salaires', href: salaryPageUrl, current: isSalaryPage, i18nKey: 'nav.payroll' };
 const managementNavItem = { label: 'Gestion', href: `${siteBase}gestion/`, current: isGestionPage, i18nKey: 'nav.management' };
 const auditNavItem = { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' };
+const marketingNavItem = { label: 'Marketing', href: `${siteBase}${siteData.pages.marketing.file}`, current: isMarketingPage, i18nKey: 'nav.marketing' };
 const additionalPages = [
   { label: 'Création d’entreprise', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' },
   { label: 'Domiciliation', href: `${siteBase}domiciliation/`, current: isDomiciliationPage, i18nKey: 'nav.domiciliation' },
@@ -107,6 +109,7 @@ const navigationItems = [
     children: offersPages,
     current: offersPages.some(({ current }) => current),
   },
+  marketingNavItem,
 ];
 const footerNavigationItems = [
   welcomeNavItem,
@@ -114,6 +117,7 @@ const footerNavigationItems = [
   ...additionalPages,
   aboutNavItem,
   contactNavItem,
+  marketingNavItem,
 ];
 
 const menuToggleMarkup = `
@@ -123,9 +127,8 @@ const menuToggleMarkup = `
   </button>`;
 
 const navigationMarkup = navigationItems.map((item) => {
-  const current = item.current ? ' active" aria-current="page' : '';
   if (!item.children) {
-    return `<li class="nav-item"><a class="nav-link pf-nav-link${current}" href="${item.href}">${item.label}</a></li>`;
+    return `<li class="nav-item"><a class="nav-link pf-nav-link${item.current ? ' active' : ''}" href="${item.href}"${item.current ? ' aria-current="page"' : ''}>${item.label}</a></li>`;
   }
 
   const submenuId = `pf-submenu-${item.id}`;
@@ -151,7 +154,7 @@ const navigationMarkup = navigationItems.map((item) => {
 const footerNavigationMarkup = footerNavigationItems.map((item) => `
   <li class="pf-footer__nav-item${item.children ? ' pf-footer__nav-item--has-submenu' : ''}">
     <div class="pf-footer__nav-parent">
-      <a href="${item.href}" data-salary-i18n="${item.i18nKey}">${item.label}</a>
+      <a href="${item.href}" data-salary-i18n="${item.i18nKey}"${item.current ? ' aria-current="page"' : ''}>${item.label}</a>
       ${item.children ? `<button class="pf-submenu-toggle pf-footer-submenu-toggle" type="button" aria-expanded="false" aria-controls="pf-footer-submenu-${item.id}" aria-label="Afficher les pages ${item.label}"><span aria-hidden="true"></span></button>` : ''}
     </div>
     ${item.children ? `<ul class="pf-footer__sublinks" id="pf-footer-submenu-${item.id}">${item.children.map((child) => `<li><a href="${child.href}" data-salary-i18n="${child.i18nKey}"${child.current ? ' aria-current="page"' : ''}>${child.label}</a></li>`).join('')}</ul>` : ''}
@@ -304,14 +307,14 @@ const appRoot = document.querySelector('#app');
 if (isContactPage) {
   appRoot.innerHTML = `
     <header class="pf-header">
-      <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
+      <nav class="navbar navbar-expand-xl navbar-dark" aria-label="Navigation principale">
         <div class="container pf-container">
           <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
             <img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" />
           </a>
           ${menuToggleMarkup}
           <div class="collapse navbar-collapse" id="pfNavigation">
-            <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}
+            <ul class="navbar-nav ms-auto align-items-xl-center">${navigationMarkup}
               <li class="nav-item pf-language-item">
                 <label class="visually-hidden" for="pfLanguage">Changer de langue</label>
                 <select class="pf-language-select" id="pfLanguage" aria-label="Changer de langue">
@@ -348,6 +351,8 @@ if (isContactPage) {
                     <option value="">Choisissez un sujet</option>
                     <option>Salaires</option><option>Comptabilité</option><option>Fiscalité</option>
                     <option>Droit des affaires</option><option>Audit et comptabilité analytique</option><option>Facturation et administration</option><option>Autre demande</option>
+                    <option value="Audit d’acquisition – Nexus Marketing Digital">Audit d’acquisition – Nexus Marketing Digital</option>
+                    <option value="Automatisation des tâches – Nexus Marketing Digital">Automatisation des tâches – Nexus Marketing Digital</option>
                   </select>
                 </div>
                 <div class="col-12"><label for="contactMessage">Votre message *</label><textarea id="contactMessage" name="message" rows="6" required minlength="10" maxlength="5000"></textarea></div>
@@ -402,14 +407,14 @@ if (isContactPage) {
   appRoot.innerHTML = `
     ${isStaticPage ? '<a class="visually-hidden-focusable pf-dom-skip" href="#contenu">Aller au contenu</a>' : ''}
     <header class="pf-header">
-      <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
+      <nav class="navbar navbar-expand-xl navbar-dark" aria-label="Navigation principale">
         <div class="container pf-container">
           <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
             <img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" />
           </a>
           ${menuToggleMarkup}
           <div class="collapse navbar-collapse" id="pfNavigation">
-            <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}
+            <ul class="navbar-nav ms-auto align-items-xl-center">${navigationMarkup}
               <li class="nav-item pf-language-item">
                 <label class="visually-hidden" for="pfLanguage">Changer de langue</label>
                 <select class="pf-language-select" id="pfLanguage" aria-label="Changer de langue">
@@ -446,18 +451,22 @@ if (isContactPage) {
     domiciliation: () => import('./domiciliation-locales.json'),
     'a-propos': () => import('./a-propos-locales.json'),
     gestion: () => import('./gestion-locales.json'),
+    marketing: () => import('./marketing-locales.json'),
   };
   const page = document.body.dataset.page;
   const dictionary = chatPageLocales[page] ?? (await localeFiles[page]?.())?.default;
   if (dictionary) {
     const translator = createServiceTranslator(appRoot.querySelector('main'), dictionary);
-    translateServicePage = translator.apply;
+    translateServicePage = isMarketingPage ? (language) => {
+      translator.apply(language);
+      staticContent.lang = document.documentElement.lang;
+    } : translator.apply;
     creationPage?.setupCreationPage(translator.translate);
   }
 } else {
 appRoot.innerHTML = `
   <header class="pf-header">
-    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
+    <nav class="navbar navbar-expand-xl navbar-dark" aria-label="Navigation principale">
       <div class="container pf-container">
         <a class="pf-brand pf-brand--navbar" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
           <img src="${navbarLogo}"
@@ -465,7 +474,7 @@ appRoot.innerHTML = `
         </a>
         ${menuToggleMarkup}
         <div class="collapse navbar-collapse" id="pfNavigation">
-          <ul class="navbar-nav ms-auto align-items-lg-center">${navigationMarkup}
+          <ul class="navbar-nav ms-auto align-items-xl-center">${navigationMarkup}
             <li class="nav-item pf-language-item">
               <label class="visually-hidden" for="pfLanguage">Changer de langue</label>
               <select class="pf-language-select" id="pfLanguage" aria-label="Changer de langue">
@@ -722,17 +731,37 @@ setupContactWidget();
 setupChatbot(siteBase);
 
 const contactForm = document.querySelector('#pfContactForm');
+const marketingForm = document.querySelector('#pfMarketingForm');
+if (marketingForm) {
+  const hasWebsite = marketingForm.querySelector('#marketingHasWebsite');
+  const websiteField = marketingForm.querySelector('#marketingWebsiteField');
+  const websiteInput = marketingForm.elements.namedItem('website');
+  const updateWebsiteField = () => {
+    websiteField.hidden = websiteInput.disabled = !hasWebsite.checked;
+  };
+  marketingForm.querySelector('#marketingWebsiteToggle').hidden = false;
+  hasWebsite.addEventListener('change', updateWebsiteField);
+  window.addEventListener('pageshow', updateWebsiteField);
+  updateWebsiteField();
+}
 const contactParams = new URLSearchParams(window.location.search);
+if (contactForm && contactParams.get('sujet') === 'audit-acquisition') {
+  contactForm.elements.namedItem('service').value = 'Audit d’acquisition – Nexus Marketing Digital';
+}
+if (contactForm && contactParams.get('sujet') === 'automatisation') {
+  contactForm.elements.namedItem('service').value = 'Automatisation des tâches – Nexus Marketing Digital';
+}
 if (contactForm && contactParams.get('sujet') === 'domiciliation') {
   const { getDomiciliationContactTopic } = await import('./domiciliation-offres.js');
   const topic = contactForm.elements.namedItem('service');
   const label = getDomiciliationContactTopic(contactParams);
   topic.add(new Option(label, label, true, true));
 }
-contactForm?.addEventListener('submit', (event) => {
+const messageForm = contactForm ?? marketingForm;
+messageForm?.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (!contactForm.reportValidity()) return;
-  const fields = new FormData(contactForm);
+  if (!messageForm.reportValidity()) return;
+  const fields = new FormData(messageForm);
   const language = document.documentElement.lang;
   const emailLabels = {
     fr: { subject: 'Demande de contact', name: 'Nom et prénom', email: 'Adresse e-mail', phone: 'Téléphone', missing: 'Non communiqué', service: 'Sujet', status: 'Votre application de messagerie va s’ouvrir avec votre demande préremplie. Vérifiez le message puis envoyez-le.' },
@@ -744,24 +773,32 @@ contactForm?.addEventListener('submit', (event) => {
     ru: { subject: 'Запрос на связь', name: 'Имя и фамилия', email: 'Электронная почта', phone: 'Телефон', missing: 'Не указан', service: 'Тема', status: 'Откроется ваша почтовая программа с подготовленным запросом. Проверьте сообщение и отправьте его.' },
   };
   const labels = emailLabels[language] ?? emailLabels.fr;
-  const subject = `${labels.subject} — ${fields.get('service')}`;
+  const topic = fields.get('service') ?? 'Audit marketing et automatisation – Nexus Marketing Digital';
+  const subject = `${labels.subject} — ${topic}`;
   const body = [
     `${labels.name} : ${fields.get('name')}`,
     `${labels.email} : ${fields.get('email')}`,
-    `${labels.phone} : ${fields.get('phone') || labels.missing}`,
-    `${labels.service} : ${fields.get('service')}`,
+    ...(contactForm ? [`${labels.phone} : ${fields.get('phone') || labels.missing}`] : []),
+    `${labels.service} : ${topic}`,
+    ...(fields.get('website') ? [`${messageForm.querySelector('label[for="marketingWebsite"]').textContent} : ${fields.get('website')}`] : []),
     '',
     String(fields.get('message')),
   ].join('\n');
   const mailto = `mailto:${siteData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.querySelector('#contactStatus').textContent = labels.status;
+  messageForm.querySelector('[role="status"]').textContent = labels.status;
   window.location.href = mailto;
 });
+
+if (marketingForm) {
+  document.addEventListener('pf:language-change', () => {
+    marketingForm.querySelector('[role="status"]').textContent = '';
+  });
+}
 
 const navigation = document.querySelector('#pfNavigation');
 const menuToggle = document.querySelector('.pf-menu-toggle');
 const header = document.querySelector('.pf-header');
-const mobileNavigation = window.matchMedia('(max-width: 991.98px)');
+const mobileNavigation = window.matchMedia('(max-width: 1199.98px)');
 const supportsCssInert = CSS.supports('interactivity', 'inert');
 const submenuToggles = [...navigation.querySelectorAll('.pf-submenu-toggle')];
 const footerSubmenuToggles = [...document.querySelectorAll('.pf-footer-submenu-toggle')];

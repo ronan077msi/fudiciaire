@@ -59,6 +59,17 @@
       "summary": "Suivi des résultats, budget, trésorerie et organisation selon le mandat.",
       "service": true
     },
+    "marketing": {
+      "file": "marketing.html",
+      "label": "Marketing et automatisation",
+      "lastModified": "2026-12-10",
+      "summary": "Acquisition client et automatisation des tâches pour les PME de Suisse romande. Référencement Google, campagnes ciblées, suivi des prospects et connexion des outils.",
+      "image": "assets/marketing-hero.webp",
+      "imageAlt": "Des collègues échangent autour d’une table dans une salle de réunion.",
+      "service": true,
+      "serviceName": "Nexus Marketing Digital",
+      "serviceType": ["Marketing digital et acquisition client", "Automatisation des tâches pour les PME de Suisse romande"]
+    },
     "salaryRh": {
       "file": "salaires-rh.html",
       "label": "Salaires et RH",

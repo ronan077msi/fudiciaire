@@ -6,7 +6,7 @@ import { createSeoPlugin, getSeoSiteUrl, sitePages } from './seo.mjs';
 import { prerenderPages } from './prerender.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const seoSiteUrl = getSeoSiteUrl(process.env.SEO_SITE_URL || 'https://ronan077msi.github.io/fudiciaire/');
+const seoSiteUrl = getSeoSiteUrl(process.env.SEO_SITE_URL || undefined);
 const base = process.env.VITE_BASE_PATH || (process.env.SEO_SITE_URL ? seoSiteUrl.pathname : '/');
 
 await build({

@@ -65,7 +65,7 @@ const translations = {
     '.pf-contact-form__heading h2': ['Send us a message'],
     '.pf-contact-form__heading p': ['Fields marked with an asterisk are required.'],
     '.pf-contact-form label[for]': ['Full name *', 'Email address *', 'Telephone', 'Subject of your enquiry *', 'Your message *'],
-    '.pf-contact-form select option': ['Choose a subject', 'Payroll', 'Accounting', 'Taxation', 'Business law', 'Audit and management accounting', 'Invoicing and administration', 'Other enquiry'],
+    '.pf-contact-form select option': ['Choose a subject', 'Payroll', 'Accounting', 'Taxation', 'Business law', 'Audit and management accounting', 'Invoicing and administration', 'Other enquiry', 'Acquisition audit – Nexus Marketing Digital', 'Task automation – Nexus Marketing Digital'],
     '.pf-contact-form__consent span': ['I agree that the information provided may be used to process my enquiry. *'],
     '.pf-contact-form button[type="submit"]': ['Prepare my message'],
     '.pf-contact-form__note': ['Your email application will open with your enquiry ready to send.'],
@@ -145,7 +145,7 @@ const translations = {
     '.pf-contact-form__heading h2': ['Senden Sie uns eine Nachricht'],
     '.pf-contact-form__heading p': ['Mit einem Stern gekennzeichnete Felder sind Pflichtfelder.'],
     '.pf-contact-form label[for]': ['Vor- und Nachname *', 'E-Mail-Adresse *', 'Telefon', 'Betreff Ihrer Anfrage *', 'Ihre Nachricht *'],
-    '.pf-contact-form select option': ['Bitte wählen Sie ein Thema', 'Lohnbuchhaltung', 'Buchhaltung', 'Steuern', 'Wirtschaftsrecht', 'Revision und Kostenrechnung', 'Rechnungsstellung und Administration', 'Sonstige Anfrage'],
+    '.pf-contact-form select option': ['Bitte wählen Sie ein Thema', 'Lohnbuchhaltung', 'Buchhaltung', 'Steuern', 'Wirtschaftsrecht', 'Revision und Kostenrechnung', 'Rechnungsstellung und Administration', 'Sonstige Anfrage', 'Audit zur Kundengewinnung – Nexus Marketing Digital', 'Aufgabenautomatisierung – Nexus Marketing Digital'],
     '.pf-contact-form__consent span': ['Ich bin damit einverstanden, dass die angegebenen Informationen zur Bearbeitung meiner Anfrage verwendet werden. *'],
     '.pf-contact-form button[type="submit"]': ['Nachricht vorbereiten'],
     '.pf-contact-form__note': ['Ihr E-Mail-Programm wird mit Ihrer vorbereiteten Anfrage geöffnet.'],
@@ -221,7 +221,7 @@ const translations = {
     '.pf-contact-form__heading h2': ['Inviateci un messaggio'],
     '.pf-contact-form__heading p': ['I campi contrassegnati da un asterisco sono obbligatori.'],
     '.pf-contact-form label[for]': ['Nome e cognome *', 'Indirizzo e-mail *', 'Telefono', 'Oggetto della richiesta *', 'Il vostro messaggio *'],
-    '.pf-contact-form select option': ['Scegliete un argomento', 'Paghe', 'Contabilità', 'Fiscalità', 'Diritto commerciale', 'Revisione e contabilità analitica', 'Fatturazione e amministrazione', 'Altra richiesta'],
+    '.pf-contact-form select option': ['Scegliete un argomento', 'Paghe', 'Contabilità', 'Fiscalità', 'Diritto commerciale', 'Revisione e contabilità analitica', 'Fatturazione e amministrazione', 'Altra richiesta', 'Audit di acquisizione clienti – Nexus Marketing Digital', 'Automazione delle attività – Nexus Marketing Digital'],
     '.pf-contact-form__consent span': ['Accetto che le informazioni fornite siano utilizzate per gestire la mia richiesta. *'],
     '.pf-contact-form button[type="submit"]': ['Prepara il messaggio'],
     '.pf-contact-form__note': ['Si aprirà la vostra applicazione di posta con la richiesta pronta per l’invio.'],
@@ -297,7 +297,7 @@ const translations = {
     '.pf-contact-form__heading h2': ['Envíenos un mensaje'],
     '.pf-contact-form__heading p': ['Los campos marcados con un asterisco son obligatorios.'],
     '.pf-contact-form label[for]': ['Nombre y apellidos *', 'Correo electrónico *', 'Teléfono', 'Asunto de su consulta *', 'Su mensaje *'],
-    '.pf-contact-form select option': ['Elija un asunto', 'Nóminas', 'Contabilidad', 'Fiscalidad', 'Derecho mercantil', 'Auditoría y contabilidad analítica', 'Facturación y administración', 'Otra consulta'],
+    '.pf-contact-form select option': ['Elija un asunto', 'Nóminas', 'Contabilidad', 'Fiscalidad', 'Derecho mercantil', 'Auditoría y contabilidad analítica', 'Facturación y administración', 'Otra consulta', 'Auditoría de captación – Nexus Marketing Digital', 'Automatización de tareas – Nexus Marketing Digital'],
     '.pf-contact-form__consent span': ['Acepto que la información facilitada se utilice para gestionar mi consulta. *'],
     '.pf-contact-form button[type="submit"]': ['Preparar mi mensaje'],
     '.pf-contact-form__note': ['Se abrirá su aplicación de correo con la consulta lista para enviar.'],
@@ -373,7 +373,7 @@ const translations = {
     '.pf-contact-form__heading h2': ['Envie-nos uma mensagem'],
     '.pf-contact-form__heading p': ['Os campos assinalados com um asterisco são obrigatórios.'],
     '.pf-contact-form label[for]': ['Nome completo *', 'Endereço de e-mail *', 'Telefone', 'Assunto do pedido *', 'A sua mensagem *'],
-    '.pf-contact-form select option': ['Escolha um assunto', 'Salários', 'Contabilidade', 'Fiscalidade', 'Direito empresarial', 'Auditoria e contabilidade analítica', 'Faturação e administração', 'Outro pedido'],
+    '.pf-contact-form select option': ['Escolha um assunto', 'Salários', 'Contabilidade', 'Fiscalidade', 'Direito empresarial', 'Auditoria e contabilidade analítica', 'Faturação e administração', 'Outro pedido', 'Auditoria de aquisição – Nexus Marketing Digital', 'Automatização de tarefas – Nexus Marketing Digital'],
     '.pf-contact-form__consent span': ['Aceito que as informações fornecidas sejam utilizadas para tratar o meu pedido. *'],
     '.pf-contact-form button[type="submit"]': ['Preparar mensagem'],
     '.pf-contact-form__note': ['A sua aplicação de e-mail será aberta com o pedido pronto para enviar.'],
@@ -392,9 +392,9 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   ru: {
-    '.pf-nav-link': ["Главная", "Бухгалтерия", "Налогообложение", "Налоговая декларация", "Кадры и зарплата", "Аудит", "Услуги"],
+    '.pf-nav-link': ["Главная", "Бухгалтерия", "Налогообложение", "Налоговая декларация", "Кадры и зарплата", "Аудит", "Услуги", "Маркетинг"],
     '.pf-submenu a': ["Управление бизнесом", "Создание компании", "Юридический адрес", "Контакты"],
-    '.pf-footer__nav-parent > a': ['Главная', 'Наши услуги', 'Создание компании', 'Юридический адрес', 'О нас', 'Контакты'],
+    '.pf-footer__nav-parent > a': ['Главная', 'Наши услуги', 'Создание компании', 'Юридический адрес', 'О нас', 'Контакты', 'Маркетинг'],
     '.pf-footer__sublinks a': ["Бухгалтерия","Налогообложение","Налоговая декларация","Зарплата","Управление бизнесом","Аудит"],
     '.pf-hero h1': ["Fiduciaire Pfister ведёт ваши бухгалтерские, налоговые и административные дела."],
     '.pf-hero__actions .pf-button': ['Записаться на встречу'],
@@ -449,7 +449,7 @@ const translations = {
     '.pf-contact-form__heading h2': ['Напишите нам'],
     '.pf-contact-form__heading p': ['Поля со звёздочкой обязательны для заполнения.'],
     '.pf-contact-form label[for]': ['Имя и фамилия *', 'Электронная почта *', 'Телефон', 'Тема обращения *', 'Ваше сообщение *'],
-    '.pf-contact-form select option': ['Выберите тему', 'Зарплата', 'Бухгалтерия', 'Налоги', 'Коммерческое право', 'Аудит и управленческий учёт', 'Счета и администрирование', 'Другой вопрос'],
+    '.pf-contact-form select option': ['Выберите тему', 'Зарплата', 'Бухгалтерия', 'Налоги', 'Коммерческое право', 'Аудит и управленческий учёт', 'Счета и администрирование', 'Другой вопрос', 'Аудит привлечения клиентов – Nexus Marketing Digital', 'Автоматизация задач – Nexus Marketing Digital'],
     '.pf-contact-form__consent span': ['Я согласен(-на), что предоставленная информация будет использована для обработки моего обращения. *'],
     '.pf-contact-form button[type="submit"]': ['Подготовить сообщение'],
     '.pf-contact-form__note': ['Откроется ваша почтовая программа с подготовленным сообщением.'],
@@ -476,6 +476,9 @@ const originalTitle = document.title;
 const originalLang = document.documentElement.lang;
 
 const originalDescription = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
+const isMarketingPage = document.body.dataset.page === 'marketing';
+const isSharedSelector = (selector) => selector.startsWith('.') &&
+  !(isMarketingPage && selector.startsWith('.pf-contact-form'));
 
 const rememberOriginalMarkup = () => {
   document.querySelectorAll('[data-salary-i18n]').forEach((element) => {
@@ -493,7 +496,7 @@ const rememberOriginalMarkup = () => {
 
   Object.values(translations).forEach((dictionary) => {
     Object.entries(dictionary).forEach(([selector, values]) => {
-      if (!selector.startsWith('.')) return;
+      if (!isSharedSelector(selector)) return;
       document.querySelectorAll(selector).forEach((element, index) => {
         if (values[index] === undefined) return;
         if (!originalMarkup.has(element)) originalMarkup.set(element, element.innerHTML);
@@ -536,7 +539,7 @@ const applyLanguage = (language, translatePage) => {
   if (!dictionary) return;
 
   Object.entries(dictionary).forEach(([selector, values]) => {
-    if (!selector.startsWith('.')) return;
+    if (!isSharedSelector(selector)) return;
     document.querySelectorAll(selector).forEach((element, index) => {
       const value = values[index];
       if (value === undefined) return;

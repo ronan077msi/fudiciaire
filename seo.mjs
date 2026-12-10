@@ -4,7 +4,7 @@ import siteData from './site-data.json' with { type: 'json' };
 
 export const sitePages = siteData.pages;
 
-export function getSeoSiteUrl(configuredUrl) {
+export function getSeoSiteUrl(configuredUrl = 'https://ronan077msi.github.io/fudiciaire/') {
   const url = new URL(configuredUrl);
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
     throw new Error('SEO_SITE_URL doit être une URL HTTPS sans identifiants, requête ni fragment.');
@@ -23,15 +23,29 @@ export function createSeoPlugin(root, siteUrl) {
     url: new URL(page.file.replace(/(^|\/)index\.html$/, '$1'), siteUrl).href,
   }));
   const pagesByFile = new Map(pages.map((page) => [path.resolve(root, page.file), page]));
+  const nexusPage = pagesByFile.get(path.resolve(root, sitePages.marketing.file));
   const sitemapUrl = new URL('sitemap.xml', siteUrl).href;
+  const llmsUrl = new URL('llms.txt', siteUrl).href;
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...pages.map(({ url }) => `  <url><loc>${escapeMarkup(url)}</loc></url>`),
+    ...pages.map(({ url, lastModified }) => [
+      '  <url>',
+      `    <loc>${escapeMarkup(url)}</loc>`,
+      ...(lastModified ? [`    <lastmod>${escapeMarkup(lastModified)}</lastmod>`] : []),
+      '  </url>',
+    ].join('\n')),
     '</urlset>',
     '',
   ].join('\n');
-  const robots = `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`;
+  const robots = [
+    `# Fichier d’exploration à servir à la racine de l’hôte : ${new URL('/robots.txt', siteUrl).href}`,
+    'User-agent: *',
+    'Allow: /',
+    '',
+    `Sitemap: ${sitemapUrl}`,
+    '',
+  ].join('\n');
   const llms = [
     '# Fiduciaire Pfister',
     '',
@@ -45,7 +59,16 @@ export function createSeoPlugin(root, siteUrl) {
     '',
     '## Prestations',
     '',
-    ...pages.filter((page) => page.service).map(formatLink),
+    ...pages.filter((page) => page.service && page !== nexusPage).map(formatLink),
+    '',
+    '## Nexus Marketing Digital',
+    '',
+    formatLink(nexusPage),
+    formatLink({
+      label: 'Automatisation des tâches',
+      url: new URL('#automatisation', nexusPage.url).href,
+      summary: 'Suivi des prospects, e-mails automatisés, messagerie avec relais humain et connexion des formulaires, CRM et tableaux de bord.',
+    }),
     '',
   ].join('\n');
 
@@ -53,8 +76,25 @@ export function createSeoPlugin(root, siteUrl) {
     return `- [${label}](${url}): ${summary}`;
   }
 
+  const discoveryFiles = new Map([
+    ['sitemap.xml', { source: sitemap, contentType: 'application/xml; charset=utf-8' }],
+    ['robots.txt', { source: robots, contentType: 'text/plain; charset=utf-8' }],
+    ['llms.txt', { source: llms, contentType: 'text/plain; charset=utf-8' }],
+  ]);
+
   return {
     name: 'fiduciaire-seo',
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const { pathname } = new URL(request.url, 'http://localhost');
+        const base = server.config.base;
+        if (!pathname.startsWith(base) || !['GET', 'HEAD'].includes(request.method)) return next();
+        const file = discoveryFiles.get(pathname.slice(base.length));
+        if (!file) return next();
+        response.setHeader('Content-Type', file.contentType);
+        response.end(request.method === 'HEAD' ? undefined : file.source);
+      });
+    },
     transformIndexHtml(html, context) {
       const page = pagesByFile.get(path.resolve(context.filename));
       if (!page) return;
@@ -62,6 +102,7 @@ export function createSeoPlugin(root, siteUrl) {
       const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1];
       const tags = [
         { tag: 'link', attrs: { rel: 'canonical', href: page.url } },
+        { tag: 'link', attrs: { rel: 'describedby', href: llmsUrl } },
         { tag: 'meta', attrs: { property: 'og:url', content: page.url } },
         { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
         { tag: 'meta', attrs: { property: 'og:locale', content: 'fr_CH' } },
@@ -72,7 +113,26 @@ export function createSeoPlugin(root, siteUrl) {
       if (page.image) {
         const image = Object.values(context.bundle ?? {}).find((entry) =>
           entry.type === 'asset' && entry.originalFileNames?.includes(page.image));
-        if (image) tags.push({ tag: 'meta', attrs: { property: 'og:image', content: new URL(image.fileName, siteUrl).href } });
+        if (image) {
+          tags.push({ tag: 'meta', attrs: { property: 'og:image', content: new URL(image.fileName, siteUrl).href } });
+          if (page.imageAlt) tags.push({ tag: 'meta', attrs: { property: 'og:image:alt', content: page.imageAlt } });
+        }
+      }
+      if (page.serviceName) {
+        tags.push({
+          tag: 'script',
+          attrs: { type: 'application/ld+json' },
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            '@id': page.url + '#service',
+            name: page.serviceName,
+            serviceType: page.serviceType,
+            description: page.summary,
+            url: page.url,
+            provider: { '@type': 'Organization', '@id': siteUrl.href + '#cabinet', name: siteData.name },
+          }).replaceAll('<', '\\u003c'),
+        });
       }
       if (page.file === 'index.html') {
         tags.push({
@@ -90,7 +150,7 @@ export function createSeoPlugin(root, siteUrl) {
       return tags;
     },
     generateBundle() {
-      for (const [fileName, source] of [['sitemap.xml', sitemap], ['robots.txt', robots], ['llms.txt', llms]]) {
+      for (const [fileName, { source }] of discoveryFiles) {
         this.emitFile({ type: 'asset', fileName, source });
       }
       if (siteUrl.hostname === 'fiduciairepfister.ch' && siteUrl.pathname === '/') {

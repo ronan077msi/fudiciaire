@@ -1,10 +1,11 @@
 /*! Hallmark · genre éditorial · Fiduciaire Pfister · gestion et conseil */
 // La photo ancre le propos. Les lignes et les espaces structurent la lecture des prestations.
 html:has(body[data-page="gestion"]),
-body[data-page="gestion"] { overflow-x: clip; }
-body[data-page="gestion"] { min-width: 0; }
+html:has(body[data-page="marketing"]),
+body:is([data-page="gestion"], [data-page="marketing"]) { overflow-x: clip; }
+body:is([data-page="gestion"], [data-page="marketing"]) { min-width: 0; }
 
-body[data-page="gestion"] .pf-dom-skip:focus {
+body:is([data-page="gestion"], [data-page="marketing"]) .pf-dom-skip:focus {
   position: fixed;
   z-index: 1100;
   inset: 0 auto auto 0;
@@ -183,6 +184,27 @@ body[data-page="gestion"] .pf-dom-skip:focus {
   .pf-gestion-actions .pf-button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html:has(body[data-page="gestion"]) { scroll-behavior: auto; }
+  html:has(body:is([data-page="gestion"], [data-page="marketing"])) { scroll-behavior: auto; }
   .pf-gestion .pf-button, .pf-gestion summary::after { transition: none; }
+}
+
+.pf-marketing {
+  a:not(.pf-button) { text-decoration: none; }
+  .pf-gestion-service .pf-icon { color: var(--pf-burgundy); }
+  .pf-gestion-service p:last-child { margin-bottom: 0; }
+  .pf-gestion-final .pf-text-link { color: var(--pf-white); }
+  .pf-contact-form {
+    color: var(--pf-charcoal);
+    p { color: var(--pf-text-muted); }
+    .pf-contact-form__status { color: var(--pf-burgundy-dark); }
+  }
+  @media (min-width: 768px) {
+    .pf-gestion-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+}
+
+body[data-page="marketing"] {
+  .pf-nav-link::after { display: none; }
+  .pf-footer a { text-decoration: none; }
+  :is(.pf-nav-link, .pf-footer a)[aria-current="page"] { font-weight: 600; }
 }
