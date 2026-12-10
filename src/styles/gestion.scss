@@ -154,7 +154,7 @@ body:is([data-page="gestion"], [data-page="marketing"]) .pf-dom-skip:focus {
       transition: transform 160ms ease-out;
     }
   }
-  [open] summary::after { transform: rotate(225deg); }
+  [open]:not([data-collapsing]) summary::after { transform: rotate(225deg); }
   p { max-width: 62ch; padding-bottom: 0.3rem; }
 }
 .pf-gestion-final {
@@ -193,6 +193,12 @@ body:is([data-page="gestion"], [data-page="marketing"]) .pf-dom-skip:focus {
   .pf-gestion-service .pf-icon { color: var(--pf-burgundy); }
   .pf-gestion-service p:last-child { margin-bottom: 0; }
   .pf-gestion-final .pf-text-link { color: var(--pf-white); }
+  .pf-gestion-faq [open]:not([data-collapsing]) summary { color: var(--pf-burgundy); }
+  .pf-marketing-faq__answer {
+    overflow: clip;
+
+    p { margin: 0; padding-block-end: 1.3rem; }
+  }
   .pf-contact-form {
     color: var(--pf-charcoal);
     p { color: var(--pf-text-muted); }
@@ -204,7 +210,6 @@ body:is([data-page="gestion"], [data-page="marketing"]) .pf-dom-skip:focus {
 }
 
 body[data-page="marketing"] {
-  .pf-nav-link::after { display: none; }
   .pf-footer a { text-decoration: none; }
   :is(.pf-nav-link, .pf-footer a)[aria-current="page"] { font-weight: 600; }
 }

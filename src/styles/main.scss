@@ -237,7 +237,7 @@ $logo-height-footer: 96px;
 .pf-nav-item--has-submenu.is-open > .pf-submenu li { opacity: 1; transform: translateY(0); }
 .pf-submenu li { transition-delay: 0ms; }
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .pf-nav-item--has-submenu:hover > .pf-submenu,
   .pf-nav-item--has-submenu:focus-within > .pf-submenu { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; }
   .pf-nav-item--has-submenu:hover > .pf-submenu li,
