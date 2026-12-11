@@ -1,7 +1,7 @@
 import heroPhoto from '../assets/fiduciaire.webp';
 import './styles/fiscalite.scss';
 
-export const renderTaxOverviewPage = (contactPageUrl, { taxReturnPageUrl }) => {
+export const renderTaxOverviewPage = (contactPageUrl, { taxReturnPageUrl, europeGuideUrl }) => {
   const contactFormUrl = `${contactPageUrl}#pfContactForm`;
   const services = [
     {
@@ -15,6 +15,7 @@ export const renderTaxOverviewPage = (contactPageUrl, { taxReturnPageUrl }) => {
       description: 'Nous vérifions vos obligations de TVA et vous accompagnons dans la préparation et le suivi de vos décomptes.',
       label: 'Parler de la TVA',
       href: contactFormUrl,
+      guideUrl: europeGuideUrl,
     },
     {
       title: 'Réclamations',
@@ -50,10 +51,11 @@ export const renderTaxOverviewPage = (contactPageUrl, { taxReturnPageUrl }) => {
         <div class="container pf-container">
           <h2 id="pf-tax-offers-title" data-motion-reveal>Nos prestations fiscales</h2>
           <div class="pf-tax-offers">
-            ${services.map(({ title, description, label, href }) => `
+            ${services.map(({ title, description, label, href, guideUrl }) => `
               <article>
                 <h3>${title}</h3>
                 <p>${description}</p>
+                ${guideUrl ? `<p><a class="pf-text-link" lang="fr-CH" hreflang="fr-CH" href="${guideUrl}">Guide TVA e-commerce pour vendre dans l’UE</a></p>` : ''}
                 <a class="btn pf-button pf-button--light" href="${href}">${label}</a>
               </article>
             `).join('')}

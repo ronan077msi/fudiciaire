@@ -27,6 +27,12 @@ export function createSeoPlugin(root, siteUrl) {
   const blogPage = pagesByFile.get(path.resolve(root, sitePages.blog.file));
   const blogArticles = pages.filter((page) => page.article);
   const blogId = blogPage.url + '#blog';
+  const europeGuide = {
+    ...blogPage.europeGuide,
+    url: new URL('#' + blogPage.europeGuide.fragment, blogPage.url).href,
+  };
+  const europeGuidePath = blogPage.file + '#' + europeGuide.fragment;
+  const legacyEuropeFile = 'vendre-en-europe.html';
   const organization = { '@type': 'Organization', '@id': siteUrl.href + '#cabinet', name: siteData.name, url: siteUrl.href };
   const sitemapUrl = new URL('sitemap.xml', siteUrl).href;
   const llmsUrl = new URL('llms.txt', siteUrl).href;
@@ -69,6 +75,7 @@ export function createSeoPlugin(root, siteUrl) {
     '',
     formatLink(blogPage),
     ...blogArticles.map(formatLink),
+    formatLink(europeGuide),
     '',
     '## Nexus Marketing Digital',
     '',
@@ -85,6 +92,43 @@ export function createSeoPlugin(root, siteUrl) {
     return `- [${label}](${url}): ${summary}`;
   }
 
+  function structuredData(data) {
+    return {
+      tag: 'script',
+      attrs: { type: 'application/ld+json' },
+      children: JSON.stringify({ '@context': 'https://schema.org', ...data }).replaceAll('<', '\\u003c'),
+    };
+  }
+
+  function blogPosting(post, id, mainPageUrl, image) {
+    return structuredData({
+      '@type': 'BlogPosting',
+      '@id': id,
+      url: post.url,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': mainPageUrl },
+      isPartOf: { '@id': blogId },
+      headline: post.label,
+      description: post.summary,
+      image,
+      dateModified: post.lastModified,
+      inLanguage: 'fr-CH',
+      author: organization,
+      publisher: organization,
+    });
+  }
+
+  function serviceData(service, id) {
+    return structuredData({
+      '@type': 'Service',
+      '@id': id,
+      name: service.serviceName,
+      serviceType: service.serviceType,
+      description: service.summary,
+      url: service.url,
+      provider: organization,
+    });
+  }
+
   const discoveryFiles = new Map([
     ['sitemap.xml', { source: sitemap, contentType: 'application/xml; charset=utf-8' }],
     ['robots.txt', { source: robots, contentType: 'text/plain; charset=utf-8' }],
@@ -98,7 +142,13 @@ export function createSeoPlugin(root, siteUrl) {
         const { pathname } = new URL(request.url, 'http://localhost');
         const base = server.config.base;
         if (!pathname.startsWith(base) || !['GET', 'HEAD'].includes(request.method)) return next();
-        const file = discoveryFiles.get(pathname.slice(base.length));
+        const route = pathname.slice(base.length);
+        if (route === legacyEuropeFile) {
+          response.writeHead(301, { Location: base + europeGuidePath });
+          response.end();
+          return;
+        }
+        const file = discoveryFiles.get(route);
         if (!file) return next();
         response.setHeader('Content-Type', file.contentType);
         response.end(request.method === 'HEAD' ? undefined : file.source);
@@ -109,9 +159,12 @@ export function createSeoPlugin(root, siteUrl) {
       if (!page) return;
       const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
       const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1];
-      const image = page.image && Object.values(context.bundle ?? {}).find((entry) =>
-        entry.type === 'asset' && entry.originalFileNames?.includes(page.image));
-      const imageUrl = image ? new URL(image.fileName, siteUrl).href : undefined;
+      const assets = Object.values(context.bundle ?? {});
+      const getImageUrl = (image) => {
+        const asset = image && assets.find((entry) => entry.type === 'asset' && entry.originalFileNames?.includes(image));
+        return asset ? new URL(asset.fileName, siteUrl).href : undefined;
+      };
+      const imageUrl = getImageUrl(page.image);
       const tags = [
         { tag: 'link', attrs: { rel: 'canonical', href: page.url } },
         { tag: 'link', attrs: { rel: 'describedby', href: llmsUrl } },
@@ -127,31 +180,11 @@ export function createSeoPlugin(root, siteUrl) {
         if (page.imageAlt) tags.push({ tag: 'meta', attrs: { property: 'og:image:alt', content: page.imageAlt } });
       }
       if (page.article) {
-        tags.push({
-          tag: 'script',
-          attrs: { type: 'application/ld+json' },
-          children: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
-            '@id': page.url + '#article',
-            mainEntityOfPage: { '@type': 'WebPage', '@id': page.url },
-            isPartOf: { '@id': blogId },
-            headline: page.label,
-            description: page.summary,
-            image: imageUrl,
-            dateModified: page.lastModified,
-            inLanguage: 'fr-CH',
-            author: organization,
-            publisher: organization,
-          }).replaceAll('<', '\\u003c'),
-        });
+        tags.push(blogPosting(page, page.url + '#article', page.url, imageUrl));
       }
       if (page === blogPage) {
-        tags.push({
-          tag: 'script',
-          attrs: { type: 'application/ld+json' },
-          children: JSON.stringify({
-            '@context': 'https://schema.org',
+        tags.push(
+          structuredData({
             '@type': 'Blog',
             '@id': blogId,
             name: page.label,
@@ -159,9 +192,14 @@ export function createSeoPlugin(root, siteUrl) {
             url: page.url,
             inLanguage: 'fr-CH',
             publisher: organization,
-            blogPost: blogArticles.map(({ url }) => ({ '@id': url + '#article' })),
-          }).replaceAll('<', '\\u003c'),
-        });
+            blogPost: [
+              ...blogArticles.map(({ url }) => ({ '@id': url + '#article' })),
+              { '@id': europeGuide.url },
+            ],
+          }),
+          blogPosting(europeGuide, europeGuide.url, page.url, getImageUrl(europeGuide.image)),
+          serviceData(europeGuide, new URL('#service-tva-ecommerce', page.url).href),
+        );
       }
       if (page === blogPage || page.article) {
         const crumbs = [
@@ -184,20 +222,7 @@ export function createSeoPlugin(root, siteUrl) {
         });
       }
       if (page.serviceName) {
-        tags.push({
-          tag: 'script',
-          attrs: { type: 'application/ld+json' },
-          children: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Service',
-            '@id': page.url + '#service',
-            name: page.serviceName,
-            serviceType: page.serviceType,
-            description: page.summary,
-            url: page.url,
-            provider: { '@type': 'Organization', '@id': siteUrl.href + '#cabinet', name: siteData.name },
-          }).replaceAll('<', '\\u003c'),
-        });
+        tags.push(serviceData(page, page.url + '#service'));
       }
       if (page.file === 'index.html') {
         tags.push({
@@ -218,6 +243,25 @@ export function createSeoPlugin(root, siteUrl) {
       for (const [fileName, { source }] of discoveryFiles) {
         this.emitFile({ type: 'asset', fileName, source });
       }
+      const target = escapeMarkup('./' + europeGuidePath);
+      this.emitFile({
+        type: 'asset',
+        fileName: legacyEuropeFile,
+        source: `<!doctype html>
+<html lang="fr-CH">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="0; url=${target}">
+    <link rel="canonical" href="${escapeMarkup(blogPage.url)}">
+    <title>Vendre en Europe | Fiduciaire Pfister</title>
+  </head>
+  <body>
+    <p><a href="${target}">Lire le guide Vendre en Europe sur le blog</a></p>
+  </body>
+</html>
+`,
+      });
       if (siteUrl.hostname === 'fiduciairepfister.ch' && siteUrl.pathname === '/') {
         this.emitFile({
           type: 'asset',

@@ -82,7 +82,7 @@ const renderOffer = (offer) => `
   </article>
 `;
 
-export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageUrl, salaryPageUrl }) => `
+export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageUrl, salaryPageUrl, avsGuideUrl }) => `
   <main class="pf-creation">
     <section class="pf-creation-hero" aria-labelledby="pf-creation-title">
       <div class="container pf-container pf-creation-split">
@@ -123,6 +123,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
           </article>`).join('')}
         </div>
         <p class="pf-creation-note">Le devis précise le périmètre de chaque mandat. Le suivi après création peut faire l’objet d’une prestation distincte. Les actes authentiques relèvent du notaire, et la caisse de compensation décide de la reconnaissance du statut d’indépendant.</p>
+        <a class="pf-text-link" lang="fr-CH" hreflang="fr-CH" href="${avsGuideUrl}">Guide de l’affiliation AVS des indépendants</a>
       </div>
     </section>
 

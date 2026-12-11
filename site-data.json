@@ -76,7 +76,16 @@
       "summary": "Les guides de la Fiduciaire Pfister à Lausanne pour préparer votre affiliation AVS ou gérer la TVA de vos ventes en ligne dans l’UE.",
       "lastModified": "2026-12-11",
       "image": "assets/hero-lausanne-960.webp",
-      "imageAlt": "Vue sur la cathédrale de Lausanne, les toits de la ville et le lac Léman"
+      "imageAlt": "Vue sur la cathédrale de Lausanne, les toits de la ville et le lac Léman",
+      "europeGuide": {
+        "fragment": "vendre-en-europe",
+        "label": "Vendre en Europe depuis la Suisse",
+        "summary": "TVA e-commerce de la Suisse vers l’UE. Comparez l’IOSS jusqu’à 150 €, l’OSS pour un stock européen et les frais à prévoir à l’importation.",
+        "lastModified": "2026-12-11",
+        "image": "assets/vendre-europe.webp",
+        "serviceName": "Accompagnement TVA e-commerce pour vendre en Europe",
+        "serviceType": ["TVA e-commerce", "IOSS", "OSS"]
+      }
     },
     "blogIndependantAvs": {
       "file": "blog-independant-avs.html",
@@ -86,18 +95,6 @@
       "image": "assets/a-propos-rencontre.webp",
       "imageAlt": "Trois personnes examinent des documents lors d’un entretien",
       "article": true
-    },
-    "vendreEnEurope": {
-      "file": "vendre-en-europe.html",
-      "label": "TVA e-commerce de la Suisse vers l’UE",
-      "summary": "TVA e-commerce de la Suisse vers l’UE. Comparez l’IOSS jusqu’à 150 €, l’OSS pour un stock européen et les frais à prévoir à l’importation.",
-      "lastModified": "2026-12-11",
-      "image": "assets/vendre-europe.webp",
-      "imageAlt": "Deux personnes préparent les colis de leur boutique en ligne",
-      "article": true,
-      "service": true,
-      "serviceName": "Accompagnement TVA e-commerce pour vendre en Europe",
-      "serviceType": ["TVA e-commerce", "IOSS", "OSS"]
     },
     "salaryRh": {
       "file": "salaires-rh.html",

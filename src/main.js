@@ -1,4 +1,3 @@
-import { chatPageLocales } from './chat-engine.js';
 import siteData from '../site-data.json';
 import navbarLogo from '../assets/logo_bg_blanc.png';
 import heroTeamPhoto from '../assets/img_heros.jpeg';
@@ -26,7 +25,6 @@ import './styles/main.scss';
 import { renderSalaryPage } from './salaires-rh.js';
 import { setupLanguageSwitcher } from './language-switcher.js';
 import { setupContactWidget } from './contact-widget.js';
-import { setupChatbot } from '../assets/chatbot.js';
 import './styles/chatbot.scss';
 import { newsletterMarkup, setupPrivacyFeatures } from './privacy-features.js';
 import { createServiceTranslator } from './service-language.js';
@@ -45,9 +43,8 @@ const isGestionPage = document.body.dataset.page === 'gestion';
 const isMarketingPage = document.body.dataset.page === 'marketing';
 const isBlogPage = document.body.dataset.page === 'blog';
 const isBlogArticle = document.body.dataset.page === 'blog-independant-avs';
-const isEuropePage = document.body.dataset.page === 'vendre-en-europe';
 const isStaticPage = isDomiciliationPage || isAboutPage || isGestionPage || isMarketingPage
-  || isBlogPage || isBlogArticle || isEuropePage || document.body.dataset.page === 'politique-de-confidentialite';
+  || isBlogPage || isBlogArticle || document.body.dataset.page === 'politique-de-confidentialite';
 const isServicePage = isSalaryPage || isTaxPage || isTaxReturnPage || isAccountingPage || isAuditPage;
 const contactPageUrl = `${siteBase}contact/`;
 const salaryPageUrl = `${siteBase}salaires-rh.html`;
@@ -93,14 +90,15 @@ const managementNavItem = { label: 'Gestion', href: `${siteBase}gestion/`, curre
 const auditNavItem = { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' };
 const marketingNavItem = { label: 'Marketing', href: `${siteBase}${siteData.pages.marketing.file}`, current: isMarketingPage, i18nKey: 'nav.marketing' };
 const blogNavItem = { label: 'Blog', href: `${siteBase}${siteData.pages.blog.file}`, current: isBlogPage || isBlogArticle, currentType: isBlogArticle ? 'location' : 'page', i18nKey: 'nav.blog' };
-const europeNavItem = { label: 'Vendre en Europe', href: `${siteBase}${siteData.pages.vendreEnEurope.file}`, current: isEuropePage, i18nKey: 'nav.sellInEurope' };
+const europeNavItem = { label: 'Vendre en Europe', href: `${blogNavItem.href}#${siteData.pages.blog.europeGuide.fragment}`, i18nKey: 'nav.sellInEurope' };
+const avsGuideUrl = `${siteBase}${siteData.pages.blogIndependantAvs.file}`;
 const additionalPages = [
   { label: 'Création d’entreprise', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' },
   { label: 'Domiciliation', href: `${siteBase}domiciliation/`, current: isDomiciliationPage, i18nKey: 'nav.domiciliation' },
 ];
 const aboutNavItem = { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' };
 const contactNavItem = { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' };
-const offersPages = [managementNavItem, ...additionalPages, contactNavItem, europeNavItem];
+const offersPages = [managementNavItem, ...additionalPages, contactNavItem];
 const offersNavItem = { label: 'Nos offres', href: `${siteBase}#expertises`, id: 'offres', i18nKey: 'nav.offers' };
 const navigationItems = [
   welcomeNavItem,
@@ -439,7 +437,14 @@ if (isContactPage) {
         </div>
       </nav>
     </header>
-    ${isStaticPage ? '<div id="pfStaticContent"></div>' : renderServicePage(contactPageUrl, { accountingPageUrl, taxPageUrl, taxReturnPageUrl, salaryPageUrl })}
+    ${isStaticPage ? '<div id="pfStaticContent"></div>' : renderServicePage(contactPageUrl, {
+      accountingPageUrl,
+      taxPageUrl,
+      taxReturnPageUrl,
+      salaryPageUrl,
+      avsGuideUrl,
+      europeGuideUrl: europeNavItem.href,
+    })}
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
@@ -458,6 +463,8 @@ if (isContactPage) {
   }
   taxReturnPage?.setupTaxChecklist();
   const localeFiles = {
+    audit: () => import('./audit-locales.json', { with: { type: 'json' } }),
+    'creation-entreprise': () => import('./creation-entreprise-locales.json', { with: { type: 'json' } }),
     fiscalite: () => import('./tax-overview-locales.json'),
     'declaration-impot': () => import('./fiscalite-locales.json'),
     comptabilite: () => import('./comptabilite-locales.json'),
@@ -467,7 +474,7 @@ if (isContactPage) {
     marketing: () => import('./marketing-locales.json'),
   };
   const page = document.body.dataset.page;
-  const dictionary = chatPageLocales[page] ?? (await localeFiles[page]?.())?.default;
+  const dictionary = (await localeFiles[page]?.())?.default;
   if (dictionary) {
     const translator = createServiceTranslator(appRoot.querySelector('main'), dictionary);
     translateServicePage = isMarketingPage ? (language) => {
@@ -741,7 +748,12 @@ if (isAccountingPage && window.location.hash === '#controles-officiels') {
   document.getElementById('controles-officiels')?.scrollIntoView({ behavior: 'instant' });
 }
 setupContactWidget();
-setupChatbot(siteBase);
+const loadChatbot = () => import('../assets/chatbot.js').then(({ setupChatbot }) => setupChatbot(siteBase));
+if ((isBlogPage || isBlogArticle) && document.readyState !== 'complete') {
+  window.addEventListener('load', loadChatbot, { once: true });
+} else {
+  void loadChatbot();
+}
 
 const contactForm = document.querySelector('#pfContactForm');
 const marketingForm = document.querySelector('#pfMarketingForm');

@@ -18,7 +18,10 @@
               <a class="pf-button pf-button--primary" href="#publications">Voir les guides</a>
             </div>
             <figure class="pf-gestion-photo pf-gestion-photo--hero">
-              <img src="./assets/hero-lausanne-960.webp" srcset="./assets/hero-lausanne-480.webp 480w, ./assets/hero-lausanne-960.webp 960w, ./assets/hero-lausanne-1400.webp 1400w" sizes="(max-width: 767px) calc(100vw - 2rem), 44vw" width="960" height="642" alt="Vue sur la cathédrale de Lausanne, les toits de la ville et le lac Léman" fetchpriority="high" />
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/hero-lausanne-480.webp 480w, ./assets/hero-lausanne-768.webp 768w" sizes="calc(100vw - 2rem)" />
+                <img src="./assets/hero-lausanne-960.webp" srcset="./assets/hero-lausanne-768.webp 768w, ./assets/hero-lausanne-960.webp 960w, ./assets/hero-lausanne-1400.webp 1400w" sizes="44vw" width="960" height="642" alt="Vue sur la cathédrale de Lausanne, les toits de la ville et le lac Léman" fetchpriority="high" />
+              </picture>
             </figure>
           </div>
         </section>
@@ -45,16 +48,97 @@
               <div class="col-md-6" data-publication>
                 <article class="pf-gestion-service">
                   <figure class="pf-gestion-photo mb-3">
+                    <!-- Photo par Kampus Production, sous licence Pexels. https://www.pexels.com/photo/female-business-partners-preparing-parcels-7857559/ -->
                     <img src="./assets/vendre-europe.webp" width="1200" height="801" alt="" loading="lazy" />
                   </figure>
                   <p class="pf-editorial-meta">TVA e-commerce</p>
-                  <h3><a href="./vendre-en-europe.html">TVA e-commerce pour vendre dans l’UE</a></h3>
-                  <p>Vous expédiez depuis la Suisse ou stockez déjà dans l’UE&nbsp;? Repérez le régime de TVA applicable et les frais à prévoir.</p>
+                  <h3><a href="#vendre-en-europe">Vendre en Europe depuis la Suisse</a></h3>
+                  <p>Comparez les guichets uniques de TVA IOSS et OSS selon vos expéditions et vérifiez les frais de douane à prévoir.</p>
                 </article>
               </div>
             </div>
           </div>
         </section>
+
+        <article class="pf-blog-article" id="vendre-en-europe" aria-labelledby="europe-titre">
+          <header class="pf-section pf-gestion-ivory">
+            <div class="container pf-container">
+              <h2 id="europe-titre">Vendre en Europe depuis la Suisse</h2>
+              <p>TVA e-commerce, IOSS et OSS pour les entreprises suisses qui vendent à des particuliers dans l’Union européenne.</p>
+              <p class="pf-editorial-meta pf-editorial-byline">
+                <a href="./a-propos/">Fiduciaire Pfister</a>
+                <time datetime="2026-12-11">Mis à jour le 11 décembre 2026</time>
+              </p>
+            </div>
+          </header>
+
+          <div class="container pf-container pf-section pf-guide-layout">
+            <nav class="pf-guide-sommaire" aria-labelledby="europe-sommaire">
+              <h3 id="europe-sommaire">Sommaire</h3>
+              <ul class="list-unstyled mb-0">
+                <li><a class="pf-text-link" href="#regimes-tva">IOSS, envois hors IOSS et OSS</a></li>
+                <li><a class="pf-text-link" href="#nouveautes-2026">Droits et frais de douane</a></li>
+                <li><a class="pf-text-link" href="#tva-suisse">TVA suisse à l’exportation</a></li>
+                <li><a class="pf-text-link" href="#europe-contact">Accompagnement TVA</a></li>
+              </ul>
+            </nav>
+
+            <div class="pf-guide-content">
+              <section id="regimes-tva" aria-labelledby="regimes-titre">
+                <h3 id="regimes-titre">Quand utiliser l’IOSS ou l’OSS pour vos ventes dans l’UE ?</h3>
+                <p>Le guichet unique à l’importation (Import One Stop Shop, IOSS) concerne les envois importés dans l’UE d’une valeur intrinsèque allant jusqu’à 150&nbsp;€. Le guichet unique de l’Union (One Stop Shop, OSS) peut couvrir les ventes à des particuliers lorsque les marchandises partent d’un État membre vers un autre. <a class="pf-guide-inline-link" href="https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en">Règles des deux guichets (Commission européenne)</a></p>
+                <dl class="pf-guide-facts">
+                  <dt>Depuis la Suisse, jusqu’à 150&nbsp;€ par envoi</dt>
+                  <dd>Le guichet IOSS permet de percevoir la TVA du pays de livraison au moment de la commande pour les biens éligibles. Les biens soumis à accises en sont exclus. Pour une entreprise établie uniquement en Suisse, nous coordonnons l’inscription et les déclarations mensuelles avec un intermédiaire établi dans l’UE.</dd>
+                  <dt>Depuis la Suisse, hors IOSS ou au-delà de 150&nbsp;€</dt>
+                  <dd>La TVA est traitée à l’importation et des droits ou frais peuvent s’ajouter. Selon les conditions de livraison, l’acheteur prend en charge le dédouanement à l’importation (DAP), ou le vendeur s’en charge et paie les taxes et droits applicables (DDP). Nous vous aidons à choisir les conditions de livraison, à adapter la facturation et à indiquer au client les frais qu’il peut avoir à payer.</dd>
+                  <dt>Depuis un stock dans l’UE, chez un logisticien ou via Amazon FBA</dt>
+                  <dd>Le guichet OSS de l’Union permet de déclarer chaque trimestre la TVA sur les ventes à distance éligibles entre États membres. Par exemple, un colis envoyé d’un stock français à un particulier en Belgique peut relever de l’OSS. Les ventes à des clients français depuis ce même stock relèvent en principe de la déclaration locale. Nous prenons en charge les immatriculations TVA nécessaires et les déclarations OSS.</dd>
+                </dl>
+                <aside class="pf-guide-note">
+                  <p class="mb-0"><strong>Exemple.</strong> Pour 140&nbsp;€ de marchandises et 20&nbsp;€ de transport facturés séparément, la valeur intrinsèque de l’envoi est de 140&nbsp;€. Le colis peut relever de l’IOSS si les autres conditions sont remplies. <a class="pf-guide-inline-link" href="https://vat-one-stop-shop.ec.europa.eu/system/files/2021-07/vatecommerceexplanatory_notes_28102020_en.pdf#page=69">Calcul de la valeur intrinsèque (Commission européenne)</a></p>
+                </aside>
+              </section>
+
+              <section id="nouveautes-2026" aria-labelledby="douanes-titre">
+                <h3 id="douanes-titre">Quels frais de douane prévoir en plus de la TVA ?</h3>
+                <ul class="pf-gestion-checks">
+                  <li><strong>Depuis le 1<sup>er</sup> juillet 2026.</strong> Un droit temporaire de 3&nbsp;€ par article au sens douanier s’applique aux envois concernés jusqu’à 150&nbsp;€, y compris via l’IOSS. <a class="pf-guide-inline-link" href="https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en">Droit de douane temporaire (Commission européenne)</a></li>
+                  <li><strong>Depuis le 1<sup>er</sup> novembre 2026.</strong> Des frais de traitement de 2&nbsp;€ par article déclaré s’appliquent aux ventes à distance importées concernées. Une ligne de déclaration peut regrouper plusieurs unités selon leur classement, leur description et leur origine. <a class="pf-guide-inline-link" href="https://eur-lex.europa.eu/eli/reg_del/2026/2152/oj">Règlement sur les frais de traitement (Journal officiel de l’UE)</a></li>
+                </ul>
+                <aside class="pf-guide-note">
+                  <p class="mb-0"><strong>À vérifier avec votre transporteur.</strong> Avec l’IOSS, vous percevez la TVA à la commande. Vérifiez aussi quels droits et frais s’appliquent à vos colis et qui les prend en charge.</p>
+                </aside>
+              </section>
+
+              <section id="tva-suisse" aria-labelledby="tva-suisse-titre">
+                <h3 id="tva-suisse-titre">Comment justifier l’exonération de TVA suisse ?</h3>
+                <p>Une livraison exportée peut être exonérée de TVA suisse si les conditions légales sont remplies et que vous pouvez prouver la sortie des marchandises. Nous vous aidons à relier vos factures aux preuves d’exportation, comme les décisions de taxation électroniques disponibles via Passar. Consultez nos <a class="pf-guide-inline-link" href="./fiscalite/">prestations en fiscalité et TVA suisse</a>.</p>
+              </section>
+
+              <section class="pf-guide-sources" aria-labelledby="europe-sources">
+                <h3 id="europe-sources">Déclarations et justificatifs officiels</h3>
+                <ul class="list-unstyled mb-0">
+                  <li><a class="pf-text-link" href="https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/declare-and-pay-oss_en">Commission européenne – Déclarations OSS et IOSS</a></li>
+                  <li><a class="pf-text-link" href="https://www.estv.admin.ch/fr/decisions-de-taxation-electroniques-de-la-douane">AFC – Preuves d’exportation</a></li>
+                  <li><a class="pf-text-link" href="https://www.bazg.admin.ch/fr/passage-a-passar-exportation">OFDF – Passar pour l’exportation</a></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <section class="pf-section pf-gestion-final" aria-labelledby="europe-contact">
+            <div class="container pf-container pf-gestion-split">
+              <h3 id="europe-contact">Faisons le point sur la TVA de vos ventes dans l’UE</h3>
+              <div>
+                <p>Précisez d’où partent vos colis, leur valeur habituelle et leurs destinations. Si vous utilisez un entrepôt dans l’UE, indiquez dans quel pays il se trouve.</p>
+                <div class="pf-gestion-actions">
+                  <a class="pf-button pf-button--light" href="./contact/?sujet=tva-ecommerce#pfContactForm">Demander un point TVA e-commerce</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </article>
       </main>
     </div>
     <script type="module" src="./src/main.js"></script>
