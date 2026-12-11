@@ -4,3 +4,4 @@ dist/
 .env.*
 !.env.example
 donner_site_mere/page_d_acceuil.html
+/donner_site_mere/*.xml
