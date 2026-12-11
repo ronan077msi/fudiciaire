@@ -362,8 +362,10 @@ if (isContactPage) {
                     <option value="">Choisissez un sujet</option>
                     <option>Salaires</option><option>Comptabilité</option><option>Fiscalité</option>
                     <option>Droit des affaires</option><option>Audit et comptabilité analytique</option><option>Facturation et administration</option><option>Autre demande</option>
-                    <option value="Audit d’acquisition – Nexus Marketing Digital">Audit d’acquisition – Nexus Marketing Digital</option>
-                    <option value="Automatisation des tâches – Nexus Marketing Digital">Automatisation des tâches – Nexus Marketing Digital</option>
+                    <option data-topic="affiliation-avs">Affiliation AVS des indépendants</option>
+                    <option data-topic="tva-ecommerce">TVA e-commerce dans l’Union européenne</option>
+                    <option data-topic="audit-acquisition">Audit d’acquisition – Nexus Marketing Digital</option>
+                    <option data-topic="automatisation">Automatisation des tâches – Nexus Marketing Digital</option>
                   </select>
                 </div>
                 <div class="col-12"><label for="contactMessage">Votre message *</label><textarea id="contactMessage" name="message" rows="6" required minlength="10" maxlength="5000"></textarea></div>
@@ -756,17 +758,17 @@ if (marketingForm) {
   updateWebsiteField();
 }
 const contactParams = new URLSearchParams(window.location.search);
-if (contactForm && contactParams.get('sujet') === 'audit-acquisition') {
-  contactForm.elements.namedItem('service').value = 'Audit d’acquisition – Nexus Marketing Digital';
-}
-if (contactForm && contactParams.get('sujet') === 'automatisation') {
-  contactForm.elements.namedItem('service').value = 'Automatisation des tâches – Nexus Marketing Digital';
-}
-if (contactForm && contactParams.get('sujet') === 'domiciliation') {
-  const { getDomiciliationContactTopic } = await import('./domiciliation-offres.js');
+if (contactForm) {
   const topic = contactForm.elements.namedItem('service');
-  const label = getDomiciliationContactTopic(contactParams);
-  topic.add(new Option(label, label, true, true));
+  const requestedTopic = contactParams.get('sujet');
+  if (requestedTopic === 'domiciliation') {
+    const { getDomiciliationContactTopic } = await import('./domiciliation-offres.js');
+    const label = getDomiciliationContactTopic(contactParams);
+    topic.add(new Option(label, label, true, true));
+  } else {
+    const matchingOption = [...topic.options].find((option) => option.dataset.topic === requestedTopic);
+    if (matchingOption) matchingOption.selected = true;
+  }
 }
 const messageForm = contactForm ?? marketingForm;
 messageForm?.addEventListener('submit', (event) => {

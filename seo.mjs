@@ -26,6 +26,8 @@ export function createSeoPlugin(root, siteUrl) {
   const nexusPage = pagesByFile.get(path.resolve(root, sitePages.marketing.file));
   const blogPage = pagesByFile.get(path.resolve(root, sitePages.blog.file));
   const blogArticles = pages.filter((page) => page.article);
+  const blogId = blogPage.url + '#blog';
+  const organization = { '@type': 'Organization', '@id': siteUrl.href + '#cabinet', name: siteData.name, url: siteUrl.href };
   const sitemapUrl = new URL('sitemap.xml', siteUrl).href;
   const llmsUrl = new URL('llms.txt', siteUrl).href;
   const sitemap = [
@@ -125,15 +127,15 @@ export function createSeoPlugin(root, siteUrl) {
         if (page.imageAlt) tags.push({ tag: 'meta', attrs: { property: 'og:image:alt', content: page.imageAlt } });
       }
       if (page.article) {
-        const organization = { '@type': 'Organization', '@id': siteUrl.href + '#cabinet', name: siteData.name };
         tags.push({
           tag: 'script',
           attrs: { type: 'application/ld+json' },
           children: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Article',
+            '@type': 'BlogPosting',
             '@id': page.url + '#article',
-            mainEntityOfPage: page.url,
+            mainEntityOfPage: { '@type': 'WebPage', '@id': page.url },
+            isPartOf: { '@id': blogId },
             headline: page.label,
             description: page.summary,
             image: imageUrl,
@@ -151,12 +153,34 @@ export function createSeoPlugin(root, siteUrl) {
           children: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Blog',
+            '@id': blogId,
             name: page.label,
             description: page.summary,
             url: page.url,
             inLanguage: 'fr-CH',
+            publisher: organization,
             blogPost: blogArticles.map(({ url }) => ({ '@id': url + '#article' })),
           }).replaceAll('<', '\\u003c'),
+        });
+      }
+      if (page === blogPage || page.article) {
+        const crumbs = [
+          { name: 'Accueil', item: siteUrl.href },
+          { name: 'Blog', item: blogPage.url },
+          ...(page.article ? [{ name: page.label, item: page.url }] : []),
+        ];
+        tags.push({
+          tag: 'script',
+          attrs: { type: 'application/ld+json' },
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: crumbs.map((crumb, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              ...crumb,
+            })),
+          }).replaceAll('<', '\u003c'),
         });
       }
       if (page.serviceName) {

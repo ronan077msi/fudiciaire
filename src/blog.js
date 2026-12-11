@@ -14,7 +14,13 @@ function filterPublications() {
     element.hidden = !matches;
     if (matches) count += 1;
   }
-  status.textContent = count === 0 ? 'Aucun résultat.' : `${count} publication${count > 1 ? 's' : ''}`;
+  if (words.length === 0) {
+    status.textContent = '';
+  } else {
+    status.textContent = count === 0
+      ? 'Aucun guide trouvé. Essayez « AVS », « TVA » ou « IOSS ».'
+      : `${count} guide${count > 1 ? 's' : ''}`;
+  }
 }
 
 input.addEventListener('input', filterPublications);
