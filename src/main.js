@@ -115,6 +115,7 @@ const navigationItems = [
   },
   marketingNavItem,
   blogNavItem,
+  { label: 'Espace client', href: `${siteBase}portail/` },
 ];
 const footerNavigationItems = [
   welcomeNavItem,

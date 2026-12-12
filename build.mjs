@@ -45,7 +45,10 @@ await build({
     minify: false,
     cssMinify: false,
     rollupOptions: {
-      input: Object.fromEntries(Object.entries(sitePages).map(([key, { file }]) => [key, path.resolve(root, file)])),
+      input: {
+        ...Object.fromEntries(Object.entries(sitePages).map(([key, { file }]) => [key, path.resolve(root, file)])),
+        portail: path.resolve(root, 'portail/index.html'),
+      },
     },
   },
 });

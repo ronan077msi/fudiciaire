@@ -4,7 +4,7 @@ import { createContentTranslator } from './service-language.js';
 
 const translations = {
   en: {
-    '.pf-nav-link': ["Welcome", "Accounting", "Taxation", "Tax returns", "HR and Payroll", "Audit", "Offers", "Marketing", "Blog"],
+    '.pf-nav-link': ["Welcome", "Accounting", "Taxation", "Tax returns", "HR and Payroll", "Audit", "Offers", "Marketing", "Blog", "Client portal"],
     '.pf-submenu a': ["Business management", "Company formation", "Domiciliation", "Contact", "Sell in Europe"],
     '.pf-footer__nav-parent > a': ['Welcome', 'Our offers', 'Company formation', 'Domiciliation', 'About us', 'Contact', 'Marketing', 'Blog', 'Sell in Europe'],
     '.pf-footer__sublinks a': ["Accounting","Taxation","Tax return","Payroll","Business management","Audit"],
@@ -84,7 +84,7 @@ const translations = {
     'showPages': ['Show pages', 'Hide pages']
   },
   de: {
-    '.pf-nav-link': ["Willkommen", "Buchhaltung", "Steuern", "Steuererklärung", "Personal und Löhne", "Revision", "Angebote", "Marketing", "Blog"],
+    '.pf-nav-link': ["Willkommen", "Buchhaltung", "Steuern", "Steuererklärung", "Personal und Löhne", "Revision", "Angebote", "Marketing", "Blog", "Kundenportal"],
     '.pf-submenu a': ["Unternehmensführung", "Unternehmensgründung", "Domizilierung", "Kontakt", "In Europa verkaufen"],
     '.pf-footer__nav-parent > a': ['Willkommen', 'Unsere Angebote', 'Unternehmensgründung', 'Domizilierung', 'Über uns', 'Kontakt', 'Marketing', 'Blog', 'In Europa verkaufen'],
     '.pf-footer__sublinks a': ["Buchhaltung","Steuern","Steuererklärung","Lohnbuchhaltung","Unternehmensführung","Revision"],
@@ -164,7 +164,7 @@ const translations = {
     'showPages': ['Seiten anzeigen', 'Seiten ausblenden']
   },
   it: {
-    '.pf-nav-link': ["Benvenuti", "Contabilità", "Fiscalità", "Dichiarazione dei redditi", "Risorse umane e paghe", "Revisione", "Offerte", "Marketing", "Blog"],
+    '.pf-nav-link': ["Benvenuti", "Contabilità", "Fiscalità", "Dichiarazione dei redditi", "Risorse umane e paghe", "Revisione", "Offerte", "Marketing", "Blog", "Area clienti"],
     '.pf-submenu a': ["Gestione aziendale", "Creazione d’impresa", "Domiciliazione", "Contatti", "Vendere in Europa"],
     '.pf-footer__nav-parent > a': ['Benvenuti', 'Le nostre offerte', 'Creazione d’impresa', 'Domiciliazione', 'Chi siamo', 'Contatti', 'Marketing', 'Blog', 'Vendere in Europa'],
     '.pf-footer__sublinks a': ["Contabilità","Fiscalità","Dichiarazione dei redditi","Salari","Gestione aziendale","Revisione"],
@@ -240,7 +240,7 @@ const translations = {
     'showPages': ['Mostra le pagine', 'Nascondi le pagine']
   },
   es: {
-    '.pf-nav-link': ["Bienvenida", "Contabilidad", "Fiscalidad", "Declaración de impuestos", "RR. HH. y nóminas", "Auditoría", "Ofertas", "Marketing", "Blog"],
+    '.pf-nav-link': ["Bienvenida", "Contabilidad", "Fiscalidad", "Declaración de impuestos", "RR. HH. y nóminas", "Auditoría", "Ofertas", "Marketing", "Blog", "Portal de clientes"],
     '.pf-submenu a': ["Gestión empresarial", "Creación de empresas", "Domiciliación", "Contacto", "Vender en Europa"],
     '.pf-footer__nav-parent > a': ['Bienvenida', 'Nuestros servicios', 'Creación de empresas', 'Domiciliación', 'Sobre nosotros', 'Contacto', 'Marketing', 'Blog', 'Vender en Europa'],
     '.pf-footer__sublinks a': ["Contabilidad","Fiscalidad","Declaración de impuestos","Nóminas","Gestión empresarial","Auditoría"],
@@ -316,7 +316,7 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   pt: {
-    '.pf-nav-link': ["Bem-vindo", "Contabilidade", "Fiscalidade", "Declaração de impostos", "RH e salários", "Auditoria", "Ofertas", "Marketing", "Blogue"],
+    '.pf-nav-link': ["Bem-vindo", "Contabilidade", "Fiscalidade", "Declaração de impostos", "RH e salários", "Auditoria", "Ofertas", "Marketing", "Blogue", "Área de cliente"],
     '.pf-submenu a': ["Gestão empresarial", "Criação de empresa", "Domiciliação", "Contacto", "Vender na Europa"],
     '.pf-footer__nav-parent > a': ['Bem-vindo', 'As nossas ofertas', 'Criação de empresa', 'Domiciliação', 'Sobre nós', 'Contacto', 'Marketing', 'Blogue', 'Vender na Europa'],
     '.pf-footer__sublinks a': ["Contabilidade","Fiscalidade","Declaração de impostos","Salários","Gestão empresarial","Auditoria"],
@@ -392,7 +392,7 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   ru: {
-    '.pf-nav-link': ["Главная", "Бухгалтерия", "Налогообложение", "Налоговая декларация", "Кадры и зарплата", "Аудит", "Услуги", "Маркетинг", "Блог"],
+    '.pf-nav-link': ["Главная", "Бухгалтерия", "Налогообложение", "Налоговая декларация", "Кадры и зарплата", "Аудит", "Услуги", "Маркетинг", "Блог", "Личный кабинет"],
     '.pf-submenu a': ["Управление бизнесом", "Создание компании", "Юридический адрес", "Контакты", "Продажи в Европе"],
     '.pf-footer__nav-parent > a': ['Главная', 'Наши услуги', 'Создание компании', 'Юридический адрес', 'О нас', 'Контакты', 'Маркетинг', 'Блог', 'Продажи в Европе'],
     '.pf-footer__sublinks a': ["Бухгалтерия","Налогообложение","Налоговая декларация","Зарплата","Управление бизнесом","Аудит"],

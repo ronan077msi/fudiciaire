@@ -136,6 +136,10 @@ $logo-height-footer: 96px;
   &.is-scrolled .navbar { min-height: 78px; }
 }
 
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .pf-header .navbar-nav { gap: 0.25rem; }
+}
+
 .pf-brand {
   display: inline-flex;
   align-items: center;

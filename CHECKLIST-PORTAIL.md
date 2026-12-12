@@ -1,0 +1,35 @@
+# Rapport et checklist du portail client
+
+Mise à jour du 12 décembre 2026. Le portail est une démonstration en français avec deux dossiers fictifs. Les pièces ajoutées restent dans l’onglet et disparaissent au rechargement. Le rapport du 11 décembre (`RAPPORT-2026-12-11.md`), la feuille de route (`roadmap.md`) et le comparatif avant et après (`.hallmark/compare.html`) sont disponibles dans la copie locale du projet.
+
+## Améliorations réalisées
+
+- [x] Réunir le dossier et l’année au-dessus des documents et du suivi.
+- [x] Afficher la pièce attendue avant la liste, avec le bouton « Ajouter des pièces ». Pour les autres dossiers ou années, afficher un bloc de dépôt générique.
+- [x] Nommer les fichiers choisis avant de confirmer l’ajout. Afficher les formats acceptés, la limite de 10 Mo par fichier et une erreur exploitable.
+- [x] Distinguer visuellement « Ajout local », « Reçu », « Validé » et « Disponible ». Confirmer l’ajout local dans la liste et conserver l’étape du dossier.
+- [x] Donner une indication adaptée aux listes vides et afficher « En attente de pièces » pour l’année sans historique.
+- [x] Conserver le tableau en largeur et présenter des lignes empilées sur téléphone.
+
+## Vérifications
+
+- [x] Chrome de 320 à 1 920 px. Sélecteurs, bouton d’ajout et liste utilisables aux six largeurs testées.
+- [x] Changement de dossier, d’année et d’onglet, restauration des filtres via l’URL et affichage de secours sans JavaScript.
+- [x] Ajout multiple, nom de fichier long, rejet d’un format refusé, d’un fichier vide et d’un fichier de plus de 10 Mo.
+- [x] Ouverture des détails, génération du PDF d’exemple, téléchargement du fichier local, fermeture au clavier et retour du focus après ajout.
+- [x] Compilation avec la base `/fudiciaire/`, prérendu des 15 pages publiques et 11 tests du chatbot réussis.
+
+## Prochaine revue avec le cabinet
+
+- [ ] Faire essayer sur téléphone le dossier privé 2026 et le dépôt de deux pièces fictives.
+- [ ] Valider avec le gestionnaire les mots affichés aux clients pour une pièce reçue, validée, publiée ou retirée.
+- [ ] Confirmer qui peut consulter, rattacher, valider et publier les documents pour les dossiers privés et d’entreprise.
+- [ ] Vérifier la démonstration GitHub Pages après déploiement et confirmer où héberger le futur portail privé.
+
+## Lot 1 de la roadmap
+
+- [ ] Mettre en place les invitations, les sessions et les droits par mandat.
+- [ ] Préparer MariaDB, les migrations et le stockage privé des fichiers.
+- [ ] Relier le dépôt web à la file du gestionnaire pour rattacher, valider et publier les pièces.
+- [ ] Valider le parcours complet sur téléphone. Un client retrouve sa pièce sous la bonne année après publication. Un autre compte se voit refuser la liste et le téléchargement par URL directe.
+- [ ] Préparer la réception par e-mail et l’OCR après la recette du dépôt manuel.

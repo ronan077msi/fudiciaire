@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr-CH" class="portal-page">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Aperçu de l’espace client Fiduciaire Pfister pour consulter, suivre et déposer des documents." />
+    <title>Espace client | Fiduciaire Pfister</title>
+    <link rel="stylesheet" href="./portail.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-content">
+        <a class="brand" href="../" aria-label="Fiduciaire Pfister, site d’accueil">
+          <img src="../assets/logo_bg_blanc.png" width="498" height="410" alt="" />
+          <span>Fiduciaire Pfister</span>
+        </a>
+        <a class="topbar-contact" href="../contact/">Contacter le cabinet</a>
+      </div>
+    </header>
+
+    <main class="container portal">
+      <div class="page-heading">
+        <h1>Espace client</h1>
+        <p class="demo-note">Démonstration avec des dossiers fictifs.</p>
+      </div>
+
+      <section class="case" aria-labelledby="case-title">
+        <div>
+          <h2 id="case-title">Dossier fiscal</h2>
+          <p id="case-description">Déclaration d’impôt personnelle, canton de Vaud</p>
+        </div>
+        <div class="case-filters" role="group" aria-label="Dossier et année consultés">
+          <div class="case-picker">
+            <label for="case-select">Dossier</label>
+            <select id="case-select" disabled>
+              <option value="prive">Dossier privé</option>
+              <option value="entreprise">Dossier entreprise</option>
+            </select>
+          </div>
+          <div class="case-picker">
+            <label for="year-select">Année</label>
+            <select id="year-select" disabled>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="request" aria-labelledby="request-title">
+        <div>
+          <h2 id="request-title">Pièce attendue</h2>
+          <div id="next-request">
+            <p class="request-name" id="request-name">Attestation du 3ᵉ pilier</p>
+            <p id="request-description">L’attestation annuelle de votre organisme de prévoyance.</p>
+          </div>
+          <p id="deposit-help" hidden>Vous pouvez ajouter des PDF ou des images à ce dossier.</p>
+        </div>
+        <button class="button button-primary" id="open-upload" type="button" disabled>
+          <span class="icon-plus" aria-hidden="true"></span>Ajouter des pièces
+        </button>
+      </section>
+
+      <div class="workspace">
+        <section class="documents panel" aria-labelledby="documents-title">
+          <div class="panel-heading">
+            <h2 id="documents-title">Documents</h2>
+          </div>
+          <div class="toolbar">
+            <div class="views" role="group" aria-label="Origine des documents">
+              <button class="view-button" type="button" data-view="recus" aria-pressed="true" disabled>Pièces reçues</button>
+              <button class="view-button" type="button" data-view="cabinet" aria-pressed="false" disabled>Documents du cabinet</button>
+            </div>
+          </div>
+          <p class="notice" id="document-notice" role="status"></p>
+          <div class="table-area" id="table-area">
+            <table aria-labelledby="documents-title" role="table">
+              <thead>
+                <tr role="row">
+                  <th scope="col">Document</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="document-rows">
+                <tr role="row" data-id="salaire" data-type="PDF">
+                  <td><div class="file"><span class="file-icon" aria-hidden="true"></span><div><strong class="file-name">Certificat de salaire</strong><p class="file-meta">PDF, reçu par e-mail</p></div></div></td>
+                  <td><time datetime="2026-12-09">9 déc. 2026</time></td>
+                  <td><span class="status" data-tone="success">Validé</span></td>
+                  <td><button class="button button-quiet" type="button" data-document="salaire" aria-label="Voir Certificat de salaire" disabled>Voir</button></td>
+                </tr>
+                <tr role="row" data-id="interets" data-type="PDF">
+                  <td><div class="file"><span class="file-icon" aria-hidden="true"></span><div><strong class="file-name">Attestation d’intérêts</strong><p class="file-meta">PDF, ajouté en ligne</p></div></div></td>
+                  <td><time datetime="2026-12-08">8 déc. 2026</time></td>
+                  <td><span class="status" data-tone="success">Validé</span></td>
+                  <td><button class="button button-quiet" type="button" data-document="interets" aria-label="Voir Attestation d’intérêts" disabled>Voir</button></td>
+                </tr>
+                <tr role="row" data-id="releve" data-type="PDF">
+                  <td><div class="file"><span class="file-icon" aria-hidden="true"></span><div><strong class="file-name">Relevé bancaire</strong><p class="file-meta">PDF, ajouté en ligne</p></div></div></td>
+                  <td><time datetime="2026-12-07">7 déc. 2026</time></td>
+                  <td><span class="status" data-tone="pending">Reçu</span></td>
+                  <td><button class="button button-quiet" type="button" data-document="releve" aria-label="Voir Relevé bancaire" disabled>Voir</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty" id="empty-documents" hidden>
+            <span class="file-icon" aria-hidden="true"></span>
+            <h3>Aucun document</h3>
+            <p id="empty-message"></p>
+          </div>
+          <p class="visually-hidden" id="filter-status" role="status"></p>
+          <noscript><p class="notice">Activez JavaScript pour filtrer ou ajouter des fichiers de démonstration.</p></noscript>
+        </section>
+
+        <aside class="tracking panel" aria-labelledby="tracking-title">
+          <h2 id="tracking-title">Suivi du dossier</h2>
+          <p class="tracking-date" id="tracking-date">Mis à jour le 9 déc. 2026</p>
+          <ol class="timeline" id="timeline">
+            <li data-state="done"><span class="timeline-mark" aria-hidden="true"></span><div><strong>Pièces reçues</strong><span class="step-meta">Premiers documents enregistrés</span></div></li>
+            <li data-state="current" aria-current="step"><span class="timeline-mark" aria-hidden="true"></span><div><strong>Pièce manquante</strong><span class="step-meta">Une attestation est attendue</span></div></li>
+            <li data-state="future"><span class="timeline-mark" aria-hidden="true"></span><div><strong>Documents disponibles</strong><span class="step-meta">Après validation du cabinet</span></div></li>
+          </ol>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="container portal-footer">
+      <a href="../politique-de-confidentialite/">Politique de confidentialité</a>
+    </footer>
+
+    <dialog id="upload-dialog" aria-labelledby="upload-title">
+      <form class="dialog-content" id="upload-form">
+        <h2 id="upload-title">Ajouter des pièces</h2>
+        <p class="dialog-context" id="upload-context"></p>
+        <label for="upload-files">Fichiers à ajouter</label>
+        <input id="upload-files" type="file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" aria-describedby="upload-help upload-error" />
+        <p class="field-help" id="upload-help">PDF, JPG, PNG ou WebP. 10 Mo par fichier. Les fichiers restent dans cet onglet et sont effacés au rechargement.</p>
+        <ul class="selected-files" id="selected-files" aria-label="Fichiers sélectionnés" hidden></ul>
+        <p class="field-error" id="upload-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" data-close type="button">Annuler</button>
+          <button class="button button-primary" type="submit">Ajouter les fichiers</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="document-dialog" aria-labelledby="document-title">
+      <div class="dialog-content">
+        <h2 id="document-title">Document</h2>
+        <p class="dialog-context" id="document-context"></p>
+        <dl class="document-detail">
+          <div><dt>Format</dt><dd id="document-format"></dd></div>
+          <div><dt>Date</dt><dd id="document-date"></dd></div>
+          <div><dt>Statut</dt><dd id="document-status"></dd></div>
+        </dl>
+        <div class="dialog-actions">
+          <button class="button button-secondary" data-close type="button">Fermer</button>
+          <button class="button button-primary" id="download-document" type="button">Télécharger</button>
+        </div>
+      </div>
+    </dialog>
+
+    <template id="document-template">
+      <tr role="row">
+        <td><div class="file"><span class="file-icon" aria-hidden="true"></span><div><strong class="file-name"></strong><p class="file-meta"></p></div></div></td>
+        <td><time></time></td>
+        <td><span class="status"></span></td>
+        <td><button class="button button-quiet" type="button">Voir</button></td>
+      </tr>
+    </template>
+    <template id="step-template">
+      <li><span class="timeline-mark" aria-hidden="true"></span><div><strong></strong><span class="step-meta"></span></div></li>
+    </template>
+
+    <script type="module" src="./portail.js"></script>
+  </body>
+</html>
