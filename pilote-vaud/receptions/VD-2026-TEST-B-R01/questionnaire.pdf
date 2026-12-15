@@ -1,0 +1,42 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 658 >>
+stream
+0.28 0.07 0.12 rg
+48 669 499 2 re f
+BT /F1 13 Tf 48 752 Td (FIDUCIAIRE PFISTER  /  PILOTE VAUD) Tj ET
+BT /F1 23 Tf 48 700 Td (Questionnaire fiscal fictif) Tj ET
+BT /F1 12 Tf 48 654 Td (R\351ception : VD-2026-TEST-B-R01) Tj ET
+BT /F1 12 Tf 48 627 Td (Mandat : VD-2026-TEST-B) Tj ET
+BT /F1 12 Tf 48 600 Td (Dossier fictif : B\352ta Test) Tj ET
+BT /F1 12 Tf 48 573 Td (Canton : VD      P\351riode fiscale : 2026) Tj ET
+BT /F1 12 Tf 48 524 Td (Pi\350ce annonc\351e : certificat de salaire.) Tj ET
+BT /F1 12 Tf 48 498 Td (D\351claration individuelle fictive.) Tj ET
+BT /F1 11 Tf 48 101 Td (TEST - Document fictif, r\351serv\351 \340 la recette du portail.) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000338 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1046
+%%EOF

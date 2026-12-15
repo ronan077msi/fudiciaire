@@ -2,6 +2,8 @@
 
 Mise à jour du 12 décembre 2026. Le portail est une démonstration en français avec deux dossiers fictifs. Les pièces ajoutées restent dans l’onglet et disparaissent au rechargement. Le rapport du 11 décembre (`RAPPORT-2026-12-11.md`), la feuille de route (`roadmap.md`) et le comparatif avant et après (`.hallmark/compare.html`) sont disponibles dans la copie locale du projet.
 
+[Point du soir sur le pilote Vaud et la décision Node.js](RAPPORT-2026-12-12.md)
+
 ## Améliorations réalisées
 
 - [x] Réunir le dossier et l’année au-dessus des documents et du suivi.
@@ -32,4 +34,5 @@ Mise à jour du 12 décembre 2026. Le portail est une démonstration en françai
 - [ ] Préparer MariaDB, les migrations et le stockage privé des fichiers.
 - [ ] Relier le dépôt web à la file du gestionnaire pour rattacher, valider et publier les pièces.
 - [ ] Valider le parcours complet sur téléphone. Un client retrouve sa pièce sous la bonne année après publication. Un autre compte se voit refuser la liste et le téléchargement par URL directe.
-- [ ] Préparer la réception par e-mail et l’OCR après la recette du dépôt manuel.
+- [x] Vérifier sur les six PDF fictifs l’inventaire Node.js, la relance et les copies classées depuis le poste synchronisé. L’utilisateur a confirmé les six copies dans kDrive Web. [Rapport du 13 décembre](RAPPORT-2026-12-13.md)
+- [ ] Raccorder l’e-mail, l’OCR et l’IA à la file commune selon la [checklist de la roadmap](CHECKLIST-ROADMAP.md).

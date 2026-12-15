@@ -5,3 +5,7 @@ dist/
 !.env.example
 donner_site_mere/page_d_acceuil.html
 /donner_site_mere/*.xml
+/pilote-vaud/inventaire-genere.csv
+/pilote-vaud/.inventaire-*.tmp
+/pilote-vaud/classement-local/
+/pilote-vaud/.classement-*/

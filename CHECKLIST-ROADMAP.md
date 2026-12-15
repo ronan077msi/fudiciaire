@@ -1,0 +1,68 @@
+# Checklist de la roadmap — Espace client Fiduciaire Pfister
+
+[Retour à la roadmap](roadmap.md) · [Rapport de la démonstration](CHECKLIST-PORTAIL.md) · [Rapport du 12 décembre 2026](RAPPORT-2026-12-12.md)
+
+Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser des dossiers et des pièces fictifs.
+
+[Rapport du 13 décembre 2026](RAPPORT-2026-12-13.md)
+
+## Avancement confirmé
+
+- [x] Réaliser et vérifier la démonstration du portail sur ordinateur et téléphone.
+- [x] Intégrer les quatre documents de cadrage à la roadmap.
+- [x] Préparer deux dossiers fiscaux fictifs et trois réceptions pour le pilote Vaud. [Kit de recette](pilote-vaud/README.md)
+- [x] Simuler localement le rattachement par référence, les noms de fichiers identiques, le doublon et la relance. [Inventaire attendu](pilote-vaud/inventaire-attendu.csv)
+- [x] Confirmer la réception dans la boîte kDrive Free des six PDF avec leurs références de réception intactes. [Kit de recette](pilote-vaud/README.md)
+- [x] Classer le questionnaire Alpha dans le dossier `VD_Test_Alpha_2026/01_A_Traiter` et vérifier le nom attendu de la copie.
+- [x] Copier et renommer le certificat de salaire et la pièce de prévoyance 3a dans le dossier Alpha de test.
+- [x] Retenir Node.js et TypeScript pour le backend et l’automatisation du classement. [Architecture retenue](roadmap.md#parcours-fiscal-et-architecture)
+
+## Lots de réalisation
+
+- [ ] **Lot 0 — Cadrage.** Faire valider par le cabinet le parcours fiscal Vaud, les rôles et le rattachement des fichiers à une réception.
+- [ ] **Lot 1A — Collecte et classement.** Le classement manuel, le CSV et les copies automatiques ont été vérifiés sur le kit. La reprise après interruption est validée sur PC. Reste l’essai depuis deux téléphones. [Recette du pilote](#recette-du-pilote)
+- [ ] **Lot 1B — Portail authentifié.** Mettre en place le backend Node.js et Express, les invitations, les sessions, les droits par mandat, MariaDB et la file du gestionnaire. Relier le dépôt à la validation et à la publication.
+- [ ] **Lot 2 — Réception e-mail.** Raccorder la boîte du cabinet à la file de réception et vérifier la reprise d’un import.
+- [ ] **Lot 3 — OCR et classement assisté.** Relier les services de conversion, d’OCR et d’IA au programme Node.js. Donner au gestionnaire les moyens de vérifier et de corriger chaque proposition.
+- [ ] **Lot 4 — Suivi et documents finaux.** Permettre au gestionnaire de demander une pièce et de publier la bonne version de la déclaration. Vérifier les statuts et les notifications.
+- [ ] **Lot 5 — Pilote et ouverture.** Valider les accès, la restauration et les prestataires avant d’ouvrir à quelques clients. Décider de l’extension à d’autres cantons d’après les résultats du pilote.
+
+## Recette du pilote
+
+- [x] Lire les six PDF depuis kDrive synchronisé sur le PC. Le renommage du questionnaire Alpha sur le PC a été confirmé dans kDrive Web.
+- [x] Exécuter le classement dans `CLASSEMENT_VAUD_AUTO_TEST` et vérifier les copies lors d’une deuxième exécution sur le PC.
+- [x] Vérifier les six copies dans `CLASSEMENT_VAUD_AUTO_TEST` sur kDrive Web. L’utilisateur a confirmé trois pièces à traiter pour Alpha, deux pour Bêta et le certificat Alpha R02 dans `03_Non_Retenu_Inutile`.
+
+- [x] Classer manuellement le questionnaire et le certificat de salaire de Bêta dans le dossier `VD_Test_Beta_2026/01_A_Traiter`.
+- [x] Vérifier que le certificat renvoyé par Alpha correspond à la pièce déjà classée et conserver sa trace dans le dossier des pièces écartées.
+
+- [x] Simuler sur PC les 15 combinaisons non vides des quatre PDF initiaux préfixés, puis compléter chaque dépôt. Le 14 décembre, les références, numéros, destinations et contenus correspondent au kit pour chaque combinaison, y compris quand le certificat arrive avant le questionnaire.
+- [x] Le 14 décembre, envoyer simultanément les questionnaires et certificats fictifs Alpha et Bêta depuis deux sessions de navigateur sur PC vers la boîte kDrive. Les transferts se sont chevauchés et kDrive a confirmé deux fichiers par session. Les quatre PDF synchronisés sont identiques aux originaux. Sur une copie isolée des deux nouveaux dépôts, le script a reconnu deux réceptions et attribué les pièces 01 et 02 au bon mandat. La boîte contient aussi les fichiers homonymes d’un essai précédent.
+- [x] Traiter ensemble les dix PDF des deux essais dans le dossier kDrive synchronisé. Le registre du pilote associe les deux nouvelles réceptions au dossier de dépôt et au préfixe du fichier. Le CSV contient cinq réceptions et cinq doublons à vérifier. Les quatre renvois supplémentaires pointent vers les pièces initiales sans créer de nouvelle copie à saisir. Sur une copie de test, une relance produit le même CSV et une pièce altérée fait échouer le classement en conservant le dernier inventaire valide.
+- [ ] Faire déposer deux questionnaires Vaud et leurs justificatifs depuis deux téléphones. Vérifier le rattachement lorsque les envois arrivent en parallèle et contiennent des noms de fichiers identiques.
+- [x] Le 14 décembre sur PC, classer les quatre premières pièces puis ajouter le complément Alpha. Après interruption pendant la copie et relance, les quatre premières copies sont intactes, les six originaux sont conservés et le CSV correspond à la référence. Les deux modes du script ont été testés dans des dossiers temporaires locaux.
+- [x] Exécuter deux fois le script Node.js sur les six PDF fictifs. Le 13 décembre, les deux exécutions ont produit le même inventaire que le CSV de référence. Il contient six lignes, trois réceptions, cinq pièces distinctes et le renvoi Alpha lié à son certificat d’origine. [Recette locale](pilote-vaud/README.md#recette-du-premier-script-nodejs)
+- [ ] Vérifier le traitement d’une image HEIC, d’un scan illisible, d’un PDF composite, d’une pièce d’une autre année et d’un canton incertain.
+- [ ] Faire corriger une proposition, valider une pièce, la passer en **Traitée** et publier la bonne version de la déclaration. Vérifier que le client la retrouve sous la bonne année.
+- [ ] Vérifier que le représentant d’une entreprise passe du dossier privé au dossier de la société selon ses droits. Refuser l’accès à un second compte et bloquer les anciens liens après retrait ou révocation.
+- [ ] Importer un e-mail avec deux périodes, un logo de signature et une petite photo utile. Contrôler le classement par pièce et relancer le même message.
+- [ ] Restaurer une sauvegarde de test et vérifier le parcours depuis la page « Déclaration d’impôt » sur téléphone et ordinateur.
+
+## Précomptabilisation Winbiz Cloud
+
+- [x] Analyser les deux messages de la direction et documenter le périmètre et les règles à arbitrer. [Roadmap Winbiz](roadmap.md#précomptabilisation-winbiz-cloud)
+- [ ] Faire arbitrer la priorité Vaud / Winbiz et désigner le gestionnaire du test comptable.
+- [ ] Obtenir un fichier accepté dans Winbiz Cloud, les comptes et codes TVA du mandat, les dates d’exercice et un dossier fictif avec écritures attendues.
+- [ ] Valider les règles de rapprochement, de ventilation et de doublons, ainsi que le traitement des devises, des avoirs, des investissements et des contrats.
+- [ ] Importer le premier dossier de restauration en test. Vérifier les ventes, les commissions, la TVA, la banque, les comptes 1090 et 1099, les pièces sources et les éventuelles lignes rejetées.
+- [ ] Tester les échéances sur deux exercices, la relance d’un export et la clôture anticipée après un import partiel.
+- [ ] Valider les accès, l’archivage, la purge et les conditions de rétention du prestataire OCR/IA avant l’utilisation de pièces réelles.
+
+## Décisions de démarrage
+
+- [ ] Récupérer et valider le questionnaire fiscal, son mode d’identification et le format de référence du dépôt.
+- [ ] Confirmer l’hébergement de la page publique et choisir le mode d’accès à kDrive pour le futur serveur. Le pilote fonctionne sur le poste synchronisé avec l’offre gratuite.
+  Infomaniak indique que WebDAV est indisponible avec kSuite Free et kSuite Standard. Valider l’offre du cabinet avant de tester cet accès. [Conditions WebDAV](https://www.infomaniak.com/fr/support/faq/2409/kdrive-se-connecter-via-le-protocole-webdav-pour-acceder-aux-fichiers-a-distance)
+- [ ] Désigner le gestionnaire pilote et lui faire valider les deux dossiers fictifs Vaud. Valider les règles de numérotation, de vérification et de publication.
+- [ ] Confirmer l’export de la base clients, le fournisseur de messagerie et les habilitations des dossiers privés et d’entreprise.
+- [ ] Choisir le stockage de référence du portail et faire valider les prestataires, les lieux de traitement et la conservation avant l’ouverture à de vrais clients.
