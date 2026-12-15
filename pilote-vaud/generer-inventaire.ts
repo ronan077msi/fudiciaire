@@ -51,11 +51,13 @@ const colonnes = [
 ] as const;
 type Ligne = Record<typeof colonnes[number], string>;
 
-// Réceptions observées lors du second essai du kit. Le nom du déposant
-// seul ne suffit pas à déterminer un mandat.
-const secondsDepots = new Map([
+// Renvois du kit identifiés par le dossier de dépôt et la référence initiale.
+const renvoisDuPilote = new Map([
   ['Alpha Pilote/VD-2026-TEST-A-R01', 'VD-2026-TEST-A-R03'],
   ['Beta Pilote/VD-2026-TEST-B-R01', 'VD-2026-TEST-B-R02'],
+  // Deux réceptions supplémentaires réservées à la simulation sur PC.
+  ['Alpha Mobile/VD-2026-TEST-A-R01', 'VD-2026-TEST-A-R04'],
+  ['Beta Mobile/VD-2026-TEST-B-R01', 'VD-2026-TEST-B-R03'],
 ]);
 
 function identifierSource(depot: string, fichier: { parentPath: string; name: string }) {
@@ -64,7 +66,7 @@ function identifierSource(depot: string, fichier: { parentPath: string; name: st
   const prefixe = separateur < 0 ? '' : nom.slice(0, separateur);
   const nomOriginal = separateur < 0 ? nom : nom.slice(separateur + 2);
   const parent = relative(depot, fichier.parentPath).replaceAll('\\', '/');
-  const secondeReception = secondsDepots.get(parent + '/' + prefixe);
+  const secondeReception = renvoisDuPilote.get(parent + '/' + prefixe);
   return { prefixe, nomOriginal, secondeReception, chemin: parent ? parent + '/' + nom : nom };
 }
 
@@ -101,9 +103,8 @@ async function construireInventaire(depot: string) {
     nomsVus.add(identifiant);
     const reception = registre.get(prefixe);
     const piece = reception?.pieces.get(nomOriginal);
-    const empreinte = createHash('sha256')
-      .update(await readFile(join(fichier.parentPath, nom)))
-      .digest('hex');
+    const contenu = await readFile(join(fichier.parentPath, nom));
+    const empreinte = createHash('sha256').update(contenu).digest('hex');
     const ligne: Ligne = {
       reception: reference,
       mandat: reception?.mandat.id ?? '',
@@ -120,6 +121,10 @@ async function construireInventaire(depot: string) {
     lignes.push(ligne);
 
     if (!reception) continue;
+    if (piece) {
+      const temoin = await readFile(join(dossier, 'receptions', prefixe, nomOriginal));
+      if (!contenu.equals(temoin)) continue;
+    }
 
     const cle = reception.mandat.id + '/' + empreinte;
     const original = originaux.get(cle);
@@ -203,6 +208,8 @@ try {
       if (!fichier.isFile() || !/\.pdf$/i.test(fichier.name)) continue;
       const chemin = join(fichier.parentPath, fichier.name);
       const cle = relative(cible, chemin);
+      // Les déclarations finales sont archivées par le gestionnaire dans ce dossier réservé.
+      if (cle.replaceAll('\\', '/').split('/')[3] === '04_Declaration_Finale') continue;
       const contenu = copies.get(cle);
       if (!contenu || !(await readFile(chemin)).equals(contenu)) {
         throw new Error('Copie existante différente ou source absente : ' + cle);

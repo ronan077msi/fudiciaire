@@ -1,5 +1,7 @@
 # Rapport des travaux — Fiduciaire Pfister
 
+**Suivi du 15 décembre 2026.** Le pilote passe à la vérification par le gestionnaire sur PC. L’essai de collecte depuis deux téléphones reste reporté. [Rapport et point de reprise](RAPPORT-2026-12-15.md)
+
 **Date de mise à jour :** 2 décembre 2026
 **Dépôt :** [ronan077msi/fudiciaire](https://github.com/ronan077msi/fudiciaire)  
 **Site :** <https://ronan077msi.github.io/fudiciaire/>

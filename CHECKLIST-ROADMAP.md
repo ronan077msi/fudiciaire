@@ -1,5 +1,7 @@
 # Checklist de la roadmap — Espace client Fiduciaire Pfister
 
+**Suivi du 15 décembre 2026.** Le pilote passe à la vérification par le gestionnaire sur PC. L’essai de collecte depuis deux téléphones reste reporté. [Rapport et point de reprise](RAPPORT-2026-12-15.md)
+
 [Retour à la roadmap](roadmap.md) · [Rapport de la démonstration](CHECKLIST-PORTAIL.md) · [Rapport du 12 décembre 2026](RAPPORT-2026-12-12.md)
 
 Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser des dossiers et des pièces fictifs.
@@ -29,6 +31,16 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 
 ## Recette du pilote
 
+- [x] Publier la V2 fictive pour Alpha 2025, tester le téléchargement Alpha, le refus Bêta et le retrait de l’ancien lien sur le pilote local.
+
+- [x] Tester les accès Alpha et Bêta dans deux sessions Chrome du service client local, le refus des liens directs croisés, la révocation et la déconnexion. [Recette](pilote-vaud/README.md#tester-les-accès-clients-sur-pc)
+
+- [x] Choisir le PDF final par dossier et par année et vérifier la persistance et le refus d’une version étrangère au dossier. [Recette](pilote-vaud/README.md#choisir-la-déclaration-finale)
+
+- [x] Ouvrir un certificat fictif dans la file locale, confirmer ou corriger le dossier et la période, enregistrer le motif et relire la décision après redémarrage. [Recette gestionnaire](pilote-vaud/README.md#essayer-la-file-du-gestionnaire-sur-pc)
+- [x] Importer les lignes « À vérifier » du CSV et conserver les décisions lors d’une réimportation. Une source manquante ou modifiée interrompt le lot. Le PDF déjà importé reste consultable.
+- [x] Passer une pièce validée en « Traitée » sur PC et relire les deux décisions après redémarrage. Le serveur vérifie que le dossier et l’année correspondent au rattachement validé.
+
 - [x] Lire les six PDF depuis kDrive synchronisé sur le PC. Le renommage du questionnaire Alpha sur le PC a été confirmé dans kDrive Web.
 - [x] Exécuter le classement dans `CLASSEMENT_VAUD_AUTO_TEST` et vérifier les copies lors d’une deuxième exécution sur le PC.
 - [x] Vérifier les six copies dans `CLASSEMENT_VAUD_AUTO_TEST` sur kDrive Web. L’utilisateur a confirmé trois pièces à traiter pour Alpha, deux pour Bêta et le certificat Alpha R02 dans `03_Non_Retenu_Inutile`.
@@ -39,10 +51,12 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 - [x] Simuler sur PC les 15 combinaisons non vides des quatre PDF initiaux préfixés, puis compléter chaque dépôt. Le 14 décembre, les références, numéros, destinations et contenus correspondent au kit pour chaque combinaison, y compris quand le certificat arrive avant le questionnaire.
 - [x] Le 14 décembre, envoyer simultanément les questionnaires et certificats fictifs Alpha et Bêta depuis deux sessions de navigateur sur PC vers la boîte kDrive. Les transferts se sont chevauchés et kDrive a confirmé deux fichiers par session. Les quatre PDF synchronisés sont identiques aux originaux. Sur une copie isolée des deux nouveaux dépôts, le script a reconnu deux réceptions et attribué les pièces 01 et 02 au bon mandat. La boîte contient aussi les fichiers homonymes d’un essai précédent.
 - [x] Traiter ensemble les dix PDF des deux essais dans le dossier kDrive synchronisé. Le registre du pilote associe les deux nouvelles réceptions au dossier de dépôt et au préfixe du fichier. Le CSV contient cinq réceptions et cinq doublons à vérifier. Les quatre renvois supplémentaires pointent vers les pièces initiales sans créer de nouvelle copie à saisir. Sur une copie de test, une relance produit le même CSV et une pièce altérée fait échouer le classement en conservant le dernier inventaire valide.
-- [ ] Faire déposer deux questionnaires Vaud et leurs justificatifs depuis deux téléphones. Vérifier le rattachement lorsque les envois arrivent en parallèle et contiennent des noms de fichiers identiques.
+- [x] Simuler deux renvois supplémentaires sur une copie PC des dix PDF synchronisés. Les quatre pièces ajoutées sous `Alpha Mobile` et `Beta Mobile` pointent vers leurs originaux respectifs. Deux exécutions donnent le même CSV de 14 entrées pour sept réceptions et six copies classées.
+- [ ] Faire déposer deux questionnaires Vaud et leurs justificatifs depuis deux téléphones. Vérifier le rattachement lorsque les envois arrivent en parallèle et contiennent des noms de fichiers identiques. Essai reporté en attendant les appareils.
 - [x] Le 14 décembre sur PC, classer les quatre premières pièces puis ajouter le complément Alpha. Après interruption pendant la copie et relance, les quatre premières copies sont intactes, les six originaux sont conservés et le CSV correspond à la référence. Les deux modes du script ont été testés dans des dossiers temporaires locaux.
 - [x] Exécuter deux fois le script Node.js sur les six PDF fictifs. Le 13 décembre, les deux exécutions ont produit le même inventaire que le CSV de référence. Il contient six lignes, trois réceptions, cinq pièces distinctes et le renvoi Alpha lié à son certificat d’origine. [Recette locale](pilote-vaud/README.md#recette-du-premier-script-nodejs)
-- [ ] Vérifier le traitement d’une image HEIC, d’un scan illisible, d’un PDF composite, d’une pièce d’une autre année et d’un canton incertain.
+- [x] Vérifier localement la lecture d’une image HEIC, d’un scan illisible et d’un PDF composite Alpha/Bêta. Vérifier que la prévisualisation laisse les trois fichiers sans préfixe en attente de rattachement. [Résultats du 15 décembre](pilote-vaud/README.md#essai-du-15-décembre-sur-trois-pièces-difficiles)
+- [x] Tester un certificat 2025 et un certificat au canton indéterminé dans la réception Alpha 2026. Les deux variantes passent en vérification dès la prévisualisation. [Recette sur les certificats](pilote-vaud/README.md#année-et-canton-du-certificat-alpha)
 - [ ] Faire corriger une proposition, valider une pièce, la passer en **Traitée** et publier la bonne version de la déclaration. Vérifier que le client la retrouve sous la bonne année.
 - [ ] Vérifier que le représentant d’une entreprise passe du dossier privé au dossier de la société selon ses droits. Refuser l’accès à un second compte et bloquer les anciens liens après retrait ou révocation.
 - [ ] Importer un e-mail avec deux périodes, un logo de signature et une petite photo utile. Contrôler le classement par pièce et relancer le même message.

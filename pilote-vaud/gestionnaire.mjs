@@ -1,0 +1,165 @@
+import { createServer } from 'node:http';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdir, readFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { importer, preparerImport } from './importer-inventaire.mjs';
+import { gererDeclarations, preparerDeclarations } from './declarations.mjs';
+
+const storage = process.env.PFISTER_PILOTE_DIR || join(homedir(), '.pfister-pilote-vaud');
+await mkdir(storage, { recursive: true });
+const db = new DatabaseSync(join(storage, 'verification.sqlite'));
+db.exec(`CREATE TABLE IF NOT EXISTS decisions (
+  piece TEXT PRIMARY KEY, dossier TEXT NOT NULL, annee TEXT NOT NULL,
+  statut TEXT NOT NULL, motif TEXT NOT NULL, revision INTEGER NOT NULL
+)`);
+
+preparerImport(db);
+preparerDeclarations(db);
+// Les déclencheurs enregistrent la décision et sa trace dans la même écriture SQLite.
+db.exec(`BEGIN IMMEDIATE;
+  CREATE TABLE IF NOT EXISTS historique (
+    piece TEXT NOT NULL, revision INTEGER NOT NULL, dossier TEXT NOT NULL,
+    annee TEXT NOT NULL, statut TEXT NOT NULL, motif TEXT NOT NULL, date_utc TEXT,
+    PRIMARY KEY(piece, revision)
+  );
+  INSERT OR IGNORE INTO historique (piece, revision, dossier, annee, statut, motif)
+    SELECT piece, revision, dossier, annee, statut, motif FROM decisions;
+  CREATE TRIGGER IF NOT EXISTS historiser_creation AFTER INSERT ON decisions BEGIN
+    INSERT INTO historique VALUES (NEW.piece, NEW.revision, NEW.dossier, NEW.annee, NEW.statut, NEW.motif, CURRENT_TIMESTAMP);
+  END;
+  CREATE TRIGGER IF NOT EXISTS historiser_modification AFTER UPDATE ON decisions BEGIN
+    INSERT INTO historique VALUES (NEW.piece, NEW.revision, NEW.dossier, NEW.annee, NEW.statut, NEW.motif, CURRENT_TIMESTAMP);
+  END;
+  COMMIT;`);
+const exemples = new Map([
+  ['certificat-2025', ['Certificat de salaire 2025', 'La réception Alpha concerne 2026. Le certificat couvre 2025.']],
+  ['certificat-canton-inconnu', ['Certificat au canton indéterminé', 'La réception Alpha concerne Vaud. Le canton indiqué sur la pièce est « ?? ».']],
+]);
+const dossiers = ['Alpha', 'Bêta'];
+function catalogue() {
+  const pieces = new Map(exemples);
+  for (const row of db.prepare('SELECT id,nom,reception,mandat,chemin FROM pieces_importees ORDER BY reception,nom,id').all()) {
+    pieces.set(row.id, [row.nom, row.chemin, row]);
+  }
+  return pieces;
+}
+const annees = ['2026', '2025'];
+const statuts = ['À vérifier', 'Rattachement validé'];
+const traitee = 'Traitée';
+const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const decision = (id, row) => db.prepare('SELECT * FROM decisions WHERE piece=?').get(id) ??
+  { dossier: row ? ({'VD-2026-TEST-A':'Alpha','VD-2026-TEST-B':'Bêta'}[row.mandat] || '') : 'Alpha',
+    annee: row && !row.mandat ? '' : '2026', statut: 'À vérifier', motif: '', revision: 0 };
+
+function select(name, label, choices, current) {
+  return `<label>${label}<select name="${name}">${choices.map(choice =>
+    `<option${choice === current ? ' selected' : ''}>${escape(choice)}</option>`).join('')}</select></label>`;
+}
+
+function page(title, content) {
+  return `<!doctype html><html lang="fr-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} · Pilote Vaud</title><style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;color:#30292a;background:#faf8f5;margin:0}main{max-width:46rem;margin:auto;padding:2rem 1rem}header{font-weight:600;color:#733343}h1{line-height:1.2}article,form{padding:1.25rem;background:white;border:1px solid #ded5ce;border-radius:.5rem;margin:1rem 0}a{color:#70273d}select,textarea,button{font:inherit;padding:.5rem}label{display:block;margin:1rem 0}select,textarea{display:block;width:100%}button{background:#602539;color:white;border:0;border-radius:.3rem;padding:.65rem 1rem;cursor:pointer}h2{font-size:1.15rem;margin:0}
+</style><main><header>Fiduciaire Pfister · Pilote local sur pièces fictives</header><h1>${title}</h1>${content}</main></html>`;
+}
+
+function fileForm(id, piece, saved) {
+  const [title, description, row] = piece;
+  const d = decision(id, row);
+  const historique = db.prepare('SELECT * FROM historique WHERE piece=? ORDER BY revision DESC').all(id);
+  return page(escape(title), `<a href="/">Retour à la file</a>
+    ${saved ? '<p role="status">Décision enregistrée.</p>' : ''}
+    <p>Réception d’origine · ${row ? escape(row.reception || 'Non identifiée') : 'Alpha, Vaud, 2026'}</p><p>${escape(description)}</p>
+    <a href="/pdf/${id}" target="_blank" rel="noopener">Ouvrir la pièce d’origine</a>
+    <form method="post" action="/piece/${id}"><input type="hidden" name="revision" value="${d.revision}">
+    ${select('dossier', 'Dossier retenu', d.dossier ? dossiers : ['', ...dossiers], d.dossier)}
+    ${select('annee', 'Année fiscale', d.annee ? annees : ['', ...annees], d.annee)}
+    ${select('statut', 'Décision', d.statut === 'À vérifier' ? statuts : [...statuts, traitee], d.statut)}
+    <label>Motif de la décision<textarea name="motif" required maxlength="600" rows="3">${escape(d.motif)}</textarea></label>
+    <button>Enregistrer la décision</button></form>
+    <section aria-labelledby="historique"><h2 id="historique">Historique des décisions</h2>
+    ${historique.length ? '<ol>' + historique.map(h => `<li><strong>${escape(h.statut)}</strong> ·
+      ${escape(h.dossier || 'Dossier à identifier')} · ${escape(h.annee || 'Année à vérifier')}
+      <br>${escape(h.motif)}<br><small>${h.date_utc ? escape(h.date_utc) + ' UTC' : 'Décision antérieure au journal · date inconnue'}</small></li>`).join('') + '</ol>' : '<p>Aucune décision enregistrée.</p>'}</section>`);
+}
+
+const server = createServer(async (req, res) => {
+  const host = '127.0.0.1:' + server.address().port;
+  const send = (status, body, type = 'text/html; charset=utf-8') => {
+    res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    res.end(body);
+  };
+  try {
+    if (req.headers.host !== host) return send(403, 'Adresse locale requise.');
+    const url = new URL(req.url, 'http://' + host);
+    if (url.pathname === '/declarations' || url.pathname.startsWith('/declarations/')) {
+      return await gererDeclarations({ db, req, res, url, host, page, send });
+    }
+    if (req.method === 'POST' && url.pathname === '/importer') {
+      if (req.headers.origin !== 'http://' + host) return send(403, 'Origine locale requise.');
+      try {
+        const result = await importer(db, process.env.PFISTER_INVENTAIRE || join(import.meta.dirname, 'inventaire-genere.csv'),
+          process.env.PFISTER_DEPOT || join(import.meta.dirname, 'depot-kdrive'));
+        return res.writeHead(303, { Location: '/?ajouts=' + result.added + '&lignes=' + result.total }).end();
+      } catch (err) {
+        return send(400, page('Import interrompu', `<p>${escape(err.message)}</p><a href="/">Retour à la file</a>`));
+      }
+    }
+    const pieces = catalogue();
+    if (req.method === 'GET' && url.pathname === '/') {
+      const summary = url.searchParams.has('ajouts') ? `<p role="status">Lignes à vérifier : ${escape(url.searchParams.get('lignes'))}. Nouvelles pièces : ${escape(url.searchParams.get('ajouts'))}.</p>` : '';
+      return send(200, page('File du gestionnaire', '<p><a href="/declarations">Préparer les déclarations finales</a></p><form action="/importer" method="post"><button>Importer l’inventaire</button></form>' + summary + [...pieces].map(([id, [title,,row]]) => {
+        const d = decision(id, row);
+        return `<article><h2><a href="/piece/${id}">${escape(title)}</a></h2><p>${escape(d.dossier || 'Dossier à identifier')} · ${escape(d.annee || 'Année à vérifier')} · ${escape(d.statut)}</p><small>${row ? escape(row.reception || 'Réception inconnue') : 'Exemple du kit'}</small></article>`;
+      }).join('')));
+    }
+    const match = /^\/(piece|pdf)\/([a-z0-9-]+)$/.exec(url.pathname);
+    if (!match || !pieces.has(match[2])) return send(404, 'Pièce introuvable.');
+    const [, route, id] = match;
+    if (req.method === 'GET' && route === 'pdf') {
+      if (!exemples.has(id)) {
+        const { contenu } = db.prepare('SELECT contenu FROM pieces_importees WHERE id=?').get(id);
+        const pdf = Buffer.from(contenu.subarray(0, 5)).toString() === '%PDF-';
+        return send(200, Buffer.from(contenu), pdf ? 'application/pdf' : 'application/octet-stream');
+      }
+      return send(200, await readFile(new URL('./essais-lecture/' + id + '.pdf', import.meta.url)), 'application/pdf');
+    }
+    if (route === 'piece' && req.method === 'GET') return send(200, fileForm(id, pieces.get(id), url.searchParams.has('enregistre')));
+    if (route !== 'piece' || req.method !== 'POST') return send(405, 'Méthode indisponible.');
+    if (req.headers.origin !== 'http://' + host) return send(403, 'Origine locale requise.');
+    let body = '';
+    req.setEncoding('utf8');
+    for await (const chunk of req) {
+      body += chunk;
+      if (body.length > 16384) return send(413, 'Formulaire trop long.');
+    }
+    const fields = new URLSearchParams(body);
+    const dossier = fields.get('dossier'), annee = fields.get('annee'), statut = fields.get('statut');
+    const motif = fields.get('motif')?.trim();
+    const revision = fields.get('revision');
+    const enAttente = statut === 'À vérifier';
+    if (!(dossiers.includes(dossier) || (enAttente && dossier === '')) ||
+        !(annees.includes(annee) || (enAttente && annee === '')) || !(statuts.includes(statut) || statut === traitee) ||
+        !motif || motif.length > 600 || !/^\d+$/.test(revision)) return send(400, 'Vérifiez les champs et le motif.');
+    const current = decision(id, pieces.get(id)[2]);
+    if (Number(revision) === current.revision && statut === traitee &&
+        (current.statut === 'À vérifier' || dossier !== current.dossier || annee !== current.annee)) {
+      return send(400, page('Rattachement à valider', `<p>Validez le dossier et l’année avant de marquer la pièce comme traitée.</p><a href="/piece/${id}">Revenir à la pièce</a>`));
+    }
+    const result = revision === '0'
+      ? db.prepare('INSERT OR IGNORE INTO decisions (dossier,annee,statut,motif,piece,revision) VALUES (?,?,?,?,?,1)')
+        .run(dossier, annee, statut, motif, id)
+      : db.prepare('UPDATE decisions SET dossier=?, annee=?, statut=?, motif=?, revision=revision+1 WHERE piece=? AND revision=?')
+        .run(dossier, annee, statut, motif, id, Number(revision));
+    if (!result.changes) {
+      return send(409, page('Décision déjà modifiée', `<a href="/piece/${id}">Relire la dernière décision</a>`));
+    }
+    res.writeHead(303, { Location: '/piece/' + id + '?enregistre=1' }).end();
+  } catch (err) {
+    console.error(err.message);
+    if (!res.headersSent) send(500, 'Impossible de lire la pièce ou d’enregistrer la décision.');
+  }
+});
+server.listen(Number(process.env.PFISTER_PILOTE_PORT || 4178), '127.0.0.1', () =>
+  console.log('File du gestionnaire : http://127.0.0.1:' + server.address().port));

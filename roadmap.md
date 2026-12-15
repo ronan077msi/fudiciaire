@@ -1,5 +1,7 @@
 # Roadmap Fiduciaire Pfister — espace client et précomptabilisation Winbiz
 
+**Suivi du 15 décembre 2026.** Le pilote passe à la vérification par le gestionnaire sur PC. L’essai de collecte depuis deux téléphones reste reporté. [Rapport et point de reprise](RAPPORT-2026-12-15.md)
+
 Le backend du portail et l’automatisation du classement sont prévus en **Node.js et TypeScript**. Les guides Hostinger et kDrive, le référentiel fiscal et le prompt de classement servent de références pour le parcours et la nomenclature.
 
 [Ouvrir la checklist d’avancement](CHECKLIST-ROADMAP.md) · [Rapport du 12 décembre 2026](RAPPORT-2026-12-12.md)
@@ -69,7 +71,7 @@ Le référentiel propose `FIDUCIAIRE_PFISTER_IMPOTS/ANNÉE/CANTON/CANTON_Nom_Pre
 | **4. Suivi et documents finaux** | Ajouter les statuts de dossier, les demandes de pièces, les notifications et la publication des documents produits par le cabinet, dont la facture si le mandat le prévoit. Préciser le point de départ et l’effet du délai de trois jours évoqué dans le guide avant d’automatiser le message de clôture. | Le gestionnaire demande une pièce, le client la fournit et récupère la version publiée de sa déclaration. Le statut correspond à la décision du gestionnaire. |
 | **5. Pilote et ouverture** | Vérifier le cloisonnement, les reprises et la restauration des sauvegardes. Faire valider les prestataires et la conservation avant d’ouvrir à quelques clients. Étendre ensuite aux autres cantons selon les résultats du pilote. | Le cabinet a validé les tests d’accès, sait retirer une pièce publiée, a restauré une sauvegarde de test et sait traiter les exceptions. |
 
-Le jeu de référence Vaud est disponible pour les essais OCR sur pièces fictives. Vérifier les dépôts simultanés depuis deux téléphones pour terminer la recette de collecte. Le rattachement et la publication du lot 1B restent à valider avant d’appliquer les suggestions de l’IA à la file commune.
+La file sur PC importe les entrées « À vérifier » de l’inventaire. Le gestionnaire peut valider le rattachement, marquer la pièce « Traitée », relire ses décisions et choisir la version finale. Deux comptes fictifs ont permis de vérifier les accès par mandat et la révocation sur le service client local. La suite porte sur la publication explicite, le téléchargement autorisé et le retrait. MariaDB et le test sur téléphones restent ouverts. [Recette des accès](pilote-vaud/README.md#tester-les-accès-clients-sur-pc)
 
 ## Précomptabilisation Winbiz Cloud
 

@@ -1,5 +1,7 @@
 # Avancement du projet — Fiduciaire Pfister
 
+**Suivi du 15 décembre 2026.** Le pilote passe à la vérification par le gestionnaire sur PC. L’essai de collecte depuis deux téléphones reste reporté. [Rapport et point de reprise](RAPPORT-2026-12-15.md)
+
 ## Objectif
 
 Reconstruire l’accueil du site Fiduciaire Pfister avec Bootstrap 5 et SCSS, en suivant le guide `guide-design-fiduciaire-pfister-codex.md` et les contenus de l’export WordPress.

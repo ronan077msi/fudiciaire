@@ -1,5 +1,7 @@
 # Rapport et checklist du portail client
 
+**Suivi du 15 décembre 2026.** Le pilote passe à la vérification par le gestionnaire sur PC. L’essai de collecte depuis deux téléphones reste reporté. [Rapport et point de reprise](RAPPORT-2026-12-15.md)
+
 Mise à jour du 12 décembre 2026. Le portail est une démonstration en français avec deux dossiers fictifs. Les pièces ajoutées restent dans l’onglet et disparaissent au rechargement. Le rapport du 11 décembre (`RAPPORT-2026-12-11.md`), la feuille de route (`roadmap.md`) et le comparatif avant et après (`.hallmark/compare.html`) sont disponibles dans la copie locale du projet.
 
 [Point du soir sur le pilote Vaud et la décision Node.js](RAPPORT-2026-12-12.md)
@@ -29,6 +31,16 @@ Mise à jour du 12 décembre 2026. Le portail est une démonstration en françai
 - [ ] Vérifier la démonstration GitHub Pages après déploiement et confirmer où héberger le futur portail privé.
 
 ## Lot 1 de la roadmap
+
+- [x] Sur le service client local, ouvrir les dossiers autorisés avec un code à usage unique et vérifier que la révocation coupe une session existante.
+
+- [x] Comparer deux versions de déclaration fictive et retrouver la version finale retenue par le gestionnaire après redémarrage.
+
+- [x] Tester le traitement d’une pièce après validation et la consultation du journal sur la fiche du gestionnaire.
+
+- [x] Relier la file locale au CSV du pilote et vérifier la réimportation après correction du rattachement.
+
+- [x] Tester la décision du gestionnaire sur deux certificats fictifs dans la file locale sur PC. Le dossier, l’année, le statut et le motif sont conservés dans SQLite. [Essayer la file](pilote-vaud/README.md#essayer-la-file-du-gestionnaire-sur-pc)
 
 - [ ] Mettre en place les invitations, les sessions et les droits par mandat.
 - [ ] Préparer MariaDB, les migrations et le stockage privé des fichiers.
