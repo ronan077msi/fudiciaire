@@ -1,8 +1,10 @@
 # Rapport et checklist du portail client
 
-**Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Rapport et procédure](RAPPORT-2026-12-16.md)
+**Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Vue générale](SUIVI-PROJET.md) · [Règle de synchronisation kDrive](AGENTS.md) · [Rapport et procédure](RAPPORT-2026-12-16.md)
 
-Mise à jour du 12 décembre 2026. Le portail est une démonstration en français avec deux dossiers fictifs. Les pièces ajoutées restent dans l’onglet et disparaissent au rechargement. Le rapport du 11 décembre (`RAPPORT-2026-12-11.md`), la feuille de route (`roadmap.md`) et le comparatif avant et après (`.hallmark/compare.html`) sont disponibles dans la copie locale du projet.
+La page statique `/portail/` reste une démonstration visuelle : ses ajouts restent dans l’onglet et disparaissent au rechargement. Un parcours actif séparé fonctionne maintenant en local sur les serveurs Node des ports `4178` (gestionnaire) et `4179` (client), avec stockage SQLite partagé et pièces fictives. Sa recette est décrite dans [le kit du pilote](pilote-vaud/README.md#parcours-client--gestionnaire--client). Le déploiement authentifié de production n’est pas fait.
+
+Le rapport initial du 11 décembre (`RAPPORT-2026-12-11.md`), la feuille de route (`roadmap.md`) et le comparatif avant et après (`.hallmark/compare.html`) restent disponibles dans la copie locale du projet.
 
 [Point du soir sur le pilote Vaud et la décision Node.js](RAPPORT-2026-12-12.md)
 
@@ -41,10 +43,12 @@ Mise à jour du 12 décembre 2026. Le portail est une démonstration en françai
 - [x] Relier la file locale au CSV du pilote et vérifier la réimportation après correction du rattachement.
 
 - [x] Tester la décision du gestionnaire sur deux certificats fictifs dans la file locale sur PC. Le dossier, l’année, le statut et le motif sont conservés dans SQLite. [Essayer la file](pilote-vaud/README.md#essayer-la-file-du-gestionnaire-sur-pc)
+- [x] Relier le dépôt client fictif à la file du gestionnaire, publier une pièce validée, la télécharger avec le bon compte et confirmer le refus d’un autre compte puis le retrait d’accès. [Parcours local](pilote-vaud/README.md#parcours-client--gestionnaire--client)
+- [x] Lancer l’agent local après dépôt : détecter PDF/JPG/PNG/WebP, convertir les images en PDF, conserver l’original et afficher l’OCR dans la fiche gestionnaire. Recette sur les quatre formats, un scan illisible et un PDF composite. Aucun appel API externe. [Essai de l’agent](pilote-vaud/README.md#essai-ocr-depuis-le-portail-local)
 
-- [ ] Mettre en place les invitations, les sessions et les droits par mandat.
+- [ ] Adapter les invitations, les sessions et les droits par mandat à l’architecture de production. Le pilote local utilise des codes à usage unique et vérifie les droits Alpha/Bêta.
 - [ ] Préparer MariaDB, les migrations et le stockage privé des fichiers.
-- [ ] Relier le dépôt web à la file du gestionnaire pour rattacher, valider et publier les pièces.
+- [ ] Déployer et relier le portail web authentifié de production à la file du gestionnaire.
 - [ ] Valider le parcours complet sur téléphone. Un client retrouve sa pièce sous la bonne année après publication. Un autre compte se voit refuser la liste et le téléchargement par URL directe.
 - [x] Vérifier sur les six PDF fictifs l’inventaire Node.js, la relance et les copies classées depuis le poste synchronisé. L’utilisateur a confirmé les six copies dans kDrive Web. [Rapport du 13 décembre](RAPPORT-2026-12-13.md)
-- [ ] Raccorder l’e-mail, l’OCR et l’IA à la file commune selon la [checklist de la roadmap](CHECKLIST-ROADMAP.md).
+- [ ] Raccorder les e-mails et les propositions de classement IA à la file commune. L’agent local détecte et convertit déjà les PDF, JPG, PNG et WebP pour la recette. [Checklist de la roadmap](CHECKLIST-ROADMAP.md)

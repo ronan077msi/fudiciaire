@@ -1,5 +1,7 @@
 # Rapport des travaux — Fiduciaire Pfister
 
+[Suivi général du projet](SUIVI-PROJET.md) · [Roadmap](roadmap.md) · [Checklist](CHECKLIST-ROADMAP.md)
+
 **Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Rapport et procédure](RAPPORT-2026-12-16.md)
 
 **Date de mise à jour :** 2 décembre 2026

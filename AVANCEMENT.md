@@ -1,6 +1,6 @@
 # Avancement du projet — Fiduciaire Pfister
 
-**Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Rapport et procédure](RAPPORT-2026-12-16.md)
+**Suivi du 16 décembre 2026.** Le parcours client–gestionnaire–client a été relié et vérifié localement sur des pièces fictives. La page statique `/portail/` reste une maquette ; le prochain essai de collecte kDrive réunit deux PC, à Madagascar et en Suisse. [Vue générale du projet](SUIVI-PROJET.md) · [Règle de synchronisation kDrive](AGENTS.md) · [Rapport et procédure](RAPPORT-2026-12-16.md) · [Lancer le parcours local](pilote-vaud/README.md#parcours-client--gestionnaire--client)
 
 ## Objectif
 

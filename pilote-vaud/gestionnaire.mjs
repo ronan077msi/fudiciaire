@@ -5,10 +5,13 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { importer, preparerImport } from './importer-inventaire.mjs';
 import { gererDeclarations, preparerDeclarations } from './declarations.mjs';
+import { preparerWorkflowClient } from './workflow-client.mjs';
+import { preparerAgentDocuments } from './agent-documents.mjs';
 
 const storage = process.env.PFISTER_PILOTE_DIR || join(homedir(), '.pfister-pilote-vaud');
 await mkdir(storage, { recursive: true });
 const db = new DatabaseSync(join(storage, 'verification.sqlite'));
+db.exec('PRAGMA busy_timeout=5000');
 db.exec(`CREATE TABLE IF NOT EXISTS decisions (
   piece TEXT PRIMARY KEY, dossier TEXT NOT NULL, annee TEXT NOT NULL,
   statut TEXT NOT NULL, motif TEXT NOT NULL, revision INTEGER NOT NULL
@@ -16,6 +19,8 @@ db.exec(`CREATE TABLE IF NOT EXISTS decisions (
 
 preparerImport(db);
 preparerDeclarations(db);
+preparerWorkflowClient(db);
+preparerAgentDocuments(db);
 // Les déclencheurs enregistrent la décision et sa trace dans la même écriture SQLite.
 db.exec(`BEGIN IMMEDIATE;
   CREATE TABLE IF NOT EXISTS historique (
@@ -39,7 +44,9 @@ const exemples = new Map([
 const dossiers = ['Alpha', 'Bêta'];
 function catalogue() {
   const pieces = new Map(exemples);
-  for (const row of db.prepare('SELECT id,nom,reception,mandat,chemin FROM pieces_importees ORDER BY reception,nom,id').all()) {
+  for (const row of db.prepare(`SELECT p.id,p.nom,p.reception,p.mandat,p.chemin,p.source,
+      u.compte,u.annee AS annee_source,u.mime,u.date_utc
+      FROM pieces_importees p LEFT JOIN uploads_client u ON u.piece=p.id ORDER BY p.reception,p.nom,p.id`).all()) {
     pieces.set(row.id, [row.nom, row.chemin, row]);
   }
   return pieces;
@@ -48,9 +55,10 @@ const annees = ['2026', '2025'];
 const statuts = ['À vérifier', 'Rattachement validé'];
 const traitee = 'Traitée';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const estDepotPortail = row => row?.source?.startsWith('PORTAIL:') && Boolean(row.compte);
 const decision = (id, row) => db.prepare('SELECT * FROM decisions WHERE piece=?').get(id) ??
   { dossier: row ? ({'VD-2026-TEST-A':'Alpha','VD-2026-TEST-B':'Bêta'}[row.mandat] || '') : 'Alpha',
-    annee: row && !row.mandat ? '' : '2026', statut: 'À vérifier', motif: '', revision: 0 };
+    annee: row?.annee_source || (row && !row.mandat ? '' : '2026'), statut: 'À vérifier', motif: '', revision: 0 };
 
 function select(name, label, choices, current) {
   return `<label>${label}<select name="${name}">${choices.map(choice =>
@@ -64,24 +72,48 @@ function page(title, content) {
 </style><main><header>Fiduciaire Pfister · Pilote local sur pièces fictives</header><h1>${title}</h1>${content}</main></html>`;
 }
 
-function fileForm(id, piece, saved) {
+function fileForm(id, piece, saved, ocrHtml = '') {
   const [title, description, row] = piece;
   const d = decision(id, row);
   const historique = db.prepare('SELECT * FROM historique WHERE piece=? ORDER BY revision DESC').all(id);
+  const depotPortail = estDepotPortail(row);
+  const publication = depotPortail ? db.prepare('SELECT date_utc FROM publications_pieces WHERE piece=?').get(id) : null;
+  const portalActions = depotPortail ? `<section><h2>Accès client</h2>
+    <p>${publication ? 'Document publié le ' + escape(publication.date_utc) + ' UTC.' : 'Document non publié dans l’espace client.'}</p>
+    <form method="post" action="/piece/${id}/publication"><input type="hidden" name="revision" value="${d.revision}">
+    ${publication ? '<button name="action" value="retirer">Retirer du dossier client</button>' : '<button name="action" value="publier"' + (d.statut === 'Rattachement validé' ? '' : ' disabled') + '>Publier pour le client</button>'}
+    </form><p class="muted">La publication est disponible uniquement après validation du rattachement.</p></section>` : '';
   return page(escape(title), `<a href="/">Retour à la file</a>
     ${saved ? '<p role="status">Décision enregistrée.</p>' : ''}
-    <p>Réception d’origine · ${row ? escape(row.reception || 'Non identifiée') : 'Alpha, Vaud, 2026'}</p><p>${escape(description)}</p>
-    <a href="/pdf/${id}" target="_blank" rel="noopener">Ouvrir la pièce d’origine</a>
+    <p>Réception d’origine · ${row ? escape(row.reception || 'Non identifiée') : 'Alpha, Vaud, 2026'}</p><p>${escape(description || (depotPortail ? 'Pièce déposée par le client dans le dossier fictif.' : ''))}</p>
+    ${depotPortail ? `<p>Déposé par ${escape(row.compte)} · année ${escape(row.annee_source)} · ${escape(row.date_utc)}</p>` : ''}
+    <a href="/pdf/${id}" target="_blank" rel="noopener">Ouvrir la pièce d’origine</a>${ocrHtml}
     <form method="post" action="/piece/${id}"><input type="hidden" name="revision" value="${d.revision}">
     ${select('dossier', 'Dossier retenu', d.dossier ? dossiers : ['', ...dossiers], d.dossier)}
     ${select('annee', 'Année fiscale', d.annee ? annees : ['', ...annees], d.annee)}
     ${select('statut', 'Décision', d.statut === 'À vérifier' ? statuts : [...statuts, traitee], d.statut)}
     <label>Motif de la décision<textarea name="motif" required maxlength="600" rows="3">${escape(d.motif)}</textarea></label>
-    <button>Enregistrer la décision</button></form>
+    <button>Enregistrer la décision</button></form>${portalActions}
     <section aria-labelledby="historique"><h2 id="historique">Historique des décisions</h2>
     ${historique.length ? '<ol>' + historique.map(h => `<li><strong>${escape(h.statut)}</strong> ·
       ${escape(h.dossier || 'Dossier à identifier')} · ${escape(h.annee || 'Année à vérifier')}
       <br>${escape(h.motif)}<br><small>${h.date_utc ? escape(h.date_utc) + ' UTC' : 'Décision antérieure au journal · date inconnue'}</small></li>`).join('') + '</ol>' : '<p>Aucune décision enregistrée.</p>'}</section>`);
+}
+
+function panneauAgent(id) {
+  const result = db.prepare('SELECT * FROM traitements_documents WHERE piece=?').get(id);
+  if (!result) return '<section><h2>Traitement du document</h2><p>En attente de l’agent local. Actualisez cette fiche dans quelques secondes.</p></section>';
+  let pages = [];
+  try { pages = JSON.parse(result.pages_json); } catch {}
+  const text = pages.map(page => `Page ${page.page}\n${page.text || ''}`).join('\n\n');
+  const clipped = text.length > 30_000;
+  const status = result.statut === 'termine' ? 'Traitement terminé ; contrôlez le texte et le PDF avant classement.'
+    : result.statut === 'en_attente' ? 'En attente de traitement automatique. Actualisez cette fiche dans quelques secondes.'
+      : result.statut === 'en_cours' ? 'Détection, conversion et lecture en cours. Actualisez cette fiche dans quelques secondes.'
+        : result.erreur || (result.ocr_statut === 'no-text-detected' ? 'Aucun texte détecté. Contrôlez l’original et le PDF préparé par l’agent.' : 'Le document doit être vérifié.');
+  const conversion = result.conversion ? ` · ${result.conversion}` : '';
+  const pdf = result.pdf ? `<p><a href="/pdf-converti/${id}" target="_blank" rel="noopener">Ouvrir le PDF préparé par l’agent</a></p>` : '';
+  return `<section><h2>Agent local de documents</h2><p>${escape(status)}</p><p><small>Format détecté : ${escape(result.mime_detecte || 'en cours')}${escape(conversion)} · ${escape(result.moteur || 'OCR Windows fr-FR')} · aucun appel à une API externe</small></p>${pdf}${text ? `<details><summary>Afficher le texte reconnu</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${escape(text.slice(0, 30_000))}${clipped ? '\n\n[Texte tronqué dans l’interface.]' : ''}</pre></details>` : ''}</section>`;
 }
 
 const server = createServer(async (req, res) => {
@@ -114,18 +146,54 @@ const server = createServer(async (req, res) => {
         return `<article><h2><a href="/piece/${id}">${escape(title)}</a></h2><p>${escape(d.dossier || 'Dossier à identifier')} · ${escape(d.annee || 'Année à vérifier')} · ${escape(d.statut)}</p><small>${row ? escape(row.reception || 'Réception inconnue') : 'Exemple du kit'}</small></article>`;
       }).join('')));
     }
-    const match = /^\/(piece|pdf)\/([a-z0-9-]+)$/.exec(url.pathname);
+    const publicationMatch = /^\/piece\/([a-f0-9-]+)\/publication$/.exec(url.pathname);
+    if (publicationMatch && req.method === 'POST') {
+      if (req.headers.origin !== 'http://' + host) return send(403, 'Origine locale requise.');
+      const row = pieces.get(publicationMatch[1])?.[2];
+      if (!estDepotPortail(row)) return send(404, 'Pièce de portail introuvable.');
+      let body = '';
+      req.setEncoding('utf8');
+      for await (const chunk of req) {
+        body += chunk;
+        if (body.length > 2048) return send(413, 'Formulaire trop long.');
+      }
+      const fields = new URLSearchParams(body);
+      const savedDecision = decision(row.id, row);
+      if (fields.get('revision') !== String(savedDecision.revision)) return send(409, 'Actualisez la fiche de la pièce.');
+      const action = fields.get('action');
+      if (action === 'publier') {
+        const owner = row.mandat === 'VD-2026-TEST-A' ? 'Alpha' : row.mandat === 'VD-2026-TEST-B' ? 'Bêta' : '';
+        if (!owner || owner !== savedDecision.dossier || savedDecision.annee !== row.annee_source || savedDecision.statut !== 'Rattachement validé') {
+          return send(400, page('Rattachement à valider', '<p>Validez le dossier et l’année d’origine avant la publication au client.</p><a href="/piece/' + row.id + '">Revenir à la pièce</a>'));
+        }
+        db.prepare('INSERT OR REPLACE INTO publications_pieces (piece,date_utc) VALUES (?,CURRENT_TIMESTAMP)').run(row.id);
+      } else if (action === 'retirer') {
+        db.prepare('DELETE FROM publications_pieces WHERE piece=?').run(row.id);
+      } else return send(400, 'Action inconnue.');
+      return res.writeHead(303, { Location: '/piece/' + row.id + '?enregistre=1' }).end();
+    }
+    const match = /^\/(piece|pdf|pdf-converti)\/([a-z0-9-]+)$/.exec(url.pathname);
     if (!match || !pieces.has(match[2])) return send(404, 'Pièce introuvable.');
     const [, route, id] = match;
+    if (req.method === 'GET' && route === 'pdf-converti') {
+      const converted = db.prepare('SELECT pdf FROM traitements_documents WHERE piece=?').get(id);
+      if (!converted?.pdf) return send(404, 'PDF préparé indisponible. Actualisez la fiche du gestionnaire.');
+      return send(200, Buffer.from(converted.pdf), 'application/pdf');
+    }
     if (req.method === 'GET' && route === 'pdf') {
       if (!exemples.has(id)) {
-        const { contenu } = db.prepare('SELECT contenu FROM pieces_importees WHERE id=?').get(id);
-        const pdf = Buffer.from(contenu.subarray(0, 5)).toString() === '%PDF-';
-        return send(200, Buffer.from(contenu), pdf ? 'application/pdf' : 'application/octet-stream');
+        const { contenu, mime } = db.prepare(`SELECT p.contenu,u.mime FROM pieces_importees p
+          LEFT JOIN uploads_client u ON u.piece=p.id WHERE p.id=?`).get(id);
+        const pdf = mime === 'application/pdf' || (!mime && Buffer.from(contenu.subarray(0, 5)).toString() === '%PDF-');
+        return send(200, Buffer.from(contenu), mime || (pdf ? 'application/pdf' : 'application/octet-stream'));
       }
       return send(200, await readFile(new URL('./essais-lecture/' + id + '.pdf', import.meta.url)), 'application/pdf');
     }
-    if (route === 'piece' && req.method === 'GET') return send(200, fileForm(id, pieces.get(id), url.searchParams.has('enregistre')));
+    if (route === 'piece' && req.method === 'GET') {
+      const piece = pieces.get(id);
+      const agentHtml = estDepotPortail(piece[2]) ? panneauAgent(id) : '';
+      return send(200, fileForm(id, piece, url.searchParams.has('enregistre'), agentHtml));
+    }
     if (route !== 'piece' || req.method !== 'POST') return send(405, 'Méthode indisponible.');
     if (req.headers.origin !== 'http://' + host) return send(403, 'Origine locale requise.');
     let body = '';

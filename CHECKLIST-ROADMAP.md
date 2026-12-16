@@ -1,6 +1,6 @@
 # Checklist de la roadmap — Espace client Fiduciaire Pfister
 
-**Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Rapport et procédure](RAPPORT-2026-12-16.md)
+**Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Vue générale](SUIVI-PROJET.md) · [Règle de synchronisation](AGENTS.md) · [Rapport et procédure](RAPPORT-2026-12-16.md)
 
 [Retour à la roadmap](roadmap.md) · [Rapport de la démonstration](CHECKLIST-PORTAIL.md) · [Rapport du 12 décembre 2026](RAPPORT-2026-12-12.md)
 
@@ -9,6 +9,10 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 [Rapport du 13 décembre 2026](RAPPORT-2026-12-13.md)
 
 ## Avancement confirmé
+
+- [x] Définir la règle de synchronisation kDrive, l’index de progression et le script de création d’instantanés datés. [Règles](AGENTS.md) · [Vue générale](SUIVI-PROJET.md)
+- [x] Créer la première copie datée dans le dossier kDrive synchronisé : 204 fichiers copiés, 0 erreur, révision source `122dca9`. La confirmation Web et la recette sur second PC restent ouvertes.
+- [ ] Confirmer dans kDrive Web la dernière copie datée du projet, puis exécuter et consigner le build sur un second ordinateur.
 
 - [x] Réaliser et vérifier la démonstration du portail sur ordinateur et téléphone.
 - [x] Intégrer les quatre documents de cadrage à la roadmap.
@@ -25,7 +29,7 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 - [ ] **Lot 1A — Collecte et classement.** Le classement manuel, le CSV et les copies automatiques ont été vérifiés sur le kit. La reprise après interruption est validée sur PC. Reste l’essai depuis deux téléphones. [Recette du pilote](#recette-du-pilote)
 - [ ] **Lot 1B — Portail authentifié.** Mettre en place le backend Node.js et Express, les invitations, les sessions, les droits par mandat, MariaDB et la file du gestionnaire. Relier le dépôt à la validation et à la publication.
 - [ ] **Lot 2 — Réception e-mail.** Raccorder la boîte du cabinet à la file de réception et vérifier la reprise d’un import.
-- [ ] **Lot 3 — OCR et classement assisté.** Relier les services de conversion, d’OCR et d’IA au programme Node.js. Donner au gestionnaire les moyens de vérifier et de corriger chaque proposition.
+- [ ] **Lot 3 — OCR et classement assisté.** Étendre l’agent local déjà relié au dépôt avec les pièces HEIC, l’analyse des champs et les propositions de classement par IA. Donner au gestionnaire les moyens de vérifier et de corriger chaque proposition.
 - [ ] **Lot 4 — Suivi et documents finaux.** Permettre au gestionnaire de demander une pièce et de publier la bonne version de la déclaration. Vérifier les statuts et les notifications.
 - [ ] **Lot 5 — Pilote et ouverture.** Valider les accès, la restauration et les prestataires avant d’ouvrir à quelques clients. Décider de l’extension à d’autres cantons d’après les résultats du pilote.
 
@@ -38,6 +42,10 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 - [x] Publier la V2 fictive pour Alpha 2025, tester le téléchargement Alpha, le refus Bêta et le retrait de l’ancien lien sur le pilote local.
 
 - [x] Tester les accès Alpha et Bêta dans deux sessions Chrome du service client local, le refus des liens directs croisés, la révocation et la déconnexion. [Recette](pilote-vaud/README.md#tester-les-accès-clients-sur-pc)
+- [x] Relier le dépôt client local à la file gestionnaire : réception persistante, validation du rattachement, publication, téléchargement par le compte autorisé et retrait de l’accès. Recette Alpha/Bêta sur base temporaire, sans document réel. [Parcours local](pilote-vaud/README.md#parcours-client--gestionnaire--client)
+- [x] Ajouter l’agent local après dépôt : détecter le type réel des PDF/JPG/PNG/WebP, convertir les images en PDF, conserver l’original et enregistrer l’OCR page par page. Recette portail passée sur quatre formats, un scan illisible et un PDF composite. Aucun appel API IA ; le gestionnaire garde la décision. [Essai de l’agent](pilote-vaud/README.md#essai-ocr-depuis-le-portail-local)
+- [x] Tester l’agent depuis le dossier kDrive synchronisé avec une image PNG fictive : conversion PDF valide, OCR `DOCUMENT FICTIF DE TEST OCR KDRIVE`, fichier source conservé. [Résultat et procédure](pilote-vaud/README.md#agent-de-conversion-sur-kdrive-synchronisé)
+- [ ] Confirmer sur kDrive Web que le PDF dérivé et le rapport OCR générés dans le dossier synchronisé sont visibles.
 
 - [x] Choisir le PDF final par dossier et par année et vérifier la persistance et le refus d’une version étrangère au dossier. [Recette](pilote-vaud/README.md#choisir-la-déclaration-finale)
 

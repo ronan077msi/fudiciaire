@@ -1,5 +1,7 @@
 # Lot 0 — Kit de recette fiscale Vaud
 
+[Suivi général du projet](../SUIVI-PROJET.md) · [Règles de synchronisation et recette distante](../AGENTS.md) · [Roadmap](../roadmap.md) · [Checklist](../CHECKLIST-ROADMAP.md)
+
 Tous les documents de ce dossier sont fictifs et portent la mention **TEST**. Les questionnaires PDF servent à vérifier le rattachement des fichiers en attendant le questionnaire fiscal du cabinet.
 
 ## Dépôts à tester
@@ -87,15 +89,70 @@ Pour tester la synchronisation, lancer `node pilote-vaud/generer-inventaire.ts -
 
 **Résultat vérifié sur kDrive Web.** Après deux exécutions sur le poste synchronisé, l’utilisateur a retrouvé les trois pièces d’Alpha, les deux pièces de Bêta et la copie du doublon Alpha R02 dans le dossier automatique.
 
+### Agent de conversion sur kDrive synchronisé
+
+L’agent kDrive lit uniquement les fichiers fictifs dont le nom commence par `VD-AAAA-TEST-X-RNN__`. Il examine `pilote-vaud-test`, détecte le format sur la signature du fichier, conserve les PDF et convertit les images JPG, PNG et WebP en PDF. L’original n’est jamais modifié. Le PDF dérivé et son rapport OCR JSON sont écrits dans un dossier séparé `CLASSEMENT_VAUD_OCR_AGENT_TEST`, qui est lui aussi synchronisé avec kDrive.
+
+Pour lancer un passage unique sur un sous-dossier réservé à la recette :
+
+```powershell
+$env:PFISTER_KDRIVE = 'C:\Users\HP\kDrive interne@ik.me'
+node pilote-vaud/agent-kdrive.mjs $env:PFISTER_KDRIVE --once OCR_AGENT_TEST
+```
+
+Pour surveiller les nouveaux dépôts du dossier de test, lancer sans `--once`. L’agent attend que la taille et la date de modification d’un fichier restent stables avant de le traiter. Les PDF sont gardés tels quels ; les images génèrent un PDF et un rapport OCR. Le rapport contient le texte reconnu, donc ce mode ne doit traiter que des pièces fictives marquées `TEST`. Il ne dépend pas du portail local ni de SQLite. Le poste synchronisé fait le pont avec kDrive Web ; il n’y a pas d’appel à une API IA.
+
+**Essai du 16 décembre 2026 :** une image PNG fictive déposée dans `pilote-vaud-test/OCR_AGENT_TEST` a été convertie en PDF valide. Le rapport indique `OCR terminé`, une page et le texte `DOCUMENT FICTIF DE TEST OCR KDRIVE`. Le PNG source est conservé. Le PDF et le rapport sont bien présents dans le dossier kDrive synchronisé `CLASSEMENT_VAUD_OCR_AGENT_TEST` sur ce poste ; leur visibilité sur kDrive Web reste à confirmer.
+
 ## Essayer la file du gestionnaire sur PC
 
 À la racine du projet, lancer `node pilote-vaud/gestionnaire.mjs` avec Node.js 24, puis ouvrir [la file locale](http://127.0.0.1:4178/). Sélectionner le certificat 2025, ouvrir son PDF, conserver Alpha, choisir 2025 et « Rattachement validé ». Indiquer le motif et enregistrer. Pour le certificat au canton indéterminé, garder « À vérifier » et préciser le renseignement attendu. Revenir à la file pour relire les deux statuts.
 
 Le bouton **Importer l’inventaire** lit `inventaire-genere.csv` et ajoute les lignes portant exactement « À vérifier ». Les deux exemples du kit restent disponibles. Les doublons suivent leur propre décision dans le CSV. Pour un inventaire produit depuis kDrive, définir `PFISTER_DEPOT` sur le dossier synchronisé `pilote-vaud-test` avant de lancer le serveur. Par défaut, les fichiers sont recherchés sous `pilote-vaud/depot-kdrive`. La variable `PFISTER_INVENTAIRE` permet de sélectionner un CSV de recette.
 
+### Essai OCR depuis le portail local
+
+Après réception, l’agent local de documents examine la signature réelle du fichier, compare le résultat au type annoncé, puis traite la pièce en arrière-plan. Un PDF est conservé tel quel. Une image JPG, PNG ou WebP est convertie en PDF d’une page ; l’original reste conservé séparément. Windows OCR français lit ensuite le PDF ou l’image et le résultat apparaît dans la fiche du gestionnaire. Les états, le texte et le PDF dérivé sont conservés dans SQLite. Le gestionnaire contrôle le document et décide de son rattachement avant le classement ou la publication.
+
+Les formats pris en charge sont PDF, JPG, PNG et WebP. Le rendu PDF est limité à 60 pages. Un PDF avec une couche texte est aussi rendu en image pour le chemin OCR. Le portail n’accepte pas encore HEIC. Cet agent applique des règles locales et n’appelle ni API IA ni service externe. Les essais doivent utiliser uniquement des documents fictifs.
+
+Résultats vérifiés dans le parcours portail → agent → gestionnaire : les PDF, JPG, PNG et WebP sont détectés ; chaque image produit un PDF valide que Windows peut rouvrir ; l’original est identique après conversion. Le certificat fictif 2025 fournit le mandat, le canton et la période ; le scan illisible reste « À vérifier » sans texte ; le PDF composite expose séparément Alpha en page 1 et Bêta en page 2 ; l’image PNG de test fournit le mandat et l’année. Le gestionnaire doit comparer le résultat à la source et corriger le rattachement si nécessaire. Les propositions automatiques de catégorie et l’API IA restent à intégrer.
+
 La base locale `.pfister-pilote-vaud/verification.sqlite` conserve la pièce importée, son chemin source, son empreinte et la dernière décision. Une nouvelle lecture du même CSV conserve les corrections. Si une source est absente, ambiguë ou a changé de contenu pour la même identité, le lot entier est refusé. Pour essayer avec une pièce à vérifier, placer une copie du certificat 2025 sans préfixe dans un dépôt de test isolé et générer son CSV en prévisualisation.
 
 Après avoir enregistré « Rattachement validé », sélectionner « Traitée », indiquer le motif du traitement et enregistrer. Si le dossier ou l’année doivent changer, valider d’abord cette correction. L’historique présente les décisions de la plus récente à la plus ancienne avec dossier, année, motif et heure UTC. Pour une pièce déjà modifiée avant la création du journal, seule la dernière décision disponible est reprise, avec la mention « date inconnue ».
+
+## Parcours client → gestionnaire → client
+
+Le parcours local ci-dessous relie le dépôt du client à la file du gestionnaire. Il utilise une base SQLite persistante commune, des comptes Alpha/Bêta et des documents fictifs. Il reste lié à `127.0.0.1` et ne doit pas recevoir de documents réels.
+
+Dans deux fenêtres PowerShell, définir le même dossier de base avant de lancer chaque service. Garder ces deux services ouverts pendant la recette :
+
+```powershell
+$env:PFISTER_PILOTE_DIR = Join-Path $env:TEMP 'pfister-parcours-client-test'
+node pilote-vaud/gestionnaire.mjs
+```
+
+```powershell
+$env:PFISTER_PILOTE_DIR = Join-Path $env:TEMP 'pfister-parcours-client-test'
+node pilote-vaud/espace-client.mjs
+```
+
+Dans une troisième fenêtre PowerShell, en gardant le même chemin de base, créer une invitation fictive :
+
+```powershell
+$env:PFISTER_PILOTE_DIR = Join-Path $env:TEMP 'pfister-parcours-client-test'
+node pilote-vaud/espace-client.mjs inviter alpha
+```
+
+1. Ouvrir `http://127.0.0.1:4179/`, saisir le code à usage unique, puis choisir le dossier Alpha 2026.
+2. Déposer un PDF ou une image fictive du kit. L’interface confirme la réception ; l’agent détecte le format en arrière-plan, conserve l’original et prépare le PDF ainsi que l’OCR. Un nouvel envoi avec la même référence technique n’ajoute pas une seconde copie.
+3. Ouvrir `http://127.0.0.1:4178/`. Le gestionnaire ouvre la pièce, vérifie le texte et le PDF préparé par l’agent, confirme Alpha et l’année 2026, puis enregistre « Rattachement validé » avec un motif.
+4. Sur la même fiche, choisir **Publier pour le client**. La publication est refusée si le mandat, l’année ou le statut ne correspondent pas à l’autorisation du compte.
+5. Actualiser le dossier Alpha côté client : la pièce passe à **Disponible** et le téléchargement doit correspondre octet pour octet au fichier envoyé.
+6. Créer une invitation Bêta et vérifier que ce compte reçoit un refus s’il ouvre l’URL de téléchargement Alpha. Retirer ensuite la publication depuis la fiche gestionnaire et confirmer que l’ancien lien ne donne plus accès au fichier.
+
+Le portail HTML statique `/portail/` reste une maquette. Le parcours actif de cette recette utilise les deux serveurs locaux ci-dessus. Les fichiers sont conservés dans SQLite sous le dossier `PFISTER_PILOTE_DIR`; supprimer cette base de test une fois la recette terminée si elle ne doit pas être conservée.
 
 ### Choisir la déclaration finale
 
