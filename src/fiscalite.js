@@ -201,6 +201,8 @@ export const renderTaxPage = (contactPageUrl) => `
                 </div>
               </form>
             </dialog>
+            <p>Dépôt pilote Vaud · pièces fictives uniquement.</p>
+            <a class="btn pf-button pf-button--primary" href="https://kdrive.infomaniak.com/app/collaborate/5259619/9357bf51-7c6c-4034-b0d3-3e07ce4aac25">Déposer mes pièces de test</a>
           </div>
         </div>
       </div>

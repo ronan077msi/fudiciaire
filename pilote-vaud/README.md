@@ -14,6 +14,10 @@ L’[inventaire attendu](inventaire-attendu.csv) donne les six lignes de récept
 
 ## Test depuis la boîte kDrive gratuite
 
+Pour l’essai avec deux PC, suivre la [procédure Suisse–Madagascar](../RAPPORT-2026-12-16.md#essai-prévu-entre-madagascar-et-la-suisse). Depuis la Suisse, utiliser le lien direct de la boîte ci-dessous.
+
+[Ouvrir la boîte de dépôt du pilote Vaud](https://kdrive.infomaniak.com/app/collaborate/5259619/9357bf51-7c6c-4034-b0d3-3e07ce4aac25). Sur le site, le bouton « Déposer mes pièces de test » se trouve sous la checklist de la page Déclaration d’impôts.
+
 1. Ouvrir le lien de la boîte de dépôt et sélectionner les quatre PDF dans [01-envois-initiaux](depot-kdrive/01-envois-initiaux/).
 2. Dans kDrive, vérifier la présence de deux PDF dont le nom commence par `VD-2026-TEST-A-R01__` et de deux PDF dont le nom commence par `VD-2026-TEST-B-R01__`.
 3. Ouvrir le même lien et sélectionner les deux PDF dans [02-complement-alpha](depot-kdrive/02-complement-alpha/). Vérifier que les six PDF sont visibles et que les deux nouveaux noms commencent par `VD-2026-TEST-A-R02__`.

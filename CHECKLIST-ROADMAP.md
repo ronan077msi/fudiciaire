@@ -1,6 +1,6 @@
 # Checklist de la roadmap — Espace client Fiduciaire Pfister
 
-**Suivi du 15 décembre 2026.** Le pilote passe à la vérification par le gestionnaire sur PC. L’essai de collecte depuis deux téléphones reste reporté. [Rapport et point de reprise](RAPPORT-2026-12-15.md)
+**Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Rapport et procédure](RAPPORT-2026-12-16.md)
 
 [Retour à la roadmap](roadmap.md) · [Rapport de la démonstration](CHECKLIST-PORTAIL.md) · [Rapport du 12 décembre 2026](RAPPORT-2026-12-12.md)
 
@@ -30,6 +30,10 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 - [ ] **Lot 5 — Pilote et ouverture.** Valider les accès, la restauration et les prestataires avant d’ouvrir à quelques clients. Décider de l’extension à d’autres cantons d’après les résultats du pilote.
 
 ## Recette du pilote
+
+- [x] Ajouter le bouton de dépôt kDrive sous la checklist fiscale et vérifier sa destination dans le module servi localement.
+- [ ] Tester les deux transferts Suisse–Madagascar et vérifier le contenu et le rattachement des quatre PDF synchronisés.
+- [ ] Vérifier le bouton sur le site en ligne après son déploiement.
 
 - [x] Publier la V2 fictive pour Alpha 2025, tester le téléchargement Alpha, le refus Bêta et le retrait de l’ancien lien sur le pilote local.
 

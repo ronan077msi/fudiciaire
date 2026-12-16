@@ -1,6 +1,6 @@
 # Rapport et checklist du portail client
 
-**Suivi du 15 décembre 2026.** Le pilote passe à la vérification par le gestionnaire sur PC. L’essai de collecte depuis deux téléphones reste reporté. [Rapport et point de reprise](RAPPORT-2026-12-15.md)
+**Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Rapport et procédure](RAPPORT-2026-12-16.md)
 
 Mise à jour du 12 décembre 2026. Le portail est une démonstration en français avec deux dossiers fictifs. Les pièces ajoutées restent dans l’onglet et disparaissent au rechargement. Le rapport du 11 décembre (`RAPPORT-2026-12-11.md`), la feuille de route (`roadmap.md`) et le comparatif avant et après (`.hallmark/compare.html`) sont disponibles dans la copie locale du projet.
 
