@@ -267,6 +267,11 @@ export function createSeoPlugin(root, siteUrl) {
           type: 'asset',
           fileName: '.htaccess',
           source: [
+            '<IfModule mod_headers.c>',
+            '  Header always set Content-Security-Policy "frame-ancestors \'none\'"',
+            '  Header always set X-Content-Type-Options "nosniff"',
+            '  Header always set Referrer-Policy "strict-origin-when-cross-origin"',
+            '</IfModule>',
             'RedirectMatch 301 ^/creation-liquidation/?$ /creation-entreprise/',
             'RedirectMatch 301 ^/salaires-rh/?$ /salaires-rh.html',
             'RedirectMatch 301 ^/declaration-dimpots/?$ /declaration-impot/',

@@ -31,7 +31,7 @@ const server = await createServer({
   esbuild: false,
   resolve: { preserveSymlinks: true },
   optimizeDeps: { noDiscovery: true, include: [] },
-  server: { host: '127.0.0.1', port: 5173 },
+  server: { host: '127.0.0.1', port: Number(process.env.PFISTER_DEV_PORT || 5173) },
 });
 
 await server.listen();

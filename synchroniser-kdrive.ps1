@@ -21,12 +21,12 @@ if (Test-Path -LiteralPath $destination) {
 }
 New-Item -ItemType Directory -Path $destination | Out-Null
 
-$excludedDirectories = @('.git', 'node_modules', 'dist', '.agents', '.hallmark', 'donner_site_mere') |
+$excludedDirectories = @('.git', 'node_modules', 'dist', '.agents', '.hallmark', 'donner_site_mere', 'tests-triage') |
   ForEach-Object { Join-Path $source $_ }
 $copyArgs = @(
   $source, $destination, '/E', '/COPY:DAT', '/DCOPY:DAT', '/R:2', '/W:2', '/XJ',
   '/XD', $excludedDirectories,
-  '/XF', '.env', '.env.*', '*.sqlite', '*.db', '*.log', '*.tmp', 'inventaire-genere.csv'
+  '/XF', '.env', '.env.*', '*.sqlite', '*.sqlite-*', '*.db', '*.db-wal', '*.db-shm', '*.log', '*.tmp', 'inventaire-genere.csv'
 )
 & robocopy.exe @copyArgs
 $copyCode = $LASTEXITCODE
@@ -40,8 +40,9 @@ if (Test-Path -LiteralPath $envExample -PathType Leaf) {
   Copy-Item -LiteralPath $envExample -Destination $destination -Force
 }
 
-$revision = (& git -c "safe.directory=$source" -C $source rev-parse --short HEAD 2>$null | Select-Object -First 1)
-if ($LASTEXITCODE -ne 0 -or -not $revision) { $revision = 'non disponible' }
+$revision = [string](& git -c "safe.directory=$source" -C $source rev-parse --short HEAD 2>$null)
+$revision = $revision.Trim()
+if ($revision -notmatch '^[0-9a-f]{7,40}$') { $revision = 'non disponible' }
 $manifestPath = Join-Path $destination 'SYNCHRONISATION.md'
 @(
   '# Instantane kDrive - Fiduciaire Pfister'

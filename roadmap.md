@@ -1,6 +1,6 @@
 # Roadmap Fiduciaire Pfister — espace client et précomptabilisation Winbiz
 
-**Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Vue générale](SUIVI-PROJET.md) · [Règle de synchronisation kDrive](AGENTS.md) · [Rapport et procédure](RAPPORT-2026-12-16.md)
+**Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Vue générale](SUIVI-PROJET.md) · [Règle de synchronisation kDrive](AGENTS.md) · [Rapport et procédure](RAPPORT-2026-12-16.md) · [Cahier des charges Winbiz](CAHIER-DES-CHARGES-WINBIZ.md) · [Référentiel de nommage fiscal](REFERENTIEL-NOMMAGE-PIECES-FISCALES.md)
 
 Le backend du portail et l’automatisation du classement sont prévus en **Node.js et TypeScript**. Les guides Hostinger et kDrive, le référentiel fiscal et le prompt de classement servent de références pour le parcours et la nomenclature.
 
@@ -20,7 +20,7 @@ Réunir les pièces reçues par dépôt web ou par e-mail dans une file de trava
 
 | Étape | Fonctionnement prévu |
 | --- | --- |
-| **Page « Déclaration d’impôt »** | Faire télécharger le questionnaire fiscal, expliquer les pièces attendues et proposer un lien de dépôt. Le guide décrit une mise en place sur Hostinger. La page existe déjà sur le site Vite configuré pour GitHub Pages. Confirmer l’hébergement et récupérer le questionnaire `Questionnaire_Fiscal_Suisse_Interactif-v6.pdf`, absent du dépôt actuel. |
+| **Page « Déclaration d’impôt »** | Faire télécharger le questionnaire fiscal, expliquer les pièces attendues et proposer un lien de dépôt. La page existe sur le site Vite configuré pour GitHub Pages. L’hébergement cible est Infomaniak Web avec Node.js. Récupérer le questionnaire `Questionnaire_Fiscal_Suisse_Interactif-v6.pdf` du cabinet. |
 | **Réception kDrive** | Avec l’offre gratuite, Node.js a lu les six originaux depuis le dossier synchronisé du poste. Le programme a classé les copies sous `CLASSEMENT_VAUD_AUTO_TEST` et l’utilisateur les a retrouvées dans kDrive Web. Le mode d’accès du futur serveur reste à choisir. [Recette kDrive du pilote](pilote-vaud/README.md#classement-automatique-sur-kdrive) |
 | **Traitement interne** | Un programme Node.js en TypeScript enregistre les réceptions, contrôle les doublons et produit l’inventaire. Il extrait le texte des PDF et appelle un moteur OCR pour les scans et un modèle IA pour les propositions de classement. MariaDB conserve l’état des tâches et les résultats pour permettre les reprises. Le gestionnaire valide le classement. |
 | **Portail privé** | Prévoir un sous-domaine dédié, par exemple `espace.fiduciairepfister.ch`. Le backend Node.js en TypeScript utilise Express pour les routes de dépôt, de consultation et de téléchargement. MariaDB contient les métadonnées, les habilitations et l’historique. Le site vitrine dirige vers le portail privé une fois le déploiement et les droits vérifiés. |
@@ -28,7 +28,7 @@ Réunir les pièces reçues par dépôt web ou par e-mail dans une file de trava
 
 XAMPP sert aux essais locaux sur des données fictives. La version 10.4 de MariaDB relevée sur le poste est en fin de maintenance. Le portail en production utilise une version maintenue de MariaDB et un compte applicatif dédié. Le fournisseur de la messagerie sera choisi d’après la boîte du cabinet. La démonstration actuelle du portail conserve les ajouts dans l’onglet du navigateur. [FAQ XAMPP](https://www.apachefriends.org/faq_windows.html) · [Maintenance de MariaDB](https://mariadb.org/about/#maintenance-policy)
 
-Le serveur confirme la réception une fois le fichier enregistré. Le traitement OCR et IA démarre ensuite en arrière-plan. Si le portail est hébergé sur une offre Web ou Cloud de Hostinger, exécuter le programme Node.js par lots via une tâche planifiée (cron). Dimensionner ce traitement selon les dépôts simultanés et le délai d’attente observé lors de la recette. [Tâches Node.js sur Hostinger](https://www.hostinger.com/support/how-to-run-cron-jobs-for-node-js-websites-at-hostinger/) · [Limites d’hébergement Node.js](https://www.hostinger.com/support/hostinger-node-js-limits-for-web-and-cloud-plans/)
+Le cabinet retient l’offre Web Infomaniak avec un site Node.js. Publier uniquement la vitrine compilée et préparer une application privée avec authentification côté serveur. Le pilote gestionnaire local exige une authentification du cabinet avant toute exposition. Sur l’offre retenue, tester la version Node.js, la connexion MariaDB, le stockage hors racine publique, les limites de mémoire OCR et la reprise de la file après redémarrage sur des pièces fictives. Dimensionner les traitements d’après le temps par dossier. [Configuration Node.js chez Infomaniak](https://www.infomaniak.com/fr/support/faq/2537/)
 
 ## Modèle fonctionnel
 
@@ -45,6 +45,8 @@ Le serveur contrôle les droits par mandat sur chaque liste et chaque téléchar
 
 ## Classement fiscal dans kDrive
 
+Le pilote Node.js propose une rubrique à partir du rapport OCR et contrôle sa citation. Le prochain jalon est l’essai sur le produit IA Infomaniak du cabinet, suivi de la présentation de la suggestion dans la file gestionnaire. [Recette du 20 décembre](RAPPORT-2026-12-20.md)
+
 Le référentiel propose `FIDUCIAIRE_PFISTER_IMPOTS/ANNÉE/CANTON/CANTON_Nom_Prenom_Année/`. Cette arborescence sert au travail quotidien du cabinet. Le rattachement est établi sur l’identifiant interne du mandat.
 
 | Dossier de travail | Contenu |
@@ -59,6 +61,8 @@ Le référentiel propose `FIDUCIAIRE_PFISTER_IMPOTS/ANNÉE/CANTON/CANTON_Nom_Pre
 - **Inventaire.** Produire `00_Inventaire_Depots.txt` à partir du registre des réceptions. Garder la correspondance entre original, nom retenu, destination et décision pour chaque pièce, avec l’historique des dépôts successifs. Un doublon reste traçable sans créer une seconde pièce à saisir. La conservation et les purges suivent la politique du cabinet.
 - **Proposition de l’IA.** Valider le JSON et rapprocher chaque entrée d’un identifiant de fichier reçu. Le système construit les chemins et les noms à partir des règles autorisées après validation du mandat et de la période. Le gestionnaire corrige la proposition avant le classement définitif ou la publication. Les documents composites et les erreurs d’OCR restent dans la file de vérification.
 
+Le détail des noms de pièces proposés pour les familles fiscales `00_` à `06_` et `99_` est conservé dans le [référentiel de nommage](REFERENTIEL-NOMMAGE-PIECES-FISCALES.md). Il reste à valider et à intégrer à l'agent ; les familles `07_` à `98_` ne sont pas définies dans la liste reçue.
+
 ## Lots de réalisation
 
 | Lot | Travail à réaliser | Critère de validation |
@@ -71,11 +75,13 @@ Le référentiel propose `FIDUCIAIRE_PFISTER_IMPOTS/ANNÉE/CANTON/CANTON_Nom_Pre
 | **4. Suivi et documents finaux** | Ajouter les statuts de dossier, les demandes de pièces, les notifications et la publication des documents produits par le cabinet, dont la facture si le mandat le prévoit. Préciser le point de départ et l’effet du délai de trois jours évoqué dans le guide avant d’automatiser le message de clôture. | Le gestionnaire demande une pièce, le client la fournit et récupère la version publiée de sa déclaration. Le statut correspond à la décision du gestionnaire. |
 | **5. Pilote et ouverture** | Vérifier le cloisonnement, les reprises et la restauration des sauvegardes. Faire valider les prestataires et la conservation avant d’ouvrir à quelques clients. Étendre ensuite aux autres cantons selon les résultats du pilote. | Le cabinet a validé les tests d’accès, sait retirer une pièce publiée, a restauré une sauvegarde de test et sait traiter les exceptions. |
 
-La file sur PC importe les entrées « À vérifier » de l’inventaire. Le gestionnaire peut valider le rattachement, marquer la pièce « Traitée », relire ses décisions et choisir la version finale. Le parcours local relie désormais le dépôt d’un client fictif à cette file, puis à la publication, au téléchargement autorisé et au retrait. Un agent local détecte maintenant les PDF, JPG, PNG et WebP déposés, convertit les images en PDF, conserve les originaux et enregistre l’OCR Windows dans la file du gestionnaire. Les propositions IA et la réception e-mail restent à intégrer. La page statique `/portail/` reste une maquette ; le déploiement, MariaDB, le stockage privé, la recette sur téléphones et les validations du cabinet restent ouverts. [Parcours de l’agent local](pilote-vaud/README.md#essai-ocr-depuis-le-portail-local) · [Recette des accès](pilote-vaud/README.md#tester-les-accès-clients-sur-pc)
+La file sur PC importe les entrées « À vérifier » de l’inventaire. Le gestionnaire peut valider le rattachement, marquer la pièce « Traitée », relire ses décisions et choisir la version finale. Le parcours local relie le dépôt d’un client fictif à cette file, puis à la publication, au téléchargement autorisé et au retrait. Un agent local détecte les PDF, JPG, PNG et WebP déposés, convertit les images en PDF, conserve les originaux et enregistre l’OCR Windows. Le portail client affiche l’état du traitement ; les nouveaux dépôts et les résultats s’affichent automatiquement dans la file et la fiche gestionnaire. Sur le site local, le lien vers ce portail ne s’affiche qu’après une réponse HTTP 200 de `/health` autorisée pour l’origine loopback. Après redémarrage du service courant sur `4179`, le test navigateur a confirmé le healthcheck, l’affichage du lien, la connexion Alpha, le refus du dossier Bêta et la déconnexion. La page statique `/portail/` reste une démonstration et n’envoie pas elle-même les fichiers. Les propositions IA, la réception e-mail, le déploiement, MariaDB, le stockage privé, la recette visuelle et les validations du cabinet restent ouverts. [Parcours de l’agent local](pilote-vaud/README.md#essai-ocr-depuis-le-portail-local) · [Recette des accès](pilote-vaud/README.md#tester-les-accès-clients-sur-pc)
 
 ## Précomptabilisation Winbiz Cloud
 
 **Statut au 13 décembre.** Le cabinet a décrit le besoin en deux messages. La priorité par rapport au portail fiscal, le calendrier et le budget restent à arbitrer. Le lot peut reprendre le principe des droits par mandat et de la traçabilité des pièces. Winbiz tient le journal comptable. Le gestionnaire contrôle les propositions dans l’application avant leur import.
+
+Le détail transmis sur les recettes, les plateformes, les devises, les investissements et les avoirs est regroupé dans le [cahier des charges Winbiz](CAHIER-DES-CHARGES-WINBIZ.md). L'Espace client actuel reste un prototype fiscal de dépôt/publication et ne suit pas encore ce workflow comptable ; ses trois écrans Winbiz et son moteur d'écritures restent à réaliser. Le cahier formalise des exigences à valider ; il ne marque pas leur réalisation.
 
 | Étape | Périmètre demandé et résultat à vérifier |
 | --- | --- |

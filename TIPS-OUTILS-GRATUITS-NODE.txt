@@ -1,0 +1,32 @@
+Réduire le coût de traitement d’un dossier Winbiz
+Conseils de conception pour les agents Node.js de la fiduciaire
+
+Principe du projet — Minimiser les coûts et maximiser les bénéfices !
+Hébergement retenu : offre Web Infomaniak avec un site Node.js. Comparer le coût mensuel complet (hébergement, domaine, stockage, IA et maintenance) à la valeur du temps réellement gagné après relecture. Calculer le gain net estimé en multipliant les heures gagnées par le coût horaire du cabinet, puis en déduisant les coûts supplémentaires. Mesurer aussi les corrections pour éviter qu'une économie d'API augmente le temps de contrôle.
+
+1. Réutiliser le travail déjà fait
+À la réception, calculer l’empreinte SHA-256 du fichier avec node:crypto. Si un fichier identique revient dans le même mandat, conserver la trace du nouveau dépôt et réutiliser son extraction. Deux scans différents d’un même ticket peuvent avoir des empreintes différentes. Après lecture, comparer aussi la date, le fournisseur et le TTC pour signaler un doublon comptable potentiel.
+
+2. Lire d’abord les données déjà présentes
+Pour chaque page PDF, essayer PDF.js (pdfjs-dist) et sa méthode getTextContent(). Si le texte contient les champs attendus et que les totaux concordent, utiliser cette lecture. Pour un relevé bancaire camt.053, lire directement le XML avec fast-xml-parser et récupérer les dates, montants, devises et références. Ce relevé structuré peut ensuite alimenter le rapprochement local.
+
+3. Réserver l’OCR aux pages qui en ont besoin
+Sur le poste Windows du pilote, réutiliser pilote-vaud/ocr-local.mjs, qui appelle déjà l’OCR français de Windows. Pour un serveur Node.js sous Linux, Tesseract.js est une option libre à tester sur les mêmes pièces fictives. Il reconnaît les images. Pour un PDF scanné, rendre d’abord la page en image avec PDF.js. Réutiliser le même worker Tesseract pour plusieurs pages et garder les données de langue sur le serveur.
+
+Exemple : pour une facture de trois pages dont seule la dernière est un scan, extraire le texte des deux premières et lancer l’OCR sur la troisième. Conserver le numéro de page de chaque montant pour que le gestionnaire puisse le retrouver.
+
+4. Confier les calculs et l’export à Node.js
+Contrôler les totaux en centimes, appliquer les règles du mandat, rapprocher les mouvements bancaires et produire le CSV par année avec le modèle validé par le cabinet. Ces opérations locales se testent sur des résultats attendus et ne consomment aucun appel IA.
+
+5. Appeler Infomaniak pour une question précise
+Si le texte est lisible mais que la catégorie d’une ligne reste ambiguë, transmettre seulement l’extrait utile avec sa question, selon les conditions de confidentialité validées pour le mandat. Vérifier la proposition contre la pièce. Si le montant reste illisible, demander une copie lisible au gestionnaire. Un modèle ne doit pas inventer la valeur manquante.
+
+6. Mesurer le coût par dossier
+Sur un lot fictif représentatif, compter les pages lues directement, les pages passées en OCR, les appels Infomaniak et les corrections du gestionnaire. Relever le coût API et le temps de traitement local. Fixer ensuite un plafond d’appels par dossier et présenter les cas restants au gestionnaire lorsqu’il est atteint.
+
+Références des outils libres
+PDF.js — https://github.com/mozilla/pdf.js
+Tesseract.js — https://github.com/naptha/tesseract.js
+fast-xml-parser — https://github.com/NaturalIntelligence/fast-xml-parser
+
+Suivi du projet : SUIVI-PROJET.md, roadmap.md, CHECKLIST-ROADMAP.md et RAPPORT-2026-12-20.md.

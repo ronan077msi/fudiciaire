@@ -10,9 +10,14 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 
 ## Avancement confirmé
 
+- [ ] Recetter l’offre Web Infomaniak sur données fictives. Vérifier HTTPS, MFA du cabinet, droits par mandat, pièces hors racine publique, restauration et consommation sur un dossier témoin. [Préparation de la production](roadmap.md#préparation-de-la-production)
+
+- [x] Tester localement la proposition de rubrique et ses cas d’échec avec Infomaniak simulé. [Preuve du 20 décembre](RAPPORT-2026-12-20.md)
+- [ ] Vérifier le même parcours sur une pièce fictive avec un modèle du produit Infomaniak du cabinet.
+
 - [x] Définir la règle de synchronisation kDrive, l’index de progression et le script de création d’instantanés datés. [Règles](AGENTS.md) · [Vue générale](SUIVI-PROJET.md)
 - [x] Créer la première copie datée dans le dossier kDrive synchronisé : 204 fichiers copiés, 0 erreur, révision source `122dca9`. La confirmation Web et la recette sur second PC restent ouvertes.
-- [ ] Confirmer dans kDrive Web la dernière copie datée du projet, puis exécuter et consigner le build sur un second ordinateur.
+- [ ] Confirmer dans kDrive Web la dernière copie datée du projet et ses documents de suivi.
 
 - [x] Réaliser et vérifier la démonstration du portail sur ordinateur et téléphone.
 - [x] Intégrer les quatre documents de cadrage à la roadmap.
@@ -22,8 +27,11 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 - [x] Classer le questionnaire Alpha dans le dossier `VD_Test_Alpha_2026/01_A_Traiter` et vérifier le nom attendu de la copie.
 - [x] Copier et renommer le certificat de salaire et la pièce de prévoyance 3a dans le dossier Alpha de test.
 - [x] Retenir Node.js et TypeScript pour le backend et l’automatisation du classement. [Architecture retenue](roadmap.md#parcours-fiscal-et-architecture)
+- [x] Enregistrer le référentiel de nommage fiscal reçu (`00_`–`06_`, `99_`) ; son intégration dans l'agent et la définition de `07_`–`98_` restent à faire. [Référentiel](REFERENTIEL-NOMMAGE-PIECES-FISCALES.md)
 
 ## Lots de réalisation
+
+**Ordre retenu :** terminer et vérifier le front-end, puis réaliser les recettes distantes et les validations du cabinet. Le moteur comptable détaillé dans le [cahier des charges Winbiz](CAHIER-DES-CHARGES-WINBIZ.md) est un lot de clôture à réaliser avant le déploiement, pas le chantier immédiat.
 
 - [ ] **Lot 0 — Cadrage.** Faire valider par le cabinet le parcours fiscal Vaud, les rôles et le rattachement des fichiers à une réception.
 - [ ] **Lot 1A — Collecte et classement.** Le classement manuel, le CSV et les copies automatiques ont été vérifiés sur le kit. La reprise après interruption est validée sur PC. Reste l’essai depuis deux téléphones. [Recette du pilote](#recette-du-pilote)
@@ -37,6 +45,7 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 
 - [x] Ajouter le bouton de dépôt kDrive sous la checklist fiscale et vérifier sa destination dans le module servi localement.
 - [ ] Tester les deux transferts Suisse–Madagascar et vérifier le contenu et le rattachement des quatre PDF synchronisés.
+- [ ] Dans une recette logicielle distincte avant déploiement, copier l'instantané kDrive sur un poste de travail hors synchronisation, exécuter le build et consigner le résultat. Cette vérification ne fait pas partie de l'essai de dépôts simultanés Suisse–Madagascar.
 - [ ] Vérifier le bouton sur le site en ligne après son déploiement.
 
 - [x] Publier la V2 fictive pour Alpha 2025, tester le téléchargement Alpha, le refus Bêta et le retrait de l’ancien lien sur le pilote local.
@@ -44,8 +53,10 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 - [x] Tester les accès Alpha et Bêta dans deux sessions Chrome du service client local, le refus des liens directs croisés, la révocation et la déconnexion. [Recette](pilote-vaud/README.md#tester-les-accès-clients-sur-pc)
 - [x] Relier le dépôt client local à la file gestionnaire : réception persistante, validation du rattachement, publication, téléchargement par le compte autorisé et retrait de l’accès. Recette Alpha/Bêta sur base temporaire, sans document réel. [Parcours local](pilote-vaud/README.md#parcours-client--gestionnaire--client)
 - [x] Ajouter l’agent local après dépôt : détecter le type réel des PDF/JPG/PNG/WebP, convertir les images en PDF, conserver l’original et enregistrer l’OCR page par page. Recette portail passée sur quatre formats, un scan illisible et un PDF composite. Aucun appel API IA ; le gestionnaire garde la décision. [Essai de l’agent](pilote-vaud/README.md#essai-ocr-depuis-le-portail-local)
+- [ ] Refaire une recette du parcours UI relié à l’agent : le site local détecte le service client actif, le client voit évoluer l’état OCR, le nouveau dépôt apparaît dans la file gestionnaire et le PDF/texte s’affichent dans la fiche sans actualisation manuelle.
 - [x] Tester l’agent depuis le dossier kDrive synchronisé avec une image PNG fictive : conversion PDF valide, OCR `DOCUMENT FICTIF DE TEST OCR KDRIVE`, fichier source conservé. [Résultat et procédure](pilote-vaud/README.md#agent-de-conversion-sur-kdrive-synchronisé)
 - [ ] Confirmer sur kDrive Web que le PDF dérivé et le rapport OCR générés dans le dossier synchronisé sont visibles.
+- [ ] Valider le référentiel fiscal de nommage avec le cabinet, compléter les catégories manquantes puis intégrer les propositions à l'agent avec correction par le gestionnaire. [Référentiel](REFERENTIEL-NOMMAGE-PIECES-FISCALES.md)
 
 - [x] Choisir le PDF final par dossier et par année et vérifier la persistance et le refus d’une version étrangère au dossier. [Recette](pilote-vaud/README.md#choisir-la-déclaration-finale)
 
@@ -76,6 +87,10 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 
 ## Précomptabilisation Winbiz Cloud
 
+**Positionnement :** lot de fin de projet, obligatoire avant le déploiement. Démarrer sa réalisation après la stabilisation du front-end et les premières recettes distantes ; terminer l'import réel en environnement Winbiz de test avant toute mise en production.
+
+- [ ] Construire les trois écrans comptables prévus : Fiches Mandats, dépôt/analyse d'un dossier, résultats/CSV/alertes. Ils n'existent pas encore dans le front-end.
+- [x] Regrouper les deux textes d'exigences comptables dans le [cahier des charges Winbiz](CAHIER-DES-CHARGES-WINBIZ.md), en distinguant le périmètre demandé de l'état réellement implémenté.
 - [x] Analyser les deux messages de la direction et documenter le périmètre et les règles à arbitrer. [Roadmap Winbiz](roadmap.md#précomptabilisation-winbiz-cloud)
 - [ ] Faire arbitrer la priorité Vaud / Winbiz et désigner le gestionnaire du test comptable.
 - [ ] Obtenir un fichier accepté dans Winbiz Cloud, les comptes et codes TVA du mandat, les dates d’exercice et un dossier fictif avec écritures attendues.

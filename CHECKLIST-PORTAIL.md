@@ -2,7 +2,9 @@
 
 **Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Vue générale](SUIVI-PROJET.md) · [Règle de synchronisation kDrive](AGENTS.md) · [Rapport et procédure](RAPPORT-2026-12-16.md)
 
-La page statique `/portail/` reste une démonstration visuelle : ses ajouts restent dans l’onglet et disparaissent au rechargement. Un parcours actif séparé fonctionne maintenant en local sur les serveurs Node des ports `4178` (gestionnaire) et `4179` (client), avec stockage SQLite partagé et pièces fictives. Sa recette est décrite dans [le kit du pilote](pilote-vaud/README.md#parcours-client--gestionnaire--client). Le déploiement authentifié de production n’est pas fait.
+La page statique `/portail/` reste une démonstration visuelle : ses ajouts restent dans l’onglet et disparaissent au rechargement. En local, l’accès au pilote connecté est affiché uniquement lorsque `/health` répond HTTP 200 avec CORS pour une origine loopback. La recette du 16 décembre a validé la connexion Alpha, ses deux dossiers, les formats de dépôt, le refus du dossier Bêta et la déconnexion. Le parcours OCR client–agent–gestionnaire est également vérifié sur une pièce fictive. Le service `4179` a été redémarré avec le code courant et son healthcheck répond 200. Le déploiement authentifié de production n’est pas fait. Voir [le rapport du jour](RAPPORT-2026-12-16.md) et [le kit du pilote](pilote-vaud/README.md#parcours-client--gestionnaire--client).
+
+**Écart avec le cahier Winbiz :** l’« Espace client » actuel sert au dépôt de pièces fiscales et à leur publication. Il ne suit pas encore le workflow comptable des deux textes transmis : fiches mandats, dépôt/analyse comptable, écritures et résultats Winbiz. Le front-end devra être complété pour ce workflow avant de terminer le lot Winbiz.
 
 Le rapport initial du 11 décembre (`RAPPORT-2026-12-11.md`), la feuille de route (`roadmap.md`) et le comparatif avant et après (`.hallmark/compare.html`) restent disponibles dans la copie locale du projet.
 
@@ -31,6 +33,18 @@ Le rapport initial du 11 décembre (`RAPPORT-2026-12-11.md`), la feuille de rout
 - [ ] Valider avec le gestionnaire les mots affichés aux clients pour une pièce reçue, validée, publiée ou retirée.
 - [ ] Confirmer qui peut consulter, rattacher, valider et publier les documents pour les dossiers privés et d’entreprise.
 - [ ] Vérifier la démonstration GitHub Pages après déploiement et confirmer où héberger le futur portail privé.
+
+## Front-end restant avant déploiement
+
+- [ ] Faire une revue visuelle manuelle des pages publiques sur ordinateur, tablette et téléphone ; corriger les écarts de mise en page, navigation et contenu constatés.
+- [x] Vérifier le parcours de connexion depuis `/portail/` : connexion Alpha, deux dossiers accessibles, formats de dépôt affichés et accès coupé après déconnexion. La réponse HTTP 200 du healthcheck affiche le lien ; une réponse 401 le masque. [Rapport du 16 décembre](RAPPORT-2026-12-16.md)
+- [x] Redémarrer le service local du port `4179` avec le code courant ; `/health` répond HTTP 200/CORS et le lien connecté s’affiche depuis `/portail/`. [Rapport du 16 décembre](RAPPORT-2026-12-16.md)
+- [x] Suivre une pièce PNG fictive jusqu’au résultat OCR et au PDF dans l’espace client et la fiche gestionnaire. [Rapport du 16 décembre](RAPPORT-2026-12-16.md)
+- [ ] Faire valider les libellés et états d'interface par le cabinet sur le parcours client et gestionnaire, au-delà des pièces fictives déjà testées en local.
+- [ ] Faire évoluer l'« Espace client » au-delà du dépôt fiscal actuel pour intégrer le workflow des trois écrans Winbiz : fiches mandats, dépôt/analyse comptable, résultats/CSV/alertes. [Cahier des charges](CAHIER-DES-CHARGES-WINBIZ.md)
+- [ ] Remplacer la maquette statique `/portail/` par l'interface client reliée au backend de production ; garder séparées la confirmation de dépôt, la validation du gestionnaire et la publication.
+- [ ] Relier l'interface gestionnaire de production aux droits par mandat, aux décisions, aux erreurs de traitement et aux retraits de publication.
+- [ ] Refaire la recette front-end depuis la dernière copie kDrive sur un second ordinateur et sur téléphone avant déploiement.
 
 ## Lot 1 de la roadmap
 

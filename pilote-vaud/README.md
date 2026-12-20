@@ -2,6 +2,8 @@
 
 [Suivi général du projet](../SUIVI-PROJET.md) · [Règles de synchronisation et recette distante](../AGENTS.md) · [Roadmap](../roadmap.md) · [Checklist](../CHECKLIST-ROADMAP.md)
 
+L’agent de classement propose une rubrique du [référentiel fiscal](../REFERENTIEL-NOMMAGE-PIECES-FISCALES.md) à partir des pages OCR. Voir la [commande de recette Infomaniak](#proposition-de-classement-avec-infomaniak).
+
 Tous les documents de ce dossier sont fictifs et portent la mention **TEST**. Les questionnaires PDF servent à vérifier le rattachement des fichiers en attendant le questionnaire fiscal du cabinet.
 
 ## Dépôts à tester
@@ -124,7 +126,7 @@ Après avoir enregistré « Rattachement validé », sélectionner « Traitée �
 
 ## Parcours client → gestionnaire → client
 
-Le parcours local ci-dessous relie le dépôt du client à la file du gestionnaire. Il utilise une base SQLite persistante commune, des comptes Alpha/Bêta et des documents fictifs. Il reste lié à `127.0.0.1` et ne doit pas recevoir de documents réels.
+Le parcours local ci-dessous relie le dépôt du client à la file du gestionnaire et à l’agent OCR. Il utilise une base SQLite persistante commune, des comptes Alpha/Bêta et des documents fictifs. Il reste lié à `127.0.0.1` et ne doit pas recevoir de documents réels. Si le site est lancé sur ce même ordinateur et que le service client du port `4179` répond HTTP 200 à `/health`, avec CORS pour l’origine loopback du site, `/portail/` affiche un lien vers le parcours connecté. Une réponse 401, une erreur réseau ou un ancien processus sans cette route garde le lien caché. La maquette reste visible sans ce service et n’envoie jamais ses propres ajouts à l’agent.
 
 Dans deux fenêtres PowerShell, définir le même dossier de base avant de lancer chaque service. Garder ces deux services ouverts pendant la recette :
 
@@ -146,8 +148,8 @@ node pilote-vaud/espace-client.mjs inviter alpha
 ```
 
 1. Ouvrir `http://127.0.0.1:4179/`, saisir le code à usage unique, puis choisir le dossier Alpha 2026.
-2. Déposer un PDF ou une image fictive du kit. L’interface confirme la réception ; l’agent détecte le format en arrière-plan, conserve l’original et prépare le PDF ainsi que l’OCR. Un nouvel envoi avec la même référence technique n’ajoute pas une seconde copie.
-3. Ouvrir `http://127.0.0.1:4178/`. Le gestionnaire ouvre la pièce, vérifie le texte et le PDF préparé par l’agent, confirme Alpha et l’année 2026, puis enregistre « Rattachement validé » avec un motif.
+2. Déposer un PDF ou une image fictive du kit. L’interface confirme la réception, puis affiche l’état de l’agent : en file, analyse en cours, résultat prêt pour le contrôle ou pièce à vérifier. L’agent détecte le format, conserve l’original et prépare le PDF ainsi que l’OCR. Un nouvel envoi avec la même référence technique n’ajoute pas une seconde copie.
+3. Ouvrir `http://127.0.0.1:4178/`. Une nouvelle pièce déposée apparaît dans la file du gestionnaire sans actualiser la page ; son état OCR y évolue aussi. Le gestionnaire ouvre la pièce ; sa fiche actualise le texte et le lien vers le PDF préparé sans rechargement. Il vérifie le résultat, confirme Alpha et l’année 2026, puis enregistre « Rattachement validé » avec un motif.
 4. Sur la même fiche, choisir **Publier pour le client**. La publication est refusée si le mandat, l’année ou le statut ne correspondent pas à l’autorisation du compte.
 5. Actualiser le dossier Alpha côté client : la pièce passe à **Disponible** et le téléchargement doit correspondre octet pour octet au fichier envoyé.
 6. Créer une invitation Bêta et vérifier que ce compte reçoit un refus s’il ouvre l’URL de téléchargement Alpha. Retirer ensuite la publication depuis la fiche gestionnaire et confirmer que l’ancien lien ne donne plus accès au fichier.
@@ -161,6 +163,8 @@ Depuis la file, ouvrir **Préparer les déclarations finales**, puis **Alpha · 
 ### Tester les accès clients sur PC
 
 Depuis la racine du projet, démarrer `node pilote-vaud/espace-client.mjs`. Dans un autre terminal, lancer `node pilote-vaud/espace-client.mjs inviter alpha`, puis utiliser le code affiché sur [l’espace client local](http://127.0.0.1:4179/). Répéter avec `inviter beta` dans une fenêtre privée distincte. Chaque code est utilisable une fois pendant 15 minutes. Une session dure une heure. Une nouvelle invitation remplace les accès et sessions précédents de ce compte.
+
+Pour vérifier le lien depuis le site, ouvrir `/portail/` sur le même PC et confirmer que `/health` renvoie 200 et `Access-Control-Allow-Origin` pour `http://127.0.0.1:<port-du-site>`. Le 16 décembre 2026, ce parcours a été vérifié sur `4179` : le lien apparaît, Alpha ouvre ses deux dossiers, un accès direct au dossier Bêta est refusé en 404 et la déconnexion ferme la session. Si un ancien service renvoie 401, redémarrer le service depuis le code courant.
 
 Alpha voit ses dossiers 2025 et 2026. Bêta voit son dossier 2025. Vérifier qu’un lien de dossier copié d’un compte vers l’autre est refusé. Lancer `node pilote-vaud/espace-client.mjs revoquer alpha` puis actualiser un ancien lien Alpha pour vérifier la révocation. Les PDF en préparation restent sur le service gestionnaire du port 4178. Les deux services sont réservés au poste local, dont l’utilisateur dispose aussi de l’outil gestionnaire. L’isolation des comptes décrite ici concerne le service client du port 4179.
 
@@ -179,3 +183,18 @@ Pour rendre une déclaration accessible sur le pilote, enregistrer la version fi
 | Accès du futur serveur | Choisir le mode d’accès et vérifier les droits du compte qui l’utilisera. La lecture et le classement via le poste synchronisé sont validés avec l’offre gratuite. |
 
 [Checklist de la roadmap](../CHECKLIST-ROADMAP.md) · [Roadmap](../roadmap.md)
+## Proposition de classement avec Infomaniak
+
+L’agent kDrive produit un rapport `.ocr.json`. Sur un rapport fictif choisi pour le pilote, l’agent de classement transmet le texte des pages à Infomaniak. Le mandat, le chemin local et le PDF restent sur le poste. La sortie JSON contient la rubrique proposée, la page et une citation exacte à comparer avec l’original. Une proposition attend la validation du gestionnaire. L’agent ne réserve aucun numéro de pièce et ne déplace aucun fichier.
+
+Configurer dans l’environnement du processus Node.js `INFOMANIAK_PRODUCT_ID` (identifiant numérique du produit IA), `INFOMANIAK_MODEL` (identifiant d’un modèle de chat disponible pour ce produit) et `INFOMANIAK_API_TOKEN` (jeton Bearer autorisé). Conserver le jeton côté serveur. [API de chat Infomaniak](https://developer.infomaniak.com/docs/api/post/2/ai/%7Bproduct_id%7D/openai/v1/chat/completions)
+
+Depuis la racine du projet, lancer d’abord l’exemple fictif intégré puis, pour tester la sortie de l’OCR, indiquer le rapport choisi.
+
+```powershell
+node pilote-vaud/agent-classement.mjs --demo
+node pilote-vaud/agent-classement.mjs "chemin/vers/rapport-fictif.ocr.json"
+```
+
+Le statut `a_valider` indique une suggestion recevable. Le statut `a_verifier` donne le motif de la revue manuelle, y compris en cas d’indisponibilité du service. Une erreur de configuration interrompt la commande. Pour reproduire la recette hors ligne, lancer `node --test pilote-vaud/agent-classement.test.mjs`. [Rapport du pilote](../RAPPORT-2026-12-20.md)
+

@@ -9,3 +9,9 @@ donner_site_mere/page_d_acceuil.html
 /pilote-vaud/.inventaire-*.tmp
 /pilote-vaud/classement-local/
 /pilote-vaud/.classement-*/
+/tests-triage/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-wal
+*.db-shm

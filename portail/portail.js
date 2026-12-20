@@ -19,6 +19,19 @@ const fileInput = document.querySelector('#upload-files');
 const selectedFiles = document.querySelector('#selected-files');
 const uploadError = document.querySelector('#upload-error');
 const detailDialog = document.querySelector('#document-dialog');
+const localPilotEntry = document.querySelector('#local-pilot-entry');
+
+if (localPilotEntry && ['127.0.0.1', 'localhost'].includes(window.location.hostname)) {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 1200);
+  fetch('http://127.0.0.1:4179/health', {
+    mode: 'cors',
+    cache: 'no-store',
+    signal: controller.signal,
+  }).then((response) => {
+    if (response.ok) localPilotEntry.hidden = false;
+  }).catch(() => {}).finally(() => window.clearTimeout(timeout));
+}
 
 const cases = new Map([
   ['prive', { title: 'Dossier fiscal', description: 'Déclaration d’impôt personnelle, canton de Vaud' }],

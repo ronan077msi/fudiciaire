@@ -1,6 +1,6 @@
 # Avancement du projet — Fiduciaire Pfister
 
-**Suivi du 16 décembre 2026.** Le parcours client–gestionnaire–client a été relié et vérifié localement sur des pièces fictives. La page statique `/portail/` reste une maquette ; le prochain essai de collecte kDrive réunit deux PC, à Madagascar et en Suisse. [Vue générale du projet](SUIVI-PROJET.md) · [Règle de synchronisation kDrive](AGENTS.md) · [Rapport et procédure](RAPPORT-2026-12-16.md) · [Lancer le parcours local](pilote-vaud/README.md#parcours-client--gestionnaire--client)
+**Suivi du 16 décembre 2026.** Le parcours local client–agent–gestionnaire a été vérifié sur des pièces fictives. La connexion Alpha depuis `/portail/`, l’accès aux deux dossiers, les formats de dépôt, le refus d’un accès direct au dossier Bêta et la déconnexion ont passé la recette navigateur. Un dépôt PNG séparé a produit un résultat OCR et un PDF visibles dans les deux interfaces. Le healthcheck CORS répond désormais HTTP 200 sur `4179` ; le site n’affiche l’accès connecté qu’avec une réponse saine. La page `/portail/` publique reste une maquette. [Vue générale du projet](SUIVI-PROJET.md) · [Règle de synchronisation kDrive](AGENTS.md) · [Rapport et procédure](RAPPORT-2026-12-16.md) · [Lancer le parcours local](pilote-vaud/README.md#parcours-client--gestionnaire--client)
 
 ## Objectif
 
@@ -63,6 +63,13 @@ Dans PowerShell :
 
 ```powershell
 Set-Location "C:\Users\HP\Documents\Projet\fudiciaire"
+npm.cmd run dev
+```
+
+Le port par défaut est `5173`. Pour lancer le site sur un autre port, par exemple `5174` :
+
+```powershell
+$env:PFISTER_DEV_PORT = '5174'
 npm.cmd run dev
 ```
 

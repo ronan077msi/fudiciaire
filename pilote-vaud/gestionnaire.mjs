@@ -97,26 +97,62 @@ function fileForm(id, piece, saved, ocrHtml = '') {
     <section aria-labelledby="historique"><h2 id="historique">Historique des décisions</h2>
     ${historique.length ? '<ol>' + historique.map(h => `<li><strong>${escape(h.statut)}</strong> ·
       ${escape(h.dossier || 'Dossier à identifier')} · ${escape(h.annee || 'Année à vérifier')}
-      <br>${escape(h.motif)}<br><small>${h.date_utc ? escape(h.date_utc) + ' UTC' : 'Décision antérieure au journal · date inconnue'}</small></li>`).join('') + '</ol>' : '<p>Aucune décision enregistrée.</p>'}</section>`);
+      <br>${escape(h.motif)}<br><small>${h.date_utc ? escape(h.date_utc) + ' UTC' : 'Décision antérieure au journal · date inconnue'}</small></li>`).join('') + '</ol>' : '<p>Aucune décision enregistrée.</p>'}</section>${depotPortail ? scriptAgent() : ''}`);
 }
 
 function panneauAgent(id) {
   const result = db.prepare('SELECT * FROM traitements_documents WHERE piece=?').get(id);
-  if (!result) return '<section><h2>Traitement du document</h2><p>En attente de l’agent local. Actualisez cette fiche dans quelques secondes.</p></section>';
+  if (!result) return `<section id="agent-panel" data-agent-piece="${escape(id)}" data-agent-state="en_attente"><h2>Agent local de documents</h2><p id="agent-status" role="status" aria-live="polite">En attente de l’agent local.</p><p id="agent-meta"><small>Le résultat apparaîtra ici dès que l’agent aura pris la pièce.</small></p><a id="agent-pdf" hidden target="_blank" rel="noopener">Ouvrir le PDF préparé par l’agent</a><details id="agent-text" hidden><summary>Afficher le texte reconnu</summary><pre id="agent-text-content" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details></section>`;
   let pages = [];
   try { pages = JSON.parse(result.pages_json); } catch {}
   const text = pages.map(page => `Page ${page.page}\n${page.text || ''}`).join('\n\n');
   const clipped = text.length > 30_000;
-  const status = result.statut === 'termine' ? 'Traitement terminé ; contrôlez le texte et le PDF avant classement.'
-    : result.statut === 'en_attente' ? 'En attente de traitement automatique. Actualisez cette fiche dans quelques secondes.'
-      : result.statut === 'en_cours' ? 'Détection, conversion et lecture en cours. Actualisez cette fiche dans quelques secondes.'
-        : result.erreur || (result.ocr_statut === 'no-text-detected' ? 'Aucun texte détecté. Contrôlez l’original et le PDF préparé par l’agent.' : 'Le document doit être vérifié.');
+  const status = messageAgent(result);
   const conversion = result.conversion ? ` · ${result.conversion}` : '';
-  const pdf = result.pdf ? `<p><a href="/pdf-converti/${id}" target="_blank" rel="noopener">Ouvrir le PDF préparé par l’agent</a></p>` : '';
-  return `<section><h2>Agent local de documents</h2><p>${escape(status)}</p><p><small>Format détecté : ${escape(result.mime_detecte || 'en cours')}${escape(conversion)} · ${escape(result.moteur || 'OCR Windows fr-FR')} · aucun appel à une API externe</small></p>${pdf}${text ? `<details><summary>Afficher le texte reconnu</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${escape(text.slice(0, 30_000))}${clipped ? '\n\n[Texte tronqué dans l’interface.]' : ''}</pre></details>` : ''}</section>`;
+  const pdf = result.pdf ? `<a id="agent-pdf" href="/pdf-converti/${id}" target="_blank" rel="noopener">Ouvrir le PDF préparé par l’agent</a>` : '<a id="agent-pdf" hidden target="_blank" rel="noopener">Ouvrir le PDF préparé par l’agent</a>';
+  const details = text ? `<details id="agent-text"><summary>Afficher le texte reconnu</summary><pre id="agent-text-content" style="white-space:pre-wrap;overflow-wrap:anywhere">${escape(text.slice(0, 30_000))}${clipped ? '\n\n[Texte tronqué dans l’interface.]' : ''}</pre></details>` : '<details id="agent-text" hidden><summary>Afficher le texte reconnu</summary><pre id="agent-text-content" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>';
+  return `<section id="agent-panel" data-agent-piece="${escape(id)}" data-agent-state="${escape(result.statut)}"><h2>Agent local de documents</h2><p id="agent-status" role="status" aria-live="polite">${escape(status)}</p><p id="agent-meta"><small>Format détecté : ${escape(result.mime_detecte || 'en cours')}${escape(conversion)} · ${escape(result.moteur || 'OCR Windows fr-FR')} · aucun appel à une API externe</small></p>${pdf}${details}</section>`;
+}
+
+function messageAgent(result) {
+  if (!result) return 'En attente de l’agent local.';
+  if (result.statut === 'termine') return 'Analyse terminée ; contrôlez le texte et le PDF avant classement.';
+  if (result.statut === 'en_attente') return 'Dans la file de traitement automatique.';
+  if (result.statut === 'en_cours') return 'Détection, conversion et lecture en cours.';
+  return result.erreur || (result.ocr_statut === 'no-text-detected'
+    ? 'Aucun texte détecté. Contrôlez l’original et le PDF préparé par l’agent.'
+    : 'Le document doit être vérifié par le gestionnaire.');
+}
+
+function scriptAgent() {
+  return `<script type="module">
+    const panel=document.querySelector('#agent-panel');
+    if(panel){
+      const id=panel.dataset.agentPiece,status=document.querySelector('#agent-status'),meta=document.querySelector('#agent-meta'),pdf=document.querySelector('#agent-pdf'),details=document.querySelector('#agent-text'),text=document.querySelector('#agent-text-content');
+      async function refresh(){
+        try{
+          const response=await fetch('/api/piece/'+encodeURIComponent(id)+'/agent',{cache:'no-store'});
+          if(!response.ok)throw new Error();
+          const result=await response.json();
+          panel.dataset.agentState=result.status;
+          status.textContent=result.message;
+          meta.textContent='Format détecté : '+(result.mime||'en cours')+(result.conversion?' · '+result.conversion:'')+' · '+(result.engine||'OCR Windows fr-FR')+' · aucun appel à une API externe';
+          if(result.pdf){pdf.href='/pdf-converti/'+encodeURIComponent(id);pdf.hidden=false;}
+          text.textContent=result.text;
+          details.hidden=!result.text;
+          if(['en_attente','en_cours'].includes(result.status))setTimeout(refresh,1200);
+        }catch{status.textContent='État de l’agent momentanément indisponible. Actualisez la fiche pour réessayer.';}
+      }
+      if(['en_attente','en_cours'].includes(panel.dataset.agentState))setTimeout(refresh,500);
+    }
+  </script>`;
 }
 
 const server = createServer(async (req, res) => {
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   const host = '127.0.0.1:' + server.address().port;
   const send = (status, body, type = 'text/html; charset=utf-8') => {
     res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
@@ -139,12 +175,67 @@ const server = createServer(async (req, res) => {
       }
     }
     const pieces = catalogue();
+    const agentApi = /^\/api\/piece\/([a-f0-9-]+)\/agent$/.exec(url.pathname);
+    if (req.method === 'GET' && agentApi) {
+      const piece = pieces.get(agentApi[1]);
+      if (!piece || !estDepotPortail(piece[2])) {
+        return send(404, JSON.stringify({ error: 'Pièce de portail introuvable.' }), 'application/json; charset=utf-8');
+      }
+      const result = db.prepare('SELECT * FROM traitements_documents WHERE piece=?').get(agentApi[1]);
+      let pages = [];
+      try { pages = JSON.parse(result?.pages_json || '[]'); } catch {}
+      const text = pages.map(page => `Page ${page.page}\n${page.text || ''}`).join('\n\n');
+      return send(200, JSON.stringify({
+        status: result?.statut || 'en_attente',
+        message: messageAgent(result),
+        mime: result?.mime_detecte || '',
+        conversion: result?.conversion || '',
+        engine: result?.moteur || 'OCR Windows fr-FR',
+        pdf: Boolean(result?.pdf),
+        text: text.slice(0, 30_000) + (text.length > 30_000 ? '\n\n[Texte tronqué dans l’interface.]' : ''),
+      }), 'application/json; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname === '/api/queue') {
+      const queue = [...pieces].map(([id, [, , row]]) => {
+        const result = estDepotPortail(row)
+          ? db.prepare('SELECT statut,erreur,ocr_statut FROM traitements_documents WHERE piece=?').get(id)
+          : null;
+        return { id, portal: Boolean(result), status: result?.statut || '', message: result ? messageAgent(result) : '' };
+      });
+      return send(200, JSON.stringify({ pieces: queue }), 'application/json; charset=utf-8');
+    }
     if (req.method === 'GET' && url.pathname === '/') {
       const summary = url.searchParams.has('ajouts') ? `<p role="status">Lignes à vérifier : ${escape(url.searchParams.get('lignes'))}. Nouvelles pièces : ${escape(url.searchParams.get('ajouts'))}.</p>` : '';
-      return send(200, page('File du gestionnaire', '<p><a href="/declarations">Préparer les déclarations finales</a></p><form action="/importer" method="post"><button>Importer l’inventaire</button></form>' + summary + [...pieces].map(([id, [title,,row]]) => {
+      const rows = [...pieces].map(([id, [title,,row]]) => {
         const d = decision(id, row);
-        return `<article><h2><a href="/piece/${id}">${escape(title)}</a></h2><p>${escape(d.dossier || 'Dossier à identifier')} · ${escape(d.annee || 'Année à vérifier')} · ${escape(d.statut)}</p><small>${row ? escape(row.reception || 'Réception inconnue') : 'Exemple du kit'}</small></article>`;
-      }).join('')));
+        const agent = estDepotPortail(row) ? db.prepare('SELECT * FROM traitements_documents WHERE piece=?').get(id) : null;
+        const agentStatus = agent ? `<p><small data-queue-agent>Agent : ${escape(messageAgent(agent))}</small></p>` : '';
+        return `<article data-queue-piece="${escape(id)}"><h2><a href="/piece/${id}">${escape(title)}</a></h2><p>${escape(d.dossier || 'Dossier à identifier')} · ${escape(d.annee || 'Année à vérifier')} · ${escape(d.statut)}</p><small>${row ? escape(row.reception || 'Réception inconnue') : 'Exemple du kit'}</small>${agentStatus}</article>`;
+      }).join('');
+      const queuePolling = `<script type="module">
+        const queue=document.querySelector('[data-manager-queue]');
+        if(queue){
+          async function refresh(){
+            try{
+              const response=await fetch('/api/queue',{cache:'no-store'});
+              if(!response.ok)throw new Error();
+              const result=await response.json();
+              const current=[...queue.querySelectorAll('[data-queue-piece]')];
+              const known=new Set(current.map(item=>item.dataset.queuePiece));
+              if(result.pieces.length!==current.length||result.pieces.some(piece=>!known.has(piece.id))){location.reload();return;}
+              for(const piece of result.pieces){
+                if(!piece.portal)continue;
+                const item=current.find(entry=>entry.dataset.queuePiece===piece.id);
+                const label=item?.querySelector('[data-queue-agent]');
+                if(label)label.textContent='Agent : '+piece.message;
+              }
+            }catch{}
+            setTimeout(refresh,2500);
+          }
+          setTimeout(refresh,1200);
+        }
+      </script>`;
+      return send(200, page('File du gestionnaire', '<p><a href="/declarations">Préparer les déclarations finales</a></p><form action="/importer" method="post"><button>Importer l’inventaire</button></form>' + summary + `<section data-manager-queue>${rows}</section>${queuePolling}`));
     }
     const publicationMatch = /^\/piece\/([a-f0-9-]+)\/publication$/.exec(url.pathname);
     if (publicationMatch && req.method === 'POST') {
