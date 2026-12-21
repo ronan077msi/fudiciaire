@@ -6,6 +6,8 @@
 
 ## État actuel
 
+**Point du 21 décembre sur la livraison du 20.** Le classement fiscal est disponible en ligne de commande sur la branche pilote (`60f5668`). La file gestionnaire affiche déjà le traitement OCR. L’affichage de la rubrique proposée et de sa citation constitue le prochain travail d’intégration après l’essai du modèle du cabinet. [Rapport et vérification de l’instantané](RAPPORT-2026-12-20.md)
+
 | Chantier | État | Prochaine preuve attendue |
 | --- | --- | --- |
 | Site public Fiduciaire Pfister | Accueil et pages principales réalisés ; vérifications de build consignées. Le serveur de développement est sur `127.0.0.1:5176`. Le lien local vers le pilote connecté exige un `/health` HTTP 200 avec CORS loopback ; son affichage a été vérifié après redémarrage de `4179`. Le contrôle visuel manuel multi-écrans reste ouvert. | Faire la revue visuelle sur ordinateur, tablette et téléphone, puis réaliser la recette du code depuis la copie kDrive sur un second ordinateur. Voir [avancement du site](AVANCEMENT.md), [checklist portail](CHECKLIST-PORTAIL.md) et [historique des travaux](RAPPORT-TRAVAUX.md). |

@@ -13,7 +13,9 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 - [ ] Recetter l’offre Web Infomaniak sur données fictives. Vérifier HTTPS, MFA du cabinet, droits par mandat, pièces hors racine publique, restauration et consommation sur un dossier témoin. [Préparation de la production](roadmap.md#préparation-de-la-production)
 
 - [x] Tester localement la proposition de rubrique et ses cas d’échec avec Infomaniak simulé. [Preuve du 20 décembre](RAPPORT-2026-12-20.md)
-- [ ] Vérifier le même parcours sur une pièce fictive avec un modèle du produit Infomaniak du cabinet.
+- [ ] Tester le modèle Infomaniak du cabinet sur un lot fictif dont le gestionnaire a établi les rubriques attendues avant l’appel. Consigner le nombre de suggestions correctes, d’abstentions et de suggestions erronées, même lorsque la citation est présente dans l’OCR.
+- [ ] Présenter la rubrique, la page et l’extrait dans la file gestionnaire. Vérifier que le gestionnaire peut confirmer ou corriger la proposition.
+- [x] Comparer localement les quatre fichiers de la livraison fiscale avec l’instantané kDrive du 20 décembre. [Périmètre du contrôle](RAPPORT-2026-12-20.md)
 
 - [x] Définir la règle de synchronisation kDrive, l’index de progression et le script de création d’instantanés datés. [Règles](AGENTS.md) · [Vue générale](SUIVI-PROJET.md)
 - [x] Créer la première copie datée dans le dossier kDrive synchronisé : 204 fichiers copiés, 0 erreur, révision source `122dca9`. La confirmation Web et la recette sur second PC restent ouvertes.

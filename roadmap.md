@@ -45,6 +45,8 @@ Le serveur contrôle les droits par mandat sur chaque liste et chaque téléchar
 
 ## Classement fiscal dans kDrive
 
+**Livraison du 20 décembre 2026.** La commande du pilote retourne `a_valider` avec une rubrique, une page et un extrait vérifié, ou `a_verifier` si la pièce demande une revue. Les huit tests avec fournisseur simulé couvrent le comportement technique. La prochaine recette mesure la pertinence des suggestions sur un lot fictif annoté par le cabinet. [Critères de recette](CHECKLIST-ROADMAP.md#avancement-confirmé)
+
 Le pilote Node.js propose une rubrique à partir du rapport OCR et contrôle sa citation. Le prochain jalon est l’essai sur le produit IA Infomaniak du cabinet, suivi de la présentation de la suggestion dans la file gestionnaire. [Recette du 20 décembre](RAPPORT-2026-12-20.md)
 
 Le référentiel propose `FIDUCIAIRE_PFISTER_IMPOTS/ANNÉE/CANTON/CANTON_Nom_Prenom_Année/`. Cette arborescence sert au travail quotidien du cabinet. Le rattachement est établi sur l’identifiant interne du mandat.
