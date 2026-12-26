@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "test": "node --test chatbot.test.mjs \"pilote-vaud/agent-*.test.mjs\"",
     "dev": "node dev.mjs",
     "build": "node build.mjs",
     "preview": "node preview.mjs"

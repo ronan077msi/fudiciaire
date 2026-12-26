@@ -1,0 +1,69 @@
+﻿TEST EN DIRECT DES CINQ AGENTS — FIDUCIAIRE PFISTER
+Guide pour la visio du 24 décembre 2026
+
+Ouvrez Windows PowerShell sur le PC du projet. Copiez uniquement les commandes sous chaque étape, dans l’ordre. Votre patronne peut suivre par partage d’écran.
+
+1. TESTER LES CINQ AGENTS
+
+Set-Location 'C:\Users\HP\Documents\Projet\fudiciaire'
+node --test "pilote-vaud/agent-*.test.mjs"
+
+Attendez le retour de l’invite PowerShell. Résumé attendu et vérifié sur le poste le 24 décembre :
+
+tests 47
+pass 47
+fail 0
+skipped 0
+
+La suite utilise des pièces fictives, le moteur OCR Windows réel et des réponses IA simulées. Elle teste le traitement local des fichiers kDrive. La synchronisation entre la Suisse et Madagascar se vérifie séparément, par un dépôt depuis chaque poste.
+
+2. LIRE LES RÉSULTATS AGENT PAR AGENT
+
+DOCUMENTS / OCR
+Exemple : une photo de facture indique 100.00 CHF HT, 8.10 CHF de TVA et 108.10 CHF TTC.
+Attendu : l’image est convertie en PDF. Le test rouvre le PDF et vérifie que les trois montants sont lisibles sur leurs lignes.
+
+KDRIVE
+Exemple : un fichier porte l’extension .jpg alors que son contenu est un PDF.
+Attendu : le rapport indique « À vérifier ». Les fichiers hors du périmètre de test sont ignorés.
+
+CLASSEMENT FISCAL
+Exemple : le texte « Questionnaire fiscal client » figure en page 2.
+Attendu : rubrique 00_Admin_Questionnaire_Fiscal_Client, page 2, avec la citation exacte.
+
+COMPTABILITÉ
+Exemple de facture fictive :
+Facture
+Fournisseur : Atelier fictif
+Date : 2026-12-21
+Total CHF 120.00
+
+Attendu : type facture, fournisseur Atelier fictif, date 2026-12-21, devise CHF et montant 120.00. Une date impossible ou un total ambigu déclenche une vérification.
+
+AIDE-COMPTABLE
+Exemple : 100.00 CHF HT + 8.10 CHF de TVA = 108.10 CHF TTC.
+Attendu : le contrôle renvoie concordant. Si le TTC imprimé est de 108.11 CHF, le contrôle renvoie a_verifier avec un écart de 1 centime.
+
+3. MONTRER UN APPEL EN DIRECT À INFOMANIAK
+
+Dans la même fenêtre PowerShell, copiez les quatre lignes suivantes. La clé enregistrée dans votre profil Windows est chargée sans être affichée.
+
+Set-Location 'C:\Users\HP\Documents\Projet\fudiciaire'
+$env:INFOMANIAK_PRODUCT_ID = [Environment]::GetEnvironmentVariable('INFOMANIAK_PRODUCT_ID', 'User')
+$env:INFOMANIAK_API_TOKEN = [Environment]::GetEnvironmentVariable('INFOMANIAK_API_TOKEN', 'User')
+node .\pilote-vaud\agent-classement.mjs --demo
+
+Texte fictif déjà inclus dans la démo :
+Questionnaire fiscal client rempli pour la période 2026. Formulaire fictif du cabinet : situation familiale, domicile fiscal et personnes à charge.
+
+Résultat attendu, obtenu lors de l’essai réel du 24 décembre :
+statut  : a_valider
+rubrique : 00_Admin_Questionnaire_Fiscal_Client
+page    : 1
+extrait : citation exacte du texte fictif
+
+Demandez à votre patronne de comparer la rubrique proposée et la citation au document. Si le résultat est a_verifier, lisez le motif affiché et consignez-le. La réponse du modèle peut varier.
+
+4. TEXTE À DIRE PENDANT LA VISIO
+
+« On va vérifier deux choses ensemble. D’abord, est-ce que les cinq agents traitent correctement nos exemples, y compris quand une pièce contient une erreur ? Ensuite, sur un questionnaire fictif, est-ce que l’IA propose la rubrique que vous auriez choisie, et pouvez-vous retrouver sa justification dans le document ? »

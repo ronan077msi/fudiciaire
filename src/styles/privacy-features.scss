@@ -74,6 +74,26 @@
 
 .pf-cookie-panel a { color: var(--pf-burgundy-dark); text-decoration: underline; }
 
+@media (max-height: 30rem) {
+  .pf-cookie-panel {
+    inset-block-start: 5.5rem;
+    inset-block-end: 1rem;
+    max-height: calc(100dvh - 6.5rem);
+  }
+
+  body:has(.pf-cookie-panel:not([hidden])) .pf-contact-widget {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  body:has(.pf-menu-toggle[aria-expanded="true"]) .pf-cookie-panel {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 .pf-policy {
   max-width: 52rem;
   padding-block: 8rem 4rem;

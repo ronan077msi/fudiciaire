@@ -1,4 +1,16 @@
 # Checklist de la roadmap — Espace client Fiduciaire Pfister
+**Mise à jour du héros, 26 décembre 2026.** La grille desktop passe à 1800 px avec une colonne photo élargie (2.4fr/8.6fr). L’image reste entière et proportionnelle. Sa marge supérieure est calculée pour placer son bord à 5,5rem du haut, soit environ 3 px sous la navbar desktop de 84 px. Le contrôle visuel reste à faire ; voir le [rapport](RAPPORT-2026-12-26.md).
+
+
+**24 décembre 2026.** La démo fiscale a proposé la rubrique attendue sur un questionnaire fictif via Infomaniak. La mesure sur lot annoté reste ouverte. [Essai et contrôles](RAPPORT-2026-12-24.md).
+
+**Site public, 26 décembre 2026.** Audit Chrome précédent des 15 routes aux six largeurs 320–1920 px et aux sept zooms 50–400 %. Contrôle ciblé antérieur du héros aux sept largeurs : aucun débordement horizontal. Dernière retouche : proportions d’image 1281 × 679 reprises dans HTML/CSS, titre réduit, plafond intérieur élargi à 1320 px et photo desktop avancée de 1,5rem ; Chrome/WebKit cible les scrollbars verticales, l’horizontale reste disponible et Firefox conserve ses barres standard. Build complet et compilation Sass réussis. La photo entière va au bord droit dès 1200 px, reste dans la colonne droite entre 768 et 1199 px, puis passe au-dessus du texte sous 768 px. Contrôle visuel Chrome de la dernière retouche à refaire. Menu mobile contrôlé, citation visible dans les sept langues et encart « Votre fiduciaire à Lausanne » retiré de l’accueil. La revue sur appareils réels reste ouverte. [Rapport](RAPPORT-2026-12-26.md).
+
+- [x] Exécuter la suite complète sous Windows et vérifier les deux modèles autorisés sur fournisseur simulé. 49 tests réussis. [Rapport du 22 décembre](RAPPORT-2026-12-22.md).
+- [x] Traiter dix dépôts simultanés en local et vérifier le rattachement et le TTC des dix pièces.
+- [ ] Rejouer le lot sur la cible, vérifier le moteur OCR sous le compte de service et restaurer une sauvegarde SQLite.
+- [ ] Activer les secrets côté serveur et vérifier la consommation sur pièces fictives.
+- [ ] Comparer le journal importé dans Winbiz Cloud au lot attendu par le cabinet, y compris les lignes rejetées.
 
 **Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Vue générale](SUIVI-PROJET.md) · [Règle de synchronisation](AGENTS.md) · [Rapport et procédure](RAPPORT-2026-12-16.md)
 
@@ -89,6 +101,9 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 
 ## Précomptabilisation Winbiz Cloud
 
+- [x] Tester le premier extracteur comptable sur des réponses simulées. [Résultats](RAPPORT-2026-12-21.md)
+- [ ] Mesurer la justesse des champs sur un lot fictif annoté avec le modèle du cabinet avant intégration au parcours comptable.
+
 **Positionnement :** lot de fin de projet, obligatoire avant le déploiement. Démarrer sa réalisation après la stabilisation du front-end et les premières recettes distantes ; terminer l'import réel en environnement Winbiz de test avant toute mise en production.
 
 - [ ] Construire les trois écrans comptables prévus : Fiches Mandats, dépôt/analyse d'un dossier, résultats/CSV/alertes. Ils n'existent pas encore dans le front-end.
@@ -97,6 +112,8 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 - [ ] Faire arbitrer la priorité Vaud / Winbiz et désigner le gestionnaire du test comptable.
 - [ ] Obtenir un fichier accepté dans Winbiz Cloud, les comptes et codes TVA du mandat, les dates d’exercice et un dossier fictif avec écritures attendues.
 - [ ] Valider les règles de rapprochement, de ventilation et de doublons, ainsi que le traitement des devises, des avoirs, des investissements et des contrats.
+- [ ] Rapprocher automatiquement dans Node.js la facture en devise et le débit réel en CHF, en distinguant les frais bancaires, sans appel IA.
+- [ ] Récupérer séparément le cours officiel de l’AFC applicable à la TVA et calculer le montant en CHF dans Node.js, sans appel IA.
 - [ ] Importer le premier dossier de restauration en test. Vérifier les ventes, les commissions, la TVA, la banque, les comptes 1090 et 1099, les pièces sources et les éventuelles lignes rejetées.
 - [ ] Tester les échéances sur deux exercices, la relance d’un export et la clôture anticipée après un import partiel.
 - [ ] Valider les accès, l’archivage, la purge et les conditions de rétention du prestataire OCR/IA avant l’utilisation de pièces réelles.
@@ -109,3 +126,5 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 - [ ] Désigner le gestionnaire pilote et lui faire valider les deux dossiers fictifs Vaud. Valider les règles de numérotation, de vérification et de publication.
 - [ ] Confirmer l’export de la base clients, le fournisseur de messagerie et les habilitations des dossiers privés et d’entreprise.
 - [ ] Choisir le stockage de référence du portail et faire valider les prestataires, les lieux de traitement et la conservation avant l’ouverture à de vrais clients.
+
+[Guide de test en direct des cinq agents](TEST-EN-DIRECT-DES-AGENTS.txt) — commandes et résultats attendus pour la visio.

@@ -1,8 +1,5 @@
 /*! Hallmark · genre éditorial · Fiduciaire Pfister · gestion et conseil */
 // La photo ancre le propos. Les lignes et les espaces structurent la lecture des prestations.
-html:has(body[data-page="gestion"]),
-html:has(body[data-page="marketing"]),
-body:is([data-page="gestion"], [data-page="marketing"]) { overflow-x: clip; }
 body:is([data-page="gestion"], [data-page="marketing"]) { min-width: 0; }
 
 body:is([data-page="gestion"], [data-page="marketing"]) .pf-dom-skip:focus {

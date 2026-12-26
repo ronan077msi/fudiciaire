@@ -1,7 +1,5 @@
 // Hallmark — composition éditoriale dans la palette Fiduciaire Pfister.
 // Revue — repères de lecture, offres alignées et navigation au clavier.
-html:has(body[data-page="domiciliation"]),
-body[data-page="domiciliation"] { overflow-x: clip; }
 body[data-page="domiciliation"] { min-width: 0; }
 
 .pf-dom {

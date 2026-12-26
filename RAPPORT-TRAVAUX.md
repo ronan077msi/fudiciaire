@@ -1,6 +1,6 @@
 # Rapport des travaux — Fiduciaire Pfister
 
-[Suivi général du projet](SUIVI-PROJET.md) · [Roadmap](roadmap.md) · [Checklist](CHECKLIST-ROADMAP.md)
+[Suivi général du projet](SUIVI-PROJET.md) · [Roadmap](roadmap.md) · [Checklist](CHECKLIST-ROADMAP.md) · [Audit responsive du 26 décembre](RAPPORT-2026-12-26.md)
 
 **Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Rapport et procédure](RAPPORT-2026-12-16.md)
 
@@ -117,3 +117,7 @@ Reconcevoir progressivement la page d’accueil du site de Fiduciaire Pfister à
 - `npm.cmd run build` réussi ; la route `/salaires-rh.html` et les destinations Contact, téléphone et e-mail ont été vérifiées dans le build local.
 - Page Salaires & RH traduite dans les six langues du sélecteur ; titres, contenus, listes, liens de navigation et textes alternatifs sont localisés.
 - Object Sans est déclaré en première préférence pour cette page ; Montserrat sert de repli si la police n’est pas disponible sur l’appareil.
+
+## Contrôle responsive du site — 26 décembre 2026
+
+Audit Chrome précédent des 15 routes aux six largeurs demandées et sept zooms. Le contrôle ciblé antérieur des largeurs 320, 375, 768, 1024, 1280, 1440 et 1920 px ne relevait pas de débordement horizontal. La grille d’origine en deux colonnes est restaurée. Après le recadrage utilisateur à 1281 × 679, les rapports d’aspect HTML/CSS sont alignés et le titre du héros est réduit. Le plafond intérieur passe de 1240 à 1320 px ; la photo desktop garde la grille plus large et avance de 1,5rem dans l’espace entre colonnes. La règle Chrome/WebKit vise les scrollbars verticales, sans masquer l’horizontale. Firefox conserve ses barres standard. Build et compilation Sass réussis, vérification visuelle Chrome à refaire. La photo entière remplit les marges et le bord droit dès 1200 px, reste dans la colonne droite entre 768 et 1199 px, puis passe au-dessus du texte en pleine largeur sous 768 px. Le test du menu mobile confirme l’accès au dernier lien et la fermeture par Échap. La citation « En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne. » est visible dans les sept langues. L’encart « Votre fiduciaire à Lausanne » a été retiré de l’accueil. Les autres correctifs portent sur le débordement du héros, le clipping horizontal des pages, la largeur minimale du document et les colonnes des cartes Salaires & RH. [Rapport détaillé](RAPPORT-2026-12-26.md).

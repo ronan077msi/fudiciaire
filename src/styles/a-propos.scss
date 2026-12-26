@@ -1,7 +1,5 @@
 /*! Hallmark · genre éditorial · palette Fiduciaire Pfister · compositions asymétriques */
 // Les photos accompagnent le propos. Les services se lisent rapidement et restent accessibles au clavier.
-html:has(body[data-page="a-propos"]),
-body[data-page="a-propos"] { overflow-x: clip; }
 body[data-page="a-propos"] { min-width: 0; }
 
 body[data-page="a-propos"] .pf-dom-skip:focus {

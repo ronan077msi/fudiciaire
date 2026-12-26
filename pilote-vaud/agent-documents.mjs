@@ -15,7 +15,18 @@ export function preparerAgentDocuments(db) {
     moteur TEXT NOT NULL DEFAULT '', ocr_statut TEXT NOT NULL DEFAULT '',
     pages_json TEXT NOT NULL DEFAULT '[]', erreur TEXT NOT NULL DEFAULT '',
     date_utc TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  )`);
+  );
+  CREATE INDEX IF NOT EXISTS idx_traitements_file ON traitements_documents(statut,date_utc,piece)`);
+}
+
+export function consulterTraitement(db, piece) {
+  return db.prepare(`SELECT statut, mime_detecte, conversion, moteur, ocr_statut, pages_json, erreur,
+    (pdf IS NOT NULL OR conversion='PDF conservé') AS pdf FROM traitements_documents WHERE piece=?`).get(piece);
+}
+
+export function lirePdfPrepare(db, piece) {
+  return db.prepare(`SELECT COALESCE(t.pdf, CASE WHEN t.conversion='PDF conservé' THEN p.contenu END) AS pdf
+    FROM traitements_documents t JOIN pieces_importees p ON p.id=t.piece WHERE t.piece=?`).get(piece)?.pdf;
 }
 
 export function ajouterAuTraitement(db, piece, mime) {
@@ -53,14 +64,14 @@ export function demarrerAgentDocuments(db) {
 
       let pdf, ocr, conversion;
       if (mimeDetecte === 'application/pdf') {
-        pdf = contenu;
+        pdf = null;
         ocr = await reconnaitreTexte(contenu, mimeDetecte);
         conversion = 'PDF conservé';
       } else {
         ({ pdf, ocr } = await convertirImageEnPdf(contenu, mimeDetecte));
         conversion = 'Image convertie en PDF';
       }
-      const statut = ocr.status === 'error' || ocr.status === 'no-text-detected' ? 'a_verifier' : 'termine';
+      const statut = ocr.status === 'text-extracted' ? 'termine' : 'a_verifier';
       db.prepare(`UPDATE traitements_documents SET mime_detecte=?,statut=?,conversion=?,pdf=?,moteur=?,
         ocr_statut=?,pages_json=?,erreur=?,date_utc=CURRENT_TIMESTAMP WHERE piece=?`)
         .run(mimeDetecte, statut, conversion, pdf, ocr.engine || 'Windows OCR (fr-FR)', ocr.status,

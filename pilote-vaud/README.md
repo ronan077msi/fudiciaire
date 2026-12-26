@@ -187,7 +187,7 @@ Pour rendre une déclaration accessible sur le pilote, enregistrer la version fi
 
 L’agent kDrive produit un rapport `.ocr.json`. Sur un rapport fictif choisi pour le pilote, l’agent de classement transmet le texte des pages à Infomaniak. Le mandat, le chemin local et le PDF restent sur le poste. La sortie JSON contient la rubrique proposée, la page et une citation exacte à comparer avec l’original. Une proposition attend la validation du gestionnaire. L’agent ne réserve aucun numéro de pièce et ne déplace aucun fichier.
 
-Configurer dans l’environnement du processus Node.js `INFOMANIAK_PRODUCT_ID` (identifiant numérique du produit IA), `INFOMANIAK_MODEL` (identifiant d’un modèle de chat disponible pour ce produit) et `INFOMANIAK_API_TOKEN` (jeton Bearer autorisé). Conserver le jeton côté serveur. [API de chat Infomaniak](https://developer.infomaniak.com/docs/api/post/2/ai/%7Bproduct_id%7D/openai/v1/chat/completions)
+Configurer `INFOMANIAK_PRODUCT_ID` et le jeton dans l’environnement privé du processus Node.js. Le classement utilise `INFOMANIAK_CLASSEMENT_API_TOKEN` et la comptabilité `INFOMANIAK_COMPTABILITE_API_TOKEN`, avec `INFOMANIAK_API_TOKEN` en repli. Mistral Small 4 est le modèle par défaut. Qwen 3.5 397B est disponible sur sélection explicite. Chaque invocation autorise un seul appel et 512 tokens de sortie au maximum. Conserver les secrets hors du frontend, des journaux et des copies de projet. [Identifiants de modèles et configuration](../RAPPORT-2026-12-22.md#configuration-des-agents-ia)
 
 Depuis la racine du projet, lancer d’abord l’exemple fictif intégré puis, pour tester la sortie de l’OCR, indiquer le rapport choisi.
 

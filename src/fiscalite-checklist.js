@@ -6,6 +6,7 @@ export const taxChecklist = [
       'Déclaration fiscale et avis de taxation de l’année précédente.',
       'État civil au 31 décembre et justificatifs officiels en cas de mariage, divorce, séparation de fait ou veuvage durant l’année.',
       'Coordonnées bancaires : numéro IBAN suisse complet pour les remboursements.',
+      'Si vous en avez un, copie du permis de séjour L, B, C ou G. En cas d’arrivée en Suisse, de départ ou de changement de canton, indiquez les dates et les domiciles avant et après le déménagement.',
     ],
   },
   {
@@ -14,6 +15,8 @@ export const taxChecklist = [
       'Noms et dates de naissance exactes de tous les enfants à charge.',
       'Attestations d’études ou d’apprentissage précisant le type de formation et la date de fin prévue.',
       'Justificatifs et factures de garde externe : crèche, maman de jour ou accueil parascolaire.',
+      'En cas de séparation, jugement ou convention précisant la garde alternée et l’exercice de l’autorité parentale conjointe, selon votre situation.',
+      'Si vous soutenez une personne dans le besoin en Suisse ou à l’étranger, joignez les justificatifs de sa situation et les preuves des versements.',
     ],
   },
   {
@@ -32,6 +35,8 @@ export const taxChecklist = [
       'Assurance-maladie : attestation fiscale annuelle des primes et décision d’octroi d’un éventuel subside.',
       'Frais médicaux restés à votre charge : franchises, pharmacie, dentiste ou lunettes.',
       'Dons : reçus officiels des versements à des organisations d’utilité publique ou à des partis politiques.',
+      'Décompte annuel de la caisse-maladie indiquant la franchise, les quotes-parts et les remboursements pour établir les frais restés à votre charge.',
+      'Frais liés à un handicap : factures, remboursements et, selon le cas, attestation médicale ou décision de l’assurance-invalidité (AI).',
     ],
   },
   {
@@ -41,6 +46,9 @@ export const taxChecklist = [
       'Si ces données diffèrent du certificat, précisez le taux d’activité réel, le lieu de travail effectif et les dates d’engagement.',
       'Indépendants : bilans complets, comptes de résultat, relevés bancaires professionnels, attestations d’allocations familiales et factures.',
       'Rentiers et autres revenus : attestations de rentes AVS, AI et de caisse de pension, de chômage ou d’indemnités journalières APG/SUVA.',
+      'Attestations des indemnités journalières maladie (IJM) et des allocations familiales versées séparément du salaire. Signalez les montants déjà inclus dans le certificat de salaire.',
+      'Revenus étrangers : attestations précisant le pays, la nature du revenu, le montant et la devise.',
+      'Retraits en capital du 2e pilier (LPP) ou du pilier 3a : attestation de versement avec date et montant.',
     ],
   },
   {
@@ -59,6 +67,8 @@ export const taxChecklist = [
       'Factures détaillées des frais d’entretien, de réparation ou de rénovation.',
       'Attestations des intérêts et du solde de la dette hypothécaire au 31 décembre.',
       'Locataires : selon votre canton, montant exact du loyer net annuel payé, hors charges.',
+      'Année de construction du bien et, pour la résidence principale occupée par son propriétaire, avis de valeur locative applicable à la période fiscale, si pertinent.',
+      'Assurance bâtiment (ECA ou assureur privé), décompte des frais de gérance et décompte annuel de la propriété par étages (PPE), selon le bien.',
     ],
   },
   {
@@ -68,6 +78,8 @@ export const taxChecklist = [
       'Relevés des portefeuilles de courtage, titres, actions et cryptomonnaies au 31 décembre, avec historique des transactions si nécessaire.',
       'Attestation de la valeur de rachat des assurances-vie au 31 décembre.',
       'Véhicules : marque, modèle, année d’achat, prix d’acquisition et contrats de leasing.',
+      'Dividendes et intérêts : relevés fiscaux indiquant les rendements bruts et l’impôt anticipé suisse retenu, le cas échéant (35 %).',
+      'Métaux précieux (or, argent) : inventaire au 31 décembre. Comptes à l’étranger ou auprès de néobanques (Revolut, Wise, etc.) : relevé annuel avec solde, devise et intérêts.',
     ],
   },
   {
@@ -77,6 +89,7 @@ export const taxChecklist = [
       'Justificatifs d’utilisation d’un véhicule privé lorsqu’il est nécessaire pour le travail.',
       'Repas hors domicile : nombre de jours de repas pris à l’extérieur.',
       'Factures de formation continue liée à l’emploi actuel.',
+      'Si vous logez près de votre travail en semaine (double ménage), joignez le bail du logement secondaire et les justificatifs des trajets hebdomadaires vers votre domicile fiscal.',
     ],
   },
   {

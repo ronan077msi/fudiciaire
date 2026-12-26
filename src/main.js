@@ -1,8 +1,6 @@
 import siteData from '../site-data.json';
 import navbarLogo from '../assets/logo_bg_blanc.png';
 import heroTeamPhoto from '../assets/img_heros.jpeg';
-import aboutLausannePhoto from '../assets/hero-lausanne-960.webp';
-import aboutLausannePhotoSmall from '../assets/hero-lausanne-480.webp';
 import trustPhoto from '../assets/13384.jpg';
 import contactPhoto from '../assets/2patron.jpeg';
 import testimonialPhoto from '../assets/temoignage/img_section_temoignage.jpg';
@@ -345,7 +343,7 @@ if (isContactPage) {
         </div>
       </section>
       <section class="container pf-container pf-contact-page__content" aria-label="Formulaire et coordonnées de contact">
-        <div class="row g-4 g-xl-5 align-items-stretch">
+        <div class="row g-4 align-items-stretch">
           <div class="col-lg-7">
             <form class="pf-contact-form" id="pfContactForm">
               <div class="pf-contact-form__heading">
@@ -529,7 +527,7 @@ appRoot.innerHTML = `
       </div>
       <figure class="pf-hero__photo">
         <img src="${heroTeamPhoto}"
-          width="1408" height="768"
+          width="1281" height="679"
           alt="Photo de groupe dans les bureaux de la Fiduciaire Pfister"
           fetchpriority="high" />
       </figure>
@@ -537,7 +535,7 @@ appRoot.innerHTML = `
 
     <section class="pf-trust" aria-labelledby="pf-trust-title">
       <div class="container pf-container">
-        <div class="row align-items-center g-4 g-lg-5">
+        <div class="row align-items-center g-4">
           <div class="col-lg-5">
             <figure class="pf-trust__photo">
               <img src="${trustPhoto}" alt="Des personnes échangent autour d’un échiquier et de documents." loading="lazy" />
@@ -548,7 +546,8 @@ appRoot.innerHTML = `
               <h2 id="pf-trust-title">Des dossiers suivis et des démarches claires</h2>
               <p class="pf-trust__promise">Nous suivons vos dossiers et vous indiquons les pièces à fournir ou à vérifier.</p>
               <h3>Pourquoi nous choisir ?</h3>
-              <p>Nous classons et vérifions vos pièces dans nos outils comptables numériques. Vous retrouvez plus facilement vos documents.</p>
+              <p class="pf-trust__description">Nous classons et vérifions vos pièces dans nos outils comptables numériques. Vous retrouvez plus facilement vos documents.</p>
+              <blockquote class="pf-trust__quote">« En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne. »</blockquote>
             </div>
           </div>
         </div>
@@ -584,21 +583,6 @@ appRoot.innerHTML = `
           <li>${icon('people')}<span>Gestion RH</span></li>
           <li class="pf-tools__more">Et bien plus !</li>
         </ul>
-      </div>
-    </section>
-
-    <section class="pf-about pf-section" id="apropos" aria-labelledby="pf-about-title">
-      <div class="container pf-container pf-about__layout">
-        <div class="pf-about__content">
-          <h2 id="pf-about-title">Votre fiduciaire à Lausanne</h2>
-          <p class="pf-about__copy">Nous accompagnons les particuliers, les indépendants et les entreprises en Suisse. Dès le premier échange, nous examinons votre situation et vos priorités.</p>
-          <p class="pf-about__detail">Nous tenons vos comptes ou préparons votre déclaration d’impôts selon le mandat. Nous fixons avec vous les modalités du suivi.</p>
-          <a class="btn pf-button pf-button--primary" href="${aboutNavItem.href}">Découvrir notre fiduciaire</a>
-        </div>
-        <figure class="pf-about__photo">
-          <img src="${aboutLausannePhoto}" srcset="${aboutLausannePhotoSmall} 480w, ${aboutLausannePhoto} 960w"
-            sizes="(min-width: 768px) 42vw, 94vw" alt="" loading="lazy" decoding="async" />
-        </figure>
       </div>
     </section>
 
@@ -698,7 +682,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     '.pf-section-heading',
     '.pf-tools__marquee',
     '.pf-tools__capabilities li',
-    '.pf-about__content',
     '.pf-testimonials__intro',
     '.pf-testimonials__cta',
     '.pf-cta__content',

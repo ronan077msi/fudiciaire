@@ -1,0 +1,29 @@
+### 1. Avant les dépôts, lancez la surveillance kDrive
+
+Ouvrez PowerShell et collez ces deux lignes :
+
+cd 'C:\Users\HP\Documents\Projet\fudiciaire'
+node .\pilote-vaud\agent-kdrive.mjs 'C:\Users\HP\kDrive interne@ik.me'
+
+Quand vous voyez « Agent kDrive prêt », laissez cette fenêtre ouverte. Vous pouvez alors déposer vos deux PDF Bêta pendant que votre patronne dépose ses deux PDF Alpha. Une fois les fichiers synchronisés sur votre PC, l’agent affiche leur traitement. Gardez les noms d’origine des quatre fichiers fictifs pour que l’agent les reconnaisse.
+
+### 2. Après les dépôts, lancez le classement Alpha/Bêta
+
+Ouvrez une deuxième fenêtre PowerShell et collez :
+
+cd 'C:\Users\HP\Documents\Projet\fudiciaire'
+node .\pilote-vaud\generer-inventaire.ts --classer-kdrive-test 'C:\Users\HP\kDrive interne@ik.me'
+
+Ouvrez ensuite kDrive Web → CLASSEMENT_VAUD_AUTO_TEST et partagez votre écran. Vérifiez ensemble le questionnaire et le certificat de chaque dossier. Si le programme signale un doublon lié à un essai précédent, vérifiez dans la boîte de dépôt l’heure des nouveaux envois.
+
+### 3. Pour montrer aussi l’IA Infomaniak
+
+Dans la deuxième fenêtre, collez :
+
+$env:INFOMANIAK_PRODUCT_ID = [Environment]::GetEnvironmentVariable('INFOMANIAK_PRODUCT_ID', 'User')
+$env:INFOMANIAK_API_TOKEN = [Environment]::GetEnvironmentVariable('INFOMANIAK_API_TOKEN', 'User')
+node .\pilote-vaud\agent-classement.mjs --demo
+
+Cette commande utilise la clé enregistrée et envoie un exemple fictif intégré à Infomaniak. Vous pouvez la tester avant l’appel. Le résultat a_valider affiche une suggestion à relire avec votre patronne. Si vous voyez a_verifier, lisez le motif affiché. La démonstration IA est indépendante des quatre PDF déposés.
+
+À la fin de la visio, revenez dans la première fenêtre et appuyez sur Ctrl+C pour arrêter la surveillance.

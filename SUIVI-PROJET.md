@@ -1,4 +1,12 @@
 # Suivi général — Fiduciaire Pfister
+**Mise à jour du héros, 26 décembre 2026.** La grille desktop passe à 1800 px avec une colonne photo élargie (2.4fr/8.6fr). L’image reste entière et proportionnelle. Sa marge supérieure est calculée pour placer son bord à 5,5rem du haut, soit environ 3 px sous la navbar desktop de 84 px. Le contrôle visuel reste à faire ; voir le [rapport](RAPPORT-2026-12-26.md).
+
+
+**26 décembre 2026.** La photo recadrée du héros est maintenant déclarée à 1281 × 679 px dans HTML et CSS. Le titre est légèrement réduit pour dégager de l’espace. Le plafond intérieur passe de 1240 à 1320 px sur les grands écrans ; la photo garde la grille 2.8fr/8.2fr et avance de 1,5rem dans l’espace entre colonnes. La règle Chrome/WebKit cible la barre verticale ; aucune règle générale ne masque l’horizontale. Le défilement reste actif et Firefox conserve ses barres standard. Entre 768 et 1199 px, la photo reste dans la colonne droite ; sous 768 px, elle passe au-dessus du texte en pleine largeur. Le build complet, la compilation Sass et les réponses HTTP locales ont réussi ; l’inspection visuelle du dernier réglage reste à faire. L’audit précédent couvrait les six largeurs et sept zooms demandés. La citation sur la stratégie en finance et aux échecs est visible dans les sept langues ; l’encart « Votre fiduciaire à Lausanne » a été retiré de l’accueil. La revue sur appareils physiques reste ouverte. [Rapport responsive et contenu](RAPPORT-2026-12-26.md).
+
+**24 décembre 2026.** La démo fiscale a proposé la rubrique attendue sur un questionnaire fictif via Infomaniak. La mesure sur lot annoté reste ouverte. [Essai et contrôles](RAPPORT-2026-12-24.md).
+
+**22 décembre 2026.** Les 49 tests locaux passent. Le pilote conserve SQLite et une file OCR pour la première recette hébergée. L’activation des clés IA côté serveur, la validation de l’OCR sur la cible et le premier import Winbiz rapproché restent ouverts. [Bilan, essai des dix dépôts et décisions](RAPPORT-2026-12-22.md).
 
 **Mise à jour du 20 décembre 2026.** Utiliser cette page pour retrouver l’état global, puis ouvrir la roadmap ou la checklist de chaque chantier. Toute avancée doit être copiée dans kDrive et vérifiée à distance avant déploiement, selon les [règles du projet](AGENTS.md).
 
@@ -6,11 +14,13 @@
 
 ## État actuel
 
+**Comptabilité, 21 décembre.** Premier agent dédié à la lecture des factures et avoirs après OCR, testé en ligne de commande avec fournisseur simulé. Le moteur d’écritures et l’export Winbiz restent à construire. [Recette locale](RAPPORT-2026-12-21.md)
+
 **Point du 21 décembre sur la livraison du 20.** Le classement fiscal est disponible en ligne de commande sur la branche pilote (`60f5668`). La file gestionnaire affiche déjà le traitement OCR. L’affichage de la rubrique proposée et de sa citation constitue le prochain travail d’intégration après l’essai du modèle du cabinet. [Rapport et vérification de l’instantané](RAPPORT-2026-12-20.md)
 
 | Chantier | État | Prochaine preuve attendue |
 | --- | --- | --- |
-| Site public Fiduciaire Pfister | Accueil et pages principales réalisés ; vérifications de build consignées. Le serveur de développement est sur `127.0.0.1:5176`. Le lien local vers le pilote connecté exige un `/health` HTTP 200 avec CORS loopback ; son affichage a été vérifié après redémarrage de `4179`. Le contrôle visuel manuel multi-écrans reste ouvert. | Faire la revue visuelle sur ordinateur, tablette et téléphone, puis réaliser la recette du code depuis la copie kDrive sur un second ordinateur. Voir [avancement du site](AVANCEMENT.md), [checklist portail](CHECKLIST-PORTAIL.md) et [historique des travaux](RAPPORT-TRAVAUX.md). |
+| Site public Fiduciaire Pfister | Pages principales réalisées ; audit précédent des 15 routes aux six largeurs 320, 375, 768, 1024, 1440 et 1920 px et aux zooms 50, 80, 100, 125, 150, 200 et 400 %. Contrôle ciblé antérieur du héros : aucun débordement horizontal aux sept largeurs. Photo entière pleine hauteur jusqu’au bord droit dès 1200 px ; colonne droite entre 768 et 1199 px ; pleine largeur au-dessus du texte sous 768 px. Dernière retouche : plafond intérieur élargi de 1240 à 1320 px, recadrage 1281 × 679 repris dans HTML/CSS, titre réduit et photo desktop avancée de 1,5rem. Barre verticale ciblée en Chrome/WebKit, barre horizontale non masquée ; Firefox conserve ses barres standard. Build complet et compilation Sass réussis, contrôle visuel à refaire. Menu mobile vérifié. Citation visible et localisée dans les sept langues ; encart « Votre fiduciaire à Lausanne » retiré de l’accueil. Serveur local sur `127.0.0.1:5173` ; healthcheck du pilote vérifié sur `4179`. La revue visuelle sur appareils reste ouverte. | Revoir visuellement sur appareils réels, puis réaliser la recette du code depuis la copie kDrive sur un second ordinateur. Voir [audit responsive](RAPPORT-2026-12-26.md), [avancement du site](AVANCEMENT.md), [checklist portail](CHECKLIST-PORTAIL.md) et [historique des travaux](RAPPORT-TRAVAUX.md). |
 | Pilote fiscal Vaud et kDrive | Réceptions/classement fictifs vérifiés ; agent kDrive a converti une image fictive depuis le dossier synchronisé et a produit un PDF relisible et un rapport OCR. | Confirmer les sorties sur kDrive Web, puis effectuer un essai réel de synchronisation entre deux ordinateurs, Madagascar et Suisse. Voir [rapport du 16 décembre](RAPPORT-2026-12-16.md) et [kit de recette](pilote-vaud/README.md). |
 | Portail client et file gestionnaire | Connexion Alpha, deux dossiers, accès Bêta refusé (404), dépôt PNG, OCR, conversion PDF, mise à jour des deux interfaces et déconnexion vérifiés sur données fictives. Healthcheck HTTP 200/CORS et affichage du lien confirmés sur `4179`. Parcours local sur SQLite ; aucun écran Winbiz ni déploiement de production. | Faire valider les libellés avec le cabinet, puis consigner la recette distante kDrive avant le lot front-end comptable. Voir [travaux front-end ouverts](CHECKLIST-PORTAIL.md#front-end-restant-avant-déploiement), le [kit du pilote](pilote-vaud/README.md#parcours-client--gestionnaire--client) et le [cahier Winbiz](CAHIER-DES-CHARGES-WINBIZ.md). |
 | OCR et IA | L’agent Node.js propose une rubrique du référentiel avec page et extrait. Huit tests passent avec Infomaniak simulé. | Tester sur le produit IA du cabinet avec une pièce fictive et faire valider les suggestions par le gestionnaire. Voir le [rapport](RAPPORT-2026-12-20.md). |
@@ -21,7 +31,7 @@
 
 1. Ouvrir dans kDrive Web `_DERNIERE-SYNCHRO.txt`, puis confirmer que la copie de projet et les résultats de conversion kDrive sont visibles.
 2. Réaliser l'essai de dépôt simultané depuis Madagascar et la Suisse : ouvrir le lien de la boîte kDrive sur les deux postes, déposer les quatre PDF fictifs, puis vérifier les quatre réceptions, leur contenu et leur rattachement. Cet essai n'exige pas de copier le code ni d'exécuter un build sur ces postes.
-3. Terminer la revue visuelle du site public et les interfaces client/gestionnaire ; consigner les retours de la recette distante et mobile dans [CHECKLIST-PORTAIL.md](CHECKLIST-PORTAIL.md).
+3. Terminer la revue visuelle manuelle sur appareils réels du site public et des interfaces client/gestionnaire ; consigner les retours de la recette distante et mobile dans [CHECKLIST-PORTAIL.md](CHECKLIST-PORTAIL.md). Le contrôle responsive Chrome est consigné dans [le rapport du 26 décembre](RAPPORT-2026-12-26.md).
 4. Pour la recette du code avant déploiement, sur un second ordinateur distinct ou après la recette de dépôt, copier l'instantané kDrive hors du dossier synchronisé, exécuter `npm ci` puis `npm run build`, et déposer le résultat dans `Fiduciaire_Pfister_Projet/RECETTES_DISTANTES`.
 5. En fin de projet, terminer le lot Winbiz décrit dans le [cahier des charges](CAHIER-DES-CHARGES-WINBIZ.md), valider son import sur le Winbiz Cloud de test et lever les autres blocages de production avant déploiement.
 
@@ -35,7 +45,7 @@
 - [Mode d’emploi de la recette client / kDrive](MODE-EMPLOI-DEPOT-CLIENT.md)
 - [Kit et procédure de recette kDrive/OCR](pilote-vaud/README.md)
 - [Référentiel de nommage des pièces fiscales](REFERENTIEL-NOMMAGE-PIECES-FISCALES.md)
-- [Rapport le plus récent](RAPPORT-2026-12-20.md)
+- [Rapport le plus récent](RAPPORT-2026-12-26.md)
 - [Historique des travaux du site](RAPPORT-TRAVAUX.md)
 
 ## Synchroniser le projet dans kDrive
@@ -47,3 +57,5 @@ Depuis PowerShell à la racine du projet :
 ```
 
 Le script produit un instantané daté sous `Fiduciaire_Pfister_Projet` et un pointeur vers l’instantané courant. Attendre sa synchronisation dans kDrive avant la recette sur l’autre ordinateur. Les anciennes copies ne sont pas supprimées.
+
+[Guide de test en direct des cinq agents](TEST-EN-DIRECT-DES-AGENTS.txt) — commandes et résultats attendus pour la visio.

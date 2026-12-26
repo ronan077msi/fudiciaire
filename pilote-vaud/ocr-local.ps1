@@ -57,7 +57,8 @@ try {
         $bitmap = Wait-WinRtOperation ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
         try {
           $result = Wait-WinRtOperation ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
-          $pages.Add([pscustomobject]@{ page = $index + 1; width = $bitmap.PixelWidth; height = $bitmap.PixelHeight; text = $result.Text })
+          $text = ($result.Lines | ForEach-Object { $_.Text }) -join "`n"
+          $pages.Add([pscustomobject]@{ page = $index + 1; width = $bitmap.PixelWidth; height = $bitmap.PixelHeight; text = $text })
         } finally { $bitmap.Dispose() }
       } finally { $stream.Dispose() }
     }
@@ -75,12 +76,15 @@ try {
         $encoder.SetSoftwareBitmap($bitmap)
         Wait-WinRtOperation ($encoder.FlushAsync()) $null | Out-Null
       }
-      $pages.Add([pscustomobject]@{ page = 1; width = $bitmap.PixelWidth; height = $bitmap.PixelHeight; text = $result.Text })
+      $text = ($result.Lines | ForEach-Object { $_.Text }) -join "`n"
+      $pages.Add([pscustomobject]@{ page = 1; width = $bitmap.PixelWidth; height = $bitmap.PixelHeight; text = $text })
     } finally { $bitmap.Dispose() }
   }
   [pscustomobject]@{
     engine = 'Windows OCR (fr-FR)'
-    status = if (@($pages | Where-Object { -not [string]::IsNullOrWhiteSpace($_.text) }).Count -gt 0) { 'text-extracted' } else { 'no-text-detected' }
+    status = if (-not @($pages | Where-Object { $_.text.Trim() }).Count) { 'no-text-detected' }
+      elseif (@($pages | Where-Object { -not $_.text.Trim() }).Count) { 'partial-text' }
+      else { 'text-extracted' }
     pages = @($pages)
   } | ConvertTo-Json -Depth 5 -Compress
 } finally { }

@@ -39,8 +39,13 @@ html {
   scroll-padding-top: 6rem;
 }
 
+html::-webkit-scrollbar:vertical,
+body::-webkit-scrollbar:vertical {
+  display: none;
+  width: 0;
+}
+
 body {
-  min-width: 320px;
   background: var(--pf-white);
   color: var(--pf-charcoal);
   font-family: var(--pf-font-family);
@@ -468,7 +473,18 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   h2 { margin: 0 0 1.1rem; color: var(--pf-charcoal); font-family: var(--pf-font-family); font-size: clamp(1.8rem, 2.7vw, 2.4rem); font-weight: 600; line-height: 1.18; }
   &__promise { margin: 0 0 1.5rem; color: var(--pf-burgundy); font-size: 1.1rem; font-weight: 600; line-height: 1.6; }
   h3 { margin: 0 0 0.45rem; color: var(--pf-charcoal); font-family: var(--pf-font-family); font-size: 1.05rem; font-weight: 600; }
-  p:last-child { margin: 0; color: var(--pf-text-muted); font-size: 1rem; line-height: 1.7; }
+  &__description { margin: 0; color: var(--pf-text-muted); font-size: 1rem; line-height: 1.7; }
+  &__quote {
+    margin: 1.25rem 0 0;
+    border-inline-start: 2px solid var(--pf-champagne);
+    padding-inline-start: 1rem;
+    color: var(--pf-burgundy-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    font-style: italic;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
   strong { color: var(--pf-burgundy); font-weight: 600; }
 }
 
@@ -668,7 +684,6 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 .pf-cta .row { min-height: 400px; }
 .pf-cta__content {
   display: flex;
-  height: 100%;
   min-height: 400px;
   align-items: flex-start;
   justify-content: center;

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { importer, preparerImport } from './importer-inventaire.mjs';
 import { gererDeclarations, preparerDeclarations } from './declarations.mjs';
 import { preparerWorkflowClient } from './workflow-client.mjs';
-import { preparerAgentDocuments } from './agent-documents.mjs';
+import { preparerAgentDocuments, consulterTraitement, lirePdfPrepare } from './agent-documents.mjs';
 
 const storage = process.env.PFISTER_PILOTE_DIR || join(homedir(), '.pfister-pilote-vaud');
 await mkdir(storage, { recursive: true });
@@ -101,7 +101,7 @@ function fileForm(id, piece, saved, ocrHtml = '') {
 }
 
 function panneauAgent(id) {
-  const result = db.prepare('SELECT * FROM traitements_documents WHERE piece=?').get(id);
+  const result = consulterTraitement(db, id);
   if (!result) return `<section id="agent-panel" data-agent-piece="${escape(id)}" data-agent-state="en_attente"><h2>Agent local de documents</h2><p id="agent-status" role="status" aria-live="polite">En attente de l’agent local.</p><p id="agent-meta"><small>Le résultat apparaîtra ici dès que l’agent aura pris la pièce.</small></p><a id="agent-pdf" hidden target="_blank" rel="noopener">Ouvrir le PDF préparé par l’agent</a><details id="agent-text" hidden><summary>Afficher le texte reconnu</summary><pre id="agent-text-content" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details></section>`;
   let pages = [];
   try { pages = JSON.parse(result.pages_json); } catch {}
@@ -119,6 +119,7 @@ function messageAgent(result) {
   if (result.statut === 'termine') return 'Analyse terminée ; contrôlez le texte et le PDF avant classement.';
   if (result.statut === 'en_attente') return 'Dans la file de traitement automatique.';
   if (result.statut === 'en_cours') return 'Détection, conversion et lecture en cours.';
+  if (result.ocr_statut === 'partial-text') return 'Certaines pages sont sans texte reconnu. Contrôlez le document original.';
   return result.erreur || (result.ocr_statut === 'no-text-detected'
     ? 'Aucun texte détecté. Contrôlez l’original et le PDF préparé par l’agent.'
     : 'Le document doit être vérifié par le gestionnaire.');
@@ -181,7 +182,7 @@ const server = createServer(async (req, res) => {
       if (!piece || !estDepotPortail(piece[2])) {
         return send(404, JSON.stringify({ error: 'Pièce de portail introuvable.' }), 'application/json; charset=utf-8');
       }
-      const result = db.prepare('SELECT * FROM traitements_documents WHERE piece=?').get(agentApi[1]);
+      const result = consulterTraitement(db, agentApi[1]);
       let pages = [];
       try { pages = JSON.parse(result?.pages_json || '[]'); } catch {}
       const text = pages.map(page => `Page ${page.page}\n${page.text || ''}`).join('\n\n');
@@ -208,7 +209,7 @@ const server = createServer(async (req, res) => {
       const summary = url.searchParams.has('ajouts') ? `<p role="status">Lignes à vérifier : ${escape(url.searchParams.get('lignes'))}. Nouvelles pièces : ${escape(url.searchParams.get('ajouts'))}.</p>` : '';
       const rows = [...pieces].map(([id, [title,,row]]) => {
         const d = decision(id, row);
-        const agent = estDepotPortail(row) ? db.prepare('SELECT * FROM traitements_documents WHERE piece=?').get(id) : null;
+        const agent = estDepotPortail(row) ? db.prepare('SELECT statut,erreur,ocr_statut FROM traitements_documents WHERE piece=?').get(id) : null;
         const agentStatus = agent ? `<p><small data-queue-agent>Agent : ${escape(messageAgent(agent))}</small></p>` : '';
         return `<article data-queue-piece="${escape(id)}"><h2><a href="/piece/${id}">${escape(title)}</a></h2><p>${escape(d.dossier || 'Dossier à identifier')} · ${escape(d.annee || 'Année à vérifier')} · ${escape(d.statut)}</p><small>${row ? escape(row.reception || 'Réception inconnue') : 'Exemple du kit'}</small>${agentStatus}</article>`;
       }).join('');
@@ -267,9 +268,9 @@ const server = createServer(async (req, res) => {
     if (!match || !pieces.has(match[2])) return send(404, 'Pièce introuvable.');
     const [, route, id] = match;
     if (req.method === 'GET' && route === 'pdf-converti') {
-      const converted = db.prepare('SELECT pdf FROM traitements_documents WHERE piece=?').get(id);
-      if (!converted?.pdf) return send(404, 'PDF préparé indisponible. Actualisez la fiche du gestionnaire.');
-      return send(200, Buffer.from(converted.pdf), 'application/pdf');
+      const pdf = lirePdfPrepare(db, id);
+      if (!pdf) return send(404, 'PDF préparé indisponible. Actualisez la fiche du gestionnaire.');
+      return send(200, Buffer.from(pdf), 'application/pdf');
     }
     if (req.method === 'GET' && route === 'pdf') {
       if (!exemples.has(id)) {

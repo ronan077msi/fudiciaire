@@ -3,7 +3,7 @@
   color: var(--pf-charcoal);
 
   h1, h2, h3, h4, p, li, .pf-button { font-family: var(--pf-salary-font); }
-  h1, h2, h3, h4 { font-style: normal; }
+  h1, h2, h3, h4 { min-width: 0; overflow-wrap: anywhere; font-style: normal; }
   p { line-height: 1.7; }
 }
 
@@ -66,8 +66,8 @@
 .pf-salary-section-heading--center .pf-salary-kicker { display: flex; justify-content: center; }
 .pf-salary-section-heading--center > p:last-child { max-width: 590px; margin: 0.9rem auto 0; color: var(--pf-text-muted); }
 .pf-salary-service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.pf-salary-service { display: grid; min-width: 0; grid-template-columns: minmax(150px, 0.78fr) minmax(0, 1.22fr); overflow: hidden; border: 1px solid var(--pf-border); border-radius: 10px; background: var(--pf-white); }
-.pf-salary-service__visual { position: relative; min-height: 100%; overflow: hidden; margin: 0; background: var(--pf-border); }
+.pf-salary-service { display: grid; min-width: 0; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); overflow: hidden; border: 1px solid var(--pf-border); border-radius: 10px; background: var(--pf-white); }
+.pf-salary-service__visual { position: relative; min-width: 0; min-height: 100%; overflow: hidden; margin: 0; background: var(--pf-border); }
 .pf-salary-service__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .pf-salary-service__visual--illustration { display: grid; min-height: 100%; place-items: center; background: #f2eee7; }
 .pf-salary-service__visual--illustration img { position: static; width: min(68%, 140px); height: auto; max-height: 140px; object-fit: contain; }
@@ -76,7 +76,7 @@
 .pf-salary-service ul { display: grid; gap: 0.55rem; margin: 0; padding: 0; color: var(--pf-text-muted); font-size: 0.925rem; line-height: 1.6; list-style: none; }
 .pf-salary-service li { position: relative; padding-left: 1rem; }
 .pf-salary-service li::before { position: absolute; top: 0.55em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--pf-champagne); content: ""; }
-.pf-salary-service--wide { grid-column: 1 / -1; grid-template-columns: minmax(190px, 0.52fr) minmax(0, 1.48fr); }
+.pf-salary-service--wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 0.52fr) minmax(0, 1.48fr); }
 .pf-salary-service--wide .pf-salary-service__visual { min-height: 330px; }
 .pf-salary-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
 .pf-salary-admin-grid h4 { margin: 0 0 0.6rem; color: var(--pf-burgundy-dark); font-size: 0.95rem; font-weight: 600; }
@@ -138,7 +138,7 @@
   .pf-salary-advantages { grid-template-columns: 1fr; }
   .pf-salary-advantage { padding-block: 1rem; }
   .pf-salary-why__visual { align-items: center; flex-direction: column; }
-  .pf-salary-service { grid-template-columns: minmax(110px, 0.7fr) minmax(0, 1.3fr); }
+  .pf-salary-service { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
   .pf-salary-service--wide { grid-template-columns: 1fr; }
   .pf-salary-service--wide .pf-salary-service__visual { min-height: 220px; }
   .pf-salary-admin-grid { grid-template-columns: 1fr; }

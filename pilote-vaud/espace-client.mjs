@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { mkdir, readFile } from 'node:fs/promises';
+import { statfsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { declarations, preparerDeclarations } from './declarations.mjs';
@@ -10,6 +11,8 @@ import { preparerWorkflowClient } from './workflow-client.mjs';
 import { preparerAgentDocuments, ajouterAuTraitement, demarrerAgentDocuments } from './agent-documents.mjs';
 
 const dir = process.env.PFISTER_PILOTE_DIR || join(homedir(), '.pfister-pilote-vaud');
+const reserveMio = Number(process.env.PFISTER_RESERVE_DISQUE_MIO ?? 256);
+if (!Number.isSafeInteger(reserveMio) || reserveMio < 0) throw new Error('Réserve disque invalide');
 await mkdir(dir, { recursive: true });
 const db = new DatabaseSync(join(dir, 'verification.sqlite'));
 db.exec('PRAGMA busy_timeout=5000');
@@ -173,7 +176,9 @@ if (commande) {
         if (!/^[a-f0-9-]{36}$/.test(uploadId)) return page(400,'Référence de dépôt invalide');
         const type = types.get(String(req.headers['content-type'] || '').split(';')[0].toLowerCase());
         const nom = nomPiece(req.headers['x-file-name']);
-        if (!type || !nom || !nom.toLowerCase().endsWith('.' + type.extension)) return page(415,'Format ou nom de fichier non accepté');
+        const extension = nom?.split('.').at(-1)?.toLowerCase();
+        const extensionAttendue = extension === 'jpeg' ? 'jpg' : extension;
+        if (!type || !nom.includes('.') || type.extension !== extensionAttendue) return page(415,'Format ou nom de fichier non accepté');
         if (Number(req.headers['content-length'] || 0) > maxBytes) return page(413,'Fichier supérieur à 10 Mo');
         const chunks = [];
         let bytes = 0;
@@ -199,12 +204,21 @@ if (commande) {
         const chemin = `portail/${session.compte}/${annee}/${nom}`;
         db.exec('BEGIN IMMEDIATE');
         try {
+          const disque = statfsSync(dir, { bigint: true });
+          if (disque.bavail * disque.bsize < BigInt(reserveMio) * 1048576n + BigInt(bytes) * 2n) {
+            db.exec('ROLLBACK');
+            return page(507,'Espace de stockage insuffisant. Dépôt à réessayer ultérieurement.');
+          }
           db.prepare('INSERT INTO pieces_importees VALUES (?,?,?,?,?,?,?,?)').run(piece,nom,reception,mandat,'PORTAIL:' + uploadId,chemin,empreinteFichier,contenu);
           db.prepare('INSERT INTO uploads_client (piece,compte,dossier,annee,mime,upload_id) VALUES (?,?,?,?,?,?)')
             .run(piece,session.compte,dossierId,annee,type.mime,uploadId);
           ajouterAuTraitement(db, piece, type.mime);
           db.exec('COMMIT');
-        } catch (err) { db.exec('ROLLBACK'); throw err; }
+        } catch (err) {
+          if (db.isTransaction) db.exec('ROLLBACK');
+          if ((err.errcode & 255) === 13 || err.code === 'ENOSPC') return page(507,'Stockage plein. Dépôt à réessayer ultérieurement.');
+          throw err;
+        }
         return send(201, JSON.stringify({ received: true, duplicate: false, name: nom }), 'application/json; charset=utf-8');
       }
       if (req.method !== 'GET') return page(405,'Méthode indisponible');

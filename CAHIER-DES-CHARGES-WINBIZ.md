@@ -150,4 +150,6 @@ Avec ces 4 ajouts, votre cahier des charges couvre désormais l'intégralité du
 
 ## État dans le projet
 
+Au 21 décembre, un premier module Node.js propose les champs de factures et d’avoirs pour relecture à partir d’un rapport OCR. [Périmètre et commande](RAPPORT-2026-12-21.md)
+
 Les deux textes ci-dessus consignent le périmètre demandé ; le récapitulatif « complet à 100 % » décrit la cible annoncée, pas l'état actuel du logiciel. L'« Espace client » actuel est un prototype fiscal de dépôt et de publication ; il ne suit pas encore le workflow comptable décrit ici. Son front-end devra être complété avec les écrans Fiches Mandats, dépôt/analyse comptable et résultats/CSV/alertes. Le moteur de précomptabilisation, les écritures, le rapprochement, les alertes et l'export Winbiz restent à développer et à valider. Les règles fiscales, le schéma CSV, les comptes et les cas limites doivent être confirmés avec le cabinet et un fichier d'import exporté de son Winbiz Cloud.

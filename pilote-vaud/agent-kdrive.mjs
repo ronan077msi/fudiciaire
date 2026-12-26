@@ -105,7 +105,7 @@ async function traiter(relativeSource) {
     source_sha256: sourceHash,
     type_detecte: detectedMime,
     conversion: processed.conversion,
-    statut: processed.ocr.status === 'no-text-detected' ? 'À vérifier' : 'OCR terminé',
+    statut: processed.ocr.status === 'text-extracted' ? 'OCR terminé' : 'À vérifier',
     moteur: processed.ocr.engine,
     ocr_statut: processed.ocr.status,
     pages: processed.ocr.pages,
