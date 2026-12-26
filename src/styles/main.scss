@@ -270,12 +270,13 @@ $logo-height-footer: 96px;
 }
 
 // Hero de la page d’accueil
-$pf-hero-grid-width: 1240px;
+$pf-hero-grid-width: 1800px;
 $pf-hero-column-gap: clamp(1.75rem, 4.25vw, 4rem);
 $pf-hero-inline-gutter: max(1.75rem, calc((100% - #{$pf-hero-grid-width}) / 2));
 $pf-hero-photo-bleed: max(1.75rem, calc((100vw - #{$pf-hero-grid-width}) / 2));
-$pf-hero-padding-top: clamp(8.25rem, 11vw, 10rem);
-$pf-hero-padding-bottom: clamp(3.25rem, 6vw, 5.75rem);
+$pf-hero-padding-top: clamp(5.25rem, 8vw, 9rem);
+$pf-hero-header-clearance: 5.5rem;
+$pf-hero-padding-bottom: clamp(1rem, 3vw, 3rem);
 $pf-hero-mobile-gutter: 1rem;
 $pf-hero-photo-duration: 500ms;
 $pf-hero-motion-duration: 760ms;
@@ -284,10 +285,9 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 
 .pf-hero {
   display: grid;
-  grid-template-columns: minmax(0, 3.8fr) minmax(0, 7.2fr);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
   align-items: center;
   gap: $pf-hero-column-gap;
-  overflow-x: clip;
   padding: $pf-hero-padding-top $pf-hero-inline-gutter $pf-hero-padding-bottom;
   border-bottom: 1px solid var(--pf-border);
   background: var(--pf-ivory);
@@ -307,7 +307,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
     max-width: 18ch;
     margin: 0;
     color: var(--pf-charcoal);
-    font-size: clamp(1.875rem, 3.6vw, 3.5rem);
+    font-size: clamp(1.65rem, 2.7vw, 2.75rem);
     font-weight: 400;
     letter-spacing: -0.046em;
     line-height: 1.1;
@@ -338,32 +338,41 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   &__photo {
     position: relative;
     align-self: stretch;
-    min-block-size: clamp(29rem, 44vw, 43rem);
-    overflow: hidden;
+    aspect-ratio: auto;
+    min-block-size: 0;
+    overflow: visible;
     margin: calc(-1 * #{$pf-hero-padding-top}) calc(-1 * #{$pf-hero-photo-bleed})
       calc(-1 * #{$pf-hero-padding-bottom}) 0;
     border-inline-start: 1px solid var(--pf-border);
-    background: var(--pf-border);
+    background: var(--pf-ivory);
 
     img {
-      position: absolute;
-      inset: 0;
+      display: block;
+      position: static;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 76% top;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
       filter: saturate(0.84);
     }
   }
 }
 
-@media (min-width: 768px) {
-  .pf-hero__photo {
-    grid-area: 1 / 1 / 2 / -1;
-    margin-inline-start: calc(-1 * #{$pf-hero-photo-bleed});
-    border-inline-start: 0;
+@media (min-width: 1200px) {
+  .pf-hero {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 8.6fr);
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
 
-    img { object-position: center top; }
+  .pf-hero__photo {
+    grid-area: 1 / 2;
+    margin-block-start: calc(#{$pf-hero-header-clearance} - #{$pf-hero-padding-top});
+    aspect-ratio: auto;
+    overflow: visible;
+    margin-inline-start: -2rem;
+    border-inline-start: 1px solid var(--pf-border);
+
+    img { object-position: center; }
   }
 
   .pf-hero__panel {
@@ -378,10 +387,17 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
       position: absolute;
       z-index: -1;
       inset-block: calc(-1 * #{$pf-hero-padding-top}) calc(-1 * #{$pf-hero-padding-bottom});
-      inset-inline: calc(-1 * #{$pf-hero-photo-bleed}) calc(-1 * #{$pf-hero-column-gap});
+      inset-inline: calc(-1 * #{$pf-hero-photo-bleed}) 0;
       background: var(--pf-ivory);
       content: "";
     }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .pf-hero__photo {
+    align-self: center;
+    margin-block: 0;
   }
 }
 
@@ -959,19 +975,15 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
     padding: calc(max(68px, #{$logo-height-navbar-mobile} + 1rem) + 1px)
       $pf-hero-mobile-gutter 2.25rem;
 
-    h1 { font-size: clamp(1.75rem, 5.6vw, 2.375rem); }
+    h1 { font-size: clamp(1.45rem, 4.7vw, 1.95rem); }
     &__photo {
       grid-row: 1;
       inline-size: calc(100% + 2 * #{$pf-hero-mobile-gutter});
-      aspect-ratio: 8 / 5;
+      aspect-ratio: auto;
       min-block-size: 0;
-      max-block-size: 21rem;
-      max-block-size: min(21rem, 44svh);
       margin: 0 (-$pf-hero-mobile-gutter);
       border-inline-start: 0;
       border-block-end: 1px solid var(--pf-border);
-
-      img { object-position: 72% 26%; }
     }
   }
 
