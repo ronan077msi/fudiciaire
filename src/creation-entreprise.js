@@ -1,4 +1,5 @@
 import siteData from '../site-data.json';
+export { default as locales } from './creation-entreprise-locales.json' with { type: 'json' };
 import heroPhoto from '../assets/parle.jpeg';
 import planningPhoto from '../assets/gestion-analyse.webp';
 import structureIcon from '../assets/salaires-rh/icons/conseils-rh.svg';
@@ -103,7 +104,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
     <section class="pf-creation-section" aria-labelledby="pf-creation-start">
       <div class="container pf-container pf-creation-reveal">
         <div class="pf-creation-split pf-creation-intro">
-          <h2 id="pf-creation-start">Préparez votre création d’entreprise étape par étape</h2>
+          <h2 id="pf-creation-start">Les choix à faire avant de créer votre entreprise</h2>
           <div>
             <p>Choisir la structure, réunir les pièces, organiser le capital et accomplir les formalités sont des décisions qui influencent la gestion de votre future entreprise.</p>
             <p>Nous vous expliquons les conséquences administratives, financières et fiscales de vos choix. Vous avancez avec un plan clair et gagnez du temps pour développer votre activité.</p>
@@ -123,7 +124,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
           </article>`).join('')}
         </div>
         <p class="pf-creation-note">Le devis précise le périmètre de chaque mandat. Le suivi après création peut faire l’objet d’une prestation distincte. Les actes authentiques relèvent du notaire, et la caisse de compensation décide de la reconnaissance du statut d’indépendant.</p>
-        <a class="pf-text-link" lang="fr-CH" hreflang="fr-CH" href="${avsGuideUrl}">Guide de l’affiliation AVS des indépendants</a>
+        <a class="pf-text-link" href="${avsGuideUrl}">Guide de l’affiliation AVS des indépendants</a>
       </div>
     </section>
 
@@ -305,13 +306,14 @@ export function setupCreationPage(translate) {
       return;
     }
     const offer = offers.find(({ id }) => id === get('structure'));
-    const subject = `Demande de devis – ${offer.name}`;
+    const text = value => translate(language, value);
+    const subject = text('Demande de devis') + ' – ' + text(offer.name);
     const body = [
-      'Bonjour,', '', 'Je souhaite échanger au sujet de mon projet de création d’entreprise.', '',
-      `Nom et prénom : ${get('name')}`, `Adresse e-mail : ${get('email')}`,
-      ...(get('phone') ? [`Téléphone : ${get('phone')}`] : []),
-      `Forme juridique envisagée : ${offer.name}`,
-      `Activité : ${get('activity')}`, `Canton : ${get('canton')}`,
+      text('Bonjour,'), '', text('Je souhaite échanger au sujet de mon projet de création d’entreprise.'), '',
+      text('Nom et prénom') + ' : ' + get('name'), text('Adresse e-mail') + ' : ' + get('email'),
+      ...(get('phone') ? [text('Téléphone') + ' : ' + get('phone')] : []),
+      text('Forme juridique envisagée') + ' : ' + text(offer.name),
+      text('Activité') + ' : ' + get('activity'), text('Canton') + ' : ' + get('canton'),
       ...(get('message') ? ['', get('message')] : []),
     ].join('\n');
     const mailto = `mailto:info@fiduciairepfister.ch?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

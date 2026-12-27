@@ -36,7 +36,12 @@ test('Matches questions and contextual prices in every site language', () => {
     const engine = createEngine(data, language);
     assert.equal(engine.match(address), 'address', language);
     assert.equal(engine.match(price, 'audit'), 'price.audit', language);
-    assert.ok(engine.catalog.get('address').text.includes(data.address), language);
+    assert.deepEqual(engine.catalog.get('address').next, ['crissier', 'lausanne']);
+    for (const office of data.offices) {
+      const answer = engine.catalog.get(engine.match(office.city));
+      assert.equal(answer.text, office.address);
+      assert.equal(new URL(answer.action.href).searchParams.get('destination'), office.address);
+    }
     if (language !== 'fr') assert.notEqual(engine.catalog.get('price.audit').text, catalog.get('price.audit').text);
   }
 });

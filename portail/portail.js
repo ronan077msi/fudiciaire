@@ -1,3 +1,12 @@
+import locales from '../src/portail-locales.json';
+import { createServiceTranslator } from '../src/service-language.js';
+
+const languageSelect = document.querySelector('#portal-language');
+const translator = createServiceTranslator(document.body, locales);
+let language = 'fr';
+const t = text => translator.translate(language, text);
+const documentName = item => item.file ? item.name : t(item.name);
+
 const caseSelect = document.querySelector('#case-select');
 const yearSelect = document.querySelector('#year-select');
 const rows = document.querySelector('#document-rows');
@@ -38,10 +47,9 @@ const cases = new Map([
   ['entreprise', { title: 'Dossier entreprise', description: 'Comptabilité de l’entreprise de démonstration' }],
 ]);
 
-const dateFormatter = new Intl.DateTimeFormat('fr-CH', {
+const formatDate = value => new Intl.DateTimeFormat(language === 'fr' ? 'fr-CH' : language, {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-});
-const formatDate = (value) => dateFormatter.format(new Date(value + 'T00:00:00Z'));
+}).format(new Date(value + 'T00:00:00Z'));
 
 function demo(id, dossier, view, name, date, origin, status, tone = 'success') {
   return { id, dossier, view, name, date, origin, status, tone, type: 'PDF' };
@@ -109,17 +117,18 @@ let nextLocalId = 0;
 
 function renderRow(item) {
   const row = rowTemplate.content.firstElementChild.cloneNode(true);
-  row.querySelector('.file-name').textContent = item.name;
-  row.querySelector('.file-meta').textContent = item.type + ', ' + item.origin.toLowerCase();
+  row.querySelector('.file-name').textContent = documentName(item);
+  row.querySelector('.file-meta').textContent = item.type + ', ' + t(item.origin.charAt(0).toUpperCase() + item.origin.slice(1)).toLocaleLowerCase(language);
   const date = row.querySelector('time');
   date.dateTime = item.date;
   date.textContent = formatDate(item.date);
   const status = row.querySelector('.status');
-  status.textContent = item.status;
+  status.textContent = t(item.status);
   status.dataset.tone = item.tone;
   const button = row.querySelector('button');
   button.dataset.document = item.id;
-  button.setAttribute('aria-label', 'Voir ' + item.name);
+  button.textContent = t('Voir');
+  button.setAttribute('aria-label', t('Voir') + ' ' + documentName(item));
   return row;
 }
 
@@ -127,30 +136,30 @@ function renderTracking() {
   const current = tracking.get(dossier + '-' + year);
   const steps = current?.steps ?? (current?.finished ? completeSteps : defaultSteps);
   const update = document.querySelector('#tracking-date');
-  update.textContent = current ? 'Mis à jour le ' + formatDate(current.date) : 'Aucune mise à jour';
+  update.textContent = current ? t('Mis à jour le') + ' ' + formatDate(current.date) : t('Aucune mise à jour');
   timeline.replaceChildren(...steps.map(([title, detail], index) => {
     const step = stepTemplate.content.firstElementChild.cloneNode(true);
     const stage = current?.stage ?? 0;
     step.dataset.state = index < stage ? 'done' : index === stage ? 'current' : 'future';
     if (index === stage) step.setAttribute('aria-current', 'step');
-    step.querySelector('strong').textContent = title;
-    step.querySelector('.step-meta').textContent = detail;
+    step.querySelector('strong').textContent = t(title);
+    step.querySelector('.step-meta').textContent = t(detail);
     return step;
   }));
   const hasRequest = Boolean(current?.request);
-  requestTitle.textContent = hasRequest ? 'Pièce attendue' : 'Dépôt de pièces';
+  requestTitle.textContent = t(hasRequest ? 'Pièce attendue' : 'Dépôt de pièces');
   request.hidden = !hasRequest;
   depositHelp.hidden = hasRequest;
   if (hasRequest) {
-    document.querySelector('#request-name').textContent = current.request[0];
-    document.querySelector('#request-description').textContent = current.request[1];
+    document.querySelector('#request-name').textContent = t(current.request[0]);
+    document.querySelector('#request-description').textContent = t(current.request[1]);
   }
 }
 
 function updateScreen(announce = true) {
   const activeCase = cases.get(dossier);
-  document.querySelector('#case-title').textContent = activeCase.title;
-  document.querySelector('#case-description').textContent = activeCase.description;
+  document.querySelector('#case-title').textContent = t(activeCase.title);
+  document.querySelector('#case-description').textContent = t(activeCase.description);
   caseSelect.value = dossier;
   yearSelect.value = year;
   viewButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
@@ -161,11 +170,11 @@ function updateScreen(announce = true) {
   rows.replaceChildren(...visible.map(renderRow));
   table.hidden = visible.length === 0;
   empty.hidden = visible.length > 0;
-  document.querySelector('#empty-message').textContent = view === 'cabinet'
+  document.querySelector('#empty-message').textContent = t(view === 'cabinet'
     ? 'Le cabinet n’a publié aucun document pour cette année.'
-    : 'Utilisez « Ajouter des pièces » pour tester le dépôt pour cette année.';
+    : 'Utilisez « Ajouter des pièces » pour tester le dépôt pour cette année.');
   if (announce) {
-    filterStatus.textContent = visible.length === 1 ? '1 document affiché.' : visible.length + ' documents affichés.';
+    filterStatus.textContent = t('Documents affichés') + ' : ' + visible.length;
   }
   renderTracking();
 
@@ -205,7 +214,7 @@ function clearFileError() {
 }
 
 function showFileError(message) {
-  uploadError.textContent = message;
+  uploadError.textContent = t(message);
   fileInput.setAttribute('aria-invalid', 'true');
   fileInput.focus();
 }
@@ -215,7 +224,7 @@ openUpload.addEventListener('click', () => {
   selectedFiles.replaceChildren();
   selectedFiles.hidden = true;
   clearFileError();
-  document.querySelector('#upload-context').textContent = cases.get(dossier).title + ', année ' + year;
+  document.querySelector('#upload-context').textContent = t(cases.get(dossier).title) + ' · ' + t('Année') + ' ' + year;
   uploadDialog.showModal();
   fileInput.focus();
 });
@@ -263,8 +272,8 @@ uploadForm.addEventListener('submit', (event) => {
   view = 'recus';
   updateScreen(false);
   uploadDialog.close();
-  const count = files.length === 1 ? '1 fichier ajouté' : files.length + ' fichiers ajoutés';
-  notice.textContent = count + ' dans cet onglet. Aucun fichier n’a été envoyé au cabinet.';
+  const count = t('Fichiers ajoutés dans cet onglet') + ' : ' + files.length;
+  notice.textContent = count + '. ' + t('Aucun fichier n’a été envoyé au cabinet.');
 });
 
 rows.addEventListener('click', (event) => {
@@ -273,13 +282,13 @@ rows.addEventListener('click', (event) => {
   selectedDocument = documents.find((item) => item.id === button.dataset.document);
   if (!selectedDocument) return;
 
-  document.querySelector('#document-title').textContent = selectedDocument.name;
-  document.querySelector('#document-context').textContent = selectedDocument.file
+  document.querySelector('#document-title').textContent = documentName(selectedDocument);
+  document.querySelector('#document-context').textContent = t(selectedDocument.file
     ? 'Fichier ajouté à cet onglet'
-    : 'Exemple de document fictif';
+    : 'Exemple de document fictif');
   document.querySelector('#document-format').textContent = selectedDocument.type;
   document.querySelector('#document-date').textContent = formatDate(selectedDocument.date);
-  document.querySelector('#document-status').textContent = selectedDocument.status;
+  document.querySelector('#document-status').textContent = t(selectedDocument.status);
   detailDialog.showModal();
 });
 
@@ -331,4 +340,20 @@ for (const dialog of [uploadDialog, detailDialog]) {
 for (const control of [caseSelect, yearSelect, openUpload, ...viewButtons]) {
   control.disabled = false;
 }
-updateScreen(false);
+function setLanguage(value) {
+  language = [...languageSelect.options].some(option => option.value === value) ? value : 'fr';
+  languageSelect.value = language;
+  document.documentElement.lang = language === 'fr' ? 'fr-CH' : language;
+  translator.apply(language);
+  notice.textContent = '';
+  filterStatus.textContent = '';
+  updateScreen(false);
+}
+
+let preference;
+try { preference = localStorage.getItem('pf-language'); } catch { /* Storage is optional. */ }
+setLanguage(preference || navigator.language.split('-')[0]);
+languageSelect.addEventListener('change', () => {
+  setLanguage(languageSelect.value);
+  try { localStorage.setItem('pf-language', language); } catch { /* Storage is optional. */ }
+});

@@ -51,9 +51,11 @@ export function setupChatbot(siteBase) {
     return el;
   }
 
+  const keyIsOffice = key => siteData.offices.some(office => office.city.toLowerCase() === key);
+
   function showChoices(keys, max) {
     choices.replaceChildren();
-    for (const key of keys.filter(k => !seen.has(k)).slice(0,max)) {
+    for (const key of keys.filter(k => keyIsOffice(k) || !seen.has(k)).slice(0,max)) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = engine.labels[key];
@@ -145,8 +147,11 @@ export function setupChatbot(siteBase) {
       case 'confirm':
         if (engine.accepts('no', value, ['non', 'annuler'])) { flow=null; return t('cancelled', 'Votre demande a été annulée.'); }
         if (!engine.accepts('yes', value, ['oui', 'confirmer', 'je confirme'])) return t('confirmError', 'Souhaitez-vous préparer ce courriel ? Répondez oui ou non.');
-        const body='Bonjour,\n\nJe souhaite un '+flow.kind+'.\n'+flow.need+'\n\n'+flow.name+'\n'+flow.contact;
-        const mail = 'mailto:'+siteData.email+'?subject='+encodeURIComponent('Demande de '+flow.kind)+'&body='+encodeURIComponent(body);
+        const quote = flow.kind === 'devis';
+        const subject = quote ? t('mailQuoteSubject', 'Demande de devis') : t('mailAppointmentSubject', 'Demande de rendez-vous');
+        const intro = quote ? t('mailQuoteIntro', 'Je souhaite demander un devis.') : t('mailAppointmentIntro', 'Je souhaite prendre rendez-vous.');
+        const body = [t('mailHello', 'Bonjour,'), '', intro, flow.need, '', flow.name, flow.contact].join('\n');
+        const mail = 'mailto:' + siteData.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         renderActions = () => {
           choices.replaceChildren();
           link({ label: t('openMail', 'Ouvrir le courriel'), href: mail });
@@ -196,7 +201,7 @@ export function setupChatbot(siteBase) {
       if (localized.action) {
         choices.replaceChildren();
         link(localized.action);
-      } else showChoices(localized.next, choice ? limits.followUp : limits.typed);
+      } else showChoices(localized.next, key === 'address' || choice ? limits.followUp : limits.typed);
     };
     renderActions();
     body.scrollTop=body.scrollHeight;

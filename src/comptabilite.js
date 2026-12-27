@@ -46,7 +46,7 @@ export const renderAccountingPage = (contactPageUrl) => `
       <div class="container pf-container pf-accounting-contact__layout">
         <div>
           <h2 id="pf-accounting-contact">Parlons de votre entreprise</h2>
-          <p>Parlez-nous de vos besoins en comptabilité ou en gestion administrative. Nous définissons avec vous les tâches à confier et le suivi à mettre en place.</p>
+          <p>Nous définissons avec vous les tâches à confier et le suivi à mettre en place.</p>
         </div>
         <div class="pf-accounting-contact__actions">
           <a class="btn pf-button pf-button--light" href="${contactPageUrl}">Nous contacter</a>
@@ -70,6 +70,17 @@ export const renderAccountingPage = (contactPageUrl) => `
           `).join('')}
         </ol>
         <p class="pf-accounting-services__conclusion">Appuyez vos décisions sur des comptes suivis et des prévisions claires.</p>
+      </div>
+    </section>
+
+    <section class="pf-accounting-section" id="collecte" aria-labelledby="pf-collection-title">
+      <div class="container pf-container">
+        <h2 id="pf-collection-title">Collecte et numérisation de vos classeurs</h2>
+        <h3>Collecte aller-retour contre signature dès CHF 5.90 par mois</h3>
+        <p>Nous récupérons vos classeurs et documents à votre adresse, puis nous vous les renvoyons après traitement.</p>
+        <h3>Numérisation sur demande</h3>
+        <p>La numérisation est facturée en supplément, selon le temps de travail. Par exemple, si un classeur demande 30 minutes de numérisation, le coût est de CHF 35.–.</p>
+        <a class="btn pf-button pf-button--primary" href="${contactPageUrl}?sujet=collecte#pfContactForm">Demander une collecte</a>
       </div>
     </section>
 

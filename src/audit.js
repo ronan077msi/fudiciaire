@@ -1,4 +1,5 @@
 import siteData from '../site-data.json';
+export { default as locales } from './audit-locales.json' with { type: 'json' };
 import auditPhoto from '../assets/img_audit.jpeg';
 import reviewPhoto from '../assets/gestion-analyse.webp';
 import './styles/audit.scss';
@@ -118,8 +119,7 @@ export const renderAuditPage = (contactPageUrl, { accountingPageUrl, taxPageUrl,
         </figure>
         <div>
           <h2 id="pf-audit-value">La rigueur de l’analyse, la proximité du conseil</h2>
-          <p>Nous partons de vos pratiques et de vos priorités. Nos constats débouchent sur des actions concrètes pour votre organisation.</p>
-          <p>Nous expliquons nos constats lors d’échanges directs et vous proposons des recommandations que vous pouvez mettre en pratique.</p>
+          <p>Nous vous présentons nos constats et les actions que nous recommandons pour votre organisation.</p>
           <div class="pf-audit-commitments">${renderExplanations(commitments)}</div>
         </div>
       </div>

@@ -39,7 +39,17 @@ export function createEngine(data, language = 'fr') {
   add('contact', translate('contactReply', 'Vous pouvez joindre le cabinet au ' + data.phone + '. Notre équipe reçoit aussi vos demandes par e-mail.', data), [], phone);
   add('phone', translate('phoneReply', 'Vous pouvez appeler le cabinet au ' + data.phone + '. Le numéro mobile est le ' + data.mobile + '.', data), [], phone);
   add('email', translate('emailReply', 'Vous pouvez écrire à {email}. Indiquez la prestation qui vous intéresse.', data), [], { href: 'mailto:' + data.email, label: translate('write', 'Écrire un e-mail') });
-  add('address', translate('addressReply', 'Le cabinet se trouve à cette adresse : {address}. Vous pouvez ouvrir l’itinéraire pour préparer votre visite.', data), [], { href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(data.address), label: translate('directions', 'Itinéraire') });
+  const officeKeys = data.offices.map(office => office.city.toLowerCase());
+  add('address', translate('officesReply', 'Choisissez un bureau pour obtenir son itinéraire.') + ' ' + data.offices.map(office => office.address).join(' · '), officeKeys);
+  for (const office of data.offices) {
+    add(office.city.toLowerCase(), office.address, [], {
+      href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(office.address),
+      label: translate('directions', 'Itinéraire'),
+    });
+  }
+  add('collection', translate('collectionReply', 'Collecte aller-retour contre signature dès CHF 5.90 par mois. La numérisation est facturée en supplément. Exemple : CHF 35.– pour un classeur qui demande 30 minutes.'), [], {
+    path: page(services.accounting.page).path + '#collecte', label: translate('view', 'Voir la prestation'),
+  });
   add('hours', data.hours || translate('hours', 'Le site ne précise pas les heures d’ouverture. Appelez le cabinet pour convenir de votre visite.'), [], phone);
   add('privacy', locale ? (translate('privacy', '')) : (data.pages.privacy.summary), [], page('privacy',translate('privacy', 'Lire la politique de confidentialité')));
   add('price', translate('priceQuestion', 'Pour quelle prestation souhaitez-vous connaître le tarif ?'));
@@ -67,6 +77,10 @@ export function createEngine(data, language = 'fr') {
     const q = normalize(message), words = q.split(' ');
     if (/^(bonjour|bonsoir|salut|coucou|hello)( a (vous|tous))?$/.test(q)) return 'greeting';
     const has = (...terms) => terms.some(term => term.includes(' ') ? (' '+q+' ').includes(' '+term+' ') : words.some(w=>closeWord(w,term)));
+    const collectionTerms = locale?.terms.collection ?? ['collecte', 'numérisation', 'scannage', 'classeurs'];
+    if (collectionTerms.some(term => has(normalize(term)))) return 'collection';
+    const selectedOffice = officeKeys.find(key => words.includes(key));
+    if (selectedOffice) return selectedOffice;
     if (locale) {
       const matches = key => (locale.terms[key] ?? []).some(term => has(normalize(term)));
       const exactLength = id => Math.max(0, ...locale.terms[id].map(normalize)
@@ -118,5 +132,6 @@ export function createEngine(data, language = 'fr') {
     return 'outside';
   }
   const localizedLabels = Object.fromEntries(Object.entries(labels).map(([key, label]) => [key, translate(key, label)]));
+  for (const office of data.offices) localizedLabels[office.city.toLowerCase()] = office.city;
   return { catalog, match, labels: localizedLabels, translate, accepts };
 }

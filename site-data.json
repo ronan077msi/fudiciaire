@@ -3,6 +3,10 @@
   "about": "Fiduciaire Pfister accompagne les particuliers, les indépendants et les entreprises à Lausanne. Le cabinet intervient dans les domaines comptable, fiscal, financier et administratif.",
   "hours": null,
   "address": "Chemin de la Vallombreuse 5, 1004 Lausanne, Suisse",
+  "offices": [
+    { "city": "Crissier", "address": "Chemin de l’Esparcette 4, 1023 Crissier (VD)" },
+    { "city": "Lausanne", "address": "Chemin de la Vallombreuse 5, 1004 Lausanne (VD)" }
+  ],
   "phone": "+41 21 218 41 18",
   "mobile": "+41 78 401 20 89",
   "email": "info@fiduciairepfister.ch",

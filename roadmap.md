@@ -1,4 +1,10 @@
 # Roadmap Fiduciaire Pfister — espace client et précomptabilisation Winbiz
+
+Le 27 décembre 2026, la recette des sept langues a réussi sur les 16 pages du site et du portail. [Checklist des traductions et preuves](CHECKLIST-TRADUCTIONS.md)
+
+
+Le 27 décembre 2026, les 17 tâches éditoriales ont été vérifiées sur les huit pages concernées. [Résultats de la recette locale](RAPPORT-2026-12-27.md)
+
 **Mise à jour du héros, 26 décembre 2026.** La grille desktop passe à 1800 px avec une colonne photo élargie (2.4fr/8.6fr). L’image reste entière et proportionnelle. Sa marge supérieure est calculée pour placer son bord à 5,5rem du haut, soit environ 3 px sous la navbar desktop de 84 px. Le contrôle visuel reste à faire ; voir le [rapport](RAPPORT-2026-12-26.md).
 
 

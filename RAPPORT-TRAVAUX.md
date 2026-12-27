@@ -1,5 +1,8 @@
 # Rapport des travaux — Fiduciaire Pfister
 
+Le 27 décembre 2026, les 17 tâches éditoriales ont été vérifiées sur les huit pages concernées. [Résultats de la recette locale](RAPPORT-2026-12-27.md)
+
+
 [Suivi général du projet](SUIVI-PROJET.md) · [Roadmap](roadmap.md) · [Checklist](CHECKLIST-ROADMAP.md) · [Audit responsive du 26 décembre](RAPPORT-2026-12-26.md)
 
 **Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Rapport et procédure](RAPPORT-2026-12-16.md)

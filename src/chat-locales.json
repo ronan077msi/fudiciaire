@@ -49,7 +49,14 @@
       "cancelled": "The request was cancelled.",
       "confirmError": "Shall I prepare the email? Reply yes or no.",
       "openMail": "Open the email",
-      "ready": "Your request is ready. Open the email to review and send it."
+      "ready": "Your request is ready. Open the email to review and send it.",
+      "mailHello": "Hello,",
+      "mailQuoteSubject": "Quote request",
+      "mailAppointmentSubject": "Appointment request",
+      "mailQuoteIntro": "I would like to request a quote.",
+      "mailAppointmentIntro": "I would like to book an appointment.",
+      "officesReply": "Choose an office for directions.",
+      "collectionReply": "Round-trip collection against signature starts at CHF 5.90 per month. Scanning is charged separately. For example, a binder that takes 30 minutes costs CHF 35.– to scan."
     },
     "terms": {
       "greeting": [
@@ -167,6 +174,12 @@
       "billing": [
         "billing",
         "invoicing"
+      ],
+      "collection": [
+        "collection",
+        "pickup",
+        "scanning",
+        "binders"
       ]
     },
     "names": {
@@ -307,7 +320,14 @@
       "cancelled": "Die Anfrage wurde abgebrochen.",
       "confirmError": "Soll ich die E-Mail vorbereiten? Antworten Sie mit Ja oder Nein.",
       "openMail": "E-Mail öffnen",
-      "ready": "Ihre Anfrage ist bereit. Öffnen Sie die E-Mail zum Prüfen und Senden."
+      "ready": "Ihre Anfrage ist bereit. Öffnen Sie die E-Mail zum Prüfen und Senden.",
+      "mailHello": "Guten Tag,",
+      "mailQuoteSubject": "Offertanfrage",
+      "mailAppointmentSubject": "Terminanfrage",
+      "mailQuoteIntro": "Ich möchte eine Offerte anfordern.",
+      "mailAppointmentIntro": "Ich möchte einen Termin vereinbaren.",
+      "officesReply": "Wählen Sie ein Büro für die Wegbeschreibung.",
+      "collectionReply": "Abholung und Rücksendung gegen Unterschrift ab CHF 5.90 pro Monat. Digitalisierung wird separat berechnet, zum Beispiel CHF 35.– für einen Ordner mit 30 Minuten Scanaufwand."
     },
     "terms": {
       "greeting": [
@@ -418,6 +438,12 @@
       "billing": [
         "rechnungsstellung",
         "fakturierung"
+      ],
+      "collection": [
+        "abholung",
+        "digitalisierung",
+        "scannen",
+        "ordner"
       ]
     },
     "names": {
@@ -555,7 +581,14 @@
       "cancelled": "La richiesta è stata annullata.",
       "confirmError": "Vuoi preparare l’e-mail? Rispondi sì o no.",
       "openMail": "Apri l’e-mail",
-      "ready": "La richiesta è pronta. Apri l’e-mail per rileggerla e inviarla."
+      "ready": "La richiesta è pronta. Apri l’e-mail per rileggerla e inviarla.",
+      "mailHello": "Buongiorno,",
+      "mailQuoteSubject": "Richiesta di preventivo",
+      "mailAppointmentSubject": "Richiesta di appuntamento",
+      "mailQuoteIntro": "Desidero richiedere un preventivo.",
+      "mailAppointmentIntro": "Desidero fissare un appuntamento.",
+      "officesReply": "Scegliete un ufficio per le indicazioni stradali.",
+      "collectionReply": "Ritiro e restituzione con firma da CHF 5.90 al mese. La scansione è fatturata a parte: ad esempio CHF 35.– per un raccoglitore che richiede 30 minuti."
     },
     "terms": {
       "greeting": [
@@ -663,6 +696,12 @@
       ],
       "billing": [
         "fatturazione"
+      ],
+      "collection": [
+        "ritiro",
+        "digitalizzazione",
+        "scansione",
+        "raccoglitori"
       ]
     },
     "names": {
@@ -801,7 +840,14 @@
       "cancelled": "La solicitud se ha cancelado.",
       "confirmError": "¿Quieres preparar el correo? Responde sí o no.",
       "openMail": "Abrir el correo",
-      "ready": "La solicitud está lista. Abre el correo para revisarlo y enviarlo."
+      "ready": "La solicitud está lista. Abre el correo para revisarlo y enviarlo.",
+      "mailHello": "Hola:",
+      "mailQuoteSubject": "Solicitud de presupuesto",
+      "mailAppointmentSubject": "Solicitud de cita",
+      "mailQuoteIntro": "Quisiera solicitar un presupuesto.",
+      "mailAppointmentIntro": "Quisiera concertar una cita.",
+      "officesReply": "Elija una oficina para ver cómo llegar.",
+      "collectionReply": "Recogida y devolución contra firma desde CHF 5.90 al mes. El escaneo se cobra aparte: por ejemplo, CHF 35.– por un archivador que lleva 30 minutos."
     },
     "terms": {
       "greeting": [
@@ -910,6 +956,12 @@
       ],
       "billing": [
         "facturación"
+      ],
+      "collection": [
+        "recogida",
+        "digitalización",
+        "escaneo",
+        "archivadores"
       ]
     },
     "names": {
@@ -1047,7 +1099,14 @@
       "cancelled": "O pedido foi cancelado.",
       "confirmError": "Pretende preparar o e-mail? Responda sim ou não.",
       "openMail": "Abrir o e-mail",
-      "ready": "O pedido está pronto. Abra o e-mail para o rever e enviar."
+      "ready": "O pedido está pronto. Abra o e-mail para o rever e enviar.",
+      "mailHello": "Bom dia,",
+      "mailQuoteSubject": "Pedido de orçamento",
+      "mailAppointmentSubject": "Pedido de marcação",
+      "mailQuoteIntro": "Gostaria de pedir um orçamento.",
+      "mailAppointmentIntro": "Gostaria de marcar uma reunião.",
+      "officesReply": "Escolha um escritório para ver o percurso.",
+      "collectionReply": "Recolha e devolução contra assinatura desde CHF 5.90 por mês. A digitalização é cobrada à parte: por exemplo, CHF 35.– por uma pasta que demora 30 minutos."
     },
     "terms": {
       "greeting": [
@@ -1157,6 +1216,11 @@
       ],
       "billing": [
         "faturação"
+      ],
+      "collection": [
+        "recolha",
+        "digitalização",
+        "pastas"
       ]
     },
     "names": {
@@ -1294,7 +1358,14 @@
       "cancelled": "Запрос отменён.",
       "confirmError": "Подготовить письмо? Ответьте «да» или «нет».",
       "openMail": "Открыть письмо",
-      "ready": "Запрос готов. Откройте письмо, чтобы проверить и отправить его."
+      "ready": "Запрос готов. Откройте письмо, чтобы проверить и отправить его.",
+      "mailHello": "Здравствуйте!",
+      "mailQuoteSubject": "Запрос сметы",
+      "mailAppointmentSubject": "Запись на встречу",
+      "mailQuoteIntro": "Прошу подготовить смету.",
+      "mailAppointmentIntro": "Хочу записаться на встречу.",
+      "officesReply": "Выберите офис, чтобы увидеть маршрут.",
+      "collectionReply": "Забор и возврат под подпись от CHF 5.90 в месяц. Сканирование оплачивается отдельно: например, CHF 35.– за папку, если работа занимает 30 минут."
     },
     "terms": {
       "greeting": [
@@ -1411,6 +1482,12 @@
       "billing": [
         "счета",
         "выставление счетов"
+      ],
+      "collection": [
+        "забор",
+        "сканирование",
+        "сканирования",
+        "папок"
       ]
     },
     "names": {

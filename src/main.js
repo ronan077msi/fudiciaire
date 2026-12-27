@@ -363,6 +363,7 @@ if (isContactPage) {
                     <option data-topic="tva-ecommerce">TVA e-commerce dans l’Union européenne</option>
                     <option data-topic="audit-acquisition">Audit d’acquisition – Nexus Marketing Digital</option>
                     <option data-topic="automatisation">Automatisation des tâches – Nexus Marketing Digital</option>
+                    <option data-topic="collecte">Collecte de documents</option>
                   </select>
                 </div>
                 <div class="col-12"><label for="contactMessage">Votre message *</label><textarea id="contactMessage" name="message" rows="6" required minlength="10" maxlength="5000"></textarea></div>
@@ -376,16 +377,24 @@ if (isContactPage) {
             </form>
           </div>
           <div class="col-lg-5">
-            <aside class="pf-contact-details">
+            <aside class="pf-contact-details" id="bureaux">
               <div class="pf-contact-details__copy">
                 <p class="pf-eyebrow">Coordonnées</p>
-                <h2>Fiduciaire Pfister</h2>
-                <address>${siteData.address.split(', ').join('<br />')}</address>
+                <h2>Nos bureaux</h2>
+                <div class="pf-office-list">
+                  ${siteData.offices.map(office => `
+                    <div><h3>${office.city}</h3><address>${office.address}</address>
+                      <a class="pf-contact-details__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(office.address)}" target="_blank" rel="noreferrer">Itinéraire vers ${office.city}</a>
+                    </div>`).join('')}
+                </div>
                 <a href="mailto:${siteData.email}">${siteData.email}</a>
                 <a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a>
                 <a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a>
                 ${facebookLinkMarkup}
-                <a class="pf-contact-details__directions" href="https://www.google.com/maps/search/?api=1&query=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse" target="_blank" rel="noreferrer">Ouvrir l’itinéraire sur Google Maps</a>
+                <p>Nous accompagnons nos clients en Suisse romande et en Suisse alémanique.</p>
+                <details><summary>Voir les cantons desservis</summary>
+                  <p>VD, GE, NE, JU, FR, VS, BE, ZH, BS, BL, AG, SO, LU, ZG, SZ, UR, OW, NW, GL, SH, AR, AI, SG, GR, TG</p>
+                </details>
               </div>
               <div class="pf-contact-map">
                 <iframe title="Carte Google Maps – Fiduciaire Pfister à Lausanne" data-map-src="https://www.google.com/maps?q=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
@@ -400,7 +409,7 @@ if (isContactPage) {
         <div class="row gy-4 align-items-start">
           <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciaire A – Z Solutions sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
-          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li>${facebookLinkMarkup}</li><li>Lausanne, Suisse</li></ul></div>
+          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li>${facebookLinkMarkup}</li><li><a href="${contactPageUrl}#bureaux">Nos bureaux à Crissier et Lausanne</a></li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
       </div>
@@ -449,7 +458,7 @@ if (isContactPage) {
         <div class="row gy-4 align-items-start">
           <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciaire A – Z Solutions sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
-          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li><a href="mailto:${siteData.email}">${siteData.email}</a></li><li>${facebookLinkMarkup}</li><li>Lausanne, Suisse</li></ul></div>
+          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li><a href="mailto:${siteData.email}">${siteData.email}</a></li><li>${facebookLinkMarkup}</li><li><a href="${contactPageUrl}#bureaux">Nos bureaux à Crissier et Lausanne</a></li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
       </div>
@@ -462,8 +471,6 @@ if (isContactPage) {
   }
   taxReturnPage?.setupTaxChecklist();
   const localeFiles = {
-    audit: () => import('./audit-locales.json', { with: { type: 'json' } }),
-    'creation-entreprise': () => import('./creation-entreprise-locales.json', { with: { type: 'json' } }),
     fiscalite: () => import('./tax-overview-locales.json'),
     'declaration-impot': () => import('./fiscalite-locales.json'),
     comptabilite: () => import('./comptabilite-locales.json'),
@@ -471,12 +478,15 @@ if (isContactPage) {
     'a-propos': () => import('./a-propos-locales.json'),
     gestion: () => import('./gestion-locales.json'),
     marketing: () => import('./marketing-locales.json'),
+    blog: () => import('./blog-locales.json'),
+    'blog-independant-avs': () => import('./guide-avs-locales.json'),
+    'politique-de-confidentialite': () => import('./confidentialite-locales.json'),
   };
   const page = document.body.dataset.page;
-  const dictionary = (await localeFiles[page]?.())?.default;
+  const dictionary = auditPage?.locales ?? creationPage?.locales ?? (await localeFiles[page]?.())?.default;
   if (dictionary) {
     const translator = createServiceTranslator(appRoot.querySelector('main'), dictionary);
-    translateServicePage = isMarketingPage ? (language) => {
+    translateServicePage = staticContent ? (language) => {
       translator.apply(language);
       staticContent.lang = document.documentElement.lang;
     } : translator.apply;
@@ -517,7 +527,7 @@ appRoot.innerHTML = `
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <h1 id="pf-hero-title">Fiduciaire Pfister prend en charge vos dossiers comptables, fiscaux et administratifs.</h1>
+            <h1 id="pf-hero-title">L’équipe de Fiduciaire Pfister vous souhaite la bienvenue.</h1>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
               <a class="pf-text-link pf-text-link--dark" href="#expertises">Nos services</a>
@@ -547,6 +557,7 @@ appRoot.innerHTML = `
               <p class="pf-trust__promise">Nous suivons vos dossiers et vous indiquons les pièces à fournir ou à vérifier.</p>
               <h3>Pourquoi nous choisir ?</h3>
               <p class="pf-trust__description">Nous classons et vérifions vos pièces dans nos outils comptables numériques. Vous retrouvez plus facilement vos documents.</p>
+              <a class="pf-text-link" href="${accountingPageUrl}#collecte">Comment nous transmettre vos classeurs</a>
               <blockquote class="pf-trust__quote">« En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne. »</blockquote>
             </div>
           </div>
@@ -557,9 +568,7 @@ appRoot.innerHTML = `
     <section class="pf-expertise pf-section" id="expertises" aria-labelledby="pf-expertise-title">
       <div class="container pf-container">
         <div class="pf-section-heading text-center">
-          <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos services <span></span></p>
-          <h2 id="pf-expertise-title">Une expertise complète <em>à votre service</em></h2>
-          <p>Nous prenons en charge vos dossiers comptables, fiscaux, salariaux et administratifs selon les prestations convenues.</p>
+          <h2 id="pf-expertise-title">Nos services</h2>
         </div>
         <div class="row g-3 g-xl-4">${serviceCards}</div>
       </div>
@@ -655,7 +664,7 @@ appRoot.innerHTML = `
               <li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li>
             <li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li>
             <li>${facebookLinkMarkup}</li>
-            <li>Lausanne, Suisse</li>
+            <li><a href="${contactPageUrl}#bureaux">Nos bureaux à Crissier et Lausanne</a></li>
           </ul>
         </div>
       </div>

@@ -10,7 +10,7 @@
     "Des solutions adaptées à votre projet",
     "Créer mon entreprise",
     "Découvrir nos tarifs",
-    "Préparez votre création d’entreprise étape par étape",
+    "Les choix à faire avant de créer votre entreprise",
     "Choisir la structure, réunir les pièces, organiser le capital et accomplir les formalités sont des décisions qui influencent la gestion de votre future entreprise.",
     "Nous vous expliquons les conséquences administratives, financières et fiscales de vos choix. Vous avancez avec un plan clair et gagnez du temps pour développer votre activité.",
     "Choisir la bonne structure",
@@ -194,7 +194,14 @@
     "Tarifs de référence affichés en CHF.",
     "Conversions indicatives affichées en {currency}.",
     "Complétez les champs obligatoires.",
-    "Brouillon préparé. Vérifiez le message et envoyez-le depuis votre messagerie."
+    "Brouillon préparé. Vérifiez le message et envoyez-le depuis votre messagerie.",
+    "Guide de l’affiliation AVS des indépendants",
+    "Demande de devis",
+    "Bonjour,",
+    "Je souhaite échanger au sujet de mon projet de création d’entreprise.",
+    "Téléphone",
+    "Activité",
+    "Canton"
   ],
   "en": [
     "Starting a business in Switzerland, Sàrl or SA | Fiduciaire Pfister",
@@ -207,7 +214,7 @@
     "Solutions adapted to your project",
     "Create my business",
     "Discover our prices",
-    "Prepare your company formation step by step",
+    "Decisions to make before starting your business",
     "Choosing the structure, putting the pieces together, organizing the capital and completing the formalities are decisions that influence the management of your future business.",
     "We explain the administrative, financial and tax implications of your decisions. You move ahead with a clear plan and save time for developing your business.",
     "Choose the right structure",
@@ -391,7 +398,14 @@
     "Reference prices displayed in CHF.",
     "Indicative conversions displayed in {currency}.",
     "Complete the required fields.",
-    "Draft prepared. Check the message and send it from your email."
+    "Draft prepared. Check the message and send it from your email.",
+    "OASI registration guide for the self-employed",
+    "Quote request",
+    "Hello,",
+    "I would like to discuss my plans to start a business.",
+    "Phone",
+    "Business activity",
+    "Canton"
   ],
   "de": [
     "Unternehmensgründung in der Schweiz, GmbH und AG | Fiduciaire Pfister",
@@ -404,7 +418,7 @@
     "Auf Ihr Projekt abgestimmte Lösungen",
     "Mein Unternehmen gründen",
     "Entdecken Sie unsere Preise",
-    "Bereiten Sie Ihre Firmengründung Schritt für Schritt vor",
+    "Entscheidungen vor der Unternehmensgründung",
     "Die Wahl der Struktur, das Zusammenfügen der Teile, die Organisation des Kapitals und die Erledigung der Formalitäten sind Entscheidungen, die die Führung Ihres zukünftigen Unternehmens beeinflussen.",
     "Wir erklären die administrativen, finanziellen und steuerlichen Folgen Ihrer Entscheidungen. Mit einem klaren Plan gewinnen Sie Zeit für den Aufbau Ihres Geschäfts.",
     "Wählen Sie die richtige Struktur",
@@ -588,7 +602,14 @@
     "Referenzpreise werden in CHF angezeigt.",
     "Unverbindliche Umrechnungen werden in {currency} angezeigt.",
     "Füllen Sie die erforderlichen Felder aus.",
-    "Entwurf erstellt. Überprüfen Sie die Nachricht und senden Sie sie per E-Mail."
+    "Entwurf erstellt. Überprüfen Sie die Nachricht und senden Sie sie per E-Mail.",
+    "Leitfaden zur AHV-Anmeldung für Selbstständige",
+    "Offertanfrage",
+    "Guten Tag,",
+    "Ich möchte meine geplante Unternehmensgründung besprechen.",
+    "Telefon",
+    "Tätigkeit",
+    "Kanton"
   ],
   "it": [
     "Costituire un’impresa in Svizzera, Sagl e SA | Fiduciaire Pfister",
@@ -601,7 +622,7 @@
     "Soluzioni adatte al vostro progetto",
     "Crea la mia attività",
     "Scopri i nostri prezzi",
-    "Preparate la costituzione della vostra impresa passo dopo passo",
+    "Le scelte da fare prima di avviare un’impresa",
     "Scegliere la struttura, mettere insieme i pezzi, organizzare il capitale ed espletare le formalità sono decisioni che influenzano la gestione del tuo futuro business.",
     "Vi spieghiamo le conseguenze amministrative, finanziarie e fiscali delle vostre scelte. Procedete con un piano chiaro e risparmiate tempo per sviluppare l’attività.",
     "Scegli la struttura giusta",
@@ -785,7 +806,14 @@
     "Prezzi di riferimento visualizzati in CHF.",
     "Conversioni indicative visualizzate in {valuta}.",
     "Completa i campi richiesti.",
-    "Bozza preparata. Controlla il messaggio e invialo dalla tua email."
+    "Bozza preparata. Controlla il messaggio e invialo dalla tua email.",
+    "Guida all’affiliazione AVS per indipendenti",
+    "Richiesta di preventivo",
+    "Buongiorno,",
+    "Desidero discutere il mio progetto di costituzione d’impresa.",
+    "Telefono",
+    "Attività",
+    "Cantone"
   ],
   "es": [
     "Creación de empresas en Suiza, Sàrl y SA | Fiduciaire Pfister",
@@ -798,7 +826,7 @@
     "Soluciones adaptadas a tu proyecto",
     "Crear mi negocio",
     "Descubre nuestros precios",
-    "Prepare la constitución de su empresa paso a paso",
+    "Decisiones que tomar antes de crear su empresa",
     "Elegir la estructura, juntar las piezas, organizar el capital y completar los trámites son decisiones que influyen en la gestión de tu futuro negocio.",
     "Le explicamos las consecuencias administrativas, financieras y fiscales de sus decisiones. Avanza con un plan claro y gana tiempo para desarrollar su actividad.",
     "Elige la estructura adecuada",
@@ -982,7 +1010,14 @@
     "Precios de referencia mostrados en CHF.",
     "Conversiones indicativas mostradas en {moneda}.",
     "Complete los campos requeridos.",
-    "Borrador preparado. Revisa el mensaje y envíalo desde tu correo electrónico."
+    "Borrador preparado. Revisa el mensaje y envíalo desde tu correo electrónico.",
+    "Guía de afiliación al AVS para autónomos",
+    "Solicitud de presupuesto",
+    "Hola:",
+    "Quisiera hablar sobre mi proyecto de creación de empresa.",
+    "Teléfono",
+    "Actividad",
+    "Cantón"
   ],
   "pt": [
     "Criação de empresas na Suíça, Sàrl e SA | Fiduciaire Pfister",
@@ -995,7 +1030,7 @@
     "Soluções adaptadas ao seu projeto",
     "Criar o meu negócio",
     "Conheça os nossos preços",
-    "Prepare a constituição da sua empresa passo a passo",
+    "Decisões a tomar antes de criar a sua empresa",
     "Escolher a estrutura, juntar as peças, organizar o capital e cumprir as formalidades são decisões que influenciam a gestão do seu futuro negócio.",
     "Explicamos as consequências administrativas, financeiras e fiscais das suas escolhas. Avança com um plano claro e ganha tempo para desenvolver a atividade.",
     "Escolha a estrutura certa",
@@ -1179,7 +1214,14 @@
     "Preços de referência apresentados em CHF.",
     "Conversões indicativas apresentadas em {currency}.",
     "Preencha os campos obrigatórios.",
-    "Rascunho preparado. Verifique a mensagem e envie-a a partir do seu e-mail."
+    "Rascunho preparado. Verifique a mensagem e envie-a a partir do seu e-mail.",
+    "Guia de inscrição no AVS para trabalhadores independentes",
+    "Pedido de orçamento",
+    "Bom dia,",
+    "Gostaria de falar sobre o meu projeto de criação de empresa.",
+    "Telefone",
+    "Atividade",
+    "Cantão"
   ],
   "ru": [
     "Создание компании в Швейцарии, Sàrl и SA | Fiduciaire Pfister",
@@ -1192,7 +1234,7 @@
     "Решения, адаптированные под ваш проект",
     "Создать свой бизнес",
     "Узнайте наши цены",
-    "Подготовьте создание компании шаг за шагом",
+    "Что решить до создания компании",
     "Выбор структуры, соединение частей воедино, организация капитала и выполнение формальностей — это решения, которые влияют на управление вашим будущим бизнесом.",
     "Мы объясняем административные, финансовые и налоговые последствия ваших решений. Вы действуете по ясному плану и экономите время для развития бизнеса.",
     "Выберите правильную структуру",
@@ -1376,6 +1418,13 @@
     "Справочные цены отображаются в швейцарских франках.",
     "Ориентировочные конверсии отображаются в {currency}.",
     "Заполните обязательные поля.",
-    "Черновик подготовлен. Проверьте сообщение и отправьте его со своей электронной почты."
+    "Черновик подготовлен. Проверьте сообщение и отправьте его со своей электронной почты.",
+    "Регистрация самозанятых в системе AVS",
+    "Запрос сметы",
+    "Здравствуйте!",
+    "Хочу обсудить свой проект по созданию компании.",
+    "Телефон",
+    "Деятельность",
+    "Кантон"
   ]
 }

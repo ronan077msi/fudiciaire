@@ -1,3 +1,6 @@
+import locales from './cookies-locales.json';
+import { createContentTranslator } from './service-language.js';
+
 const storageKey = 'pf-cookie-consent';
 const fontUrl = 'https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap';
 
@@ -53,6 +56,14 @@ export function setupCookieConsent(siteBase) {
   map?.insertAdjacentHTML('afterend', `
     <button class="btn pf-button pf-button--light pf-map-settings" type="button" data-cookie-open aria-haspopup="dialog" aria-controls="pf-cookie-settings" lang="fr">Configurer les cookies pour afficher la carte</button>`);
   const mapButton = map?.nextElementSibling;
+  const translatedRegions = [footer.querySelector('.pf-cookie-footer'), banner, dialog, mapButton]
+    .filter(Boolean).map(element => ({ element, translator: createContentTranslator(element, locales) }));
+  const setLanguage = language => translatedRegions.forEach(({ element, translator }) => {
+    translator.apply(language);
+    element.lang = language;
+  });
+  setLanguage(document.documentElement.lang.split('-')[0]);
+  document.addEventListener('pf:language-change', event => setLanguage(event.detail.language));
   const fontSheet = document.createElement('link');
   fontSheet.rel = 'stylesheet';
   fontSheet.href = fontUrl;

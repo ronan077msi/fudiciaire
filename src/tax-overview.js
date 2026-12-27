@@ -55,7 +55,7 @@ export const renderTaxOverviewPage = (contactPageUrl, { taxReturnPageUrl, europe
               <article>
                 <h3>${title}</h3>
                 <p>${description}</p>
-                ${guideUrl ? `<p><a class="pf-text-link" lang="fr-CH" hreflang="fr-CH" href="${guideUrl}">Guide TVA e-commerce pour vendre dans l’UE</a></p>` : ''}
+                ${guideUrl ? `<p><a class="pf-text-link" href="${guideUrl}">Guide TVA e-commerce pour vendre dans l’UE</a></p>` : ''}
                 <a class="btn pf-button pf-button--light" href="${href}">${label}</a>
               </article>
             `).join('')}
