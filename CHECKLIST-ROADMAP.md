@@ -9,6 +9,16 @@
 
 Preuves de contenu et sources officielles : [rapport du 28 décembre](RAPPORT-2026-12-28.md#page-création-et-liquidation).
 
+## Page Salaires RH
+
+- [x] Réécrire le bandeau autour du temps rendu à l’entreprise et préciser les tâches couvertes par le mandat.
+- [x] Ajouter le témoignage client déjà publié et traduire le nouveau texte dans les six autres langues.
+- [x] Ajouter un accès direct à « Salaires RH » dans la navigation principale.
+- [x] Agrandir les logos d’environ 10 % et réduire le cycle du carrousel de 42 à 38 secondes.
+- [ ] Contrôler le rendu des logos, dont SwissSalary Docs, sur ordinateur et mobile, puis relancer le build.
+
+Détails : [rapport Salaires RH du 28 décembre](RAPPORT-2026-12-28.md#page-salaires-rh).
+
 Le 27 décembre 2026, la recette des sept langues a réussi sur les 16 pages du site et du portail. [Checklist des traductions et preuves](CHECKLIST-TRADUCTIONS.md)
 
 

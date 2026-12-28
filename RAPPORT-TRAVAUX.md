@@ -1,5 +1,7 @@
 # Rapport des travaux — Fiduciaire Pfister
 
+**Mise à jour du site public, 28 décembre 2026.** La page Salaires RH présente maintenant une promesse orientée vers le temps du client, un témoignage déjà publié et un accès direct dans la navigation. Le carrousel « Nos outils » a été réglé localement à environ 10 % de taille supplémentaire et 38 secondes par cycle, contre 42 auparavant. Un instantané kDrive local a copié 245 fichiers sans erreur ; sa visibilité Web et le contrôle visuel du carrousel restent à confirmer. Le build reste ouvert. [Rapport du jour](RAPPORT-2026-12-28.md#page-salaires-rh)
+
 Le 27 décembre 2026, les 17 tâches éditoriales ont été vérifiées sur les huit pages concernées. [Résultats de la recette locale](RAPPORT-2026-12-27.md)
 
 
@@ -7,7 +9,7 @@ Le 27 décembre 2026, les 17 tâches éditoriales ont été vérifiées sur les 
 
 **Suivi du 16 décembre 2026.** La checklist fiscale locale ouvre la boîte de dépôt kDrive. Le prochain essai de collecte réunit deux PC, à Madagascar et en Suisse. [Rapport et procédure](RAPPORT-2026-12-16.md)
 
-**Date de mise à jour :** 2 décembre 2026
+**Date de mise à jour :** 28 décembre 2026
 **Dépôt :** [ronan077msi/fudiciaire](https://github.com/ronan077msi/fudiciaire)  
 **Site :** <https://ronan077msi.github.io/fudiciaire/>
 
@@ -41,8 +43,9 @@ Reconcevoir progressivement la page d’accueil du site de Fiduciaire Pfister à
 
 ### Outils et logiciels
 
-- Section « Nos outils » ajoutée avec les cinq visuels fournis dans `assets/outils/` : bexio, Crésus, Odoo, SwissSalary Docs et Winbiz.
+- Section « Nos outils » avec les visuels locaux de bexio, Crésus, Odoo, SwissSalary Docs, Winbiz et Microsoft Dynamics 365 Business Central.
 - Bande de logos animée horizontalement, sans cartes ni encadrements.
+- Taille des logos augmentée d’environ 10 % et cycle ramené de 42 à 38 secondes le 28 décembre 2026.
 - Défilement mis en pause au survol et désactivé pour les préférences de mouvement réduit.
 - Mentions « Comptabilité digitale », « Factures QR », « Gestion RH » et « Et bien plus ! » conservées.
 
@@ -63,7 +66,7 @@ Reconcevoir progressivement la page d’accueil du site de Fiduciaire Pfister à
 
 - La commande `npm.cmd run build` a réussi après les changements d’interface et d’images.
 - Les changements ont été commités et poussés sur la branche `main`.
-- La dernière modification enregistrée au moment de ce rapport est `84dd849`.
+- Le dernier push confirmé sur `main` est `257fa22`. Les retouches du carrousel du 28 décembre sont encore locales.
 
 ## Fichiers principaux
 
@@ -107,7 +110,7 @@ Reconcevoir progressivement la page d’accueil du site de Fiduciaire Pfister à
 
 - `node --check` exécuté sur les scripts JavaScript concernés.
 - `npm.cmd run build` réussi après les derniers changements ; les deux entrées `index.html` et `contact/index.html` sont compilées.
-- Modifications récentes poussées sur `main`, jusqu’au commit `84dd849` inclus.
+- Modifications poussées sur `main` jusqu’au commit `257fa22` inclus ; les réglages locaux du carrousel restent à publier.
 
 ## Nouvelle page Salaires & RH — 2 décembre 2026
 

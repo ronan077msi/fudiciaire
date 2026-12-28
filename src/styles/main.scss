@@ -537,7 +537,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   .pf-section-heading { margin-bottom: 2rem; }
 
   &__marquee { width: 100%; overflow: hidden; margin: 0 auto 2rem; }
-  &__track { display: flex; width: max-content; animation: pf-tools-marquee 42s linear infinite; will-change: transform; }
+  &__track { display: flex; width: max-content; animation: pf-tools-marquee 38s linear infinite; will-change: transform; }
   &__marquee:hover &__track { animation-play-state: paused; }
   &__group {
     display: flex;
@@ -554,13 +554,13 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
     display: block;
     flex: 0 0 auto;
     width: auto;
-    max-width: clamp(6.8rem, 28vw, 24rem);
-    height: clamp(6rem, 14vw, 9.2rem);
+    max-width: clamp(7.5rem, 30.8vw, 26.4rem);
+    height: clamp(6.6rem, 15.4vw, 10.1rem);
     object-fit: contain;
   }
   &__group img.pf-tools__swisssalary {
-    max-width: clamp(9.52rem, 39.2vw, 33.6rem);
-    height: clamp(8.4rem, 19.6vw, 12.88rem);
+    max-width: clamp(10.5rem, 43.1vw, 37rem);
+    height: clamp(9.25rem, 21.6vw, 14.2rem);
   }
   &__capabilities { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.65rem; margin: 0; padding: 0; list-style: none; }
   &__capabilities li:not(.pf-tools__more) { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--pf-border); border-radius: 6px; padding: 0.62rem 0.85rem; color: var(--pf-text-muted); font-size: 0.88rem; transition: border-color 180ms ease, background-color 180ms ease; }

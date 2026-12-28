@@ -1,5 +1,7 @@
 # Avancement du projet — Fiduciaire Pfister
 
+**Mise à jour Salaires RH et logos, 28 décembre 2026.** Le bandeau de la page Salaires RH met en avant le temps disponible pour l’entreprise, un témoignage client y est repris et le menu donne un accès direct à la page. Le carrousel affiche des logos environ 10 % plus grands et défile en 38 secondes au lieu de 42. La vérification visuelle et le build de cette retouche restent à faire. [Rapport](RAPPORT-2026-12-28.md#page-salaires-rh)
+
 Le 27 décembre 2026, les 17 tâches éditoriales ont été vérifiées sur les huit pages concernées. [Résultats de la recette locale](RAPPORT-2026-12-27.md)
 
 **Mise à jour du héros, 26 décembre 2026.** La grille desktop passe à 1800 px avec une colonne photo élargie (2.4fr/8.6fr). L’image reste entière et proportionnelle. Sa marge supérieure est calculée pour placer son bord à 5,5rem du haut, soit environ 3 px sous la navbar desktop de 84 px. Le contrôle visuel reste à faire ; voir le [rapport](RAPPORT-2026-12-26.md).
