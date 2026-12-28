@@ -1,5 +1,7 @@
 # Roadmap Fiduciaire Pfister — espace client et précomptabilisation Winbiz
 
+**Site public, 28 décembre 2026.** La page Création d’entreprise comprend maintenant une section de liquidation adaptée aux principales formes juridiques, quatre questions dédiées et un formulaire qui distingue création et fermeture. Les textes sont présents dans les sept langues. Voir la [checklist](CHECKLIST-ROADMAP.md#page-création-et-liquidation), le [rapport](RAPPORT-2026-12-28.md#page-création-et-liquidation) et le [suivi](SUIVI-PROJET.md).
+
 Le 27 décembre 2026, la recette des sept langues a réussi sur les 16 pages du site et du portail. [Checklist des traductions et preuves](CHECKLIST-TRADUCTIONS.md)
 
 

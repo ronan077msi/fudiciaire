@@ -1,5 +1,14 @@
 # Checklist de la roadmap — Espace client Fiduciaire Pfister
 
+## Page création et liquidation
+
+- [x] Ajouter les principales démarches de fermeture pour l’entreprise individuelle, la société en nom collectif, la Sàrl et la SA.
+- [x] Relier les boutons de création et de liquidation au formulaire avec le type de mandat et la forme juridique.
+- [x] Ajouter quatre questions sur le délai, les formes juridiques, les obligations fiscales et l’insolvabilité. Ajouter les traductions aux sept dictionnaires de la page.
+- [ ] Vérifier le rendu responsive et les deux parcours de demande dans les sept langues.
+
+Preuves de contenu et sources officielles : [rapport du 28 décembre](RAPPORT-2026-12-28.md#page-création-et-liquidation).
+
 Le 27 décembre 2026, la recette des sept langues a réussi sur les 16 pages du site et du portail. [Checklist des traductions et preuves](CHECKLIST-TRADUCTIONS.md)
 
 

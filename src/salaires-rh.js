@@ -1,4 +1,5 @@
 import heroPhoto from '../assets/salaires-rh/images/hero-salaires-rh.jpg';
+import sebastienTestimonialPhoto from '../assets/temoignage/img_sebastien.jpg';
 import payrollPhoto from '../assets/salaires-rh/images/gestion-salaires.avif';
 import compliancePhoto from '../assets/salaires-rh/images/conformite-rh.avif';
 import documentsPhoto from '../assets/salaires-rh/images/documents-certificats.png';
@@ -59,8 +60,8 @@ export const renderSalaryPage = (contactPageUrl) => `
         <div class="pf-salary-hero__grid" data-motion-intro>
           <div class="pf-salary-hero__copy">
             <p class="pf-salary-kicker" data-salary-i18n="hero.kicker">Gestion salariale & accompagnement RH en Suisse romande</p>
-            <h1 id="pf-salary-hero-title" data-salary-i18n="hero.title">Du calcul du salaire au certificat annuel</h1>
-            <p class="pf-salary-hero__lead" data-salary-i18n="hero.lead">Chaque mois, nous calculons les cotisations et le salaire net qui figurent sur les fiches de vos collaborateurs.</p>
+            <h1 id="pf-salary-hero-title" data-salary-i18n="hero.title">Confiez-nous vos salaires. Gardez du temps pour votre entreprise.</h1>
+            <p class="pf-salary-hero__lead" data-salary-i18n="hero.lead">Nous calculons les salaires et préparons les décomptes et certificats prévus dans votre mandat.</p>
             <a class="btn pf-button pf-button--primary" href="${contactPageUrl}" data-salary-i18n="hero.button">Demander un accompagnement</a>
           </div>
           <figure class="pf-salary-hero__visual">
@@ -151,6 +152,22 @@ export const renderSalaryPage = (contactPageUrl) => `
               </article>
             </div>
           `).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-salary-proof pf-salary-section" aria-labelledby="pf-salary-proof-title">
+      <div class="container pf-container">
+        <div class="pf-salary-proof__card pf-salary-reveal">
+          <div class="pf-salary-proof__copy">
+            <p class="pf-salary-kicker" data-salary-i18n="proof.kicker">Témoignage client</p>
+            <h2 id="pf-salary-proof-title" data-salary-i18n="proof.title">Un client retrouve du temps pour son entreprise.</h2>
+            <blockquote data-salary-i18n="proof.quote">« Je retrouve du temps pour mon entreprise et mes clients. »</blockquote>
+          </div>
+          <figure class="pf-salary-proof__author">
+            <img src="${sebastienTestimonialPhoto}" alt="" loading="lazy" />
+            <figcaption>Sebastien</figcaption>
+          </figure>
         </div>
       </div>
     </section>

@@ -429,6 +429,46 @@
         "usd"
       ],
       "pageFaq": true
+    },
+    "creation7": {
+      "service": "creation",
+      "question": "Combien de temps prend la liquidation d’une Sàrl ou d’une SA ?",
+      "answer": "Le délai dépend du dossier. La radiation intervient en principe au plus tôt un an après la publication de l’appel aux créanciers, si la liquidation est achevée. Des procédures raccourcies peuvent être possibles sous certaines conditions.",
+      "keywords": [
+        "liquidation",
+        "délai"
+      ],
+      "pageFaq": true
+    },
+    "creation8": {
+      "service": "creation",
+      "question": "Une entreprise individuelle suit-elle la même procédure qu’une Sàrl ?",
+      "answer": "Non. Pour une entreprise individuelle inscrite au Registre du commerce, la fermeture passe par une demande de radiation. Les obligations fiscales, sociales et TVA ainsi que les engagements en cours doivent aussi être examinés selon la situation.",
+      "keywords": [
+        "entreprise individuelle",
+        "fermeture"
+      ],
+      "pageFaq": true
+    },
+    "creation9": {
+      "service": "creation",
+      "question": "La société doit-elle encore remplir ses obligations fiscales pendant la liquidation ?",
+      "answer": "Oui. La société doit poursuivre ses déclarations et obligations fiscales pendant la liquidation et régler les soldes dus avant sa radiation. Le traitement exact dépend du canton et du dossier.",
+      "keywords": [
+        "impôts",
+        "liquidation"
+      ],
+      "pageFaq": true
+    },
+    "creation10": {
+      "service": "creation",
+      "question": "Que faire si les actifs ne couvrent pas les dettes ?",
+      "answer": "Si l’actif ne suffit pas à couvrir les dettes, le liquidateur doit en informer le juge. La situation peut relever d’une procédure d’insolvabilité ou de faillite plutôt que d’une liquidation volontaire.",
+      "keywords": [
+        "dettes",
+        "faillite"
+      ],
+      "pageFaq": true
     }
   }
 }

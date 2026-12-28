@@ -1,5 +1,7 @@
 # Suivi général — Fiduciaire Pfister
 
+**Création et liquidation d’entreprise, 28 décembre 2026.** La page présente désormais les étapes usuelles de fermeture, distingue entreprise individuelle / société en nom collectif et Sàrl / SA, puis collecte le type de mandat et la forme juridique. Les nouveaux textes sont ajoutés dans les sept langues. Le build et le prérendu des 15 pages ont réussi. La vérification visuelle et le parcours de formulaire restent à faire. [Rapport](RAPPORT-2026-12-28.md#page-création-et-liquidation) · [Roadmap](roadmap.md) · [Checklist](CHECKLIST-ROADMAP.md#page-création-et-liquidation)
+
 Le choix du canton est disponible sur les trois formulaires de demande. [Recette du 28 décembre](RAPPORT-2026-12-28.md)
 
 Les bureaux de Crissier et Lausanne ainsi que l’offre de collecte figurent sur le site local. [Vérifications des bureaux et de la collecte](RAPPORT-2026-12-27.md#bureaux-et-collecte-de-documents)
@@ -20,7 +22,7 @@ Le 27 décembre 2026, les 17 tâches éditoriales ont été vérifiées sur les 
 
 **Mise à jour du 20 décembre 2026.** Utiliser cette page pour retrouver l’état global, puis ouvrir la roadmap ou la checklist de chaque chantier. Toute avancée doit être copiée dans kDrive et vérifiée à distance avant déploiement, selon les [règles du projet](AGENTS.md).
 
-**Synchronisation courante :** un instantané daté du projet a été créé dans `Fiduciaire_Pfister_Projet` sur le dossier kDrive de ce poste. La présence sur kDrive Web et le test sur un second ordinateur restent à confirmer. L’index kDrive `_DERNIERE-SYNCHRO.txt` indique la copie à prendre.
+**Synchronisation courante :** un instantané daté du projet a été créé sur le dossier kDrive local. Les sommes de contrôle correspondent pour la page Création, ses traductions et les documents de suivi. La présence sur kDrive Web et le test sur un second ordinateur restent à confirmer. L’index kDrive `_DERNIERE-SYNCHRO.txt` indique la copie à prendre.
 
 ## État actuel
 

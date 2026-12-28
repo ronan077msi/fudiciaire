@@ -85,7 +85,7 @@ const welcomeNavItem = { label: 'Bienvenue', href: siteBase, current: !isContact
 const accountingNavItem = { label: 'Comptabilité', href: accountingPageUrl, current: isAccountingPage, i18nKey: 'nav.accounting' };
 const taxNavItem = { label: 'Fiscalité', href: taxPageUrl, current: isTaxPage, i18nKey: 'nav.tax' };
 const taxReturnNavItem = { label: "Déclaration d'impôt", href: taxReturnPageUrl, current: isTaxReturnPage, i18nKey: 'nav.taxReturn' };
-const payrollNavItem = { label: 'Salaires', href: salaryPageUrl, current: isSalaryPage, i18nKey: 'nav.payroll' };
+const payrollNavItem = { label: 'Salaires RH', href: salaryPageUrl, current: isSalaryPage, i18nKey: 'nav.payroll' };
 const managementNavItem = { label: 'Gestion', href: `${siteBase}gestion/`, current: isGestionPage, i18nKey: 'nav.management' };
 const auditNavItem = { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' };
 const marketingNavItem = { label: 'Marketing', href: `${siteBase}${siteData.pages.marketing.file}`, current: isMarketingPage, i18nKey: 'nav.marketing' };
@@ -93,16 +93,17 @@ const blogNavItem = { label: 'Blog', href: `${siteBase}${siteData.pages.blog.fil
 const europeNavItem = { label: 'Vendre en Europe', href: `${blogNavItem.href}#${siteData.pages.blog.europeGuide.fragment}`, i18nKey: 'nav.sellInEurope' };
 const avsGuideUrl = `${siteBase}${siteData.pages.blogIndependantAvs.file}`;
 const additionalPages = [
-  { label: 'Création d’entreprise', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' },
+  { label: 'Création et liquidation', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' },
   { label: 'Domiciliation', href: `${siteBase}domiciliation/`, current: isDomiciliationPage, i18nKey: 'nav.domiciliation' },
 ];
 const aboutNavItem = { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' };
 const contactNavItem = { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' };
 const offersNavItem = { label: 'Nos offres', href: `${siteBase}#expertises`, id: 'offres', i18nKey: 'nav.offers' };
-const entrepreneurPages = [...additionalPages, managementNavItem, payrollNavItem, marketingNavItem];
+const entrepreneurPages = [...additionalPages, managementNavItem, marketingNavItem];
 const accountingPages = [accountingNavItem, taxNavItem, auditNavItem];
 const navigationItems = [
   welcomeNavItem,
+  payrollNavItem,
   { label: 'Entrepreneurs', id: 'entrepreneurs', href: creationPageUrl, children: entrepreneurPages, current: entrepreneurPages.some(item => item.current) },
   { ...accountingNavItem, id: 'comptabilite', children: accountingPages, current: accountingPages.some(item => item.current) },
   { ...taxReturnNavItem, label: 'Déclaration d’impôt' },

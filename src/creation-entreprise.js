@@ -50,6 +50,18 @@ const questions = Object.values(siteData.faq)
   .filter(item => item.pageFaq && item.service === 'creation')
   .map(({ question, answer }) => [question, answer]);
 
+const liquidationPaths = [
+  ['Entreprise individuelle ou société en nom collectif', 'Nous vous aidons à organiser la cessation d’activité, la radiation du Registre du commerce lorsqu’elle est requise et les démarches administratives, sociales et fiscales liées à votre situation.'],
+  ['Sàrl ou SA', 'La dissolution est décidée par les associés ou actionnaires et constatée par acte authentique. Un ou plusieurs liquidateurs sont désignés, puis la dissolution est inscrite au Registre du commerce.'],
+];
+
+const liquidationStages = [
+  ['Décision de dissolution et nomination du liquidateur', 'Nous préparons les éléments et coordonnons l’intervention du notaire pour l’acte authentique, selon le mandat.'],
+  ['Inscription de la dissolution', 'Le liquidateur organise la réquisition au Registre du commerce et la publication de l’appel aux créanciers dans la FOSC.'],
+  ['Opérations de liquidation', 'Les créances, actifs, dettes et engagements sont recensés, réalisés ou réglés. La comptabilité et les obligations fiscales se poursuivent pendant la procédure.'],
+  ['Clôture et radiation', 'Après l’achèvement de la liquidation, les comptes finaux sont établis, le solde disponible est réparti s’il y a lieu, puis la radiation est demandée.'],
+];
+
 const currencies = [
   ['CHF', 'Franc suisse'], ['EUR', 'Euro'], ['USD', 'Dollar américain'],
 ];
@@ -79,7 +91,7 @@ const renderOffer = (offer) => `
       </details>
       <small>${offer.chf === null ? 'Prestations à définir. Frais externes précisés dans le devis.' : 'Honoraires indicatifs. Frais externes et capital à prévoir séparément, selon le devis.'}</small>
     </div>
-    <a class="btn pf-button ${offer.id === 'sarl' ? 'pf-button--primary' : 'pf-creation-outline'}" href="#demande-devis" data-choose-offer="${offer.id}" aria-label="${offer.chf === null ? 'Demander un devis sur mesure' : 'Choisir l’offre ' + offer.name}">${offer.chf === null ? 'Demander un devis' : 'Choisir cette offre'}</a>
+    <a class="btn pf-button ${offer.id === 'sarl' ? 'pf-button--primary' : 'pf-creation-outline'}" href="#demande-devis" data-choose-service="creation" data-choose-offer="${offer.id}" aria-label="${offer.chf === null ? 'Demander un devis sur mesure' : 'Choisir l’offre ' + offer.name}">${offer.chf === null ? 'Demander un devis' : 'Choisir cette offre'}</a>
   </article>
 `;
 
@@ -89,12 +101,13 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
       <div class="container pf-container pf-creation-split">
         <div>
           <p class="pf-eyebrow"><span></span> Création d’entreprise</p>
-          <h1 id="pf-creation-title">Donnez vie à votre projet entrepreneurial en Suisse</h1>
-          <p class="pf-creation-lead">Nous vous conseillons sur votre projet dès le premier échange. Nous préparons votre dossier et coordonnons les démarches convenues jusqu’à l’inscription de votre entreprise.</p>
+          <h1 id="pf-creation-title">Créer ou liquider une entreprise en Suisse</h1>
+          <p class="pf-creation-lead">Nous vous accompagnons de la préparation de votre projet à la création ou à la fermeture de votre entreprise. Nous clarifions les démarches et coordonnons les interlocuteurs selon le mandat convenu.</p>
           <ul class="pf-creation-hero__points"><li>Un accompagnement personnalisé</li><li>Des démarches structurées</li><li>Des solutions adaptées à votre projet</li></ul>
           <div class="pf-creation-actions">
             <a class="btn pf-button pf-button--primary" href="#demande-devis">Créer mon entreprise</a>
             <a class="pf-text-link" href="#tarifs-creation">Découvrir nos tarifs <span aria-hidden="true">↓</span></a>
+            <a class="pf-text-link" href="#liquidation">Découvrir l’accompagnement à la liquidation <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure class="pf-creation-photo"><img src="${heroPhoto}" alt="Deux personnes discutent devant une baie vitrée" width="1376" height="768" fetchpriority="high" /></figure>
@@ -180,6 +193,24 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
       </div>
     </section>
 
+    <section id="liquidation" class="pf-creation-section pf-creation-ivory pf-creation-liquidation" aria-labelledby="pf-creation-liquidation-title">
+      <div class="container pf-container pf-creation-reveal">
+        <div class="pf-creation-heading">
+          <h2 id="pf-creation-liquidation-title">Fermer votre entreprise avec un accompagnement clair</h2>
+          <p>Les démarches dépendent de la forme juridique. Pour une entreprise individuelle ou une société en nom collectif, la fermeture repose principalement sur la cessation de l’activité et les radiations nécessaires. Pour une Sàrl ou une SA, la dissolution et la liquidation suivent une procédure formelle.</p>
+        </div>
+        <div class="pf-creation-rule-grid pf-creation-liquidation__paths">${renderBenefits(liquidationPaths)}</div>
+        <div class="pf-creation-liquidation__steps">
+          <h3>Étapes habituelles pour une Sàrl ou une SA</h3>
+          <ol class="pf-creation-stages">${liquidationStages.map(([title, text], index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
+        </div>
+        <p class="pf-creation-note">Le délai et les frais varient selon la forme juridique, les actifs, les dettes, les engagements et les formalités du dossier. Pour une SA ou une Sàrl, la radiation intervient généralement après le délai légal d’un an lié à l’appel aux créanciers et lorsque la liquidation est achevée. Nous confirmons le périmètre et les honoraires dans un devis. En cas de surendettement ou de faillite, la procédure est différente.</p>
+        <div class="pf-creation-actions">
+          <a class="btn pf-button pf-button--primary" href="#demande-devis" data-choose-service="liquidation">Demander un devis pour une liquidation</a>
+        </div>
+      </div>
+    </section>
+
     <section class="pf-creation-section pf-creation-ivory" aria-labelledby="pf-creation-values">
       <div class="container pf-container pf-creation-split pf-creation-reveal">
         <figure class="pf-creation-photo pf-creation-values-photo"><img src="${planningPhoto}" alt="Des graphiques financiers imprimés à côté d’un ordinateur portable" width="880" height="880" loading="lazy" decoding="async" /></figure>
@@ -208,9 +239,11 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
           <div class="col-sm-6"><label class="form-label" for="pf-creation-name">Nom et prénom</label><input class="form-control" id="pf-creation-name" name="name" autocomplete="name" required maxlength="120" /></div>
           <div class="col-sm-6"><label class="form-label" for="pf-creation-email">Adresse e-mail</label><input class="form-control" type="email" id="pf-creation-email" name="email" autocomplete="email" required maxlength="254" /></div>
           <div class="col-sm-6"><label class="form-label" for="pf-creation-phone">Téléphone (facultatif)</label><input class="form-control" type="tel" id="pf-creation-phone" name="phone" autocomplete="tel" maxlength="35" /></div>
-          <div class="col-sm-6"><label class="form-label" for="pf-creation-type">Forme juridique envisagée</label><select class="form-select" id="pf-creation-type" name="structure" required><option value="">Choisir</option><option value="individuelle">Entreprise individuelle</option><option value="sarl">Sàrl</option><option value="sa">SA</option><option value="sur-mesure">Autre / Je ne sais pas encore</option></select></div>
-          <div class="col-sm-6"><label class="form-label" for="pf-creation-activity">Activité envisagée</label><input class="form-control" id="pf-creation-activity" name="activity" required maxlength="160" /></div>
-          <div class="col-sm-6"><label class="form-label" for="pf-creation-canton">Canton d’implantation</label><select class="form-select" id="pf-creation-canton" name="canton" required></select></div>
+          <div class="col-sm-6"><label class="form-label" for="pf-creation-service">Type de mandat</label><select class="form-select" id="pf-creation-service" name="service" required><option value="">Choisir</option><option value="creation">Créer une entreprise</option><option value="liquidation">Liquider ou fermer une entreprise</option></select></div>
+          <div class="col-sm-6"><label class="form-label" for="pf-creation-type">Forme juridique ou type d’entreprise</label><select class="form-select" id="pf-creation-type" name="structure" required><option value="">Choisir</option><option value="individuelle">Entreprise individuelle</option><option value="snc">Société en nom collectif</option><option value="sarl">Sàrl</option><option value="sa">SA</option><option value="sur-mesure">Autre / à préciser</option></select></div>
+          <div class="col-sm-6"><label class="form-label" for="pf-creation-company">Nom de l’entreprise / société (facultatif)</label><input class="form-control" id="pf-creation-company" name="company" maxlength="160" /></div>
+          <div class="col-sm-6"><label class="form-label" for="pf-creation-activity">Activité envisagée ou exercée</label><input class="form-control" id="pf-creation-activity" name="activity" required maxlength="160" /></div>
+          <div class="col-sm-6"><label class="form-label" for="pf-creation-canton">Canton d’implantation ou du siège</label><select class="form-select" id="pf-creation-canton" name="canton" required></select></div>
           <div class="col-12"><label class="form-label" for="pf-creation-message">Message complémentaire (facultatif)</label><textarea class="form-control" id="pf-creation-message" name="message" rows="4" maxlength="1000"></textarea></div>
           <div hidden><label for="pf-creation-website">Site web</label><input id="pf-creation-website" name="website" tabindex="-1" autocomplete="off" /></div>
           <div class="col-12">
@@ -251,6 +284,7 @@ export function setupCreationPage(translate) {
   const form = page.querySelector('#pfCreationForm');
   const status = form.querySelector('#pf-creation-form-status');
   const emailLink = form.querySelector('#pf-creation-email-link');
+  const service = form.elements.namedItem('service');
   const structure = form.elements.namedItem('structure');
   const currencyStatus = page.querySelector('#pf-creation-currency-status');
   const prices = page.querySelectorAll('[data-price]');
@@ -286,9 +320,10 @@ export function setupCreationPage(translate) {
     updateMessages();
   });
 
-  page.querySelectorAll('[data-choose-offer]').forEach((link) => {
+  page.querySelectorAll('[data-choose-service]').forEach((link) => {
     link.addEventListener('click', () => {
-      structure.value = link.dataset.chooseOffer;
+      service.value = link.dataset.chooseService;
+      if (link.dataset.chooseOffer) structure.value = link.dataset.chooseOffer;
       form.elements.namedItem('name').focus({ preventScroll: true });
     });
   });
@@ -305,14 +340,17 @@ export function setupCreationPage(translate) {
       updateMessages();
       return;
     }
-    const offer = offers.find(({ id }) => id === get('structure'));
     const text = value => translate(language, value);
-    const subject = text('Demande de devis') + ' – ' + text(offer.name);
+    const isLiquidation = get('service') === 'liquidation';
+    const mandate = isLiquidation ? text('Liquidation d’entreprise') : form.elements.structure.selectedOptions[0].textContent;
+    const subject = text('Demande de devis') + ' – ' + mandate;
     const body = [
-      text('Bonjour,'), '', text('Je souhaite échanger au sujet de mon projet de création d’entreprise.'), '',
+      text('Bonjour,'), '', text(isLiquidation ? 'Je souhaite échanger au sujet de la liquidation de mon entreprise.' : 'Je souhaite échanger au sujet de mon projet de création d’entreprise.'), '',
       text('Nom et prénom') + ' : ' + get('name'), text('Adresse e-mail') + ' : ' + get('email'),
       ...(get('phone') ? [text('Téléphone') + ' : ' + get('phone')] : []),
-      text('Forme juridique envisagée') + ' : ' + text(offer.name),
+      text('Type de mandat') + ' : ' + form.elements.service.selectedOptions[0].textContent,
+      text('Forme juridique ou type d’entreprise') + ' : ' + form.elements.structure.selectedOptions[0].textContent,
+      ...(get('company') ? [text('Nom de l’entreprise / société') + ' : ' + get('company')] : []),
       text('Activité') + ' : ' + get('activity'), text('Canton') + ' : ' + form.elements.canton.selectedOptions[0].textContent,
       ...(get('message') ? ['', get('message')] : []),
     ].join('\n');
