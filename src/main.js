@@ -405,7 +405,7 @@ if (isContactPage) {
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
-          <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciaire A – Z Solutions sàrl</p></div>
+          <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister depuis 2017<br />Fiduciaire A – Z Solutions sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
           <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li>${facebookLinkMarkup}</li><li><a href="${contactPageUrl}#bureaux">Nos bureaux à Crissier et Lausanne</a></li></ul></div>
         </div>
@@ -454,7 +454,7 @@ if (isContactPage) {
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
-          <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciaire A – Z Solutions sàrl</p></div>
+          <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister depuis 2017<br />Fiduciaire A – Z Solutions sàrl</p></div>
           <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
           <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li><a href="mailto:${siteData.email}">${siteData.email}</a></li><li>${facebookLinkMarkup}</li><li><a href="${contactPageUrl}#bureaux">Nos bureaux à Crissier et Lausanne</a></li></ul></div>
         </div>
@@ -670,7 +670,7 @@ appRoot.innerHTML = `
             <img src="${navbarLogo}"
               alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" />
           </a>
-          <p class="pf-footer__tagline">Fiduciaire Pfister<br />Fiduciaire A – Z Solutions sàrl</p>
+          <p class="pf-footer__tagline">Fiduciaire Pfister depuis 2017<br />Fiduciaire A – Z Solutions sàrl</p>
         </div>
         <div class="col-md-4">
           <h2>Navigation</h2>
