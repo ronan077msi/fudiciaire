@@ -4,6 +4,8 @@
 
 **Page Salaires RH et carrousel, 28 décembre 2026.** La page met en avant le temps disponible pour l’entreprise, ajoute un témoignage déjà publié et dispose d’un lien direct dans le menu. Les logos d’outils sont environ 10 % plus grands et le défilement passe de 42 à 38 secondes. Le contrôle visuel et le build de cette dernière retouche restent à faire. [Rapport](RAPPORT-2026-12-28.md#page-salaires-rh) · [Checklist](CHECKLIST-ROADMAP.md#page-salaires-rh)
 
+**Traductions, 28 décembre 2026.** Huit textes actualisés sur cinq pages ont été mis à jour dans les six autres langues. Contrôle statique terminé ; vérification visuelle à faire dans Chrome. [Rapport](RAPPORT-2026-12-28.md#traductions-des-contenus-actualisés) · [Checklist des traductions](CHECKLIST-TRADUCTIONS.md#mises-à-jour-des-textes-du-28-décembre-2026)
+
 Le choix du canton est disponible sur les trois formulaires de demande. [Recette du 28 décembre](RAPPORT-2026-12-28.md)
 
 Les bureaux de Crissier et Lausanne ainsi que l’offre de collecte figurent sur le site local. [Vérifications des bureaux et de la collecte](RAPPORT-2026-12-27.md#bureaux-et-collecte-de-documents)

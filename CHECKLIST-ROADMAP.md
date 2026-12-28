@@ -15,6 +15,7 @@ Preuves de contenu et sources officielles : [rapport du 28 décembre](RAPPORT-20
 - [x] Ajouter le témoignage client déjà publié et traduire le nouveau texte dans les six autres langues.
 - [x] Ajouter un accès direct à « Salaires RH » dans la navigation principale.
 - [x] Agrandir les logos d’environ 10 % et réduire le cycle du carrousel de 42 à 38 secondes.
+- [x] Mettre à jour dans six langues les huit textes révisés sur À propos, Comptabilité, Blog, Domiciliation et l’accueil. [Contrôle statique des traductions](CHECKLIST-TRADUCTIONS.md#mises-à-jour-des-textes-du-28-décembre-2026).
 - [ ] Contrôler le rendu des logos, dont SwissSalary Docs, sur ordinateur et mobile, puis relancer le build.
 
 Détails : [rapport Salaires RH du 28 décembre](RAPPORT-2026-12-28.md#page-salaires-rh).

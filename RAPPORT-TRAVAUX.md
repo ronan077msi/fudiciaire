@@ -2,6 +2,8 @@
 
 **Mise à jour du site public, 28 décembre 2026.** La page Salaires RH présente maintenant une promesse orientée vers le temps du client, un témoignage déjà publié et un accès direct dans la navigation. Le carrousel « Nos outils » a été réglé localement à environ 10 % de taille supplémentaire et 38 secondes par cycle, contre 42 auparavant. Un instantané kDrive local a copié 245 fichiers sans erreur ; sa visibilité Web et le contrôle visuel du carrousel restent à confirmer. Le build reste ouvert. [Rapport du jour](RAPPORT-2026-12-28.md#page-salaires-rh)
 
+**Traductions du site, 28 décembre 2026.** Huit formulations actualisées sur cinq pages ont été traduites en anglais, allemand, italien, espagnol, portugais et russe. Le contrôle des dictionnaires est consigné dans la [checklist des traductions](CHECKLIST-TRADUCTIONS.md#mises-à-jour-des-textes-du-28-décembre-2026) et le [rapport du jour](RAPPORT-2026-12-28.md#traductions-des-contenus-actualisés).
+
 Le 27 décembre 2026, les 17 tâches éditoriales ont été vérifiées sur les huit pages concernées. [Résultats de la recette locale](RAPPORT-2026-12-27.md)
 
 

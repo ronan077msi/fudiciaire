@@ -16,7 +16,7 @@ const translations = {
     '.pf-expertise .pf-section-heading h2': ['Our services'],
     '.pf-expertise .pf-expertise-card h3': ['Payroll', 'Accounting', 'Taxation', 'Business law', 'Audit and management accounting', 'Invoicing & administration'],
     '.pf-expertise .pf-expertise-card p': [
-      'We prepare payslips and handle payroll calculations, filings and certificates.',
+      'We calculate salaries, prepare social insurance statements and issue salary certificates.',
       'We record your transactions and track supplier payments and due dates. We check and close your accounts.',
       'We prepare individual and corporate tax returns and VAT returns. We handle objections and represent you before the tax authorities within the agreed scope.',
       'We advise on the rules governing pay and contracts. We support you during tax audits, in dealings with employment services and during construction site inspections.',
@@ -88,7 +88,7 @@ const translations = {
     '.pf-expertise .pf-section-heading h2': ['Unsere Dienstleistungen'],
     '.pf-expertise .pf-expertise-card h3': ['Lohnbuchhaltung', 'Buchhaltung', 'Steuern', 'Wirtschaftsrecht', 'Revision und Kostenrechnung', 'Rechnungsstellung & Administration'],
     '.pf-expertise .pf-expertise-card p': [
-      'Wir erstellen Lohnabrechnungen und übernehmen Berechnungen, Meldungen und Bescheinigungen.',
+      'Wir berechnen die Löhne, erstellen die Abrechnungen für die Sozialversicherungen und stellen Lohnausweise aus.',
       'Wir verbuchen Ihre Geschäftsvorfälle und verfolgen Fälligkeiten und Zahlungen an Lieferanten. Wir prüfen Ihre Konten und schliessen sie ab.',
       'Wir erstellen Steuererklärungen für natürliche und juristische Personen sowie MWST-Abrechnungen. Wir bearbeiten Einsprachen und vertreten Sie gemäss Mandat gegenüber der Steuerverwaltung.',
       'Wir beraten Sie zu den rechtlichen Vorgaben für Löhne und Verträge. Wir begleiten Sie bei Steuerprüfungen, beim Kontakt mit Arbeitsbehörden und bei Baustellenkontrollen.',
@@ -160,7 +160,7 @@ const translations = {
     '.pf-expertise .pf-section-heading h2': ['I nostri servizi'],
     '.pf-expertise .pf-expertise-card h3': ['Paghe', 'Contabilità', 'Fiscalità', 'Diritto commerciale', 'Revisione e contabilità analitica', 'Fatturazione e amministrazione'],
     '.pf-expertise .pf-expertise-card p': [
-      'Prepariamo le buste paga e ci occupiamo di calcoli, dichiarazioni e certificati.',
+      'Calcoliamo i salari, prepariamo i conteggi per le assicurazioni sociali e rilasciamo i certificati di salario.',
       'Registriamo le operazioni e seguiamo le scadenze e i pagamenti ai fornitori. Verifichiamo e chiudiamo i conti.',
       'Prepariamo le dichiarazioni delle persone fisiche e giuridiche e i rendiconti IVA. Gestiamo i reclami e vi rappresentiamo presso l’amministrazione fiscale secondo il mandato.',
       'Vi consigliamo sulle norme relative a salari e contratti. Vi assistiamo durante i controlli fiscali, le pratiche con i servizi per l’impiego e le ispezioni di cantiere.',
@@ -228,7 +228,7 @@ const translations = {
     '.pf-expertise .pf-section-heading h2': ['Nuestros servicios'],
     '.pf-expertise .pf-expertise-card h3': ['Nóminas', 'Contabilidad', 'Fiscalidad', 'Derecho mercantil', 'Auditoría y contabilidad analítica', 'Facturación y administración'],
     '.pf-expertise .pf-expertise-card p': [
-      'Preparamos las nóminas y gestionamos los cálculos, las declaraciones y los certificados.',
+      'Calculamos los salarios, preparamos las liquidaciones para los seguros sociales y emitimos los certificados de salario.',
       'Registramos sus operaciones y hacemos seguimiento de los vencimientos y pagos a proveedores. Revisamos y cerramos sus cuentas.',
       'Preparamos las declaraciones de particulares y sociedades y las liquidaciones de IVA. Tramitamos reclamaciones y le representamos ante la administración tributaria conforme al mandato.',
       'Le asesoramos sobre las normas aplicables a salarios y contratos. Le acompañamos en inspecciones fiscales, gestiones ante los servicios de empleo y controles de obra.',
@@ -296,7 +296,7 @@ const translations = {
     '.pf-expertise .pf-section-heading h2': ['Os nossos serviços'],
     '.pf-expertise .pf-expertise-card h3': ['Salários', 'Contabilidade', 'Fiscalidade', 'Direito empresarial', 'Auditoria e contabilidade analítica', 'Faturação e administração'],
     '.pf-expertise .pf-expertise-card p': [
-      'Preparamos recibos de vencimento e tratamos dos cálculos, das declarações e dos certificados.',
+      'Calculamos os salários, preparamos os mapas para os seguros sociais e emitimos os certificados de salário.',
       'Registamos as operações e acompanhamos os prazos e pagamentos a fornecedores. Verificamos e encerramos as contas.',
       'Preparamos as declarações de particulares e empresas e as declarações de IVA. Tratamos das reclamações e representamo-lo junto da administração fiscal nos termos do mandato.',
       'Aconselhamos sobre as normas legais aplicáveis aos salários e contratos. Acompanhamos inspeções fiscais, contactos com os serviços de emprego e inspeções em obras.',
@@ -364,7 +364,7 @@ const translations = {
     '.pf-expertise .pf-section-heading h2': ['Наши услуги'],
     '.pf-expertise .pf-expertise-card h3': ['Зарплата', 'Бухгалтерия', 'Налоги', 'Коммерческое право', 'Аудит и управленческий учёт', 'Счета и администрирование'],
     '.pf-expertise .pf-expertise-card p': [
-      'Мы готовим расчётные листки, выполняем расчёты, оформляем отчётность и справки.',
+      'Мы рассчитываем зарплату, готовим расчёты для органов социального страхования и выдаём справки о заработке.',
       'Мы отражаем операции в учёте и следим за сроками и платежами поставщикам. Проверяем счета и закрываем отчётный период.',
       'Мы готовим декларации физических и юридических лиц и отчётность по НДС. Рассматриваем возражения и представляем ваши интересы в налоговых органах согласно поручению.',
       'Мы консультируем по правовым требованиям к оплате труда и договорам. Сопровождаем вас при налоговых проверках, обращениях в службы занятости и проверках на стройплощадках.',

@@ -23,4 +23,18 @@ Langues à contrôler : français, anglais, allemand, italien, espagnol, portuga
 | Courriels | Les deux parcours du chatbot ont produit les objets traduits et conservé le texte saisi. Le formulaire de création a produit un brouillon localisé avec les coordonnées fictives attendues. |
 | Projet | `npm.cmd test` a réussi les 58 tests. `npm.cmd run build` a réussi le prérendu des 15 pages publiques. |
 
+## Mises à jour des textes du 28 décembre 2026
+
+| Page | Textes remis à jour | Langues |
+| --- | --- | --- |
+| À propos | Titre, introduction et engagement | EN, DE, IT, ES, PT, RU |
+| Comptabilité | Introduction et texte sur la facturation/secrétariat | EN, DE, IT, ES, PT, RU |
+| Blog | Paragraphe sur les demandes d’immatriculation TVA et les déclarations OSS | EN, DE, IT, ES, PT, RU |
+| Domiciliation | Introduction sur les services compris dans le mandat | EN, DE, IT, ES, PT, RU |
+| Accueil | Description de la carte Salaires | EN, DE, IT, ES, PT, RU |
+
+Contrôle statique des entrées source et des traductions associées. Les dernières pages Création/liquidation et Salaires RH ont aussi été contrôlées : les nouveaux contenus disposent de leurs traductions. La navigation visuelle après ces changements reste à vérifier dans Chrome.
+
+[Rapport du 28 décembre](RAPPORT-2026-12-28.md#traductions-des-contenus-actualisés) · [Suivi du projet](SUIVI-PROJET.md) · [Roadmap](roadmap.md) · [Checklist de la roadmap](CHECKLIST-ROADMAP.md)
+
 [Rapport du jour](RAPPORT-2026-12-27.md) · [Suivi du projet](SUIVI-PROJET.md) · [Roadmap](roadmap.md) · [Checklist de la roadmap](CHECKLIST-ROADMAP.md)
