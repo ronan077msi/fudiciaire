@@ -3,7 +3,8 @@
 ## Page Déclaration d’impôt
 
 - [x] Clarifier le titre, les prestations et les appels à l’action avec le périmètre fiscal suisse et les règles cantonales.
-- [x] Mettre à jour les textes et métadonnées dans les sept langues. La checklist fiscale de la page est restée inchangée.
+- [x] Mettre à jour les textes et métadonnées dans les sept langues. Les rubriques et le fonctionnement de la checklist restent inchangés.
+- [x] Retirer le bouton de dépôt de test et sa mention pilote de la section checklist dans les sept langues.
 - [ ] Compiler et contrôler le rendu visuel des textes et du nouveau bouton de contact.
 
 Détails : [rapport du 28 décembre](RAPPORT-2026-12-28.md#page-déclaration-dimpôt).
