@@ -1,7 +1,7 @@
 import siteData from '../site-data.json';
 import navbarLogo from '../assets/logo_bg_blanc.png';
 import heroTeamPhoto from '../assets/img_heros.jpeg';
-import trustPhoto from '../assets/13384.jpg';
+import trustPhoto from '../assets/gestion-conseil-mobile.webp';
 import contactPhoto from '../assets/2patron.jpeg';
 import testimonialPhoto from '../assets/temoignage/img_section_temoignage.jpg';
 import salaryPhoto from '../assets/img_salaire.jpg';
@@ -15,12 +15,14 @@ import bexioLogo from '../assets/outils/img_bexio.png';
 import cresusLogo from '../assets/outils/img_cresus.jpg';
 import odooLogo from '../assets/outils/img_odoo.png';
 import swissSalaryDocsLogo from '../assets/outils/img_suisse_doc.png';
-import winbizLogo from '../assets/outils/winbiz.png';
+import winbizLogo from '../assets/outils/img_winbiz.png';
+import businessCentralLogo from '../assets/outils/bss_central.png';
 import sebastienTestimonialPhoto from '../assets/temoignage/img_sebastien.jpg';
 import carlosTestimonialPhoto from '../assets/temoignage/img_carlos.jpg';
 import sophieTestimonialPhoto from '../assets/temoignage/img_sophie.jpg';
 import './styles/main.scss';
 import { renderSalaryPage } from './salaires-rh.js';
+import { setupCantonSelect } from './canton-select.js';
 import { setupLanguageSwitcher } from './language-switcher.js';
 import { setupContactWidget } from './contact-widget.js';
 import './styles/chatbot.scss';
@@ -96,23 +98,16 @@ const additionalPages = [
 ];
 const aboutNavItem = { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' };
 const contactNavItem = { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' };
-const offersPages = [managementNavItem, ...additionalPages, contactNavItem];
 const offersNavItem = { label: 'Nos offres', href: `${siteBase}#expertises`, id: 'offres', i18nKey: 'nav.offers' };
+const entrepreneurPages = [...additionalPages, managementNavItem, payrollNavItem, marketingNavItem];
+const accountingPages = [accountingNavItem, taxNavItem, auditNavItem];
 const navigationItems = [
   welcomeNavItem,
-  accountingNavItem,
-  taxNavItem,
-  { ...taxReturnNavItem, label: 'Déclaration d’impôts' },
-  { ...payrollNavItem, label: 'RH Salaires' },
-  auditNavItem,
-  {
-    ...offersNavItem,
-    label: 'Offres',
-    children: offersPages,
-    current: offersPages.some(({ current }) => current),
-  },
-  marketingNavItem,
-  blogNavItem,
+  { label: 'Entrepreneurs', id: 'entrepreneurs', href: creationPageUrl, children: entrepreneurPages, current: entrepreneurPages.some(item => item.current) },
+  { ...accountingNavItem, id: 'comptabilite', children: accountingPages, current: accountingPages.some(item => item.current) },
+  { ...taxReturnNavItem, label: 'Déclaration d’impôt' },
+  { label: 'Le cabinet', id: 'cabinet', href: aboutNavItem.href, children: [aboutNavItem, blogNavItem], current: isAboutPage || blogNavItem.current },
+  contactNavItem,
   { label: 'Espace client', href: `${siteBase}portail/` },
 ];
 const footerNavigationItems = [
@@ -173,7 +168,7 @@ const services = [
   {
     title: 'Salaires',
     image: salaryPhoto,
-    text: 'Nous établissons les fiches de paie et prenons en charge les calculs, les déclarations et les certificats.',
+    text: 'Nous calculons les salaires, préparons les décomptes pour les assurances sociales et établissons les certificats de salaire.',
   },
   {
     title: 'Comptabilité',
@@ -242,12 +237,13 @@ const toolLogos = [
   { name: 'Odoo', image: odooLogo },
   { name: 'SwissSalary Docs', image: swissSalaryDocsLogo },
   { name: 'Winbiz', image: winbizLogo },
+  { name: 'Microsoft Dynamics 365 Business Central', image: businessCentralLogo },
 ];
 
 const toolLogoGroup = (isDuplicate = false) => `
   <div class="pf-tools__group"${isDuplicate ? ' aria-hidden="true"' : ''}>
     ${toolLogos.map((logo) => `
-      <img src="${logo.image}" alt="${isDuplicate ? '' : logo.name}" loading="lazy" />
+      <img ${logo.image === swissSalaryDocsLogo ? 'class="pf-tools__swisssalary"' : ''} src="${logo.image}" alt="${isDuplicate ? '' : logo.name}" loading="lazy" />
     `).join('')}
   </div>
 `;
@@ -366,6 +362,7 @@ if (isContactPage) {
                     <option data-topic="collecte">Collecte de documents</option>
                   </select>
                 </div>
+                <div class="col-md-6"><label for="contactCanton">Canton</label><select id="contactCanton" name="canton"></select></div>
                 <div class="col-12"><label for="contactMessage">Votre message *</label><textarea id="contactMessage" name="message" rows="6" required minlength="10" maxlength="5000"></textarea></div>
                 <div class="col-12"><label class="pf-contact-form__consent"><input type="checkbox" name="consent" required /><span>J’accepte que les informations saisies soient utilisées pour traiter ma demande. *</span></label></div>
                 <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3">
@@ -548,17 +545,15 @@ appRoot.innerHTML = `
         <div class="row align-items-center g-4">
           <div class="col-lg-5">
             <figure class="pf-trust__photo">
-              <img src="${trustPhoto}" alt="Des personnes échangent autour d’un échiquier et de documents." loading="lazy" />
+              <img src="${trustPhoto}" alt="" loading="lazy" />
             </figure>
           </div>
           <div class="col-lg-7">
             <div class="pf-trust__content">
-              <h2 id="pf-trust-title">Des dossiers suivis et des démarches claires</h2>
-              <p class="pf-trust__promise">Nous suivons vos dossiers et vous indiquons les pièces à fournir ou à vérifier.</p>
-              <h3>Pourquoi nous choisir ?</h3>
-              <p class="pf-trust__description">Nous classons et vérifions vos pièces dans nos outils comptables numériques. Vous retrouvez plus facilement vos documents.</p>
-              <a class="pf-text-link" href="${accountingPageUrl}#collecte">Comment nous transmettre vos classeurs</a>
-              <blockquote class="pf-trust__quote">« En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne. »</blockquote>
+              <h2 id="pf-trust-title">Collecte et restitution des pièces comptables</h2>
+              <p class="pf-trust__description">En Suisse romande et en Suisse alémanique, notre cabinet organise la collecte de vos classeurs dans les locaux de votre entreprise. Vous remettez les pièces contre signature. Nous vous les restituons après traitement.</p>
+              <p class="pf-trust__promise">Tarif mensuel dès CHF 5.90, collecte et retour compris.</p>
+              <a class="pf-text-link" href="${accountingPageUrl}#collecte">Voir les modalités et les tarifs de collecte</a>
             </div>
           </div>
         </div>
@@ -579,6 +574,7 @@ appRoot.innerHTML = `
         <div class="pf-section-heading text-center">
           <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos outils <span></span></p>
           <h2 id="pf-tools-title">Vos outils pour la comptabilité, la facturation et les RH</h2>
+          <p>Où que vous soyez en Suisse, vous pouvez nous transmettre vos pièces et échanger avec notre équipe à distance, en français ou en allemand. Selon votre activité, nous travaillons notamment avec Winbiz, Crésus, SwissSalary et Microsoft Dynamics 365 Business Central.</p>
         </div>
         <div class="pf-tools__marquee" role="region" aria-label="Logos des outils logiciels">
           <div class="pf-tools__track">
@@ -592,6 +588,7 @@ appRoot.innerHTML = `
           <li>${icon('people')}<span>Gestion RH</span></li>
           <li class="pf-tools__more">Et bien plus !</li>
         </ul>
+        <div class="text-center mt-4"><h3 class="h5">Conservation de vos documents</h3><p>Nous conservons vos dossiers papier et numériques exclusivement en Suisse.</p></div>
       </div>
     </section>
 
@@ -617,6 +614,26 @@ appRoot.innerHTML = `
               <a class="btn pf-button pf-button--light" href="#contact">Nous contacter</a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-section" id="nos-bureaux" aria-labelledby="pf-offices-title">
+      <div class="container pf-container">
+        <div class="pf-section-heading text-center">
+          <h2 id="pf-offices-title">Nos bureaux à Lausanne et à Crissier</h2>
+          <p>Fiduciaire Pfister – Fiduciaire A – Z Solutions sàrl</p>
+        </div>
+        <div class="row g-4">
+          ${[...siteData.offices].reverse().map(office => `
+            <div class="col-md-6">
+              <article class="h-100 border rounded-3 p-4">
+                <h3>${office.heading}</h3>
+                <address>${office.address}, <span>Suisse</span></address>
+                <p>${office.access}</p>
+                <a class="pf-text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(office.address)}" target="_blank" rel="noreferrer">Itinéraire vers ${office.city}</a>
+              </article>
+            </div>`).join('')}
         </div>
       </div>
     </section>
@@ -728,6 +745,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 setupPrivacyFeatures(siteBase);
 setupLanguageSwitcher(translateServicePage);
+setupCantonSelect();
 
 // Keep links to sections of the previous tax page working after the route split.
 const taxReturnAnchors = ['#services-fiscaux', '#particuliers', '#checklist-fiscale', '#entreprises'];
@@ -798,6 +816,7 @@ messageForm?.addEventListener('submit', (event) => {
     `${labels.email} : ${fields.get('email')}`,
     ...(contactForm ? [`${labels.phone} : ${fields.get('phone') || labels.missing}`] : []),
     `${labels.service} : ${topic}`,
+    ...(fields.get('canton') ? [messageForm.elements.canton.labels[0].textContent + ' : ' + messageForm.elements.canton.selectedOptions[0].textContent] : []),
     ...(fields.get('website') ? [`${messageForm.querySelector('label[for="marketingWebsite"]').textContent} : ${fields.get('website')}`] : []),
     '',
     String(fields.get('message')),

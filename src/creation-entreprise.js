@@ -210,7 +210,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
           <div class="col-sm-6"><label class="form-label" for="pf-creation-phone">Téléphone (facultatif)</label><input class="form-control" type="tel" id="pf-creation-phone" name="phone" autocomplete="tel" maxlength="35" /></div>
           <div class="col-sm-6"><label class="form-label" for="pf-creation-type">Forme juridique envisagée</label><select class="form-select" id="pf-creation-type" name="structure" required><option value="">Choisir</option><option value="individuelle">Entreprise individuelle</option><option value="sarl">Sàrl</option><option value="sa">SA</option><option value="sur-mesure">Autre / Je ne sais pas encore</option></select></div>
           <div class="col-sm-6"><label class="form-label" for="pf-creation-activity">Activité envisagée</label><input class="form-control" id="pf-creation-activity" name="activity" required maxlength="160" /></div>
-          <div class="col-sm-6"><label class="form-label" for="pf-creation-canton">Canton d’implantation</label><input class="form-control" id="pf-creation-canton" name="canton" placeholder="Ex. Vaud ou à définir" required maxlength="45" /></div>
+          <div class="col-sm-6"><label class="form-label" for="pf-creation-canton">Canton d’implantation</label><select class="form-select" id="pf-creation-canton" name="canton" required></select></div>
           <div class="col-12"><label class="form-label" for="pf-creation-message">Message complémentaire (facultatif)</label><textarea class="form-control" id="pf-creation-message" name="message" rows="4" maxlength="1000"></textarea></div>
           <div hidden><label for="pf-creation-website">Site web</label><input id="pf-creation-website" name="website" tabindex="-1" autocomplete="off" /></div>
           <div class="col-12">
@@ -313,7 +313,7 @@ export function setupCreationPage(translate) {
       text('Nom et prénom') + ' : ' + get('name'), text('Adresse e-mail') + ' : ' + get('email'),
       ...(get('phone') ? [text('Téléphone') + ' : ' + get('phone')] : []),
       text('Forme juridique envisagée') + ' : ' + text(offer.name),
-      text('Activité') + ' : ' + get('activity'), text('Canton') + ' : ' + get('canton'),
+      text('Activité') + ' : ' + get('activity'), text('Canton') + ' : ' + form.elements.canton.selectedOptions[0].textContent,
       ...(get('message') ? ['', get('message')] : []),
     ].join('\n');
     const mailto = `mailto:info@fiduciairepfister.ch?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

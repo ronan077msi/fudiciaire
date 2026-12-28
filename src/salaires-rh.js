@@ -26,7 +26,7 @@ const lineIcon = (name) => `
 
 const advantages = [
   { key: 'advantage.accuracy', icon: 'compliance', title: 'Exactitude et conformité légale', text: 'Nous appliquons les règles en vigueur pour l’AVS, la LPP, les APG, l’impôt à la source et les autres obligations sociales.' },
-  { key: 'advantage.time', icon: 'time', title: 'Gain de temps et d’efficacité', text: 'Nous prenons en charge les tâches administratives convenues et préparons avec vous les pièces nécessaires aux contrôles.' },
+  { key: 'advantage.time', icon: 'time', title: 'Gain de temps et d’efficacité', text: 'En cas de contrôle, nous réunissons avec vous les fiches de salaire et les décomptes demandés.' },
   { key: 'advantage.costs', icon: 'costs', title: 'Réduction des coûts', text: 'Comparez le tarif de la paie externalisée au coût complet de votre gestion interne.' },
   { key: 'advantage.tools', icon: 'tools', title: 'Outils performants', text: 'Nos outils centralisent le traitement des salaires et le suivi des dossiers.' },
 ];
@@ -59,8 +59,8 @@ export const renderSalaryPage = (contactPageUrl) => `
         <div class="pf-salary-hero__grid" data-motion-intro>
           <div class="pf-salary-hero__copy">
             <p class="pf-salary-kicker" data-salary-i18n="hero.kicker">Gestion salariale & accompagnement RH en Suisse romande</p>
-            <h1 id="pf-salary-hero-title" data-salary-i18n="hero.title">Nous prenons en charge vos salaires. Vous vous concentrez sur votre entreprise.</h1>
-            <p class="pf-salary-hero__lead" data-salary-i18n="hero.lead">Nous traitons vos salaires et les démarches RH convenues avec votre entreprise.</p>
+            <h1 id="pf-salary-hero-title" data-salary-i18n="hero.title">Du calcul du salaire au certificat annuel</h1>
+            <p class="pf-salary-hero__lead" data-salary-i18n="hero.lead">Chaque mois, nous calculons les cotisations et le salaire net qui figurent sur les fiches de vos collaborateurs.</p>
             <a class="btn pf-button pf-button--primary" href="${contactPageUrl}" data-salary-i18n="hero.button">Demander un accompagnement</a>
           </div>
           <figure class="pf-salary-hero__visual">
@@ -161,7 +161,7 @@ export const renderSalaryPage = (contactPageUrl) => `
           <div>
             <p class="pf-salary-kicker" data-salary-i18n="cta.kicker">Fiduciaire Pfister</p>
             <h2 id="pf-salary-final-title" data-salary-i18n="cta.title">Simplifiez votre gestion salariale dès aujourd’hui.</h2>
-            <p data-salary-i18n="cta.text">Nous prenons en charge les obligations salariales et administratives prévues par votre mandat. Nous définissons avec vous le suivi dont votre entreprise a besoin.</p>
+            <p data-salary-i18n="cta.text">Indiquez-nous votre effectif et les travaux que vous souhaitez déléguer. Nous définirons avec vous les prestations à inclure dans le mandat.</p>
           </div>
           <a class="btn pf-button pf-button--primary" href="${contactPageUrl}" data-salary-i18n="cta.button">Contactez nos experts</a>
         </div>

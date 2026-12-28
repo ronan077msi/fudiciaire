@@ -8,7 +8,7 @@ const services = [
   ['Contrôle comptable et optimisation', 'Nous vérifions vos comptes et analysons vos opérations. Nous recommandons des améliorations pour votre organisation comptable et financière.'],
   ['Établissement des comptes annuels', 'Nous préparons le bilan, le compte de résultat et les annexes selon les exigences applicables à votre entreprise.'],
   ['Domiciliation, gérance et administration', 'Accompagnement administratif, domiciliation d’entreprise et prestations de gérance selon vos besoins.'],
-  ['Facturation et secrétariat', 'Nous gérons la facturation et prenons en charge les tâches de secrétariat et d’administration convenues. Vous gagnez du temps au quotidien.'],
+  ['Facturation et secrétariat', 'Nous préparons vos factures et effectuons les travaux de secrétariat prévus dans votre mandat.'],
   ['Analyse financière et conseil en gestion', 'Nous analysons vos résultats, construisons vos tableaux de bord et préparons vos prévisions financières et vos business plans. Vous disposez de repères pour piloter votre activité.'],
 ];
 
@@ -32,7 +32,7 @@ export const renderAccountingPage = (contactPageUrl) => `
       <div class="container pf-container pf-accounting-about pf-accounting-reveal">
         <div>
           <h2 id="pf-accounting-about">À propos de nous</h2>
-          <p class="pf-accounting-statement">Concentrez-vous sur votre activité. Nous prenons en charge la gestion que vous nous confiez.</p>
+          <p class="pf-accounting-statement">Nous examinons avec vous ce que vos comptes révèlent sur les charges et le résultat de votre entreprise.</p>
         </div>
         <div class="pf-accounting-copy">
           <p>Chez <strong>Fiduciaire Pfister et Fiduciaire A – Z Solutions sàrl</strong>, nous accompagnons les entrepreneurs et les entreprises dans la gestion comptable, administrative et financière de leur activité.</p>

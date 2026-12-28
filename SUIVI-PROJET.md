@@ -1,5 +1,7 @@
 # Suivi général — Fiduciaire Pfister
 
+Le choix du canton est disponible sur les trois formulaires de demande. [Recette du 28 décembre](RAPPORT-2026-12-28.md)
+
 Les bureaux de Crissier et Lausanne ainsi que l’offre de collecte figurent sur le site local. [Vérifications des bureaux et de la collecte](RAPPORT-2026-12-27.md#bureaux-et-collecte-de-documents)
 
 Le 27 décembre 2026, la recette des sept langues a réussi sur les 16 pages du site et du portail. [Checklist des traductions et preuves](CHECKLIST-TRADUCTIONS.md)
@@ -67,3 +69,5 @@ Depuis PowerShell à la racine du projet :
 Le script produit un instantané daté sous `Fiduciaire_Pfister_Projet` et un pointeur vers l’instantané courant. Attendre sa synchronisation dans kDrive avant la recette sur l’autre ordinateur. Les anciennes copies ne sont pas supprimées.
 
 [Guide de test en direct des cinq agents](TEST-EN-DIRECT-DES-AGENTS.txt) — commandes et résultats attendus pour la visio.
+
+Le 28 décembre 2026, les deux bureaux et les modalités de suivi à distance ont été intégrés à la page Bienvenue. [Vérifications](RAPPORT-2026-12-28.md).
