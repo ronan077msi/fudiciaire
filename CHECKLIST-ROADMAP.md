@@ -1,5 +1,13 @@
 # Checklist de la roadmap — Espace client Fiduciaire Pfister
 
+## Page Déclaration d’impôt
+
+- [x] Clarifier le titre, les prestations et les appels à l’action avec le périmètre fiscal suisse et les règles cantonales.
+- [x] Mettre à jour les textes et métadonnées dans les sept langues. La checklist fiscale de la page est restée inchangée.
+- [ ] Compiler et contrôler le rendu visuel des textes et du nouveau bouton de contact.
+
+Détails : [rapport du 28 décembre](RAPPORT-2026-12-28.md#page-déclaration-dimpôt).
+
 ## Page création et liquidation
 
 - [x] Ajouter les principales démarches de fermeture pour l’entreprise individuelle, la société en nom collectif, la Sàrl et la SA.
