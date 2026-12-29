@@ -3,7 +3,7 @@ import './styles/privacy-features.scss';
 
 const french = [
   'La newsletter de Fiduciaire Pfister',
-  'Recevez nos conseils pour préparer votre déclaration d’impôt, tenir vos comptes et suivre vos échéances en Suisse.',
+  'Recevez nos conseils pour préparer votre déclaration d’impôt, tenir vos comptes et suivre vos échéances.',
   'Adresse e-mail', 'Préparer ma demande d’inscription',
   'Votre messagerie s’ouvrira avec une demande à envoyer à Fiduciaire Pfister. Pour vous désinscrire, écrivez-nous à la même adresse.',
   'Demande d’inscription à la newsletter', 'Je souhaite recevoir la newsletter de Fiduciaire Pfister à cette adresse.',

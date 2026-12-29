@@ -89,7 +89,7 @@ const renderOffer = (offer) => `
         <summary>Voir les détails <span aria-hidden="true"></span></summary>
         ${renderList(offer.items.slice(3))}
       </details>
-      <small>${offer.chf === null ? 'Prestations à définir. Frais externes précisés dans le devis.' : 'Honoraires indicatifs. Frais externes et capital à prévoir séparément, selon le devis.'}</small>
+      ${offer.chf === null ? '<small>Prestations à définir. Frais externes précisés dans le devis.</small>' : ''}
     </div>
     <a class="btn pf-button ${offer.id === 'sarl' ? 'pf-button--primary' : 'pf-creation-outline'}" href="#demande-devis" data-choose-service="creation" data-choose-offer="${offer.id}" aria-label="${offer.chf === null ? 'Demander un devis sur mesure' : 'Choisir l’offre ' + offer.name}">${offer.chf === null ? 'Demander un devis' : 'Choisir cette offre'}</a>
   </article>
@@ -101,7 +101,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
       <div class="container pf-container pf-creation-split">
         <div>
           <p class="pf-eyebrow"><span></span> Création d’entreprise</p>
-          <h1 id="pf-creation-title">Créer ou liquider une entreprise en Suisse</h1>
+          <h1 id="pf-creation-title">Créer ou liquider une entreprise</h1>
           <p class="pf-creation-lead">Nous vous accompagnons de la préparation de votre projet à la création ou à la fermeture de votre entreprise. Nous clarifions les démarches et coordonnons les interlocuteurs selon le mandat convenu.</p>
           <ul class="pf-creation-hero__points"><li>Un accompagnement personnalisé</li><li>Des démarches structurées</li><li>Des solutions adaptées à votre projet</li></ul>
           <div class="pf-creation-actions">
@@ -215,7 +215,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
       <div class="container pf-container pf-creation-split pf-creation-reveal">
         <figure class="pf-creation-photo pf-creation-values-photo"><img src="${planningPhoto}" alt="Des graphiques financiers imprimés à côté d’un ordinateur portable" width="880" height="880" loading="lazy" decoding="async" /></figure>
         <div>
-          <h2 id="pf-creation-values">Un partenaire de confiance pour entreprendre en Suisse</h2>
+          <h2 id="pf-creation-values">Un partenaire de confiance pour entreprendre</h2>
           <p>Le choix de votre structure et l’organisation du démarrage préparent les prochaines étapes de votre activité. Chez Fiduciaire Pfister et Fiduciaire A – Z Solutions sàrl, nous privilégions les échanges directs et un accompagnement adapté à vos priorités.</p>
           <div class="pf-creation-rule-grid">${renderBenefits(values)}</div>
         </div>

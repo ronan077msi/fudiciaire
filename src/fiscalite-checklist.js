@@ -2,11 +2,11 @@ export const taxChecklist = [
   {
     id: 'situation', title: 'Informations personnelles et situation familiale', icon: 'people',
     items: [
-      'Page de garde de votre déclaration actuelle ou accès à votre plateforme de déclaration en ligne (e-fiscalité, GeTax, VaudTax). Gardez vos codes confidentiels.',
+      'Page de garde de votre déclaration actuelle ou accès à votre plateforme de déclaration en ligne (e-fiscalité). Gardez vos codes confidentiels.',
       'Déclaration fiscale et avis de taxation de l’année précédente.',
       'État civil au 31 décembre et justificatifs officiels en cas de mariage, divorce, séparation de fait ou veuvage durant l’année.',
       'Coordonnées bancaires : numéro IBAN suisse complet pour les remboursements.',
-      'Si vous en avez un, copie du permis de séjour L, B, C ou G. En cas d’arrivée en Suisse, de départ ou de changement de canton, indiquez les dates et les domiciles avant et après le déménagement.',
+      'Si vous en avez un, copie du permis de séjour L, B, C ou G. En cas d’arrivée dans un canton, de départ ou de changement de canton, indiquez les dates et les domiciles avant et après le déménagement.',
     ],
   },
   {
@@ -16,7 +16,7 @@ export const taxChecklist = [
       'Attestations d’études ou d’apprentissage précisant le type de formation et la date de fin prévue.',
       'Justificatifs et factures de garde externe : crèche, maman de jour ou accueil parascolaire.',
       'En cas de séparation, jugement ou convention précisant la garde alternée et l’exercice de l’autorité parentale conjointe, selon votre situation.',
-      'Si vous soutenez une personne dans le besoin en Suisse ou à l’étranger, joignez les justificatifs de sa situation et les preuves des versements.',
+      'Si vous soutenez une personne dans le besoin domiciliée dans un canton ou à l’étranger, joignez les justificatifs de sa situation et les preuves des versements.',
     ],
   },
   {
@@ -62,7 +62,7 @@ export const taxChecklist = [
   {
     id: 'logement', title: 'Immeubles et logement', icon: 'building',
     items: [
-      'Propriétaires en Suisse ou à l’étranger : estimation de la valeur fiscale ou extrait du registre foncier.',
+      'Propriétaires de biens immobiliers dans un canton ou à l’étranger : estimation de la valeur fiscale ou extrait du registre foncier.',
       'Contrats de bail et relevés des loyers encaissés.',
       'Factures détaillées des frais d’entretien, de réparation ou de rénovation.',
       'Attestations des intérêts et du solde de la dette hypothécaire au 31 décembre.',

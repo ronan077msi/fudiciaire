@@ -25,6 +25,7 @@ Détails : [rapport du 29 décembre](RAPPORT-2026-12-29.md#page-fiscalité).
 - [x] Ajouter la section « Pourquoi nous choisir ? » avec le texte fourni, traduit dans les sept langues.
 - [x] Placer `assets/a-propos-rencontre.webp` à gauche du texte sur desktop et au-dessus sur mobile.
 - [x] Placer « Pourquoi nous choisir ? » immédiatement après le bloc stratégie et conformité.
+- [x] Ajouter le bureau de Genève aux adresses de l’accueil et de la page Contact; traduire les libellés du bloc bureaux.
 - [x] Synchroniser le code et les notes dans une copie locale kDrive.
 - [ ] Vérifier le pointeur dans kDrive Web et effectuer la recette sur un second ordinateur avant tout déploiement.
 - [ ] Compiler et vérifier visuellement la section.
@@ -33,13 +34,17 @@ Détails : [rapport du 29 décembre](RAPPORT-2026-12-29.md#section-stratégie-et
 
 ## Page Déclaration d’impôt
 
+- [x] Retirer « en Suisse » du titre principal et du titre SEO dans les sept langues.
 - [x] Clarifier le titre, les prestations et les appels à l’action avec le périmètre fiscal suisse et les règles cantonales.
 - [x] Mettre à jour les textes et métadonnées dans les sept langues. Les rubriques et le fonctionnement de la checklist restent inchangés.
 - [x] Retirer le bouton de dépôt de test et sa mention pilote de la section checklist dans les sept langues.
 - [x] Ajouter la mention « Fiduciaire Pfister depuis 2017 » au pied de page dans les sept langues.
-- [ ] Compiler et contrôler le rendu visuel des textes et du nouveau bouton de contact.
+- [x] Garder les portails fiscaux décrits de manière générique dans les traductions, sans VaudTax ni GeTax.
+- [x] Réduire le titre et l’image du héros « Optimisation et conseil » et réserver une ligne au titre.
+- [x] Compiler le site localement; le pré-rendu des 15 pages s’est terminé.
+- [ ] Contrôler visuellement le héros et la page sur desktop et mobile.
 
-Détails : [rapport du 28 décembre](RAPPORT-2026-12-28.md#page-déclaration-dimpôt).
+Détails : [rapport du 29 décembre](RAPPORT-2026-12-29.md#page-déclaration-dimpôt).
 
 ## Page création et liquidation
 
@@ -48,6 +53,7 @@ Détails : [rapport du 28 décembre](RAPPORT-2026-12-28.md#page-déclaration-dim
 - [x] Ajouter les principales démarches de fermeture pour l’entreprise individuelle, la société en nom collectif, la Sàrl et la SA.
 - [x] Relier les boutons de création et de liquidation au formulaire avec le type de mandat et la forme juridique.
 - [x] Ajouter quatre questions sur le délai, les formes juridiques, les obligations fiscales et l’insolvabilité. Ajouter les traductions aux sept dictionnaires de la page.
+- [x] Retirer la mention des honoraires indicatifs des trois offres tarifées; conserver la note de l’offre sur mesure.
 - [ ] Vérifier le rendu responsive et les deux parcours de demande dans les sept langues.
 
 Preuves de contenu et sources officielles : [rapport du 28 décembre](RAPPORT-2026-12-28.md#page-création-et-liquidation).

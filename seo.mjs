@@ -59,7 +59,7 @@ export function createSeoPlugin(root, siteUrl) {
   const llms = [
     '# Fiduciaire Pfister',
     '',
-    '> Cabinet fiduciaire à Lausanne, en Suisse. Accompagnement comptable, fiscal, financier et administratif des particuliers, des indépendants et des entreprises.',
+    '> Cabinet fiduciaire à Lausanne. Accompagnement comptable, fiscal, financier et administratif des particuliers, des indépendants et des entreprises.',
     '',
     'Les prestations et les conditions sont définies selon la situation et le mandat. La page Contact permet de joindre le cabinet.',
     '',

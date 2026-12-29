@@ -5,7 +5,8 @@
   "address": "Chemin de la Vallombreuse 5, 1004 Lausanne, Suisse",
   "offices": [
     { "city": "Crissier", "heading": "Crissier · Ouest lausannois", "access": "Des places de parc sont disponibles devant le bureau. L’accès rapide depuis l’autoroute facilite les déplacements des artisans et des PME en véhicule commercial.", "address": "Chemin de l’Esparcette 4, 1023 Crissier (VD)" },
-    { "city": "Lausanne", "heading": "Lausanne · Centre", "access": "Vous pouvez aussi entrer par l’avenue de France 90. Des places de parc sont disponibles devant la porte. Le bureau est directement accessible en bus TL.", "address": "Chemin de la Vallombreuse 5, 1004 Lausanne (VD)" }
+    { "city": "Lausanne", "heading": "Lausanne · Centre", "access": "Vous pouvez aussi entrer par l’avenue de France 90. Des places de parc sont disponibles devant la porte. Le bureau est directement accessible en bus TL.", "address": "Chemin de la Vallombreuse 5, 1004 Lausanne (VD)" },
+    { "city": "Genève", "heading": "Genève", "access": "", "address": "Rue Jean-Dassier 7, 1201 Genève" }
   ],
   "phone": "+41 21 218 41 18",
   "mobile": "+41 78 401 20 89",
@@ -93,8 +94,8 @@
     },
     "blogIndependantAvs": {
       "file": "blog-independant-avs.html",
-      "label": "Affiliation AVS des indépendants en Suisse",
-      "summary": "Affiliation AVS des indépendants en Suisse. Quand s’annoncer, quelles pièces fournir et comment s’applique le seuil de CHF 2’500 pour une activité accessoire.",
+      "label": "Affiliation AVS des indépendants",
+      "summary": "Affiliation AVS des indépendants. Quand s’annoncer, quelles pièces fournir et comment s’applique le seuil de CHF 2’500 pour une activité accessoire.",
       "lastModified": "2026-12-11",
       "image": "assets/a-propos-rencontre.webp",
       "imageAlt": "Trois personnes examinent des documents lors d’un entretien",
@@ -109,7 +110,7 @@
     "creationEntreprise": {
       "file": "creation-entreprise/index.html",
       "label": "Création d’entreprise",
-      "summary": "Accompagnement dans la constitution d’une entreprise en Suisse.",
+      "summary": "Accompagnement dans la constitution d’une entreprise.",
       "service": true
     },
     "domiciliation": {
@@ -206,7 +207,7 @@
     "creation": {
       "page": "creationEntreprise",
       "name": "Création d’entreprise",
-      "description": "La fiduciaire vous accompagne dans la constitution de votre entreprise en Suisse.",
+      "description": "La fiduciaire vous accompagne dans la constitution de votre entreprise.",
       "price": {
         "faq": "creation0"
       },
@@ -320,7 +321,7 @@
     "launchBusiness": {
       "service": "creation",
       "question": "Comment lancer mon entreprise ?",
-      "answer": "Le cabinet vous accompagne dans le choix de la forme juridique et les démarches de constitution. La page Création d’entreprise décrit les étapes pour démarrer en Suisse.",
+      "answer": "Le cabinet vous accompagne dans le choix de la forme juridique et les démarches de constitution. La page Création d’entreprise décrit les étapes pour démarrer.",
       "keywords": [
         "lancer mon entreprise",
         "monter ma société"
@@ -375,7 +376,7 @@
     },
     "creation0": {
       "service": "creation",
-      "question": "Combien coûte la création d’une entreprise en Suisse ?",
+      "question": "Combien coûte la création d’une entreprise ?",
       "answer": "Le coût dépend de la forme juridique, de la complexité du projet et des formalités. Aux honoraires d’accompagnement peuvent s’ajouter les frais du notaire, du Registre du commerce, de la banque ou d’autres tiers.",
       "keywords": [],
       "pageFaq": true

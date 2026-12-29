@@ -48,7 +48,7 @@ export const renderTaxOverviewPage = (contactPageUrl, { taxReturnPageUrl, europe
       <section class="pf-tax-hero" aria-labelledby="pf-tax-overview-title">
         <div class="container pf-container pf-tax-split pf-tax-hero__layout" data-motion-intro>
           <div class="pf-tax-hero__copy">
-            <h1 id="pf-tax-overview-title">Fiscalité en Suisse</h1>
+            <h1 id="pf-tax-overview-title">Fiscalité</h1>
             <p class="pf-tax-lead">Nous accompagnons les particuliers, les indépendants et les entreprises dans leurs obligations fiscales dans tous les cantons suisses. Chaque conseil tient compte de votre situation, de votre activité et du canton concerné.</p>
             <div class="pf-tax-actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Parler de ma situation fiscale</a>

@@ -18,7 +18,7 @@ export const renderAccountingPage = (contactPageUrl) => `
       <div class="container pf-container pf-accounting-split" data-motion-intro>
         <div>
           <p class="pf-eyebrow"><span></span> Comptabilité</p>
-          <h1 id="pf-accounting-title">Comptabilité et comptes annuels en Suisse</h1>
+          <h1 id="pf-accounting-title">Comptabilité et comptes annuels</h1>
           <p class="pf-accounting-lead">Nous tenons votre comptabilité, suivons vos opérations et préparons vos comptes annuels selon le mandat convenu.</p>
           <a class="btn pf-button pf-button--primary" href="#services-comptables">Découvrir nos services comptables</a>
         </div>

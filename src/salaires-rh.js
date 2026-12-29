@@ -59,7 +59,7 @@ export const renderSalaryPage = (contactPageUrl) => `
       <div class="container pf-container">
         <div class="pf-salary-hero__grid" data-motion-intro>
           <div class="pf-salary-hero__copy">
-            <p class="pf-salary-kicker" data-salary-i18n="hero.kicker">Gestion salariale & accompagnement RH en Suisse romande</p>
+            <p class="pf-salary-kicker" data-salary-i18n="hero.kicker">Gestion salariale & accompagnement RH dans les cantons romands</p>
             <h1 id="pf-salary-hero-title" data-salary-i18n="hero.title">Confiez-nous vos salaires. Gardez du temps pour votre entreprise.</h1>
             <p class="pf-salary-hero__lead" data-salary-i18n="hero.lead">Nous calculons les salaires et préparons les décomptes et certificats prévus dans votre mandat.</p>
             <a class="btn pf-button pf-button--primary" href="${contactPageUrl}" data-salary-i18n="hero.button">Demander un accompagnement</a>
@@ -80,7 +80,7 @@ export const renderSalaryPage = (contactPageUrl) => `
             <h2 id="pf-salary-why-title" data-salary-i18n="why.title">Pourquoi confier votre gestion salariale à nos experts ?</h2>
             <div>
               <p data-salary-i18n="why.intro">Nos spécialistes traitent vos salaires horaires, journaliers, à la commission, mensuels ou forfaitaires.</p>
-              <p data-salary-i18n="why.context">Nous suivons les règles applicables aux salaires et aux assurances sociales en Suisse romande. Nous vérifions vos calculs et vos déclarations pour limiter les risques d’erreur et de pénalité.</p>
+              <p data-salary-i18n="why.context">Nous suivons les règles applicables aux salaires et aux assurances sociales dans les cantons romands. Nous vérifions vos calculs et vos déclarations pour limiter les risques d’erreur et de pénalité.</p>
             </div>
           </div>
         </div>

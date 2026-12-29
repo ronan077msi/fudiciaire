@@ -1,9 +1,7 @@
 import heroPhoto from '../assets/fiscalite/entretien.avif';
 import advicePhoto from '../assets/img_fiscalité.jpg';
-import adviceDetail from '../assets/gestion-analyse.webp';
 import personalPhoto from '../assets/fiscalite/particuliers.jpg';
 import auditPhoto from '../assets/fiscalite/analyse.jpg';
-import checklistPhoto from '../assets/gestion-conseil.webp';
 import businessPhoto from '../assets/img_facturation.jpg';
 import meetingPhoto from '../assets/salaires-rh/images/conformite-rh.avif';
 import { taxChecklist } from './fiscalite-checklist.js';
@@ -31,7 +29,7 @@ const expertise = [
     items: ['Dépôt de réclamations et de recours.', 'Représentation auprès des autorités fiscales.', 'Négociations avec l’administration.', 'Assistance en procédure pénale fiscale.'],
   },
   {
-    title: 'Planification et accompagnement',
+    title: 'Prévoyance et conseil',
     items: ['Planification de la retraite et optimisation de la prévoyance.', 'Conseils en sécurité sociale pour salariés, indépendants et personnes sans activité.', 'Conseil fiscal pour entrepreneurs, personnes physiques et actionnaires.'],
   },
 ];
@@ -46,6 +44,120 @@ const businessServices = [
   ['compliance', 'Conformité cantonale et fédérale', 'Déclarations fiscales des SA et des Sàrl, et traitement des revenus et de la fortune d’une entreprise individuelle dans la déclaration de son titulaire.'],
   ['chart', 'Gestion des provisions', 'Nous examinons vos provisions et planifions le traitement fiscal de vos investissements et amortissements.'],
   ['document', 'Clôture des comptes', 'Avant la clôture de l’exercice, nous analysons votre charge fiscale et les possibilités d’optimisation.'],
+];
+
+const personalPriceGroups = [
+  {
+    title: 'Déclaration fiscale',
+    items: [
+      { label: 'Forfait de base (célibataire)', price: 'CHF 100.–', note: 'Comprend un revenu, un compte bancaire et une assurance-maladie, avec ou sans subside.' },
+      { label: 'Forfait de base (marié ou partenariat enregistré)', price: 'CHF 150.–' },
+      { label: 'Supplément par enfant', price: 'CHF 10.–' },
+      { label: 'Supplément pour bien immobilier', price: 'CHF 50.–' },
+      { label: 'Supplément pour dossier de titres ou placements', price: 'CHF 40.–' },
+      { label: 'Document supplémentaire simple', price: 'CHF 10.–' },
+    ],
+  },
+  {
+    title: 'Activités indépendantes (complément)',
+    items: [
+      { label: 'Insertion des chiffres dans la déclaration', price: 'CHF 100.–', note: 'Ce tarif s’applique si vous fournissez un bilan et un compte de résultat finalisés.' },
+      { label: 'Tenue de comptabilité et saisie des pièces', price: 'CHF 130.– / heure' },
+      { label: 'Établissement des états financiers de clôture (bilan et compte de résultat)', price: 'CHF 150.– / heure' },
+      { label: 'Gestion et décomptes TVA (par trimestre)', price: 'Dès CHF 120.–' },
+    ],
+  },
+  {
+    title: 'Impôt à la source',
+    items: [
+      { label: 'Demande de contrôle ou de rectification de l’impôt à la source', price: 'CHF 80.–' },
+      { label: 'Vérification du statut de quasi-résident ou de la TOU', price: 'CHF 70.–', note: 'Tarif pour une personne célibataire et non propriétaire.' },
+      { label: 'Analyse de document ou calcul complémentaire', price: 'CHF 10.–' },
+      { label: 'Tri et calcul de revenus étrangers complexes', price: 'CHF 150.– / heure' },
+    ],
+  },
+  {
+    title: 'Prestations administratives et suivis',
+    items: [
+      { label: 'Modification des acomptes provisionnels', price: 'CHF 60.–' },
+      { label: 'Contrôle de l’avis d’imposition (décision de taxation)', price: 'CHF 80.–' },
+      { label: 'Réclamation auprès de l’administration fiscale', price: 'CHF 80.–' },
+      { label: 'Calculs complexes sur mesure', price: 'CHF 120.– / heure', note: 'Minimum facturé : CHF 20.–. Exemple : calcul d’intérêts hypothécaires absents de l’attestation.' },
+    ],
+  },
+  {
+    title: 'Conseils et gestion de patrimoine',
+    items: [
+      { label: 'Gestion de patrimoine et planification successorale', price: 'CHF 150.– / heure' },
+      { label: 'Conseils fiscaux', price: 'CHF 150.– / heure' },
+      { label: 'Assistance juridique', price: 'CHF 150.– / heure' },
+    ],
+  },
+];
+
+const documentGroups = [
+  {
+    title: '1. Informations personnelles et familiales',
+    items: [
+      'Page de garde de la déclaration et déclaration fiscale de l’année précédente.',
+      'État civil : justificatif de mariage, divorce ou partenariat enregistré, selon votre situation.',
+      'Enfants à charge : noms, dates de naissance et attestations de formation en cas d’études.',
+      'Coordonnées bancaires, avec IBAN pour un éventuel remboursement.',
+    ],
+  },
+  {
+    title: '2. Revenus professionnels',
+    items: [
+      'Salaires : certificats de salaire, au format Swissdec lorsqu’il est disponible.',
+      'Activité indépendante : compte de résultat, factures et relevés bancaires liés à l’activité.',
+      'Pensions, rentes AVS ou AI, chômage et caisse de pension : attestations de revenus, y compris celles des 2e et 3e piliers.',
+    ],
+  },
+  {
+    title: '3. Revenus annexes',
+    items: [
+      'Intérêts bancaires et dividendes : relevés bancaires et relevés de courtage.',
+      'Revenus de biens immobiliers situés dans un canton ou à l’étranger : contrats de location, charges déductibles, frais d’entretien et intérêts hypothécaires.',
+      'Ventes de titres ou de biens immobiliers : justificatifs des transactions et des plus-values éventuelles.',
+    ],
+  },
+  {
+    title: '4. Déductions possibles',
+    items: [
+      'Déductions sociales : cotisations AVS/AI/APG, prévoyance professionnelle et assurance-maladie, franchise et participation aux coûts.',
+      'Dons à des organismes reconnus : reçus à conserver. La déduction est soumise aux conditions et plafonds applicables, pouvant aller jusqu’à 20 % du revenu net.',
+      'Frais professionnels : transports publics ou déplacements non remboursés, repas et formation continue liée à l’emploi.',
+      'Déductions familiales : frais de garde d’enfants et frais de scolarité, selon les règles applicables.',
+    ],
+  },
+  {
+    title: '5. Patrimoine et fortune au 31 décembre',
+    items: [
+      'Soldes de tous vos comptes bancaires, y compris ceux détenus à l’étranger.',
+      'Actions, fonds et cryptomonnaies : relevés de portefeuille et valeurs à la date de clôture.',
+      'Biens immobiliers : valeur fiscale ou estimation disponible.',
+      'Dettes déductibles : crédits hypothécaires, dettes professionnelles et attestations de solde.',
+    ],
+  },
+  {
+    title: '6. Particularités cantonales',
+    items: [
+      'Vaud : traitement de l’impôt à la source et éventuelle demande de rectification selon votre statut et votre situation.',
+      'Genève : la taxe professionnelle communale a été supprimée le 1er janvier 2024; vérifiez les règles fiscales applicables à votre activité indépendante.',
+      'Les déductions pour enfants et les autres règles cantonales dépendent de votre domicile et de votre situation familiale.',
+    ],
+  },
+  {
+    title: '7. Pièces justificatives et démarches',
+    items: [
+      'Factures, contrats et attestations à l’appui des déductions demandées.',
+      'Relevés bancaires liés à la fortune et aux revenus de placements.',
+      'Attestations de prévoyance, de caisse de pension et d’assurance.',
+      'Vaud : logiciel reconnu par l’administration cantonale. Genève : e-démarches fiscales; un envoi papier reste possible dans certaines situations.',
+      'Vaud : délai légal au 15 mars et délai de tolérance général au 30 juin pour les personnes assujetties de manière illimitée. Genève : dépôt en principe avant le 31 mars. Les délais et prolongations sont à vérifier pour l’année fiscale concernée.',
+      'À Genève, une demande DRIS/TOU liée à l’impôt à la source doit être transmise au plus tard le 31 mars de l’année suivante. Elle ne remplace pas une déclaration ordinaire lorsqu’elle est requise; une demande tardive n’est pas admise.',
+    ],
+  },
 ];
 
 const itemCount = taxChecklist.reduce((total, category) => total + category.items.length, 0);
@@ -87,11 +199,9 @@ export const renderTaxPage = (contactPageUrl) => `
     <section class="pf-tax-hero" aria-labelledby="pf-tax-title">
       <div class="container pf-container pf-tax-split pf-tax-hero__layout" data-motion-intro>
         <div class="pf-tax-hero__copy">
-          <p class="pf-eyebrow"><span></span> Expertise fiscale</p>
-          <h1 id="pf-tax-title">Déclaration d'impôt en Suisse</h1>
-          <p class="pf-tax-lead">Nous préparons les déclarations des particuliers et accompagnons les entreprises dans leurs obligations fiscales en Suisse. Les démarches et les déductions dépendent de votre situation et de votre canton de domicile.</p>
+          <h1 id="pf-tax-title">Optimisation et conseil</h1>
           <div class="pf-tax-actions">
-            <a class="btn pf-button pf-button--primary" href="#services-fiscaux">Nos services fiscaux ${icon('down')}</a>
+            <a class="btn pf-button pf-button--primary" href="#services-fiscaux">Nos services fiscaux</a>
             <a class="pf-text-link" href="${contactPageUrl}">Demander un accompagnement ${icon('arrow')}</a>
           </div>
         </div>
@@ -106,6 +216,8 @@ export const renderTaxPage = (contactPageUrl) => `
         <a href="#services-fiscaux">Conseil fiscal</a>
         <a href="#particuliers">Particuliers</a>
         <a href="#checklist-fiscale">Checklist fiscale</a>
+        <a href="#tarifs-particuliers">Tarifs</a>
+        <a href="#documents-fiscaux">Documents</a>
         <a href="#entreprises">Entreprises</a>
       </nav>
     </div>
@@ -116,13 +228,10 @@ export const renderTaxPage = (contactPageUrl) => `
           <figure class="pf-tax-photo pf-tax-photo-pair__main">
             <img src="${advicePhoto}" alt="Des professionnels discutent pendant une séance de conseil" loading="lazy" decoding="async" />
           </figure>
-          <figure class="pf-tax-photo pf-tax-photo-pair__detail">
-            <img src="${adviceDetail}" alt="Documents et analyse comptable au cabinet" loading="lazy" decoding="async" />
-          </figure>
         </div>
         <div>
           <p class="pf-eyebrow"><span></span> Expertise fiscale</p>
-          <h2 id="pf-tax-advice-title">Optimisation et conseil fiscal</h2>
+          <h2 id="pf-tax-advice-title">Optimisation et conseil</h2>
           <div class="pf-tax-expertise">
             ${expertise.map(({ title, items }) => `<div><h3>${title}</h3>
               <ul>${items.map((item) => `<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul>
@@ -140,7 +249,7 @@ export const renderTaxPage = (contactPageUrl) => `
           <div class="pf-tax-feature-list">
             ${personalServices.map(([title, text]) => `<div><h3>${title}</h3><p>${text}</p></div>`).join('')}
           </div>
-          <a class="btn pf-button pf-button--primary" href="#checklist-fiscale">Préparer ma déclaration fiscale ${icon('down')}</a>
+          <a class="btn pf-button pf-button--primary" href="#checklist-fiscale">Préparer ma déclaration fiscale</a>
         </div>
         <figure class="pf-tax-photo pf-tax-personal__photo">
           <img src="${personalPhoto}" alt="Un professionnel examine des documents et des billets à son bureau" loading="lazy" decoding="async" />
@@ -148,36 +257,11 @@ export const renderTaxPage = (contactPageUrl) => `
       </div>
     </section>
 
-    <section class="pf-tax-section" aria-labelledby="pf-tax-audit-title">
-      <div class="container pf-container">
-        <div class="pf-tax-audit pf-tax-reveal">
-          <figure class="pf-tax-photo">
-            <img src="${auditPhoto}" alt="Une équipe examine ensemble des données et des documents de travail" loading="lazy" decoding="async" />
-          </figure>
-          <div class="pf-tax-audit__copy">
-            <p class="pf-eyebrow pf-eyebrow--light"><span></span> Audit personnalisé</p>
-            <h2 id="pf-tax-audit-title">Analyse fiscale de votre situation</h2>
-            <p>Nous examinons les règles fiscales cantonales et fédérales applicables à votre dossier, puis les déductions et démarches à considérer.</p>
-            <ul class="pf-tax-audit__list">
-              <li>Fiscalité et optimisation</li><li>Analyse personnalisée</li>
-              <li>Conformité cantonale et fédérale</li><li>Accompagnement par des spécialistes</li>
-            </ul>
-            <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Discuter de mon dossier fiscal ${icon('arrow')}</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="checklist-fiscale" class="pf-tax-section pf-tax-checklist pf-tax-section--ivory" aria-labelledby="pf-tax-checklist-title">
       <div class="container pf-container">
         <div class="pf-tax-checklist__layout">
           <div class="pf-tax-checklist__intro">
-            <h2 id="pf-tax-checklist-title" data-motion-reveal>Préparez votre déclaration fiscale en toute simplicité</h2>
-            <p>Rassemblez les justificatifs qui correspondent à votre situation. La checklist vous aide à vérifier votre dossier avant de nous le transmettre.</p>
-            <div class="pf-tax-checklist__helper">
-              <figure class="pf-tax-photo"><img src="${checklistPhoto}" alt="Deux personnes examinent des documents ensemble" loading="lazy" decoding="async" /></figure>
-              <p class="pf-tax-checklist__privacy">Cochez uniquement les pièces et démarches qui vous concernent. Vos coches restent sur cet appareil pendant 30 jours.</p>
-            </div>
+            <h2 id="pf-tax-checklist-title" data-motion-reveal>Checklist des justificatifs à réunir</h2>
           </div>
           <div class="pf-tax-checklist__tool">
             <div class="pf-tax-progress">
@@ -207,11 +291,70 @@ export const renderTaxPage = (contactPageUrl) => `
       </div>
     </section>
 
+    <section id="tarifs-particuliers" class="pf-tax-section" aria-labelledby="pf-tax-pricing-title">
+      <div class="container pf-container pf-tax-reveal">
+        <div class="pf-tax-pricing__header">
+          <p class="pf-eyebrow"><span></span> Déclaration fiscale privée</p>
+          <h2 id="pf-tax-pricing-title">Tarifs pour les particuliers</h2>
+        </div>
+        <div class="pf-tax-pricing">
+          ${personalPriceGroups.map(({ title, items }) => `
+            <article>
+              <h3>${title}</h3>
+              <dl>${items.map(({ label, price, note }) => `
+                <div class="pf-tax-price">
+                  <dt>${label}</dt><dd>${price}</dd>
+                  ${note ? `<p>${note}</p>` : ''}
+                </div>
+              `).join('')}</dl>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-tax-section" aria-labelledby="pf-tax-audit-title">
+      <div class="container pf-container">
+        <div class="pf-tax-audit pf-tax-reveal">
+          <figure class="pf-tax-photo">
+            <img src="${auditPhoto}" alt="Une équipe examine ensemble des données et des documents de travail" loading="lazy" decoding="async" />
+          </figure>
+          <div class="pf-tax-audit__copy">
+            <p class="pf-eyebrow pf-eyebrow--light"><span></span> Audit personnalisé</p>
+            <h2 id="pf-tax-audit-title">Audit d’optimisation fiscale</h2>
+            <p>Pour tout nouveau client particulier, nous offrons un audit d’optimisation fiscale. Nous examinons les règles applicables à votre dossier et les déductions à considérer.</p>
+            <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Discuter de mon dossier fiscal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="documents-fiscaux" class="pf-tax-section pf-tax-section--ivory" aria-labelledby="pf-tax-documents-title">
+      <div class="container pf-container pf-tax-reveal">
+        <div class="pf-tax-documents__header">
+          <p class="pf-eyebrow"><span></span> Préparation du dossier</p>
+          <h2 id="pf-tax-documents-title">Documents à préparer</h2>
+          <p class="pf-tax-lead">La liste dépend de votre situation. Réunissez les pièces qui vous concernent et vérifiez les délais applicables à votre canton.</p>
+        </div>
+        <div class="pf-tax-documents">
+          ${documentGroups.map(({ title, items }, index) => `
+            <details${index === 0 ? ' open' : ''}>
+              <summary><span>${title}</span>${icon('chevron')}</summary>
+              <ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>
+            </details>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+
     <section id="entreprises" class="pf-tax-section" aria-labelledby="pf-tax-business-title">
       <div class="container pf-container pf-tax-reveal">
         <div class="pf-tax-business__header">
-          <h2 id="pf-tax-business-title">Fiscalité des entreprises</h2>
-          <p class="pf-tax-lead">Nous accompagnons votre entreprise dans ses obligations fiscales et analysons sa charge fiscale avant la clôture de l’exercice.</p>
+          <h2 id="pf-tax-business-title">Déclaration fiscale des personnes morales</h2>
+          <div class="pf-tax-business__audit">
+            <p class="pf-eyebrow"><span></span> Audit personnalisé</p>
+            <p>Audit personnalisé de votre situation fiscale, selon la forme juridique et les comptes de l’entreprise.</p>
+          </div>
         </div>
         <div class="pf-tax-business__images">
           <figure class="pf-tax-photo"><img src="${businessPhoto}" alt="Séance de travail dans un bureau professionnel" loading="lazy" decoding="async" /></figure>
@@ -233,7 +376,7 @@ export const renderTaxPage = (contactPageUrl) => `
           <h2 id="pf-tax-cta-title">Un accompagnement selon votre canton</h2>
           <p>Particuliers, indépendants ou entreprises : nous examinons votre situation et les règles fiscales applicables dans votre canton.</p>
         </div>
-        <a class="btn pf-button pf-button--light" href="${contactPageUrl}">Demander un accompagnement fiscal ${icon('arrow')}</a>
+        <a class="btn pf-button pf-button--light" href="${contactPageUrl}">Demander un accompagnement fiscal</a>
       </div>
     </section>
   </main>
