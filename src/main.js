@@ -550,7 +550,7 @@ appRoot.innerHTML = `
             <div class="pf-trust__content">
               <h2 id="pf-trust-title">L’expertise et la conformité au service de votre tranquillité d’esprit.</h2>
               <p class="pf-trust__promise">Votre croissance, notre rigueur. Pourquoi nous choisir ? Une comptabilité automatisée, contrôlée à 100 % par nos experts.</p>
-              <p class="pf-trust__quote">En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne.</p>
+              <p class="pf-trust__quote">En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne</p>
             </div>
           </div>
         </div>
