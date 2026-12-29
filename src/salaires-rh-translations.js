@@ -2,7 +2,7 @@ export const salaryPageTranslations = {
   en: {
     title: 'Payroll & HR — Fiduciaire Pfister',
     description: 'Outsource payroll and HR administration with Fiduciaire Pfister in Lausanne.',
-    'nav.welcome': 'Welcome', 'nav.offers': 'Our offers', 'nav.accounting': 'Accounting', 'nav.tax': 'Taxation', 'nav.taxReturn': 'Tax return', 'nav.payroll': 'Payroll', 'nav.management': 'Business management', 'nav.audit': 'Audit', 'nav.formation': 'Company formation & liquidation', 'nav.domiciliation': 'Domiciliation', 'nav.about': 'About us', 'nav.contact': 'Contact',
+    'nav.welcome': 'Welcome', 'nav.offers': 'Our offers', 'nav.accounting': 'Accounting', 'nav.tax': 'Taxation', 'nav.taxReturn': 'Tax return', 'nav.payroll': 'Payroll', 'nav.management': 'Business management', 'nav.audit': 'Audit', 'nav.formation': 'Company formation and changes', 'nav.domiciliation': 'Domiciliation', 'nav.about': 'About us', 'nav.contact': 'Contact',
     'hero.kicker': 'Payroll management & HR support in French-speaking Switzerland',
     'hero.title': 'Leave payroll to us. Make time for your business.',
     'hero.lead': 'We calculate salaries and prepare the statements and certificates included in your mandate.',
@@ -62,7 +62,7 @@ export const salaryPageTranslations = {
   de: {
     title: 'Lohnbuchhaltung & HR — Fiduciaire Pfister',
     description: 'Lagern Sie Lohnbuchhaltung und HR-Administration an Fiduciaire Pfister in Lausanne aus.',
-    'nav.welcome': 'Willkommen', 'nav.offers': 'Unsere Angebote', 'nav.accounting': 'Buchhaltung', 'nav.tax': 'Steuern', 'nav.taxReturn': 'Steuererklärung', 'nav.payroll': 'Lohnbuchhaltung', 'nav.management': 'Unternehmensführung', 'nav.audit': 'Revision', 'nav.formation': 'Unternehmensgründung und Liquidation', 'nav.domiciliation': 'Domizilierung', 'nav.about': 'Über uns', 'nav.contact': 'Kontakt',
+    'nav.welcome': 'Willkommen', 'nav.offers': 'Unsere Angebote', 'nav.accounting': 'Buchhaltung', 'nav.tax': 'Steuern', 'nav.taxReturn': 'Steuererklärung', 'nav.payroll': 'Lohnbuchhaltung', 'nav.management': 'Unternehmensführung', 'nav.audit': 'Revision', 'nav.formation': 'Gründung und Änderungen', 'nav.domiciliation': 'Domizilierung', 'nav.about': 'Über uns', 'nav.contact': 'Kontakt',
     'hero.kicker': 'Lohnbuchhaltung & HR-Begleitung in der Westschweiz',
     'hero.title': 'Überlassen Sie uns die Lohnabrechnung. Gewinnen Sie Zeit für Ihr Unternehmen.',
     'hero.lead': 'Wir berechnen die Löhne und erstellen die im Mandat vorgesehenen Abrechnungen und Bescheinigungen.',
@@ -122,7 +122,7 @@ export const salaryPageTranslations = {
   it: {
     title: 'Paghe e risorse umane — Fiduciaire Pfister',
     description: 'Esternalizzate la gestione delle paghe e delle risorse umane con Fiduciaire Pfister a Losanna.',
-    'nav.welcome': 'Benvenuti', 'nav.offers': 'Le nostre offerte', 'nav.accounting': 'Contabilità', 'nav.tax': 'Fiscalità', 'nav.taxReturn': 'Dichiarazione dei redditi', 'nav.payroll': 'Paghe', 'nav.management': 'Gestione aziendale', 'nav.audit': 'Revisione', 'nav.formation': 'Costituzione e liquidazione d’impresa', 'nav.domiciliation': 'Domiciliazione', 'nav.about': 'Chi siamo', 'nav.contact': 'Contatti',
+    'nav.welcome': 'Benvenuti', 'nav.offers': 'Le nostre offerte', 'nav.accounting': 'Contabilità', 'nav.tax': 'Fiscalità', 'nav.taxReturn': 'Dichiarazione dei redditi', 'nav.payroll': 'Paghe', 'nav.management': 'Gestione aziendale', 'nav.audit': 'Revisione', 'nav.formation': 'Costituzione e modifiche', 'nav.domiciliation': 'Domiciliazione', 'nav.about': 'Chi siamo', 'nav.contact': 'Contatti',
     'hero.kicker': 'Gestione paghe e supporto HR nella Svizzera romanda',
     'hero.title': 'Affidateci le paghe. Dedicate più tempo alla vostra attività.',
     'hero.lead': 'Calcoliamo i salari e prepariamo i conteggi e i certificati previsti dal mandato.',
@@ -182,7 +182,7 @@ export const salaryPageTranslations = {
   es: {
     title: 'Nóminas y RR. HH. — Fiduciaire Pfister',
     description: 'Externalice la gestión de nóminas y recursos humanos con Fiduciaire Pfister en Lausana.',
-    'nav.welcome': 'Bienvenida', 'nav.offers': 'Nuestros servicios', 'nav.accounting': 'Contabilidad', 'nav.tax': 'Fiscalidad', 'nav.taxReturn': 'Declaración de impuestos', 'nav.payroll': 'Nóminas', 'nav.management': 'Gestión empresarial', 'nav.audit': 'Auditoría', 'nav.formation': 'Constitución y liquidación de empresas', 'nav.domiciliation': 'Domiciliación', 'nav.about': 'Sobre nosotros', 'nav.contact': 'Contacto',
+    'nav.welcome': 'Bienvenida', 'nav.offers': 'Nuestros servicios', 'nav.accounting': 'Contabilidad', 'nav.tax': 'Fiscalidad', 'nav.taxReturn': 'Declaración de impuestos', 'nav.payroll': 'Nóminas', 'nav.management': 'Gestión empresarial', 'nav.audit': 'Auditoría', 'nav.formation': 'Creación y modificaciones', 'nav.domiciliation': 'Domiciliación', 'nav.about': 'Sobre nosotros', 'nav.contact': 'Contacto',
     'hero.kicker': 'Gestión de nóminas y apoyo de RR. HH. en la Suiza francófona',
     'hero.title': 'Confíenos la gestión de nóminas. Dedique más tiempo a su empresa.',
     'hero.lead': 'Calculamos los salarios y preparamos las liquidaciones y certificados incluidos en su mandato.',
@@ -242,7 +242,7 @@ export const salaryPageTranslations = {
   pt: {
     title: 'Salários e RH — Fiduciaire Pfister',
     description: 'Externalize a gestão de salários e recursos humanos com a Fiduciaire Pfister em Lausanne.',
-    'nav.welcome': 'Bem-vindo', 'nav.offers': 'As nossas ofertas', 'nav.accounting': 'Contabilidade', 'nav.tax': 'Fiscalidade', 'nav.taxReturn': 'Declaração de impostos', 'nav.payroll': 'Salários', 'nav.management': 'Gestão empresarial', 'nav.audit': 'Auditoria', 'nav.formation': 'Criação e liquidação de empresas', 'nav.domiciliation': 'Domiciliação', 'nav.about': 'Sobre nós', 'nav.contact': 'Contacto',
+    'nav.welcome': 'Bem-vindo', 'nav.offers': 'As nossas ofertas', 'nav.accounting': 'Contabilidade', 'nav.tax': 'Fiscalidade', 'nav.taxReturn': 'Declaração de impostos', 'nav.payroll': 'Salários', 'nav.management': 'Gestão empresarial', 'nav.audit': 'Auditoria', 'nav.formation': 'Criação e alterações', 'nav.domiciliation': 'Domiciliação', 'nav.about': 'Sobre nós', 'nav.contact': 'Contacto',
     'hero.kicker': 'Gestão salarial e apoio de RH na Suíça francófona',
     'hero.title': 'Confie-nos a gestão salarial. Dedique mais tempo à sua empresa.',
     'hero.lead': 'Calculamos os salários e preparamos os mapas e certificados previstos no mandato.',
@@ -302,7 +302,7 @@ export const salaryPageTranslations = {
   ru: {
     title: 'Расчёт зарплаты и HR — Fiduciaire Pfister',
     description: 'Передайте расчёт зарплаты и кадровое администрирование Fiduciaire Pfister в Лозанне.',
-    'nav.welcome': 'Главная', 'nav.offers': 'Наши услуги', 'nav.accounting': 'Бухгалтерия', 'nav.tax': 'Налоги', 'nav.taxReturn': 'Налоговая декларация', 'nav.payroll': 'Зарплата', 'nav.management': 'Управление бизнесом', 'nav.audit': 'Аудит', 'nav.formation': 'Создание и ликвидация компании', 'nav.domiciliation': 'Юридический адрес', 'nav.about': 'О нас', 'nav.contact': 'Контакты',
+    'nav.welcome': 'Главная', 'nav.offers': 'Наши услуги', 'nav.accounting': 'Бухгалтерия', 'nav.tax': 'Налоги', 'nav.taxReturn': 'Налоговая декларация', 'nav.payroll': 'Зарплата', 'nav.management': 'Управление бизнесом', 'nav.audit': 'Аудит', 'nav.formation': 'Создание и изменения компании', 'nav.domiciliation': 'Юридический адрес', 'nav.about': 'О нас', 'nav.contact': 'Контакты',
     'hero.kicker': 'Расчёт зарплаты и HR-поддержка во франкоязычной Швейцарии',
     'hero.title': 'Доверьте нам расчёт зарплаты. Уделите больше времени своему бизнесу.',
     'hero.lead': 'Мы рассчитываем зарплату и готовим отчёты и справки, предусмотренные договором.',

@@ -17,10 +17,14 @@ Détails : [rapport du 29 décembre](RAPPORT-2026-12-29.md#page-fiscalité).
 - [x] Remplacer le bloc de collecte par la citation de stratégie, le message d’expertise et le texte sur la comptabilité contrôlée.
 - [x] Mettre le nouveau contenu dans les sept langues sans modifier les coordonnées de contact.
 - [x] Mettre à jour le titre et l’introduction du héros, avec traduction dans les six autres langues.
-- [x] Centrer le titre, le sous-titre et les actions du héros sur mobile.
+- [x] Centrer tous les textes et les libellés des actions du héros sur mobile.
 - [x] Centrer sur desktop la carte seule de la troisième rangée des sept services.
 - [x] Écarter « Zéro amende, 100 % optimisé » faute de garantie et de périmètre documentés.
 - [x] Remplacer la photo du bloc stratégie par `assets/echec.jpg`.
+- [x] Présenter l’expertise et la conformité en titre principal, puis le message sur la croissance et la citation en plus petit, sans italique ni ruban, avec la couleur et la police du titre.
+- [x] Ajouter la section « Pourquoi nous choisir ? » avec le texte fourni, traduit dans les sept langues.
+- [x] Placer `assets/a-propos-rencontre.webp` à gauche du texte sur desktop et au-dessus sur mobile.
+- [x] Placer « Pourquoi nous choisir ? » immédiatement après le bloc stratégie et conformité.
 - [x] Synchroniser le code et les notes dans une copie locale kDrive.
 - [ ] Vérifier le pointeur dans kDrive Web et effectuer la recette sur un second ordinateur avant tout déploiement.
 - [ ] Compiler et vérifier visuellement la section.
@@ -39,6 +43,8 @@ Détails : [rapport du 28 décembre](RAPPORT-2026-12-28.md#page-déclaration-dim
 
 ## Page création et liquidation
 
+- [x] Renommer le lien de navigation en « Création et Modification » dans les sept langues.
+- [x] Mettre ce lien au menu principal et au pied de page; retirer temporairement le groupe « Entrepreneurs » et les liens Domiciliation, Gestion et Marketing des menus, en attendant la réponse de la patronne.
 - [x] Ajouter les principales démarches de fermeture pour l’entreprise individuelle, la société en nom collectif, la Sàrl et la SA.
 - [x] Relier les boutons de création et de liquidation au formulaire avec le type de mandat et la forme juridique.
 - [x] Ajouter quatre questions sur le délai, les formes juridiques, les obligations fiscales et l’insolvabilité. Ajouter les traductions aux sept dictionnaires de la page.

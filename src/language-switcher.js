@@ -4,15 +4,16 @@ import { createContentTranslator } from './service-language.js';
 
 const translations = {
   en: {
-    '.pf-nav-link': ["Welcome", "Entrepreneurs", "Accounting", "Tax returns", "Our firm", "Contact", "Client portal"],
-    '.pf-submenu a': ["Company formation", "Domiciliation", "Business management", "HR and Payroll", "Marketing", "Accounting", "Taxation", "Audit", "About us", "Blog"],
-    '.pf-footer__nav-parent > a': ['Welcome', 'Our offers', 'Company formation', 'Domiciliation', 'About us', 'Contact', 'Marketing', 'Blog', 'Sell in Europe'],
-    '.pf-footer__sublinks a': ["Accounting","Taxation","Tax return","Payroll","Business management","Audit"],
+    '.pf-nav-link': ['Welcome', 'Company formation and changes', 'Payroll', 'Accounting', 'Tax return', 'Our firm', 'Contact', 'Client portal'],
+    '.pf-submenu a': ['Accounting', 'Taxation', 'Audit', 'About us', 'Blog'],
+    '.pf-footer__nav-parent > a': ['Welcome', 'Company formation and changes', 'Our offers', 'About us', 'Contact', 'Blog', 'Sell in Europe'],
+    '.pf-footer__sublinks a': ['Accounting', 'Taxation', 'Tax return', 'Payroll', 'Audit'],
     '.pf-hero h1': ["Welcome to Fiduciaire Pfister"],
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Master Swiss tax rules and anticipate every move to protect your growth."],
     '.pf-hero__actions .pf-button': ['Book an appointment'],
     '.pf-hero__actions .pf-text-link': ['Our services'],
-    '.pf-trust h2': ["“In finance, as in chess, chance does not exist. Only strategy wins.”"],
+    '.pf-trust h2': ['Expertise and compliance for your peace of mind.'],
+    '.pf-trust__quote': ['In finance, as in chess, chance does not exist. Only strategy wins.'],
     '.pf-trust__promise': ["Your growth, our rigour. Why choose us? Automated accounting, checked 100% by our experts."],
     '.pf-expertise .pf-section-heading h2': ['Our services'],
     '.pf-expertise .pf-expertise-card h3': ['Payroll', 'Accounting', 'Taxation', 'Business law', 'Audit and management accounting', 'Invoicing & administration'],
@@ -23,6 +24,11 @@ const translations = {
       'We advise on the rules governing pay and contracts. We support you during tax audits, in dealings with employment services and during construction site inspections.',
       'We analyse your financial data and explain what drives your results. You have figures you can use to run your business.',
       'We prepare QR invoices with your logo and set up the agreed software to organise your billing.'
+    ],
+    '.pf-why-choose h2': ['Why choose us?'],
+    '.pf-why-choose__paragraph': [
+      'Our dedicated team combines technical expertise with a deep understanding of your specific challenges. We focus on providing audit, accounting, payroll, tax and strategic advisory solutions. Whether you are starting a new business or looking to improve your current operations, we support you at every stage.',
+      'We take pride in being responsive and proactive, ensuring you always have the tools and knowledge you need to succeed. With us, you choose more than a service; you gain a partner committed to your success and growth. Let’s build a better future together!'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Our tools'],
     '.pf-tools .pf-section-heading h2': ['Your tools for accounting, invoicing and HR'],
@@ -77,15 +83,16 @@ const translations = {
     'showPages': ['Show pages', 'Hide pages']
   },
   de: {
-    '.pf-nav-link': ["Willkommen", "Unternehmen", "Buchhaltung", "Steuererklärung", "Über uns", "Kontakt", "Kundenportal"],
-    '.pf-submenu a': ["Unternehmensgründung", "Domizilierung", "Unternehmensführung", "Personal und Löhne", "Marketing", "Buchhaltung", "Steuern", "Revision", "Firmenprofil", "Blog"],
-    '.pf-footer__nav-parent > a': ['Willkommen', 'Unsere Angebote', 'Unternehmensgründung', 'Domizilierung', 'Über uns', 'Kontakt', 'Marketing', 'Blog', 'In Europa verkaufen'],
-    '.pf-footer__sublinks a': ["Buchhaltung","Steuern","Steuererklärung","Lohnbuchhaltung","Unternehmensführung","Revision"],
+    '.pf-nav-link': ['Willkommen', 'Gründung und Änderungen', 'Lohnbuchhaltung', 'Buchhaltung', 'Steuererklärung', 'Über uns', 'Kontakt', 'Kundenportal'],
+    '.pf-submenu a': ['Buchhaltung', 'Steuern', 'Revision', 'Über uns', 'Blog'],
+    '.pf-footer__nav-parent > a': ['Willkommen', 'Gründung und Änderungen', 'Unsere Angebote', 'Über uns', 'Kontakt', 'Blog', 'In Europa verkaufen'],
+    '.pf-footer__sublinks a': ['Buchhaltung', 'Steuern', 'Steuererklärung', 'Lohnbuchhaltung', 'Revision'],
     '.pf-hero h1': ["Willkommen bei Fiduciaire Pfister"],
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Behalten Sie die Schweizer Steuervorschriften im Griff und antizipieren Sie jeden Schritt, um Ihr Wachstum abzusichern."],
     '.pf-hero__actions .pf-button': ['Termin vereinbaren'],
     '.pf-hero__actions .pf-text-link': ['Unsere Leistungen'],
-    '.pf-trust h2': ["„In der Finanzwelt wie im Schach gibt es keinen Zufall. Nur Strategie gewinnt.“"],
+    '.pf-trust h2': ['Fachkompetenz und Compliance für Ihre Sorgenfreiheit.'],
+    '.pf-trust__quote': ['In der Finanzwelt wie im Schach gibt es keinen Zufall. Nur Strategie gewinnt.'],
     '.pf-trust__promise': ["Ihr Wachstum, unsere Sorgfalt. Warum sollten Sie uns wählen? Automatisierte Buchhaltung, zu 100 % von unseren Fachleuten kontrolliert."],
     '.pf-expertise .pf-section-heading h2': ['Unsere Dienstleistungen'],
     '.pf-expertise .pf-expertise-card h3': ['Lohnbuchhaltung', 'Buchhaltung', 'Steuern', 'Wirtschaftsrecht', 'Revision und Kostenrechnung', 'Rechnungsstellung & Administration'],
@@ -96,6 +103,11 @@ const translations = {
       'Wir beraten Sie zu den rechtlichen Vorgaben für Löhne und Verträge. Wir begleiten Sie bei Steuerprüfungen, beim Kontakt mit Arbeitsbehörden und bei Baustellenkontrollen.',
       'Wir analysieren Ihre Finanzdaten und erklären, was Ihre Ergebnisse beeinflusst. Damit haben Sie eine Grundlage für die Unternehmensführung.',
       'Wir erstellen QR-Rechnungen mit Ihrem Logo und richten die vereinbarte Software zur Organisation Ihrer Rechnungsstellung ein.'
+    ],
+    '.pf-why-choose h2': ['Warum sollten Sie uns wählen?'],
+    '.pf-why-choose__paragraph': [
+      'Unser engagiertes Team vereint fachliche Expertise mit einem vertieften Verständnis für Ihre spezifischen Herausforderungen. Wir bieten Lösungen in den Bereichen Revision, Buchhaltung, Lohnbuchhaltung, Steuern und strategische Beratung. Ob Sie ein neues Unternehmen gründen oder Ihre bestehenden Abläufe optimieren möchten: Wir begleiten Sie bei jedem Schritt.',
+      'Wir sind stolz darauf, reaktionsschnell und vorausschauend zu handeln, damit Ihnen stets die nötigen Werkzeuge und das Wissen für Ihren Erfolg zur Verfügung stehen. Bei uns wählen Sie nicht nur eine Dienstleistung, sondern gewinnen einen engagierten Partner für Ihren Erfolg und Ihr Wachstum. Gemeinsam gestalten wir eine bessere Zukunft!'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Unsere Tools'],
     '.pf-tools .pf-section-heading h2': ['Ihre Werkzeuge für Buchhaltung, Rechnungsstellung und Personal'],
@@ -150,15 +162,16 @@ const translations = {
     'showPages': ['Seiten anzeigen', 'Seiten ausblenden']
   },
   it: {
-    '.pf-nav-link': ["Benvenuti", "Imprenditori", "Contabilità", "Dichiarazione dei redditi", "Lo studio", "Contatti", "Area clienti"],
-    '.pf-submenu a': ["Creazione d’impresa", "Domiciliazione", "Gestione aziendale", "Risorse umane e paghe", "Marketing", "Contabilità", "Fiscalità", "Revisione", "Chi siamo", "Blog"],
-    '.pf-footer__nav-parent > a': ['Benvenuti', 'Le nostre offerte', 'Creazione d’impresa', 'Domiciliazione', 'Chi siamo', 'Contatti', 'Marketing', 'Blog', 'Vendere in Europa'],
-    '.pf-footer__sublinks a': ["Contabilità","Fiscalità","Dichiarazione dei redditi","Salari","Gestione aziendale","Revisione"],
+    '.pf-nav-link': ['Benvenuti', 'Costituzione e modifiche', 'Paghe', 'Contabilità', 'Dichiarazione dei redditi', 'Lo studio', 'Contatti', 'Area clienti'],
+    '.pf-submenu a': ['Contabilità', 'Fiscalità', 'Revisione', 'Chi siamo', 'Blog'],
+    '.pf-footer__nav-parent > a': ['Benvenuti', 'Costituzione e modifiche', 'Le nostre offerte', 'Chi siamo', 'Contatti', 'Blog', 'Vendere in Europa'],
+    '.pf-footer__sublinks a': ['Contabilità', 'Fiscalità', 'Dichiarazione dei redditi', 'Salari', 'Revisione'],
     '.pf-hero h1': ["Benvenuti da Fiduciaire Pfister"],
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Padroneggiate le regole fiscali svizzere e anticipate ogni mossa per proteggere la vostra crescita."],
     '.pf-hero__actions .pf-button': ['Fissa un appuntamento'],
     '.pf-hero__actions .pf-text-link': ['I nostri servizi'],
-    '.pf-trust h2': ["«In finanza, come negli scacchi, la fortuna non esiste. Vince solo la strategia.»"],
+    '.pf-trust h2': ['Competenza e conformità al servizio della vostra tranquillità.'],
+    '.pf-trust__quote': ['In finanza, come negli scacchi, la fortuna non esiste. Vince solo la strategia.'],
     '.pf-trust__promise': ["La vostra crescita, il nostro rigore. Perché sceglierci? Una contabilità automatizzata, controllata al 100% dai nostri esperti."],
     '.pf-expertise .pf-section-heading h2': ['I nostri servizi'],
     '.pf-expertise .pf-expertise-card h3': ['Paghe', 'Contabilità', 'Fiscalità', 'Diritto commerciale', 'Revisione e contabilità analitica', 'Fatturazione e amministrazione'],
@@ -169,6 +182,11 @@ const translations = {
       'Vi consigliamo sulle norme relative a salari e contratti. Vi assistiamo durante i controlli fiscali, le pratiche con i servizi per l’impiego e le ispezioni di cantiere.',
       'Analizziamo i vostri dati finanziari e vi spieghiamo cosa incide sui risultati. Avete riferimenti per dirigere la vostra impresa.',
       'Prepariamo le fatture QR con il vostro logo e configuriamo i software concordati per organizzare la fatturazione.'
+    ],
+    '.pf-why-choose h2': ['Perché scegliere noi?'],
+    '.pf-why-choose__paragraph': [
+      'Il nostro team dedicato unisce competenza tecnica a una profonda comprensione delle vostre esigenze specifiche. Ci concentriamo su soluzioni di revisione, contabilità, gestione delle retribuzioni, fiscalità e consulenza strategica. Che stiate avviando una nuova impresa o vogliate migliorare le attività esistenti, vi accompagniamo in ogni fase.',
+      'Siamo orgogliosi di essere reattivi e proattivi, così da garantirvi sempre gli strumenti e le conoscenze necessari per avere successo. Con noi non scegliete soltanto un servizio: trovate un partner impegnato nel vostro successo e nella vostra crescita. Costruiamo insieme un futuro migliore!'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['I nostri strumenti'],
     '.pf-tools .pf-section-heading h2': ['I vostri strumenti per contabilità, fatturazione e risorse umane'],
@@ -219,15 +237,16 @@ const translations = {
     'showPages': ['Mostra le pagine', 'Nascondi le pagine']
   },
   es: {
-    '.pf-nav-link': ["Bienvenida", "Emprendedores", "Contabilidad", "Declaración de impuestos", "La asesoría", "Contacto", "Portal de clientes"],
-    '.pf-submenu a': ["Creación de empresas", "Domiciliación", "Gestión empresarial", "RR. HH. y nóminas", "Marketing", "Contabilidad", "Fiscalidad", "Auditoría", "Quiénes somos", "Blog"],
-    '.pf-footer__nav-parent > a': ['Bienvenida', 'Nuestros servicios', 'Creación de empresas', 'Domiciliación', 'Sobre nosotros', 'Contacto', 'Marketing', 'Blog', 'Vender en Europa'],
-    '.pf-footer__sublinks a': ["Contabilidad","Fiscalidad","Declaración de impuestos","Nóminas","Gestión empresarial","Auditoría"],
+    '.pf-nav-link': ['Bienvenida', 'Creación y modificaciones', 'Nóminas', 'Contabilidad', 'Declaración de impuestos', 'La asesoría', 'Contacto', 'Portal de clientes'],
+    '.pf-submenu a': ['Contabilidad', 'Fiscalidad', 'Auditoría', 'Quiénes somos', 'Blog'],
+    '.pf-footer__nav-parent > a': ['Bienvenida', 'Creación y modificaciones', 'Nuestros servicios', 'Sobre nosotros', 'Contacto', 'Blog', 'Vender en Europa'],
+    '.pf-footer__sublinks a': ['Contabilidad', 'Fiscalidad', 'Declaración de impuestos', 'Nóminas', 'Auditoría'],
     '.pf-hero h1': ["Le damos la bienvenida a Fiduciaire Pfister"],
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Domine las normas fiscales suizas y anticipe cada paso para proteger su crecimiento."],
     '.pf-hero__actions .pf-button': ['Pide cita'],
     '.pf-hero__actions .pf-text-link': ['Nuestros servicios'],
-    '.pf-trust h2': ["«En las finanzas, como en el ajedrez, no existe la suerte. Solo gana la estrategia.»"],
+    '.pf-trust h2': ['Experiencia y cumplimiento normativo para su tranquilidad.'],
+    '.pf-trust__quote': ['En las finanzas, como en el ajedrez, no existe la suerte. Solo gana la estrategia.'],
     '.pf-trust__promise': ["Su crecimiento, nuestro rigor. ¿Por qué elegirnos? Contabilidad automatizada, controlada al 100 % por nuestros expertos."],
     '.pf-expertise .pf-section-heading h2': ['Nuestros servicios'],
     '.pf-expertise .pf-expertise-card h3': ['Nóminas', 'Contabilidad', 'Fiscalidad', 'Derecho mercantil', 'Auditoría y contabilidad analítica', 'Facturación y administración'],
@@ -238,6 +257,11 @@ const translations = {
       'Le asesoramos sobre las normas aplicables a salarios y contratos. Le acompañamos en inspecciones fiscales, gestiones ante los servicios de empleo y controles de obra.',
       'Analizamos sus datos financieros y le explicamos qué influye en sus resultados. Así dispone de referencias para dirigir su empresa.',
       'Preparamos facturas QR con su logotipo y configuramos el software acordado para organizar su facturación.'
+    ],
+    '.pf-why-choose h2': ['¿Por qué elegirnos?'],
+    '.pf-why-choose__paragraph': [
+      'Nuestro equipo especializado combina conocimientos técnicos con una comprensión profunda de sus necesidades específicas. Nos centramos en ofrecer soluciones de auditoría, contabilidad, nóminas, fiscalidad y asesoramiento estratégico. Tanto si inicia una nueva empresa como si desea mejorar sus operaciones actuales, le acompañamos en cada etapa.',
+      'Nos enorgullece ser receptivos y proactivos, para que siempre disponga de las herramientas y los conocimientos necesarios para alcanzar el éxito. Con nosotros no elige solo un servicio: cuenta con un socio comprometido con su éxito y crecimiento. ¡Construyamos juntos un futuro mejor!'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Nuestras herramientas'],
     '.pf-tools .pf-section-heading h2': ['Sus herramientas de contabilidad, facturación y recursos humanos'],
@@ -288,15 +312,16 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   pt: {
-    '.pf-nav-link': ["Bem-vindo", "Empreendedores", "Contabilidade", "Declaração de impostos", "O gabinete", "Contacto", "Área de cliente"],
-    '.pf-submenu a': ["Criação de empresa", "Domiciliação", "Gestão empresarial", "RH e salários", "Marketing", "Contabilidade", "Fiscalidade", "Auditoria", "Quem somos", "Blogue"],
-    '.pf-footer__nav-parent > a': ['Bem-vindo', 'As nossas ofertas', 'Criação de empresa', 'Domiciliação', 'Sobre nós', 'Contacto', 'Marketing', 'Blogue', 'Vender na Europa'],
-    '.pf-footer__sublinks a': ["Contabilidade","Fiscalidade","Declaração de impostos","Salários","Gestão empresarial","Auditoria"],
+    '.pf-nav-link': ['Bem-vindo', 'Criação e alterações', 'Salários', 'Contabilidade', 'Declaração de impostos', 'O gabinete', 'Contacto', 'Área de cliente'],
+    '.pf-submenu a': ['Contabilidade', 'Fiscalidade', 'Auditoria', 'Quem somos', 'Blogue'],
+    '.pf-footer__nav-parent > a': ['Bem-vindo', 'Criação e alterações', 'As nossas ofertas', 'Sobre nós', 'Contacto', 'Blogue', 'Vender na Europa'],
+    '.pf-footer__sublinks a': ['Contabilidade', 'Fiscalidade', 'Declaração de impostos', 'Salários', 'Auditoria'],
     '.pf-hero h1': ["Bem-vindo à Fiduciaire Pfister"],
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Domine as regras fiscais suíças e antecipe cada passo para proteger o seu crescimento."],
     '.pf-hero__actions .pf-button': ['Marcar reunião'],
     '.pf-hero__actions .pf-text-link': ['Os nossos serviços'],
-    '.pf-trust h2': ["«Em finanças, como no xadrez, o acaso não existe. Só a estratégia vence.»"],
+    '.pf-trust h2': ['Especialização e conformidade ao serviço da sua tranquilidade.'],
+    '.pf-trust__quote': ['Em finanças, como no xadrez, o acaso não existe. Só a estratégia vence.'],
     '.pf-trust__promise': ["O seu crescimento, o nosso rigor. Porquê escolher-nos? Contabilidade automatizada, controlada a 100 % pelos nossos especialistas."],
     '.pf-expertise .pf-section-heading h2': ['Os nossos serviços'],
     '.pf-expertise .pf-expertise-card h3': ['Salários', 'Contabilidade', 'Fiscalidade', 'Direito empresarial', 'Auditoria e contabilidade analítica', 'Faturação e administração'],
@@ -307,6 +332,11 @@ const translations = {
       'Aconselhamos sobre as normas legais aplicáveis aos salários e contratos. Acompanhamos inspeções fiscais, contactos com os serviços de emprego e inspeções em obras.',
       'Analisamos os dados financeiros e explicamos o que afeta os resultados. Fica com referências para gerir a sua empresa.',
       'Preparamos faturas QR com o seu logótipo e configuramos o software acordado para organizar a faturação.'
+    ],
+    '.pf-why-choose h2': ['Porquê escolher-nos?'],
+    '.pf-why-choose__paragraph': [
+      'A nossa equipa dedicada alia conhecimentos técnicos a uma compreensão profunda dos seus desafios específicos. Concentramo-nos em soluções de auditoria, contabilidade, salários, fiscalidade e aconselhamento estratégico. Quer esteja a lançar uma nova empresa ou a procurar melhorar as operações atuais, acompanhamos cada etapa.',
+      'Temos orgulho em ser reativos e proativos, garantindo que dispõe sempre das ferramentas e dos conhecimentos necessários para alcançar o sucesso. Connosco, não escolhe apenas um serviço: conta com um parceiro empenhado no seu sucesso e crescimento. Vamos construir juntos um futuro melhor!'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['As nossas ferramentas'],
     '.pf-tools .pf-section-heading h2': ['As suas ferramentas de contabilidade, faturação e recursos humanos'],
@@ -357,15 +387,16 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   ru: {
-    '.pf-nav-link': ["Главная", "Предпринимателям", "Бухгалтерия", "Налоговая декларация", "О компании", "Контакты", "Личный кабинет"],
-    '.pf-submenu a': ["Создание компании", "Юридический адрес", "Управление бизнесом", "Кадры и зарплата", "Маркетинг", "Бухгалтерия", "Налогообложение", "Аудит", "О нас", "Блог"],
-    '.pf-footer__nav-parent > a': ['Главная', 'Наши услуги', 'Создание компании', 'Юридический адрес', 'О нас', 'Контакты', 'Маркетинг', 'Блог', 'Продажи в Европе'],
-    '.pf-footer__sublinks a': ["Бухгалтерия","Налогообложение","Налоговая декларация","Зарплата","Управление бизнесом","Аудит"],
+    '.pf-nav-link': ['Главная', 'Создание и изменения компании', 'Зарплата', 'Бухгалтерия', 'Налоговая декларация', 'О компании', 'Контакты', 'Личный кабинет'],
+    '.pf-submenu a': ['Бухгалтерия', 'Налогообложение', 'Аудит', 'О нас', 'Блог'],
+    '.pf-footer__nav-parent > a': ['Главная', 'Создание и изменения компании', 'Наши услуги', 'О нас', 'Контакты', 'Блог', 'Продажи в Европе'],
+    '.pf-footer__sublinks a': ['Бухгалтерия', 'Налогообложение', 'Налоговая декларация', 'Зарплата', 'Аудит'],
     '.pf-hero h1': ["Добро пожаловать в Fiduciaire Pfister"],
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Разберитесь в налоговых правилах Швейцарии и просчитывайте каждый шаг, чтобы поддержать рост вашего бизнеса."],
     '.pf-hero__actions .pf-button': ['Записаться на встречу'],
     '.pf-hero__actions .pf-text-link': ['Наши услуги'],
-    '.pf-trust h2': ["«В финансах, как и в шахматах, случайности не существует. Побеждает только стратегия.»"],
+    '.pf-trust h2': ['Экспертность и соответствие требованиям для вашего спокойствия.'],
+    '.pf-trust__quote': ['В финансах, как и в шахматах, случайности не существует. Побеждает только стратегия.'],
     '.pf-trust__promise': ["Почему выбирают нас? Ваш рост, наша ответственность. Автоматизированный бухгалтерский учёт, контролируемый на 100 % нашими специалистами."],
     '.pf-expertise .pf-section-heading h2': ['Наши услуги'],
     '.pf-expertise .pf-expertise-card h3': ['Зарплата', 'Бухгалтерия', 'Налоги', 'Коммерческое право', 'Аудит и управленческий учёт', 'Счета и администрирование'],
@@ -376,6 +407,11 @@ const translations = {
       'Мы консультируем по правовым требованиям к оплате труда и договорам. Сопровождаем вас при налоговых проверках, обращениях в службы занятости и проверках на стройплощадках.',
       'Мы анализируем финансовые данные и объясняем, что влияет на ваши результаты. Эти данные помогают управлять компанией.',
       'Мы оформляем счета с QR-кодом и вашим логотипом и настраиваем согласованные программы для выставления счетов.'
+    ],
+    '.pf-why-choose h2': ['Почему выбирают нас?'],
+    '.pf-why-choose__paragraph': [
+      'Наша команда объединяет техническую экспертизу и глубокое понимание ваших конкретных задач. Мы предлагаем решения в области аудита, бухгалтерского учёта, расчёта заработной платы, налогообложения и стратегического консультирования. Если вы создаёте новую компанию или хотите улучшить текущие процессы, мы сопровождаем вас на каждом этапе.',
+      'Мы ценим оперативный и проактивный подход и заботимся о том, чтобы у вас всегда были необходимые инструменты и знания для достижения успеха. Вы получаете не только услугу, но и партнёра, который заинтересован в вашем успехе и росте. Давайте вместе строить лучшее будущее!'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Наши инструменты'],
     '.pf-tools .pf-section-heading h2': ['Инструменты для бухгалтерии, выставления счетов и работы с персоналом'],

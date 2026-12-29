@@ -2,6 +2,7 @@ import siteData from '../site-data.json';
 import navbarLogo from '../assets/logo_bg_blanc.png';
 import heroTeamPhoto from '../assets/img_heros.jpeg';
 import trustPhoto from '../assets/echec.jpg';
+import whyChoosePhoto from '../assets/a-propos-rencontre.webp';
 import contactPhoto from '../assets/2patron.jpeg';
 import testimonialPhoto from '../assets/temoignage/img_section_temoignage.jpg';
 import salaryPhoto from '../assets/img_salaire.jpg';
@@ -86,25 +87,19 @@ const accountingNavItem = { label: 'Comptabilité', href: accountingPageUrl, cur
 const taxNavItem = { label: 'Fiscalité', href: taxPageUrl, current: isTaxPage, i18nKey: 'nav.tax' };
 const taxReturnNavItem = { label: "Déclaration d'impôt", href: taxReturnPageUrl, current: isTaxReturnPage, i18nKey: 'nav.taxReturn' };
 const payrollNavItem = { label: 'Salaires RH', href: salaryPageUrl, current: isSalaryPage, i18nKey: 'nav.payroll' };
-const managementNavItem = { label: 'Gestion', href: `${siteBase}gestion/`, current: isGestionPage, i18nKey: 'nav.management' };
 const auditNavItem = { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' };
-const marketingNavItem = { label: 'Marketing', href: `${siteBase}${siteData.pages.marketing.file}`, current: isMarketingPage, i18nKey: 'nav.marketing' };
+const creationNavItem = { label: 'Création et Modification', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' };
 const blogNavItem = { label: 'Blog', href: `${siteBase}${siteData.pages.blog.file}`, current: isBlogPage || isBlogArticle, currentType: isBlogArticle ? 'location' : 'page', i18nKey: 'nav.blog' };
 const europeNavItem = { label: 'Vendre en Europe', href: `${blogNavItem.href}#${siteData.pages.blog.europeGuide.fragment}`, i18nKey: 'nav.sellInEurope' };
 const avsGuideUrl = `${siteBase}${siteData.pages.blogIndependantAvs.file}`;
-const additionalPages = [
-  { label: 'Création et liquidation', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' },
-  { label: 'Domiciliation', href: `${siteBase}domiciliation/`, current: isDomiciliationPage, i18nKey: 'nav.domiciliation' },
-];
 const aboutNavItem = { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' };
 const contactNavItem = { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' };
 const offersNavItem = { label: 'Nos offres', href: `${siteBase}#expertises`, id: 'offres', i18nKey: 'nav.offers' };
-const entrepreneurPages = [...additionalPages, managementNavItem, marketingNavItem];
 const accountingPages = [accountingNavItem, taxNavItem, auditNavItem];
 const navigationItems = [
   welcomeNavItem,
+  creationNavItem,
   payrollNavItem,
-  { label: 'Entrepreneurs', id: 'entrepreneurs', href: creationPageUrl, children: entrepreneurPages, current: entrepreneurPages.some(item => item.current) },
   { ...accountingNavItem, id: 'comptabilite', children: accountingPages, current: accountingPages.some(item => item.current) },
   { ...taxReturnNavItem, label: 'Déclaration d’impôt' },
   { label: 'Le cabinet', id: 'cabinet', href: aboutNavItem.href, children: [aboutNavItem, blogNavItem], current: isAboutPage || blogNavItem.current },
@@ -113,11 +108,10 @@ const navigationItems = [
 ];
 const footerNavigationItems = [
   welcomeNavItem,
-  { ...offersNavItem, children: [accountingNavItem, taxNavItem, taxReturnNavItem, payrollNavItem, managementNavItem, auditNavItem] },
-  ...additionalPages,
+  creationNavItem,
+  { ...offersNavItem, children: [accountingNavItem, taxNavItem, taxReturnNavItem, payrollNavItem, auditNavItem] },
   aboutNavItem,
   contactNavItem,
-  marketingNavItem,
   blogNavItem,
   europeNavItem,
 ];
@@ -552,10 +546,25 @@ appRoot.innerHTML = `
           </div>
           <div class="col-lg-7">
             <div class="pf-trust__content">
-              <h2 id="pf-trust-title">« En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne. »</h2>
-              <p class="pf-trust__description">L’expertise et la conformité au service de votre tranquillité d’esprit.</p>
+              <h2 id="pf-trust-title">L’expertise et la conformité au service de votre tranquillité d’esprit.</h2>
               <p class="pf-trust__promise">Votre croissance, notre rigueur. Pourquoi nous choisir ? Une comptabilité automatisée, contrôlée à 100 % par nos experts.</p>
+              <p class="pf-trust__quote">En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne.</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-why-choose pf-section" aria-labelledby="pf-why-choose-title">
+      <div class="container pf-container">
+        <div class="pf-why-choose__layout">
+          <figure class="pf-why-choose__photo">
+            <img src="${whyChoosePhoto}" alt="" loading="lazy" decoding="async" />
+          </figure>
+          <div class="pf-why-choose__copy">
+            <h2 id="pf-why-choose-title">Pourquoi nous choisir ?</h2>
+            <p class="pf-why-choose__paragraph">Notre équipe dédiée allie expertise technique et compréhension approfondie de vos enjeux spécifiques. Nous nous concentrons sur la fourniture de solutions en audit, comptabilité, paie, fiscalité et conseil stratégique. Que vous lanciez une nouvelle entreprise ou cherchiez à optimiser vos opérations actuelles, nous vous accompagnons à chaque étape.</p>
+            <p class="pf-why-choose__paragraph">Nous sommes fiers d’être réactifs et proactifs, vous garantissant ainsi de toujours disposer des outils et des connaissances nécessaires à votre réussite. Avec nous, vous ne choisissez pas seulement un service ; vous bénéficiez d’un partenaire engagé pour votre réussite et votre croissance. Construisons ensemble un avenir meilleur !</p>
           </div>
         </div>
       </div>
