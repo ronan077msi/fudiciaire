@@ -512,6 +512,10 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 .pf-section-heading h2 em { color: var(--pf-burgundy); font-weight: 600; }
 .pf-section-heading > p:last-child { max-width: 610px; margin: 0 auto; color: var(--pf-text-muted); }
 
+@media (min-width: 992px) {
+  .pf-expertise .row { justify-content: center; }
+}
+
 .pf-expertise-card {
   display: flex;
   flex-direction: column;
@@ -1001,6 +1005,14 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 }
 
 @media (max-width: 767.98px) {
+  .pf-hero__content {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .pf-hero__content::before { margin-inline: auto; }
+  .pf-hero__lead { margin-inline: auto; }
+  .pf-hero__actions { justify-content: center; }
+
   .pf-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
