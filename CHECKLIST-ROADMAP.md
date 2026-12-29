@@ -16,6 +16,7 @@ Détails : [rapport du 29 décembre](RAPPORT-2026-12-29.md#page-fiscalité).
 
 - [x] Remplacer le bloc de collecte par la citation de stratégie, le message d’expertise et le texte sur la comptabilité contrôlée.
 - [x] Mettre le nouveau contenu dans les sept langues sans modifier les coordonnées de contact.
+- [x] Mettre à jour le titre et l’introduction du héros, avec traduction dans les six autres langues.
 - [x] Écarter « Zéro amende, 100 % optimisé » faute de garantie et de périmètre documentés.
 - [x] Remplacer la photo du bloc stratégie par `assets/echec.jpg`.
 - [x] Synchroniser le code et les notes dans une copie locale kDrive.

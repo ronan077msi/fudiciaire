@@ -525,7 +525,8 @@ appRoot.innerHTML = `
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <h1 id="pf-hero-title">L’équipe de Fiduciaire Pfister vous souhaite la bienvenue.</h1>
+            <h1 id="pf-hero-title">Bienvenue chez Fiduciaire Pfister</h1>
+            <p class="pf-hero__lead">Fiduciaire A – Z Solutions sàrl : Maîtrisez les règles fiscales suisses et anticipez chaque mouvement pour sécuriser votre croissance.</p>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
               <a class="pf-text-link pf-text-link--dark" href="#expertises">Nos services</a>
