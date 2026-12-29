@@ -84,6 +84,60 @@
   .pf-button { margin-top: auto; min-height: 44px; white-space: normal; }
 }
 
+.pf-tax-source-eyebrow {
+  margin: 1.5rem 0 0.75rem;
+  color: var(--pf-burgundy);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.pf-tax-source-expertise {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { padding: 0.65rem 0 0.65rem 0.85rem; border-left: 2px solid var(--pf-burgundy); color: var(--pf-text-muted); line-height: 1.55; }
+}
+
+.pf-tax-source-features {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+
+  p { margin: 0; padding: 1rem 1.15rem; border-left: 3px solid var(--pf-burgundy); background: var(--pf-white); }
+}
+
+.pf-tax-source-intro { margin: 1rem 0 1.5rem; }
+.pf-tax-source-checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; }
+.pf-tax-source-checklist article,
+.pf-tax-source-corporate article {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--pf-border);
+  border-radius: 10px;
+  background: var(--pf-white);
+}
+.pf-tax-source-checklist h3 { margin: 0 0 0.75rem; color: var(--pf-burgundy-dark); font-size: 1rem; line-height: 1.45; }
+.pf-tax-source-checklist h3 span { margin-right: 0.25rem; }
+.pf-tax-source-checklist ul { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+.pf-tax-source-checklist li { padding-top: 0.55rem; border-top: 1px solid var(--pf-border); color: var(--pf-text-muted); font-size: 0.9rem; line-height: 1.6; }
+.pf-tax-source-corporate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.pf-tax-source-corporate p { margin: 0; color: var(--pf-text-muted); line-height: 1.65; }
+.pf-tax-source-testimonial-photo { overflow: hidden; aspect-ratio: 2.5; margin: 1.5rem 0; border-radius: 10px; background: var(--pf-border); }
+.pf-tax-source-testimonial-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pf-tax-source-testimonials { display: grid; gap: 1rem; }
+.pf-tax-source-testimonial { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--pf-border); border-radius: 10px; background: var(--pf-white); }
+.pf-tax-source-testimonial h3 { margin: 0 0 1rem; color: var(--pf-burgundy-dark); font-size: clamp(1.1rem, 1.8vw, 1.35rem); }
+.pf-tax-source-testimonial p { margin: 0.8rem 0 0; line-height: 1.7; }
+.pf-tax-source-testimonial footer { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--pf-border); }
+.pf-tax-source-testimonial footer img { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; }
+.pf-tax-source-testimonial footer span { color: var(--pf-text-muted); }
+.pf-tax-source-testimonial cite { color: var(--pf-burgundy-dark); font-style: normal; font-weight: 600; }
+
 @media (max-width: 767.98px) {
   .pf-tax-offers { grid-template-columns: minmax(0, 1fr); }
 }
@@ -322,6 +376,7 @@
 
 @media (max-width: 991.98px) {
   .pf-tax-split { gap: 2rem; }
+  .pf-tax-source-corporate { grid-template-columns: minmax(0, 1fr); }
   .pf-tax-checklist__layout { grid-template-columns: minmax(0, 1fr); }
   .pf-tax-checklist__intro {
     max-width: 42rem;
@@ -334,6 +389,7 @@
 @media (max-width: 767.98px) {
   .pf-tax-split, .pf-tax-hero__layout, .pf-tax-audit { grid-template-columns: minmax(0, 1fr); }
   .pf-tax-hero h1 { font-size: clamp(1.35rem, 6vw, 1.75rem); }
+  .pf-tax-source-expertise, .pf-tax-source-checklist { grid-template-columns: minmax(0, 1fr); }
   .pf-tax-photo-pair { order: 1; }
   .pf-tax-photo-pair__main, .pf-tax-personal__photo { aspect-ratio: 1.45; }
   .pf-tax-audit .pf-tax-photo { aspect-ratio: 1.7; }
