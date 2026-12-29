@@ -5,8 +5,8 @@ export const renderTaxOverviewPage = (contactPageUrl, { taxReturnPageUrl, europe
   const contactFormUrl = `${contactPageUrl}#pfContactForm`;
   const services = [
     {
-      title: "Déclaration d'impôt",
-      description: 'Nous vérifions vos justificatifs et les déductions applicables. Nous préparons ensuite votre déclaration.',
+      title: 'Déclarations fiscales',
+      description: 'Nous préparons les déclarations des particuliers et des entreprises en tenant compte de leur situation, de leur activité et des règles applicables dans le canton concerné.',
       label: 'Découvrir la déclaration d’impôt',
       href: taxReturnPageUrl,
     },
@@ -18,8 +18,14 @@ export const renderTaxOverviewPage = (contactPageUrl, { taxReturnPageUrl, europe
       guideUrl: europeGuideUrl,
     },
     {
-      title: 'Réclamations',
-      description: 'Nous examinons votre taxation. Lorsque les éléments justifient une réclamation, nous préparons la démarche avec vous.',
+      title: 'Conseil fiscal et prévoyance',
+      description: 'Nous vous conseillons sur les questions fiscales liées à votre activité, à votre retraite et à votre prévoyance. Nous examinons aussi les questions de sécurité sociale liées à votre statut.',
+      label: 'Parler de conseil fiscal',
+      href: contactFormUrl,
+    },
+    {
+      title: 'Réclamations et recours',
+      description: 'Nous examinons votre décision de taxation. Si votre dossier présente des motifs de contestation, nous préparons avec vous la démarche adaptée.',
       label: 'Discuter d’une réclamation',
       href: contactFormUrl,
     },
@@ -29,6 +35,12 @@ export const renderTaxOverviewPage = (contactPageUrl, { taxReturnPageUrl, europe
       label: 'Parler de représentation fiscale',
       href: contactFormUrl,
     },
+    {
+      title: 'Fiscalité des entreprises',
+      description: 'Nous accompagnons les entreprises dans leurs déclarations fiscales et l’analyse de leurs provisions, investissements et amortissements, selon leur situation et le mandat convenu.',
+      label: 'Parler de la fiscalité de mon entreprise',
+      href: contactFormUrl,
+    },
   ];
 
   return `
@@ -36,10 +48,10 @@ export const renderTaxOverviewPage = (contactPageUrl, { taxReturnPageUrl, europe
       <section class="pf-tax-hero" aria-labelledby="pf-tax-overview-title">
         <div class="container pf-container pf-tax-split pf-tax-hero__layout" data-motion-intro>
           <div class="pf-tax-hero__copy">
-            <h1 id="pf-tax-overview-title">Fiscalité</h1>
-            <p class="pf-tax-lead">Particuliers ou entreprises, nous gérons vos obligations fiscales en Suisse avec rigueur, dans le respect des délais et du cadre légal.</p>
+            <h1 id="pf-tax-overview-title">Fiscalité en Suisse</h1>
+            <p class="pf-tax-lead">Nous accompagnons les particuliers, les indépendants et les entreprises dans leurs obligations fiscales dans tous les cantons suisses. Chaque conseil tient compte de votre situation, de votre activité et du canton concerné.</p>
             <div class="pf-tax-actions">
-              <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
+              <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Parler de ma situation fiscale</a>
             </div>
           </div>
           <figure class="pf-tax-photo pf-tax-hero__photo">

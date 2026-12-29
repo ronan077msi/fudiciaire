@@ -1,5 +1,28 @@
 # Checklist de la roadmap — Espace client Fiduciaire Pfister
 
+## Page Fiscalité
+
+- [x] Présenter les prestations applicables aux particuliers, aux indépendants et aux entreprises dans tous les cantons suisses.
+- [x] Ajouter le conseil fiscal et la prévoyance ainsi que la fiscalité d’entreprise; préciser la portée des réclamations et de la représentation.
+- [x] Traduire les nouveaux textes dans les sept langues et mettre à jour la description de la page.
+- [x] Ne pas reprendre les tarifs non validés ni appliquer un délai cantonal unique à toute la Suisse.
+- [x] Synchroniser le code et les notes dans une copie locale kDrive.
+- [ ] Vérifier le pointeur dans kDrive Web et effectuer la recette sur un second ordinateur avant tout déploiement.
+- [ ] Compiler et vérifier visuellement la page et ses six cartes de prestations.
+
+Détails : [rapport du 29 décembre](RAPPORT-2026-12-29.md#page-fiscalité).
+
+## Page d’accueil
+
+- [x] Remplacer le bloc de collecte par la citation de stratégie, le message d’expertise et le texte sur la comptabilité contrôlée.
+- [x] Mettre le nouveau contenu dans les sept langues sans modifier les coordonnées de contact.
+- [x] Écarter « Zéro amende, 100 % optimisé » faute de garantie et de périmètre documentés.
+- [x] Synchroniser le code et les notes dans une copie locale kDrive.
+- [ ] Vérifier le pointeur dans kDrive Web et effectuer la recette sur un second ordinateur avant tout déploiement.
+- [ ] Compiler et vérifier visuellement la section.
+
+Détails : [rapport du 29 décembre](RAPPORT-2026-12-29.md#section-stratégie-et-conformité).
+
 ## Page Déclaration d’impôt
 
 - [x] Clarifier le titre, les prestations et les appels à l’action avec le périmètre fiscal suisse et les règles cantonales.

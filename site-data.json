@@ -40,7 +40,7 @@
     "fiscalite": {
       "file": "fiscalite/index.html",
       "label": "Fiscalité",
-      "summary": "Déclarations, TVA, réclamations et représentation fiscale en Suisse.",
+      "summary": "Déclarations, TVA, conseil fiscal, réclamations et représentation dans tous les cantons suisses.",
       "image": "assets/fiduciaire.webp",
       "service": true
     },
@@ -137,7 +137,7 @@
     "fiscal": {
       "page": "fiscalite",
       "name": "Fiscalité",
-      "description": "La fiduciaire vous accompagne pour la TVA, les réclamations et la représentation auprès de l’administration fiscale.",
+      "description": "La fiduciaire accompagne les particuliers, les indépendants et les entreprises dans leurs démarches fiscales dans tous les cantons suisses : déclarations, TVA, conseil, réclamations et représentation.",
       "price": null,
       "duration": null,
       "keywords": [

@@ -551,10 +551,9 @@ appRoot.innerHTML = `
           </div>
           <div class="col-lg-7">
             <div class="pf-trust__content">
-              <h2 id="pf-trust-title">Collecte et restitution des pièces comptables</h2>
-              <p class="pf-trust__description">En Suisse romande et en Suisse alémanique, notre cabinet organise la collecte de vos classeurs dans les locaux de votre entreprise. Vous remettez les pièces contre signature. Nous vous les restituons après traitement.</p>
-              <p class="pf-trust__promise">Tarif mensuel dès CHF 5.90, collecte et retour compris.</p>
-              <a class="pf-text-link" href="${accountingPageUrl}#collecte">Voir les modalités et les tarifs de collecte</a>
+              <h2 id="pf-trust-title">« En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne. »</h2>
+              <p class="pf-trust__description">L’expertise et la conformité au service de votre tranquillité d’esprit.</p>
+              <p class="pf-trust__promise">Votre croissance, notre rigueur. Pourquoi nous choisir ? Une comptabilité automatisée, contrôlée à 100 % par nos experts.</p>
             </div>
           </div>
         </div>
