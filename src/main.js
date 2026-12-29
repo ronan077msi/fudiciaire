@@ -618,13 +618,6 @@ appRoot.innerHTML = `
               </figure>
             </div>
             <div class="pf-testimonials__list">${testimonialCards}</div>
-            <div class="pf-testimonials__cta">
-              <div>
-                <h3>Et si nous parlions de votre projet ?</h3>
-                <p>Nous faisons le point sur votre situation et vos objectifs pour définir les démarches à engager.</p>
-              </div>
-              <a class="btn pf-button pf-button--light" href="#contact">Nous contacter</a>
-            </div>
           </div>
         </div>
       </div>
@@ -719,7 +712,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     '.pf-tools__marquee',
     '.pf-tools__capabilities li',
     '.pf-testimonials__intro',
-    '.pf-testimonials__cta',
     '.pf-cta__content',
     '.pf-cta__photo',
   ].join(',');

@@ -721,10 +721,6 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 .pf-testimonial--featured cite { color: var(--pf-white); }
 .pf-testimonial--featured .pf-testimonial__person span { color: rgba($pf-ivory, 0.75); }
 .pf-testimonial--featured .pf-testimonial__avatar { border: 1px solid rgba($pf-ivory, 0.4); }
-.pf-testimonials__cta { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 0.25rem; border-radius: 10px; padding: 1.35rem clamp(1.25rem, 2.5vw, 2rem); background: var(--pf-burgundy); color: var(--pf-ivory); }
-.pf-testimonials__cta h3 { margin: 0 0 0.3rem; color: inherit; font-family: var(--pf-large-font-family); font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
-.pf-testimonials__cta p { max-width: 54ch; margin: 0; color: rgba($pf-ivory, 0.86); font-family: var(--pf-large-font-family); font-size: 0.95rem; line-height: 1.55; }
-.pf-testimonials__cta .pf-button { flex: 0 0 auto; }
 
 // Contact banner
 .pf-cta { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
@@ -1067,8 +1063,6 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   }
 
   .pf-testimonials__photo { aspect-ratio: 16 / 9; }
-  .pf-testimonials__cta { align-items: stretch; flex-direction: column; }
-  .pf-testimonials__cta .pf-button { width: 100%; }
   .pf-trust__photo { max-width: 540px; }
   .pf-trust h2 { font-size: clamp(1.6rem, 6vw, 2rem); }
   .pf-cta__content { min-height: 360px; }
