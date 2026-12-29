@@ -36,7 +36,7 @@ test('Matches questions and contextual prices in every site language', () => {
     const engine = createEngine(data, language);
     assert.equal(engine.match(address), 'address', language);
     assert.equal(engine.match(price, 'audit'), 'price.audit', language);
-    assert.deepEqual(engine.catalog.get('address').next, ['crissier', 'lausanne']);
+    assert.deepEqual(engine.catalog.get('address').next, data.offices.map(({city}) => city.toLowerCase()));
     for (const office of data.offices) {
       const answer = engine.catalog.get(engine.match(office.city));
       assert.equal(answer.text, office.address);

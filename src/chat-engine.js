@@ -79,8 +79,8 @@ export function createEngine(data, language = 'fr') {
     const has = (...terms) => terms.some(term => term.includes(' ') ? (' '+q+' ').includes(' '+term+' ') : words.some(w=>closeWord(w,term)));
     const collectionTerms = locale?.terms.collection ?? ['collecte', 'numérisation', 'scannage', 'classeurs'];
     if (collectionTerms.some(term => has(normalize(term)))) return 'collection';
-    const selectedOffice = officeKeys.find(key => words.includes(key));
-    if (selectedOffice) return selectedOffice;
+    const selectedOffice = data.offices.find(office => words.includes(normalize(office.city)));
+    if (selectedOffice) return selectedOffice.city.toLowerCase();
     if (locale) {
       const matches = key => (locale.terms[key] ?? []).some(term => has(normalize(term)));
       const exactLength = id => Math.max(0, ...locale.terms[id].map(normalize)
