@@ -789,6 +789,8 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 .pf-office-list h3 { margin-bottom: 0.25rem; color: inherit; font-size: 1.1rem; }
 .pf-office-list address { margin-bottom: 0; }
 .pf-office-list .pf-contact-details__directions { margin-top: 0.15rem; }
+.pf-contact-details__cantons { margin: 1.1rem 0 0; color: rgba($pf-ivory, 0.86); font-size: 0.9rem; line-height: 1.6; }
+.pf-contact-details__cantons strong { display: block; margin-bottom: 0.25rem; color: var(--pf-white); font-size: 0.95rem; }
 .pf-contact-details .pf-eyebrow { color: var(--pf-champagne); }
 .pf-contact-details h2 { margin-bottom: 1rem; color: var(--pf-white); }
 .pf-contact-details address { margin: 0 0 0.85rem; color: rgba($pf-ivory, 0.86); font-style: normal; line-height: 1.6; }

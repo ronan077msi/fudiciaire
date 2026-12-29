@@ -25,7 +25,7 @@ Détails : [rapport du 29 décembre](RAPPORT-2026-12-29.md#page-fiscalité).
 - [x] Ajouter la section « Pourquoi nous choisir ? » avec le texte fourni, traduit dans les sept langues.
 - [x] Placer `assets/a-propos-rencontre.webp` à gauche du texte sur desktop et au-dessus sur mobile.
 - [x] Placer « Pourquoi nous choisir ? » immédiatement après le bloc stratégie et conformité.
-- [x] Ajouter le bureau de Genève aux adresses de l’accueil et de la page Contact; traduire les libellés du bloc bureaux.
+- [x] Ajouter le bureau de Genève à l’accueil et à Contact, et afficher directement la liste des cantons desservis sans bloc dépliant.
 - [x] Synchroniser le code et les notes dans une copie locale kDrive.
 - [ ] Vérifier le pointeur dans kDrive Web et effectuer la recette sur un second ordinateur avant tout déploiement.
 - [ ] Compiler et vérifier visuellement la section.

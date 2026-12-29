@@ -1,7 +1,7 @@
 import heroPhoto from '../assets/fiscalite/entretien.avif';
 import advicePhoto from '../assets/img_fiscalité.jpg';
 import personalPhoto from '../assets/fiscalite/particuliers.jpg';
-import auditPhoto from '../assets/fiscalite/analyse.jpg';
+import auditPhoto from '../assets/fiscalite/entretien.avif';
 import businessPhoto from '../assets/img_facturation.jpg';
 import meetingPhoto from '../assets/salaires-rh/images/conformite-rh.avif';
 import { taxChecklist } from './fiscalite-checklist.js';
@@ -317,7 +317,7 @@ export const renderTaxPage = (contactPageUrl) => `
       <div class="container pf-container">
         <div class="pf-tax-audit pf-tax-reveal">
           <figure class="pf-tax-photo">
-            <img src="${auditPhoto}" alt="Une équipe examine ensemble des données et des documents de travail" loading="lazy" decoding="async" />
+            <img src="${auditPhoto}" alt="Poignée de main lors d’un rendez-vous au bureau" loading="lazy" decoding="async" />
           </figure>
           <div class="pf-tax-audit__copy">
             <p class="pf-eyebrow pf-eyebrow--light"><span></span> Audit personnalisé</p>

@@ -384,9 +384,7 @@ if (isContactPage) {
                 <a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a>
                 ${facebookLinkMarkup}
                 <p>Nous accompagnons nos clients dans les cantons romands et alémaniques.</p>
-                <details><summary>Voir les cantons desservis</summary>
-                  <p>VD, GE, NE, JU, FR, VS, BE, ZH, BS, BL, AG, SO, LU, ZG, SZ, UR, OW, NW, GL, SH, AR, AI, SG, GR, TG</p>
-                </details>
+                <p class="pf-contact-details__cantons"><strong>Cantons desservis</strong><br />VD, GE, NE, JU, FR, VS, BE, ZH, BS, BL, AG, SO, LU, ZG, SZ, UR, OW, NW, GL, SH, AR, AI, SG, GR, TG</p>
               </div>
               <div class="pf-contact-map">
                 <iframe title="Carte Google Maps – Fiduciaire Pfister à Lausanne" data-map-src="https://www.google.com/maps?q=Chemin+de+la+Vallombreuse+5%2C+1004+Lausanne%2C+Suisse&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
