@@ -15,108 +15,98 @@ const expertiseItems = [
 
 const checklist = [
   {
-    icon: '👤',
     title: '1. Informations personnelles & Situation familiale',
     items: [
-      '📄 Page de garde de votre déclaration d’impôt actuelle ou vos codes d’accès internet (e-fiscalité, GeTax, VaudTax).',
-      '📂 Déclaration fiscale et avis de taxation de l’année précédente.',
-      '💍 État civil fixé au 31 décembre : justificatifs officiels en cas de changement durant l’année (mariage, divorce, séparation de fait, veuvage).',
-      '🏦 Coordonnées bancaires : numéro IBAN suisse complet pour vos remboursements.',
+      'Page de garde de votre déclaration d’impôt actuelle ou vos codes d’accès internet (e-fiscalité, GeTax, VaudTax).',
+      'Déclaration fiscale et avis de taxation de l’année précédente.',
+      'État civil fixé au 31 décembre : justificatifs officiels en cas de changement durant l’année (mariage, divorce, séparation de fait, veuvage).',
+      'Coordonnées bancaires : numéro IBAN suisse complet pour vos remboursements.',
     ],
   },
   {
-    icon: '👶',
     title: '2. Enfants & Famille',
     items: [
-      '🍼 Noms et dates de naissance exactes de tous les enfants à charge.',
-      '🎓 Attestations d’études ou d’apprentissage (indiquant le type de formation et la date de fin prévue).',
-      '🧸 Justificatifs et factures des frais de garde externes (crèche, maman de jour, parascolaire).',
+      'Noms et dates de naissance exactes de tous les enfants à charge.',
+      'Attestations d’études ou d’apprentissage (indiquant le type de formation et la date de fin prévue).',
+      'Justificatifs et factures des frais de garde externes (crèche, maman de jour, parascolaire).',
     ],
   },
   {
-    icon: '⚖️',
     title: '3. Pensions alimentaires & Contributions d’entretien',
     items: [
-      '💸 En cas de versement d’une pension (Déduction) : jugement de divorce, acte de séparation ou convention mentionnant l’obligation de versement, ainsi que les justificatifs bancaires de tous les montants versés durant l’année pour l’ex-conjoint ou pour les enfants mineurs.',
-      '📥 En cas de réception d’une pension (Revenu imposable) : justificatifs complets de tous les montants perçus pour vous-même ou pour vos enfants mineurs.',
+      'En cas de versement d’une pension (Déduction) : jugement de divorce, acte de séparation ou convention mentionnant l’obligation de versement, ainsi que les justificatifs bancaires de tous les montants versés durant l’année pour l’ex-conjoint ou pour les enfants mineurs.',
+      'En cas de réception d’une pension (Revenu imposable) : justificatifs complets de tous les montants perçus pour vous-même ou pour vos enfants mineurs.',
     ],
   },
   {
-    icon: '📉',
     title: '4. Déductions privées & Prévoyance (Les 3 Piliers)',
     items: [
-      '🏦 Rachat de caisse de pension (2e pilier / LPP) : justificatifs officiels de vos cotisations volontaires et rachats d’années effectués durant l’année.',
-      '🔒 3e pilier A : attestations bancaires ou d’assurance de vos versements pour la prévoyance liée.',
-      '📈 3e pilier B : attestations de versements pour la prévoyance libre ou vos contrats d’assurance-vie.',
-      '🏥 Assurance-maladie : attestation fiscale annuelle de vos primes payées et décision d’éventuels subsides (réduction des primes).',
-      '🩺 Frais médicaux : décomptes des frais restés à votre charge personnelle (franchises, pharmacie, dentiste, lunettes).',
-      '🤝 Dons : reçus officiels des versements faits aux organisations d’utilité publique ou aux partis politiques.',
+      'Rachat de caisse de pension (2e pilier / LPP) : justificatifs officiels de vos cotisations volontaires et rachats d’années effectués durant l’année.',
+      '3e pilier A : attestations bancaires ou d’assurance de vos versements pour la prévoyance liée.',
+      '3e pilier B : attestations de versements pour la prévoyance libre ou vos contrats d’assurance-vie.',
+      'Assurance-maladie : attestation fiscale annuelle de vos primes payées et décision d’éventuels subsides (réduction des primes).',
+      'Frais médicaux : décomptes des frais restés à votre charge personnelle (franchises, pharmacie, dentiste, lunettes).',
+      'Dons : reçus officiels des versements faits aux organisations d’utilité publique ou aux partis politiques.',
     ],
   },
   {
-    icon: '💼',
     title: '5. Revenus professionnels & Certificats de salaire',
     items: [
-      '👔 Pour les salariés : tous vos certificats de salaire annuels (activité principale et accessoire, format Swissdec).',
-      '⚠️ En cas de différences avec votre certificat de salaire : veuillez nous indiquer précisément le taux d’activité réel (%) s’il n’est pas affiché, le lieu de travail réel s’il diffère de l’adresse officielle de l’entreprise, et les dates de travail exactes si la période d’engagement ne correspond pas.',
-      '🛠️ Pour les indépendants : bilans complets, comptes de résultat, relevés bancaires professionnels, attestations d’allocations familiales et factures.',
-      '👵 Pour les rentiers & autres revenus : attestations de rentes AVS, AI, chômage, indemnités journalières (APG/SUVA) ou rentes de caisse de pension (2e pilier).',
+      'Pour les salariés : tous vos certificats de salaire annuels (activité principale et accessoire, format Swissdec).',
+      'En cas de différences avec votre certificat de salaire : veuillez nous indiquer précisément le taux d’activité réel (%) s’il n’est pas affiché, le lieu de travail réel s’il diffère de l’adresse officielle de l’entreprise, et les dates de travail exactes si la période d’engagement ne correspond pas.',
+      'Pour les indépendants : bilans complets, comptes de résultat, relevés bancaires professionnels, attestations d’allocations familiales et factures.',
+      'Pour les rentiers & autres revenus : attestations de rentes AVS, AI, chômage, indemnités journalières (APG/SUVA) ou rentes de caisse de pension (2e pilier).',
     ],
   },
   {
-    icon: '🎁',
     title: '6. Héritages, Donations & Gains de loterie',
     items: [
-      '📜 Héritages et successions : actes de partage, certificats d’héritiers et montants reçus.',
-      '💝 Donations : justificatifs des montants ou biens reçus ou offerts à vos proches.',
-      '🎰 Gains de loterie & jeux de hasard : attestations de gains (Swisslos, Loterie Romande, casinos, jeux en ligne).',
+      'Héritages et successions : actes de partage, certificats d’héritiers et montants reçus.',
+      'Donations : justificatifs des montants ou biens reçus ou offerts à vos proches.',
+      'Gains de loterie & jeux de hasard : attestations de gains (Swisslos, Loterie Romande, casinos, jeux en ligne).',
     ],
   },
   {
-    icon: '🏢',
     title: '7. Immeubles & Logement',
     items: [
-      '🏠 Pour les propriétaires (Suisse et Étranger) : estimation de la valeur fiscale ou extrait du registre foncier, contrats de bail et relevés de tous les loyers encaissés, factures détaillées de tous vos frais d’entretien, de réparation ou de rénovation, et attestations des intérêts et du solde de la dette hypothécaire au 31 décembre.',
-      '🔑 Pour les locataires (selon canton) : montant exact du loyer net annuel payé (sans les charges).',
+      'Pour les propriétaires (Suisse et Étranger) : estimation de la valeur fiscale ou extrait du registre foncier, contrats de bail et relevés de tous les loyers encaissés, factures détaillées de tous vos frais d’entretien, de réparation ou de rénovation, et attestations des intérêts et du solde de la dette hypothécaire au 31 décembre.',
+      'Pour les locataires (selon canton) : montant exact du loyer net annuel payé (sans les charges).',
     ],
   },
   {
-    icon: '💰',
     title: '8. Fortune, Placements & Comptes (Suisse et Étranger)',
     items: [
-      '💳 Relevés fiscaux de l’intégralité de vos comptes bancaires (épargne, dépôt, courants) avec les soldes et intérêts au 31 décembre.',
-      '📊 Relevés de vos portefeuilles de courtage, titres, actions et crypto-monnaies au 31 décembre (avec historique des transactions).',
-      '📝 Attestation de la valeur de rachat de vos assurances-vie au 31 décembre.',
-      '🚗 Véhicules : marque, modèle, année d’achat, prix d’acquisition et contrats de leasing.',
+      'Relevés fiscaux de l’intégralité de vos comptes bancaires (épargne, dépôt, courants) avec les soldes et intérêts au 31 décembre.',
+      'Relevés de vos portefeuilles de courtage, titres, actions et crypto-monnaies au 31 décembre (avec historique des transactions).',
+      'Attestation de la valeur de rachat de vos assurances-vie au 31 décembre.',
+      'Véhicules : marque, modèle, année d’achat, prix d’acquisition et contrats de leasing.',
     ],
   },
   {
-    icon: '🚗',
     title: '9. Frais professionnels',
     items: [
-      '🚌 Abonnements de transports publics (CFF, réseaux locaux).',
-      '🚘 Justificatifs de l’usage d’un véhicule privé (uniquement si l’utilisation est obligatoire pour le travail).',
-      '🍽️ Frais de repas hors domicile (nombre de jours mangés à l’extérieur).',
-      '📚 Factures de formations continues liées à votre emploi actuel.',
+      'Abonnements de transports publics (CFF, réseaux locaux).',
+      'Justificatifs de l’usage d’un véhicule privé (uniquement si l’utilisation est obligatoire pour le travail).',
+      'Frais de repas hors domicile (nombre de jours mangés à l’extérieur).',
+      'Factures de formations continues liées à votre emploi actuel.',
     ],
   },
   {
-    icon: '💳',
     title: '10. Dettes & Crédits (Au 31 décembre)',
     items: [
-      '📉 Attestations officielles de soldes et d’intérêts payés pour vos crédits privés, cartes de crédit, leasings ou prêts personnels.',
+      'Attestations officielles de soldes et d’intérêts payés pour vos crédits privés, cartes de crédit, leasings ou prêts personnels.',
     ],
   },
   {
-    icon: '📅',
     title: '11. Délais légaux et Impératifs Suisses',
     items: [
-      '⏰ Délai général : dépôt obligatoire entre le 31 mars et le 30 avril selon votre canton de domicile (prolongation possible sur internet).',
-      '⚠️ Impôt à la source / Frontaliers (TOU / DRIS) : la demande de rectification ou de taxation ordinaire doit impérativement être déposée au plus tard le 31 mars. Ce délai est de déchéance : passé cette date, aucune déduction ne pourra être récupérée et l’action est définitivement prescrite.',
+      'Délai général : dépôt obligatoire entre le 31 mars et le 30 avril selon votre canton de domicile (prolongation possible sur internet).',
+      'Impôt à la source / Frontaliers (TOU / DRIS) : la demande de rectification ou de taxation ordinaire doit impérativement être déposée au plus tard le 31 mars. Ce délai est de déchéance : passé cette date, aucune déduction ne pourra être récupérée et l’action est définitivement prescrite.',
       'Attention déclaration DRIS uniquement jusqu’au 31 mars pour récupérer pas pour déclarer.',
     ],
   },
 ];
+const checklistItemCount = checklist.reduce((total, category) => total + category.items.length, 0);
 
 const personalDetails = [
   'Prestation complète : Analyse de vos pièces, saisie, optimisation des déductions (3ème pilier, frais, immobilier) et vérification de la taxation finale.',
@@ -219,22 +209,29 @@ export const renderTaxOverviewPage = () => `
           </figure>
           <div class="pf-tax-audit__copy">
             <h2 id="pf-tax-audit-title">Audit personalisé</h2>
-            <h3>⚖️ Fiscalité & Optimisation</h3>
+            <h3>Fiscalité & Optimisation</h3>
             <p>La fiscalité suisse possède ses spécificités cantonales. Notre équipe pluridisciplinaire vous garantit une conformité totale et des économies d’impôts substantielles, quel que soit votre lieu de résidence.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="pf-tax-section pf-tax-section--ivory" aria-labelledby="pf-tax-checklist-title">
+    <section class="pf-tax-section pf-tax-section--ivory pf-tax-source-checklist-section" aria-labelledby="pf-tax-checklist-title">
       <div class="container pf-container">
         <h2 id="pf-tax-checklist-title">Check-list :</h2>
         <h3 class="pf-tax-source-intro">1. Informations personnelles et familiales</h3>
+        <div class="pf-tax-source-progress">
+          <p id="pf-tax-source-status" role="status">0 élément coché sur ${checklistItemCount}</p>
+          <progress id="pf-tax-source-progress-bar" max="${checklistItemCount}" value="0" aria-label="Progression de la check-list"></progress>
+          <button id="pf-tax-source-reset" class="btn pf-button pf-tax-reset" type="button" disabled>Réinitialiser la check-list</button>
+        </div>
         <div class="pf-tax-source-checklist">
-          ${checklist.map(({ icon, title, items }) => `
+          ${checklist.map(({ title, items }, categoryIndex) => `
             <article>
-              <h3><span aria-hidden="true">${icon}</span> ${title}</h3>
-              <ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>
+              <h3>${title}</h3>
+              <ul>${items.map((item, itemIndex) => `
+                <li><label><input type="checkbox" value="${categoryIndex}-${itemIndex}" /><span>${item}</span></label></li>
+              `).join('')}</ul>
             </article>
           `).join('')}
         </div>
@@ -262,3 +259,48 @@ export const renderTaxOverviewPage = () => `
     </section>
   </main>
 `;
+
+export function setupTaxOverviewChecklist() {
+  const section = document.querySelector('.pf-tax-source-checklist-section');
+  if (!section) return;
+
+  const checkboxes = [...section.querySelectorAll('input[type="checkbox"]')];
+  const progress = section.querySelector('#pf-tax-source-progress-bar');
+  const status = section.querySelector('#pf-tax-source-status');
+  const reset = section.querySelector('#pf-tax-source-reset');
+  const storageKey = 'pf-tax-overview-checklist-v1';
+
+  try {
+    const selected = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(selected)) {
+      const checked = new Set(selected);
+      checkboxes.forEach((checkbox) => { checkbox.checked = checked.has(checkbox.value); });
+    }
+  } catch {
+    // The checklist remains usable when storage is unavailable.
+  }
+
+  function updateProgress(save = false) {
+    const selected = checkboxes.filter((checkbox) => checkbox.checked).map((checkbox) => checkbox.value);
+    const count = selected.length;
+    progress.value = count;
+    status.textContent = `${count} élément${count === 1 ? '' : 's'} coché${count === 1 ? '' : 's'} sur ${checklistItemCount}`;
+    reset.disabled = count === 0;
+    if (!save) return;
+    try {
+      if (count) localStorage.setItem(storageKey, JSON.stringify(selected));
+      else localStorage.removeItem(storageKey);
+    } catch {
+      // The checklist remains usable when storage is unavailable.
+    }
+  }
+
+  section.addEventListener('change', (event) => {
+    if (event.target.matches('input[type="checkbox"]')) updateProgress(true);
+  });
+  reset.addEventListener('click', () => {
+    checkboxes.forEach((checkbox) => { checkbox.checked = false; });
+    updateProgress(true);
+  });
+  updateProgress();
+}

@@ -460,6 +460,7 @@ if (isContactPage) {
     setupDomiciliationPricing(staticContent);
   }
   taxReturnPage?.setupTaxChecklist();
+  taxOverviewPage?.setupTaxOverviewChecklist();
   const localeFiles = {
     fiscalite: () => import('./tax-overview-locales.json'),
     'declaration-impot': () => import('./fiscalite-locales.json'),
@@ -635,11 +636,9 @@ appRoot.innerHTML = `
         <div class="row g-4">
           ${[...siteData.offices].reverse().map(office => `
             <div class="col-md-4">
-              <article class="h-100 border rounded-3 p-4">
-                <h3>${office.heading}</h3>
-                <address>${office.address}, <span>Suisse</span></address>
-                ${office.access ? `<p>${office.access}</p>` : ''}
-                <a class="pf-text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(office.address)}" target="_blank" rel="noreferrer">Itinéraire vers ${office.city}</a>
+              <article class="h-100 border rounded-3 p-4 d-flex flex-column">
+                <address>${office.address.replace(' (VD)', '')}, <span>Suisse</span></address>
+                <a class="pf-text-link mt-auto" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(office.address)}" target="_blank" rel="noreferrer">Itinéraire vers ${office.city}</a>
               </article>
             </div>`).join('')}
         </div>

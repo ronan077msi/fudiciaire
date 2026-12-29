@@ -73,13 +73,39 @@ export const renderAccountingPage = (contactPageUrl) => `
       </div>
     </section>
 
-    <section class="pf-accounting-section" id="collecte" aria-labelledby="pf-collection-title">
+    <section class="pf-accounting-section pf-accounting-collection" id="collecte" aria-labelledby="pf-collection-title">
       <div class="container pf-container">
-        <h2 id="pf-collection-title">Collecte et numérisation de vos classeurs</h2>
-        <h3>Collecte aller-retour contre signature dès CHF 5.90 par mois</h3>
-        <p>Nous récupérons vos classeurs et documents à votre adresse, puis nous vous les renvoyons après traitement.</p>
-        <h3>Numérisation sur demande</h3>
-        <p>La numérisation est facturée en supplément, selon le temps de travail. Par exemple, si un classeur demande 30 minutes de numérisation, le coût est de CHF 35.–.</p>
+        <div class="pf-accounting-collection__intro">
+          <h2 id="pf-collection-title">Simplifiez-vous la vie : arrêtez de classer et de trier vos papiers !</h2>
+          <p class="pf-accounting-lead">Ne perdez plus vos soirées ou vos week-ends à ranger vos justificatifs avant de les envoyer à la fiduciaire. Mettez tout en vrac dans un carton, un classeur ou une enveloppe : nous nous occupons du reste.</p>
+          <h3>Comment ça marche ?</h3>
+        </div>
+        <ol class="pf-accounting-collection__steps">
+          <li>
+            <h3>1. Collecte sécurisée à votre convenance</h3>
+            <p>Contactez-nous simplement pour fixer le jour et l'heure de passage qui vous arrangent. Nous récupérons vos cartons, classeurs ou enveloppes en main propre contre signature pour une sécurité totale.</p>
+          </li>
+          <li>
+            <h3>2. Numérisation, classement et archivage en Suisse à partir de CHF 15.– / mois</h3>
+            <p>Nous trions, scannons et classons l'ensemble de vos documents à partir de CHF 15.– / mois (facturation au temps réel à CHF 45.– / heure ; à titre indicatif, 1 heure suffit généralement pour traiter l'équivalent d'un classeur et d'une grande enveloppe de tickets). Vos archives numériques sont stockées exclusivement en Suisse et conservées pendant 10 ans selon les exigences légales.</p>
+          </li>
+          <li>
+            <h3>3. Prise en charge complète par nos comptables</h3>
+            <div class="pf-accounting-collection__coverage">
+              <h4>Prise en charge de dossiers & Zones d'intervention</h4>
+              <p>Nous adaptons notre mode de fonctionnement à vos préférences :</p>
+              <ul>
+                <li>Collecte de documents sur place et rendez-vous en présentiel : Intervention rapide à Lausanne, Crissier, dans tout l'Ouest lausannois, à Genève et sur l'ensemble de l'Arc lémanique (Morges, Nyon, Rolle, Vevey, Montreux).</li>
+                <li>Gestion digitale sécurisée (100 % à distance ou par courrier) : Prise en charge complète de vos dossiers dans toute la Suisse :
+                  <ul>
+                    <li>Suisse romande : Vaud (VD), Genève (GE), Valais (VS), Fribourg (FR), Neuchâtel (NE), Jura (JU).</li>
+                    <li>Suisse alémanique & bilingue : Berne (BE), Bâle-Ville (BS), Bâle-Campagne (BL), Zurich (ZH), Argovie (AG), Lucerne (LU), Zoug (ZG), Saint-Gall (SG), etc.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ol>
         <a class="btn pf-button pf-button--primary" href="${contactPageUrl}?sujet=collecte#pfContactForm">Demander une collecte</a>
       </div>
     </section>
