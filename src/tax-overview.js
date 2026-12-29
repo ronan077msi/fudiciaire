@@ -17,7 +17,7 @@ const checklist = [
   {
     title: '1. Informations personnelles & Situation familiale',
     items: [
-      'Page de garde de votre déclaration d’impôt actuelle ou vos codes d’accès internet (e-fiscalité, GeTax, VaudTax).',
+      'Page de garde de votre déclaration d’impôt actuelle ou vos codes d’accès internet (e-fiscalité).',
       'Déclaration fiscale et avis de taxation de l’année précédente.',
       'État civil fixé au 31 décembre : justificatifs officiels en cas de changement durant l’année (mariage, divorce, séparation de fait, veuvage).',
       'Coordonnées bancaires : numéro IBAN suisse complet pour vos remboursements.',
