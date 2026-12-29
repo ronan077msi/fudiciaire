@@ -199,7 +199,7 @@ export const renderTaxPage = (contactPageUrl) => `
     <section class="pf-tax-hero" aria-labelledby="pf-tax-title">
       <div class="container pf-container pf-tax-split pf-tax-hero__layout" data-motion-intro>
         <div class="pf-tax-hero__copy">
-          <h1 id="pf-tax-title">Optimisation et conseil</h1>
+          <h1 id="pf-tax-title">Optimisation et conseil fiscal</h1>
           <div class="pf-tax-actions">
             <a class="btn pf-button pf-button--primary" href="#services-fiscaux">Nos services fiscaux</a>
             <a class="pf-text-link" href="${contactPageUrl}">Demander un accompagnement ${icon('arrow')}</a>

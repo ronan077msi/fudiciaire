@@ -23,7 +23,7 @@
 }
 
 .pf-tax-hero { background: var(--pf-ivory); padding-block: clamp(7rem, 11vw, 9.35rem) clamp(2rem, 5vw, 4.5rem); }
-.pf-tax-hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.8rem); white-space: nowrap; }
+.pf-tax-hero h1 { font-size: clamp(1.5rem, 3vw, 2.5rem); white-space: nowrap; }
 .pf-tax-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
 .pf-tax-hero__layout { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(1.5rem, 4vw, 3.25rem); }
 .pf-tax-hero__copy { max-width: 37rem; }
