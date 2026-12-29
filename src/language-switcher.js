@@ -4,8 +4,8 @@ import { createContentTranslator } from './service-language.js';
 
 const translations = {
   en: {
-    '.pf-nav-link': ['Welcome', 'Company formation and changes', 'Payroll', 'Accounting', 'Tax return', 'Our firm', 'Contact', 'Client portal'],
-    '.pf-submenu a': ['Accounting', 'Taxation', 'Audit', 'About us', 'Blog'],
+    '.pf-nav-link': ['Welcome', 'Company formation and changes', 'Salary', 'Accounting', 'Tax return', 'Partnership', 'Contact', 'Client portal'],
+    '.pf-submenu a': ['Accounting', 'Taxation', 'Audit', 'Domiciliation', 'Business management', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Welcome', 'Company formation and changes', 'Our offers', 'About us', 'Contact', 'Blog', 'Sell in Europe'],
     '.pf-footer__sublinks a': ['Accounting', 'Taxation', 'Tax return', 'Payroll', 'Audit'],
     '.pf-hero h1': ["Welcome to Fiduciaire Pfister"],
@@ -83,8 +83,8 @@ const translations = {
     'showPages': ['Show pages', 'Hide pages']
   },
   de: {
-    '.pf-nav-link': ['Willkommen', 'Gründung und Änderungen', 'Lohnbuchhaltung', 'Buchhaltung', 'Steuererklärung', 'Über uns', 'Kontakt', 'Kundenportal'],
-    '.pf-submenu a': ['Buchhaltung', 'Steuern', 'Revision', 'Über uns', 'Blog'],
+    '.pf-nav-link': ['Willkommen', 'Gründung und Änderungen', 'Lohn', 'Buchhaltung', 'Steuererklärung', 'Partnerschaft', 'Kontakt', 'Kundenportal'],
+    '.pf-submenu a': ['Buchhaltung', 'Steuern', 'Revision', 'Domizilierung', 'Unternehmensführung', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Willkommen', 'Gründung und Änderungen', 'Unsere Angebote', 'Über uns', 'Kontakt', 'Blog', 'In Europa verkaufen'],
     '.pf-footer__sublinks a': ['Buchhaltung', 'Steuern', 'Steuererklärung', 'Lohnbuchhaltung', 'Revision'],
     '.pf-hero h1': ["Willkommen bei Fiduciaire Pfister"],
@@ -162,8 +162,8 @@ const translations = {
     'showPages': ['Seiten anzeigen', 'Seiten ausblenden']
   },
   it: {
-    '.pf-nav-link': ['Benvenuti', 'Costituzione e modifiche', 'Paghe', 'Contabilità', 'Dichiarazione dei redditi', 'Lo studio', 'Contatti', 'Area clienti'],
-    '.pf-submenu a': ['Contabilità', 'Fiscalità', 'Revisione', 'Chi siamo', 'Blog'],
+    '.pf-nav-link': ['Benvenuti', 'Costituzione e modifiche', 'Salario', 'Contabilità', 'Dichiarazione dei redditi', 'Partenariato', 'Contatti', 'Area clienti'],
+    '.pf-submenu a': ['Contabilità', 'Fiscalità', 'Revisione', 'Domiciliazione', 'Gestione aziendale', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Benvenuti', 'Costituzione e modifiche', 'Le nostre offerte', 'Chi siamo', 'Contatti', 'Blog', 'Vendere in Europa'],
     '.pf-footer__sublinks a': ['Contabilità', 'Fiscalità', 'Dichiarazione dei redditi', 'Salari', 'Revisione'],
     '.pf-hero h1': ["Benvenuti da Fiduciaire Pfister"],
@@ -237,8 +237,8 @@ const translations = {
     'showPages': ['Mostra le pagine', 'Nascondi le pagine']
   },
   es: {
-    '.pf-nav-link': ['Bienvenida', 'Creación y modificaciones', 'Nóminas', 'Contabilidad', 'Declaración de impuestos', 'La asesoría', 'Contacto', 'Portal de clientes'],
-    '.pf-submenu a': ['Contabilidad', 'Fiscalidad', 'Auditoría', 'Quiénes somos', 'Blog'],
+    '.pf-nav-link': ['Bienvenida', 'Creación y modificaciones', 'Salario', 'Contabilidad', 'Declaración de impuestos', 'Colaboración', 'Contacto', 'Portal de clientes'],
+    '.pf-submenu a': ['Contabilidad', 'Fiscalidad', 'Auditoría', 'Domiciliación', 'Gestión empresarial', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Bienvenida', 'Creación y modificaciones', 'Nuestros servicios', 'Sobre nosotros', 'Contacto', 'Blog', 'Vender en Europa'],
     '.pf-footer__sublinks a': ['Contabilidad', 'Fiscalidad', 'Declaración de impuestos', 'Nóminas', 'Auditoría'],
     '.pf-hero h1': ["Le damos la bienvenida a Fiduciaire Pfister"],
@@ -312,8 +312,8 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   pt: {
-    '.pf-nav-link': ['Bem-vindo', 'Criação e alterações', 'Salários', 'Contabilidade', 'Declaração de impostos', 'O gabinete', 'Contacto', 'Área de cliente'],
-    '.pf-submenu a': ['Contabilidade', 'Fiscalidade', 'Auditoria', 'Quem somos', 'Blogue'],
+    '.pf-nav-link': ['Bem-vindo', 'Criação e alterações', 'Salário', 'Contabilidade', 'Declaração de impostos', 'Parceria', 'Contacto', 'Área de cliente'],
+    '.pf-submenu a': ['Contabilidade', 'Fiscalidade', 'Auditoria', 'Domiciliação', 'Gestão empresarial', 'Marketing', 'Blogue'],
     '.pf-footer__nav-parent > a': ['Bem-vindo', 'Criação e alterações', 'As nossas ofertas', 'Sobre nós', 'Contacto', 'Blogue', 'Vender na Europa'],
     '.pf-footer__sublinks a': ['Contabilidade', 'Fiscalidade', 'Declaração de impostos', 'Salários', 'Auditoria'],
     '.pf-hero h1': ["Bem-vindo à Fiduciaire Pfister"],
@@ -387,8 +387,8 @@ const translations = {
     'showPages': ['Mostrar páginas', 'Ocultar páginas']
   },
   ru: {
-    '.pf-nav-link': ['Главная', 'Создание и изменения компании', 'Зарплата', 'Бухгалтерия', 'Налоговая декларация', 'О компании', 'Контакты', 'Личный кабинет'],
-    '.pf-submenu a': ['Бухгалтерия', 'Налогообложение', 'Аудит', 'О нас', 'Блог'],
+    '.pf-nav-link': ['Главная', 'Создание и изменения компании', 'Зарплата', 'Бухгалтерия', 'Налоговая декларация', 'Партнёрство', 'Контакты', 'Личный кабинет'],
+    '.pf-submenu a': ['Бухгалтерия', 'Налогообложение', 'Аудит', 'Юридический адрес', 'Управление бизнесом', 'Маркетинг', 'Блог'],
     '.pf-footer__nav-parent > a': ['Главная', 'Создание и изменения компании', 'Наши услуги', 'О нас', 'Контакты', 'Блог', 'Продажи в Европе'],
     '.pf-footer__sublinks a': ['Бухгалтерия', 'Налогообложение', 'Налоговая декларация', 'Зарплата', 'Аудит'],
     '.pf-hero h1': ["Добро пожаловать в Fiduciaire Pfister"],

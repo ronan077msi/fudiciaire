@@ -88,6 +88,9 @@ const taxNavItem = { label: 'Fiscalité', href: taxPageUrl, current: isTaxPage, 
 const taxReturnNavItem = { label: "Déclaration d'impôt", href: taxReturnPageUrl, current: isTaxReturnPage, i18nKey: 'nav.taxReturn' };
 const payrollNavItem = { label: 'Salaires RH', href: salaryPageUrl, current: isSalaryPage, i18nKey: 'nav.payroll' };
 const auditNavItem = { label: 'Audit', href: auditPageUrl, current: isAuditPage, i18nKey: 'nav.audit' };
+const domiciliationNavItem = { label: 'Domiciliation', href: `${siteBase}${siteData.pages.domiciliation.file}`, current: isDomiciliationPage };
+const managementNavItem = { label: 'Gestion', href: `${siteBase}${siteData.pages.gestion.file}`, current: isGestionPage };
+const marketingNavItem = { label: 'Marketing', href: `${siteBase}${siteData.pages.marketing.file}`, current: isMarketingPage };
 const creationNavItem = { label: 'Création et Modification', href: creationPageUrl, current: isCreationPage, i18nKey: 'nav.formation' };
 const blogNavItem = { label: 'Blog', href: `${siteBase}${siteData.pages.blog.file}`, current: isBlogPage || isBlogArticle, currentType: isBlogArticle ? 'location' : 'page', i18nKey: 'nav.blog' };
 const europeNavItem = { label: 'Vendre en Europe', href: `${blogNavItem.href}#${siteData.pages.blog.europeGuide.fragment}`, i18nKey: 'nav.sellInEurope' };
@@ -95,14 +98,14 @@ const avsGuideUrl = `${siteBase}${siteData.pages.blogIndependantAvs.file}`;
 const aboutNavItem = { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' };
 const contactNavItem = { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' };
 const offersNavItem = { label: 'Nos offres', href: `${siteBase}#expertises`, id: 'offres', i18nKey: 'nav.offers' };
-const accountingPages = [accountingNavItem, taxNavItem, auditNavItem];
+const accountingPages = [accountingNavItem, taxNavItem, auditNavItem, domiciliationNavItem, managementNavItem];
 const navigationItems = [
   welcomeNavItem,
   creationNavItem,
-  payrollNavItem,
+  { ...payrollNavItem, label: 'Salaire' },
   { ...accountingNavItem, id: 'comptabilite', children: accountingPages, current: accountingPages.some(item => item.current) },
   { ...taxReturnNavItem, label: 'Déclaration d’impôt' },
-  { label: 'Le cabinet', id: 'cabinet', href: aboutNavItem.href, children: [aboutNavItem, blogNavItem], current: isAboutPage || blogNavItem.current },
+  { label: 'Partenariat', id: 'cabinet', href: aboutNavItem.href, children: [marketingNavItem, blogNavItem], current: isAboutPage || marketingNavItem.current || blogNavItem.current },
   contactNavItem,
   { label: 'Espace client', href: `${siteBase}portail/` },
 ];
