@@ -12,9 +12,7 @@ const translations = {
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Master Swiss tax rules and anticipate every move to protect your growth."],
     '.pf-hero__actions .pf-button': ['Book an appointment'],
     '.pf-hero__actions .pf-text-link': ['Our services'],
-    '.pf-trust h2': ['Expertise and compliance for your peace of mind.'],
     '.pf-trust__quote': ['In finance, as in chess, chance does not exist. Only strategy wins.'],
-    '.pf-trust__promise': ["Your growth, our rigour. Why choose us? Automated accounting, checked 100% by our experts."],
     '.pf-expertise .pf-section-heading h2': ['Our services'],
     '.pf-expertise .pf-expertise-card h3': ['Payroll', 'Accounting', 'Taxation', 'Business law', 'Audit and management accounting', 'Invoicing & administration'],
     '.pf-expertise .pf-expertise-card p': [
@@ -91,9 +89,7 @@ const translations = {
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Behalten Sie die Schweizer Steuervorschriften im Griff und antizipieren Sie jeden Schritt, um Ihr Wachstum abzusichern."],
     '.pf-hero__actions .pf-button': ['Termin vereinbaren'],
     '.pf-hero__actions .pf-text-link': ['Unsere Leistungen'],
-    '.pf-trust h2': ['Fachkompetenz und Compliance für Ihre Sorgenfreiheit.'],
     '.pf-trust__quote': ['In der Finanzwelt wie im Schach gibt es keinen Zufall. Nur Strategie gewinnt.'],
-    '.pf-trust__promise': ["Ihr Wachstum, unsere Sorgfalt. Warum sollten Sie uns wählen? Automatisierte Buchhaltung, zu 100 % von unseren Fachleuten kontrolliert."],
     '.pf-expertise .pf-section-heading h2': ['Unsere Dienstleistungen'],
     '.pf-expertise .pf-expertise-card h3': ['Lohnbuchhaltung', 'Buchhaltung', 'Steuern', 'Wirtschaftsrecht', 'Revision und Kostenrechnung', 'Rechnungsstellung & Administration'],
     '.pf-expertise .pf-expertise-card p': [
@@ -170,9 +166,7 @@ const translations = {
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Padroneggiate le regole fiscali svizzere e anticipate ogni mossa per proteggere la vostra crescita."],
     '.pf-hero__actions .pf-button': ['Fissa un appuntamento'],
     '.pf-hero__actions .pf-text-link': ['I nostri servizi'],
-    '.pf-trust h2': ['Competenza e conformità al servizio della vostra tranquillità.'],
     '.pf-trust__quote': ['In finanza, come negli scacchi, la fortuna non esiste. Vince solo la strategia.'],
-    '.pf-trust__promise': ["La vostra crescita, il nostro rigore. Perché sceglierci? Una contabilità automatizzata, controllata al 100% dai nostri esperti."],
     '.pf-expertise .pf-section-heading h2': ['I nostri servizi'],
     '.pf-expertise .pf-expertise-card h3': ['Paghe', 'Contabilità', 'Fiscalità', 'Diritto commerciale', 'Revisione e contabilità analitica', 'Fatturazione e amministrazione'],
     '.pf-expertise .pf-expertise-card p': [
@@ -245,9 +239,7 @@ const translations = {
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Domine las normas fiscales suizas y anticipe cada paso para proteger su crecimiento."],
     '.pf-hero__actions .pf-button': ['Pide cita'],
     '.pf-hero__actions .pf-text-link': ['Nuestros servicios'],
-    '.pf-trust h2': ['Experiencia y cumplimiento normativo para su tranquilidad.'],
     '.pf-trust__quote': ['En las finanzas, como en el ajedrez, no existe la suerte. Solo gana la estrategia.'],
-    '.pf-trust__promise': ["Su crecimiento, nuestro rigor. ¿Por qué elegirnos? Contabilidad automatizada, controlada al 100 % por nuestros expertos."],
     '.pf-expertise .pf-section-heading h2': ['Nuestros servicios'],
     '.pf-expertise .pf-expertise-card h3': ['Nóminas', 'Contabilidad', 'Fiscalidad', 'Derecho mercantil', 'Auditoría y contabilidad analítica', 'Facturación y administración'],
     '.pf-expertise .pf-expertise-card p': [
@@ -320,9 +312,7 @@ const translations = {
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Domine as regras fiscais suíças e antecipe cada passo para proteger o seu crescimento."],
     '.pf-hero__actions .pf-button': ['Marcar reunião'],
     '.pf-hero__actions .pf-text-link': ['Os nossos serviços'],
-    '.pf-trust h2': ['Especialização e conformidade ao serviço da sua tranquilidade.'],
     '.pf-trust__quote': ['Em finanças, como no xadrez, o acaso não existe. Só a estratégia vence.'],
-    '.pf-trust__promise': ["O seu crescimento, o nosso rigor. Porquê escolher-nos? Contabilidade automatizada, controlada a 100 % pelos nossos especialistas."],
     '.pf-expertise .pf-section-heading h2': ['Os nossos serviços'],
     '.pf-expertise .pf-expertise-card h3': ['Salários', 'Contabilidade', 'Fiscalidade', 'Direito empresarial', 'Auditoria e contabilidade analítica', 'Faturação e administração'],
     '.pf-expertise .pf-expertise-card p': [
@@ -395,9 +385,7 @@ const translations = {
     '.pf-hero__lead': ["Fiduciaire A – Z Solutions sàrl: Разберитесь в налоговых правилах Швейцарии и просчитывайте каждый шаг, чтобы поддержать рост вашего бизнеса."],
     '.pf-hero__actions .pf-button': ['Записаться на встречу'],
     '.pf-hero__actions .pf-text-link': ['Наши услуги'],
-    '.pf-trust h2': ['Экспертность и соответствие требованиям для вашего спокойствия.'],
     '.pf-trust__quote': ['В финансах, как и в шахматах, случайности не существует. Побеждает только стратегия.'],
-    '.pf-trust__promise': ["Почему выбирают нас? Ваш рост, наша ответственность. Автоматизированный бухгалтерский учёт, контролируемый на 100 % нашими специалистами."],
     '.pf-expertise .pf-section-heading h2': ['Наши услуги'],
     '.pf-expertise .pf-expertise-card h3': ['Зарплата', 'Бухгалтерия', 'Налоги', 'Коммерческое право', 'Аудит и управленческий учёт', 'Счета и администрирование'],
     '.pf-expertise .pf-expertise-card p': [

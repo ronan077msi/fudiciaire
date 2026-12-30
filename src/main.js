@@ -538,7 +538,7 @@ appRoot.innerHTML = `
       </figure>
     </section>
 
-    <section class="pf-trust" aria-labelledby="pf-trust-title">
+    <section class="pf-trust" aria-labelledby="pf-trust-quote">
       <div class="container pf-container">
         <div class="row align-items-center g-4">
           <div class="col-lg-5">
@@ -548,9 +548,7 @@ appRoot.innerHTML = `
           </div>
           <div class="col-lg-7">
             <div class="pf-trust__content">
-              <h2 id="pf-trust-title">L’expertise et la conformité au service de votre tranquillité d’esprit.</h2>
-              <p class="pf-trust__promise">Votre croissance, notre rigueur. Pourquoi nous choisir ? Une comptabilité automatisée, contrôlée à 100 % par nos experts.</p>
-              <p class="pf-trust__quote">En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne</p>
+              <p id="pf-trust-quote" class="pf-trust__quote">En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne</p>
             </div>
           </div>
         </div>
