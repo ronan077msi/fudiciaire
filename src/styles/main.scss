@@ -485,11 +485,11 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   &__quote {
     margin: 1.25rem 0 0;
     color: var(--pf-charcoal);
-    font-family: var(--pf-font-family);
-    font-size: clamp(1.8rem, 2.7vw, 2.4rem);
-    font-weight: 600;
+    font-family: $pf-heading-font;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    font-weight: 400;
     font-style: normal;
-    line-height: 1.18;
+    line-height: 1.55;
     overflow-wrap: anywhere;
   }
   strong { color: var(--pf-burgundy); font-weight: 600; }
@@ -1065,8 +1065,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 
   .pf-testimonials__photo { aspect-ratio: 16 / 9; }
   .pf-trust__photo { max-width: 540px; }
-  .pf-trust h2,
-  .pf-trust__quote { font-size: clamp(1.6rem, 6vw, 2rem); }
+  .pf-trust h2 { font-size: clamp(1.6rem, 6vw, 2rem); }
   .pf-cta__content { min-height: 360px; }
 }
 
