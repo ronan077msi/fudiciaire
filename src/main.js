@@ -542,7 +542,7 @@ appRoot.innerHTML = `
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <p class="pf-hero__lead">Depuis 2017, nos spécialistes accompagnent les indépendants et PME à Lausanne, Crissier, Genève et dans toute la Suisse (Vaud, Genève, Valais, Fribourg, Neuchâtel, Berne, Zurich, Bâle, Argovie, Zoug...).</p>
+            <h1 id="pf-home-title" class="pf-hero__lead">Depuis 2017, nos spécialistes accompagnent les indépendants et PME à Lausanne, Crissier, Genève et dans toute la Suisse (Vaud, Genève, Valais, Fribourg, Neuchâtel, Berne, Zurich, Bâle, Argovie, Zoug...).</h1>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
               <a class="pf-text-link pf-text-link--dark" href="#expertises">Nos services</a>
