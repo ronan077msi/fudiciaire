@@ -586,7 +586,7 @@ appRoot.innerHTML = `
         <div class="pf-commitments__heading">
           <h2 id="pf-commitments-title">Nos engagements pour votre tranquillité d'esprit</h2>
         </div>
-        <ol class="pf-commitments__list">
+        <ul class="pf-commitments__list">
           <li>
             <h3>Une équipe expérimentée et multidisciplinaire</h3>
             <p>Comptables, gestionnaires de salaires et fiscalistes travaillent main dans la main sous un même toit. Vous bénéficiez d'un interlocuteur dédié appuyé par une équipe complète de spécialistes qui assurent la continuité et la précision de votre dossier en toute circonstance.</p>
@@ -615,7 +615,7 @@ appRoot.innerHTML = `
             <h3>Une gestion sans frontières à travers les cantons suisses</h3>
             <p>Que vous soyez à proximité de nos bureaux (Lausanne, Crissier, Genève) ou basés en Suisse alémanique (Zurich, Bâle, Berne, Argovie, Zoug...), nous maîtrisons les spécificités cantonales et assurons un suivi fluide sur place ou à distance.</p>
           </li>
-        </ol>
+        </ul>
       </div>
     </section>
 

@@ -655,16 +655,14 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 }
 .pf-commitments__heading h2 { margin: 0; text-wrap: balance; }
 .pf-commitments__list {
-  counter-reset: pf-commitment;
   margin: 0;
   border-block: 1px solid var(--pf-border);
   padding: 0;
   list-style: none;
 }
 .pf-commitments__list > li {
-  counter-increment: pf-commitment;
   display: grid;
-  grid-template-columns: minmax(2.75rem, 0.12fr) minmax(15rem, 0.85fr) minmax(0, 2.2fr);
+  grid-template-columns: 1rem minmax(15rem, 0.85fr) minmax(0, 2.2fr);
   gap: clamp(1rem, 2.2vw, 2rem);
   align-items: start;
   border-bottom: 1px solid var(--pf-border);
@@ -672,12 +670,12 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 }
 .pf-commitments__list > li:last-child { border-bottom: 0; }
 .pf-commitments__list > li::before {
-  padding-top: 0.15rem;
-  color: var(--pf-burgundy);
-  content: counter(pf-commitment, decimal-leading-zero);
-  font-size: 1.15rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: 0.7rem;
+  border-radius: 50%;
+  background: var(--pf-burgundy);
+  content: "";
 }
 .pf-commitments__list h3 {
   margin: 0;
@@ -693,7 +691,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   .pf-why-choose__layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .pf-why-choose__photo { aspect-ratio: 16 / 10; }
   .pf-commitments__list > li {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
+    grid-template-columns: 1rem minmax(0, 1fr);
     gap: 0.4rem 1rem;
     padding-block: 1.4rem;
   }
