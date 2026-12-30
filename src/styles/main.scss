@@ -435,6 +435,13 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   font-family: var(--pf-home-font-family);
 }
 
+#app main .pf-hero :is(.pf-hero__lead, .pf-hero__team-title, .pf-hero__team-copy) {
+  color: #000;
+  font-size: clamp(1rem, 1.35vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
 @media (min-width: 1200px) {
   .pf-hero {
     grid-template-columns: minmax(0, 3.7fr) minmax(0, 6.3fr);
