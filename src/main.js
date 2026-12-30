@@ -604,7 +604,6 @@ appRoot.innerHTML = `
     <section class="pf-tools pf-section" aria-label="Nos outils">
       <div class="container pf-container">
         <div class="pf-section-heading text-center">
-          <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos outils <span></span></p>
           <p>Quel que soit votre canton, vous pouvez nous transmettre vos pièces et échanger avec notre équipe à distance, en français ou en allemand. Selon votre activité, nous travaillons notamment avec Winbiz, Crésus, SwissSalary et Microsoft Dynamics 365 Business Central.</p>
         </div>
         <div class="pf-tools__marquee" role="region" aria-label="Logos des outils logiciels">

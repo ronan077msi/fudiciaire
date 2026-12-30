@@ -703,6 +703,10 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   &__more { padding-inline: 0.35rem; color: var(--pf-burgundy); font-size: 0.9rem; font-weight: 600; }
 }
 
+#app main > .pf-tools:not(.pf-tools--service) {
+  font-family: var(--pf-large-font-family);
+}
+
 @keyframes pf-tools-marquee {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
