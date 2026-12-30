@@ -168,6 +168,16 @@ Pour vérifier le lien depuis le site, ouvrir `/portail/` sur le même PC et con
 
 Alpha voit ses dossiers 2025 et 2026. Bêta voit son dossier 2025. Vérifier qu’un lien de dossier copié d’un compte vers l’autre est refusé. Lancer `node pilote-vaud/espace-client.mjs revoquer alpha` puis actualiser un ancien lien Alpha pour vérifier la révocation. Les PDF en préparation restent sur le service gestionnaire du port 4178. Les deux services sont réservés au poste local, dont l’utilisateur dispose aussi de l’outil gestionnaire. L’isolation des comptes décrite ici concerne le service client du port 4179.
 
+### Notification e-mail après un dépôt client
+
+Le service Node peut prévenir le cabinet par SMTP après chaque nouveau dépôt accepté. Les messages ne contiennent ni pièce jointe ni nom de fichier. Ils indiquent le compte de démonstration, le dossier, le mandat et l’année. Une même pièce ne génère qu’une notification, même si le navigateur répète la requête.
+
+1. Copier `.env.example` à la racine du projet vers `.env` et renseigner `PFISTER_SMTP_HOST`, `PFISTER_SMTP_PORT`, `PFISTER_SMTP_SECURE`, `PFISTER_SMTP_USER`, `PFISTER_SMTP_PASS`, `PFISTER_EMAIL_FROM` et `PFISTER_EMAIL_NOTIFY_TO` avec les valeurs du fournisseur SMTP. Les mots de passe restent dans `.env`, qui est ignoré par Git.
+2. Démarrer le service avec `node --env-file=.env pilote-vaud/espace-client.mjs`.
+3. Déposer une pièce fictive et vérifier sa réception dans la boîte configurée. Le service conserve les notifications en attente dans SQLite et réessaie les envois échoués avec un délai progressif. Sans `PFISTER_SMTP_HOST`, les notifications sont désactivées.
+
+Cette notification concerne le service local de recette. Le portail statique `/portail/` ne dispose pas d’un serveur de production; aucune notification de production n’est activée par cette configuration locale.
+
 ## À valider avec le cabinet
 
 **Archivage kDrive à la publication.** Au lancement du gestionnaire, définir `PFISTER_KDRIVE` sur la racine du kDrive synchronisé, ou `PFISTER_DEPOT` sur son sous-dossier `pilote-vaud-test`. Le bouton **Publier** copie le PDF choisi dans `CLASSEMENT_VAUD_AUTO_TEST/<année>/VD/VD_Test_<mandat>_<année>/04_Declaration_Finale/`. La publication s’active après vérification de la copie locale. L’application kDrive assure ensuite le transfert vers le Web. Une seconde publication réutilise une copie identique. Un fichier différent au même nom bloque l’opération. Le retrait ferme le lien client et conserve l’archive du cabinet.

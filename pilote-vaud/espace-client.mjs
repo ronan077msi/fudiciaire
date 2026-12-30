@@ -9,6 +9,7 @@ import { declarations, preparerDeclarations } from './declarations.mjs';
 import { preparerImport } from './importer-inventaire.mjs';
 import { preparerWorkflowClient } from './workflow-client.mjs';
 import { preparerAgentDocuments, ajouterAuTraitement, demarrerAgentDocuments } from './agent-documents.mjs';
+import { creerNotificationsEmail } from './email-notifications.mjs';
 
 const dir = process.env.PFISTER_PILOTE_DIR || join(homedir(), '.pfister-pilote-vaud');
 const reserveMio = Number(process.env.PFISTER_RESERVE_DISQUE_MIO ?? 256);
@@ -20,6 +21,7 @@ preparerDeclarations(db);
 preparerImport(db);
 preparerWorkflowClient(db);
 preparerAgentDocuments(db);
+const notificationsEmail = creerNotificationsEmail(db);
 db.exec(`CREATE TABLE IF NOT EXISTS acces_client (
     compte TEXT NOT NULL, dossier TEXT NOT NULL, PRIMARY KEY(compte,dossier)
   );
@@ -213,12 +215,14 @@ if (commande) {
           db.prepare('INSERT INTO uploads_client (piece,compte,dossier,annee,mime,upload_id) VALUES (?,?,?,?,?,?)')
             .run(piece,session.compte,dossierId,annee,type.mime,uploadId);
           ajouterAuTraitement(db, piece, type.mime);
+          notificationsEmail.enregistrerDepot({ piece, compte: session.compte, dossier: dossierId, mandat, annee });
           db.exec('COMMIT');
         } catch (err) {
           if (db.isTransaction) db.exec('ROLLBACK');
           if ((err.errcode & 255) === 13 || err.code === 'ENOSPC') return page(507,'Stockage plein. Dépôt à réessayer ultérieurement.');
           throw err;
         }
+        void notificationsEmail.traiter();
         return send(201, JSON.stringify({ received: true, duplicate: false, name: nom }), 'application/json; charset=utf-8');
       }
       if (req.method !== 'GET') return page(405,'Méthode indisponible');

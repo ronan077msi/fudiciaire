@@ -1,5 +1,7 @@
 # Suivi général — Fiduciaire Pfister
 
+**Portail et notifications e-mail, 30 décembre 2026.** Nodemailer est installé dans le projet. Le service Node local enregistre une notification SMTP après un nouveau dépôt accepté, conserve les envois en attente dans SQLite et les relance avec délai progressif. Aucun nom de fichier ni contenu de pièce n’est envoyé. Le destinataire et les paramètres SMTP ne sont pas configurés; la livraison réelle et l’intégration de production restent à faire. [Rapport](RAPPORT-2026-12-30.md#notification-e-mail-du-portail) · [Guide du pilote](pilote-vaud/README.md#notification-e-mail-après-un-dépôt-client) · [Roadmap](roadmap.md#portail-client-et-file-gestionnaire) · [Checklist portail](CHECKLIST-PORTAIL.md)
+
 **Page Fiscalité, 29 décembre 2026.** La page présente désormais les déclarations, la TVA, le conseil fiscal et la prévoyance, les réclamations et recours, la représentation fiscale et les services aux entreprises. Le périmètre indique explicitement les cantons suisses, avec un accompagnement adapté à la situation et au canton concerné. Textes alignés dans les sept langues; contacts inchangés. Les prix et échéances de l’ancienne page n’ont pas été repris sans validation du tarif et du canton. Copie kDrive locale synchronisée; visibilité Web et recette sur un second ordinateur restent à vérifier. Build et revue visuelle à faire. [Rapport](RAPPORT-2026-12-29.md#page-fiscalité) · [Roadmap](roadmap.md#page-fiscalité) · [Checklist](CHECKLIST-ROADMAP.md#page-fiscalité)
 
 **Page Déclaration d’impôt, 29 décembre 2026.** « En Suisse » a été retiré du titre principal et du titre SEO dans les sept langues. Les traductions gardent des noms génériques pour les portails fiscaux. Le héros « Optimisation et conseil » a été resserré pour tenir sur une ligne. Le build local et le pré-rendu des 15 pages ont réussi; revue visuelle desktop et mobile à faire. [Rapport](RAPPORT-2026-12-29.md#page-déclaration-dimpôt) · [Roadmap](roadmap.md#page-déclaration-dimpôt) · [Checklist](CHECKLIST-ROADMAP.md#page-déclaration-dimpôt)
@@ -38,7 +40,7 @@ Le 27 décembre 2026, les 17 tâches éditoriales ont été vérifiées sur les 
 
 **Mise à jour du 20 décembre 2026.** Utiliser cette page pour retrouver l’état global, puis ouvrir la roadmap ou la checklist de chaque chantier. Toute avancée doit être copiée dans kDrive et vérifiée à distance avant déploiement, selon les [règles du projet](AGENTS.md).
 
-**Synchronisation courante :** le 28 décembre, le script kDrive a créé un nouvel instantané local en copiant 245 fichiers sans erreur. La visibilité du pointeur et des documents dans kDrive Web, ainsi que la recette sur un second ordinateur, restent à confirmer. L’index kDrive `_DERNIERE-SYNCHRO.txt` indique l’instantané courant.
+**Synchronisation courante :** le 30 décembre, le script kDrive a créé l’instantané local `SYNCHRO_2026-12-30_105356` en copiant 249 fichiers sans échec. La visibilité du pointeur et des documents dans kDrive Web, ainsi que la recette sur un second ordinateur, restent à confirmer. L’index kDrive `_DERNIERE-SYNCHRO.txt` indique l’instantané courant.
 
 ## État actuel
 

@@ -127,7 +127,7 @@ Cocher un lot lorsque son résultat a été vérifié. Pour le pilote, utiliser 
 - [ ] **Lot 1B — Portail authentifié.** Mettre en place le backend Node.js et Express, les invitations, les sessions, les droits par mandat, MariaDB et la file du gestionnaire. Relier le dépôt à la validation et à la publication.
 - [ ] **Lot 2 — Réception e-mail.** Raccorder la boîte du cabinet à la file de réception et vérifier la reprise d’un import.
 - [ ] **Lot 3 — OCR et classement assisté.** Étendre l’agent local déjà relié au dépôt avec les pièces HEIC, l’analyse des champs et les propositions de classement par IA. Donner au gestionnaire les moyens de vérifier et de corriger chaque proposition.
-- [ ] **Lot 4 — Suivi et documents finaux.** Permettre au gestionnaire de demander une pièce et de publier la bonne version de la déclaration. Vérifier les statuts et les notifications.
+- [ ] **Lot 4 — Suivi et documents finaux.** Permettre au gestionnaire de demander une pièce et de publier la bonne version de la déclaration. Une notification SMTP au cabinet après dépôt accepté est câblée au pilote local; configurer le fournisseur et vérifier la réception. Vérifier ensuite les statuts et les notifications.
 - [ ] **Lot 5 — Pilote et ouverture.** Valider les accès, la restauration et les prestataires avant d’ouvrir à quelques clients. Décider de l’extension à d’autres cantons d’après les résultats du pilote.
 
 ## Recette du pilote
