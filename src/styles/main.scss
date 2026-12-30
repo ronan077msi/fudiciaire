@@ -485,7 +485,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   &__quote {
     margin: 1.25rem 0 0;
     color: var(--pf-charcoal);
-    font-family: $pf-heading-font;
+    font-family: "Baskerville Old Face", Baskerville, "Times New Roman", serif;
     font-size: clamp(1rem, 1.4vw, 1.2rem);
     font-weight: 400;
     font-style: normal;
@@ -834,7 +834,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 .pf-trust h2,
 .pf-trust__promise,
 .pf-trust h3,
-.pf-trust p,
+.pf-trust p:not(.pf-trust__quote),
 .pf-text-link,
 .pf-button,
 .pf-section-heading h2,
