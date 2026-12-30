@@ -540,14 +540,15 @@ appRoot.innerHTML = `
 
     <section class="pf-trust" aria-labelledby="pf-trust-quote">
       <div class="container pf-container">
-        <div class="row align-items-center g-4">
-          <div class="col-lg-5">
+        <div class="row align-items-stretch g-4">
+          <div class="col-lg-6">
             <figure class="pf-trust__photo">
               <img src="${trustPhoto}" alt="" loading="lazy" />
             </figure>
           </div>
-          <div class="col-lg-7">
+          <div class="col-lg-6">
             <div class="pf-trust__content">
+              <span class="pf-trust__mark" aria-hidden="true">“</span>
               <p id="pf-trust-quote" class="pf-trust__quote">En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne et rien d'autre</p>
             </div>
           </div>
