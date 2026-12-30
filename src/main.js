@@ -250,6 +250,22 @@ const toolLogoGroup = (isDuplicate = false) => `
   </div>
 `;
 
+const toolsCarouselMarkup = `
+  <section class="pf-tools pf-section pf-tools--service">
+    <div class="container pf-container">
+      <div class="pf-section-heading text-center">
+        <p class="pf-eyebrow pf-eyebrow--center" id="pf-service-tools-label"><span></span> Nos outils <span></span></p>
+      </div>
+      <div class="pf-tools__marquee" role="region" aria-labelledby="pf-service-tools-label">
+        <div class="pf-tools__track">
+          ${toolLogoGroup()}
+          ${toolLogoGroup(true)}
+        </div>
+      </div>
+    </div>
+  </section>
+`;
+
 const testimonials = [
   {
     quote: 'Ma paie gérée pour moins cher qu’un salarié à temps partiel. Enfin, je me concentre sur mon métier !',
@@ -443,6 +459,7 @@ if (isContactPage) {
       </nav>
     </header>
     ${isStaticPage ? '<div id="pfStaticContent"></div>' : renderServicePage(contactPageUrl, {
+      toolsCarouselMarkup,
       accountingPageUrl,
       taxPageUrl,
       taxReturnPageUrl,
@@ -521,18 +538,11 @@ appRoot.innerHTML = `
   </header>
 
   <main>
-    <section class="pf-hero" id="accueil" aria-labelledby="pf-hero-title">
+    <section class="pf-hero" id="accueil" aria-label="Accueil">
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <h1 id="pf-hero-title">Pourquoi nous choisir ?</h1>
             <p class="pf-hero__lead">Depuis 2017, nos spécialistes accompagnent les indépendants et PME à Lausanne, Crissier, Genève et dans toute la Suisse (Vaud, Genève, Valais, Fribourg, Neuchâtel, Berne, Zurich, Bâle, Argovie, Zoug...).</p>
-            <p class="pf-hero__detail">Comptables, fiscalistes et gestionnaires de salaires unissent leurs compétences pour vous garantir un suivi humain, précis et sans retard en Suisse romande comme en Suisse alémanique.</p>
-            <ul class="pf-hero__benefits">
-              <li>Une équipe dédiée à votre écoute, avec des explications claires et directes.</li>
-              <li>Une ponctualité garantie et un accompagnement solide face aux contrôles officiels.</li>
-              <li>Un service de collecte et numérisation disponible à travers les cantons romands et alémaniques.</li>
-            </ul>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
               <a class="pf-text-link pf-text-link--dark" href="#expertises">Nos services</a>
@@ -546,19 +556,6 @@ appRoot.innerHTML = `
           alt="Photo de groupe dans les bureaux de la Fiduciaire Pfister"
           fetchpriority="high" />
       </figure>
-    </section>
-
-    <section class="pf-trust" aria-labelledby="pf-trust-quote">
-      <div class="container pf-container">
-        <div class="pf-trust__card">
-          <figure class="pf-trust__photo">
-            <img src="${trustPhoto}" alt="" loading="lazy" />
-          </figure>
-          <div class="pf-trust__content">
-            <p id="pf-trust-quote" class="pf-trust__quote">En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne et rien d'autre</p>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="pf-why-choose pf-section" aria-labelledby="pf-why-choose-title">
@@ -628,11 +625,10 @@ appRoot.innerHTML = `
       </div>
     </section>
 
-    <section class="pf-tools pf-section" aria-labelledby="pf-tools-title">
+    <section class="pf-tools pf-section" aria-label="Nos outils">
       <div class="container pf-container">
         <div class="pf-section-heading text-center">
           <p class="pf-eyebrow pf-eyebrow--center"><span></span> Nos outils <span></span></p>
-          <h2 id="pf-tools-title">Vos outils pour la comptabilité, la facturation et les RH</h2>
           <p>Quel que soit votre canton, vous pouvez nous transmettre vos pièces et échanger avec notre équipe à distance, en français ou en allemand. Selon votre activité, nous travaillons notamment avec Winbiz, Crésus, SwissSalary et Microsoft Dynamics 365 Business Central.</p>
         </div>
         <div class="pf-tools__marquee" role="region" aria-label="Logos des outils logiciels">
@@ -648,6 +644,19 @@ appRoot.innerHTML = `
           <li class="pf-tools__more">Et bien plus !</li>
         </ul>
         <div class="text-center mt-4"><h3 class="h5">Conservation de vos documents</h3><p>Nous conservons vos dossiers papier et numériques exclusivement sur le territoire suisse.</p></div>
+      </div>
+    </section>
+
+    <section class="pf-trust" aria-labelledby="pf-trust-quote">
+      <div class="container pf-container">
+        <div class="pf-trust__card">
+          <figure class="pf-trust__photo">
+            <img src="${trustPhoto}" alt="" loading="lazy" />
+          </figure>
+          <div class="pf-trust__content">
+            <p id="pf-trust-quote" class="pf-trust__quote">En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne et rien d'autre</p>
+          </div>
+        </div>
       </div>
     </section>
 

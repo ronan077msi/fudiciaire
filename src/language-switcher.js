@@ -8,14 +8,7 @@ const translations = {
     '.pf-submenu a': ['Accounting', 'Taxation', 'Audit', 'Domiciliation', 'Business management', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Welcome', 'Company formation and changes', 'Our offers', 'About us', 'Marketing', 'Contact', 'Client portal', 'Blog', 'Sell in Europe'],
     '.pf-footer__sublinks a': ['Accounting', 'Taxation', 'Tax return', 'Payroll', 'Audit', 'Domiciliation', 'Business management'],
-    '.pf-hero h1': ['Why choose us?'],
     '.pf-hero__lead': ['Since 2017, our specialists have supported independent professionals and SMEs in Lausanne, Crissier, Geneva and throughout Switzerland (Vaud, Geneva, Valais, Fribourg, Neuchâtel, Bern, Zurich, Basel, Aargau, Zug...).'],
-    '.pf-hero__detail': ['Accountants, tax specialists and payroll managers combine their expertise to guarantee personal, precise and timely support across French- and German-speaking Switzerland.'],
-    '.pf-hero__benefits li': [
-      'A dedicated team that listens, with clear and direct explanations.',
-      'Guaranteed punctuality and strong support during official audits.',
-      'Document collection and digitisation across French- and German-speaking cantons.'
-    ],
     '.pf-hero__actions .pf-button': ['Book an appointment'],
     '.pf-hero__actions .pf-text-link': ['Our services'],
     '.pf-trust__quote': ['In finance, as in chess, chance does not exist. Only strategy wins.'],
@@ -59,7 +52,6 @@ const translations = {
       'Whether you are near our offices (Lausanne, Crissier, Geneva) or based in German-speaking Switzerland (Zurich, Basel, Bern, Aargau, Zug…), we understand cantonal requirements and provide smooth support on site or remotely.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Our tools'],
-    '.pf-tools .pf-section-heading h2': ['Your tools for accounting, invoicing and HR'],
     '.pf-tools__capabilities span': ['Digital accounting', 'QR invoices', 'HR management'],
     '.pf-tools__more': ['And much more!'],
     '.pf-about h2': ["Your accounting and tax advisers in Lausanne"],
@@ -115,14 +107,7 @@ const translations = {
     '.pf-submenu a': ['Buchhaltung', 'Steuern', 'Revision', 'Domizilierung', 'Unternehmensführung', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Willkommen', 'Gründung und Änderungen', 'Unsere Angebote', 'Über uns', 'Marketing', 'Kontakt', 'Kundenportal', 'Blog', 'In Europa verkaufen'],
     '.pf-footer__sublinks a': ['Buchhaltung', 'Steuern', 'Steuererklärung', 'Lohnbuchhaltung', 'Revision', 'Domizilierung', 'Unternehmensführung'],
-    '.pf-hero h1': ['Warum sollten Sie uns wählen?'],
     '.pf-hero__lead': ['Seit 2017 begleiten unsere Spezialisten Selbstständige und KMU in Lausanne, Crissier, Genf und in der ganzen Schweiz (Waadt, Genf, Wallis, Freiburg, Neuenburg, Bern, Zürich, Basel, Aargau, Zug...).'],
-    '.pf-hero__detail': ['Buchhalter, Steuerfachleute und Lohnverwalter bündeln ihre Kompetenzen für eine persönliche, präzise und pünktliche Betreuung in der West- und Deutschschweiz.'],
-    '.pf-hero__benefits li': [
-      'Ein engagiertes Team hört Ihnen zu und erklärt alles klar und direkt.',
-      'Garantierte Pünktlichkeit und zuverlässige Unterstützung bei amtlichen Kontrollen.',
-      'Abholung und Digitalisierung Ihrer Unterlagen in der West- und Deutschschweiz.'
-    ],
     '.pf-hero__actions .pf-button': ['Termin vereinbaren'],
     '.pf-hero__actions .pf-text-link': ['Unsere Leistungen'],
     '.pf-trust__quote': ['In der Finanzwelt wie im Schach gibt es keinen Zufall. Nur Strategie gewinnt.'],
@@ -166,7 +151,6 @@ const translations = {
       'Ob Sie in der Nähe unserer Büros (Lausanne, Crissier, Genf) oder in der Deutschschweiz (Zürich, Basel, Bern, Aargau, Zug …) ansässig sind: Wir kennen die kantonalen Besonderheiten und betreuen Sie vor Ort oder aus der Ferne.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Unsere Tools'],
-    '.pf-tools .pf-section-heading h2': ['Ihre Werkzeuge für Buchhaltung, Rechnungsstellung und Personal'],
     '.pf-tools__capabilities span': ['Digitale Buchhaltung', 'QR-Rechnungen', 'HR-Verwaltung'],
     '.pf-tools__more': ['Und vieles mehr!'],
     '.pf-about h2': ["Ihre Treuhandfirma in Lausanne"],
@@ -222,14 +206,7 @@ const translations = {
     '.pf-submenu a': ['Contabilità', 'Fiscalità', 'Revisione', 'Domiciliazione', 'Gestione aziendale', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Benvenuti', 'Costituzione e modifiche', 'Le nostre offerte', 'Chi siamo', 'Marketing', 'Contatti', 'Area clienti', 'Blog', 'Vendere in Europa'],
     '.pf-footer__sublinks a': ['Contabilità', 'Fiscalità', 'Dichiarazione dei redditi', 'Salari', 'Revisione', 'Domiciliazione', 'Gestione aziendale'],
-    '.pf-hero h1': ['Perché scegliere noi?'],
     '.pf-hero__lead': ['Dal 2017, i nostri specialisti accompagnano lavoratori indipendenti e PMI a Losanna, Crissier, Ginevra e in tutta la Svizzera (Vaud, Ginevra, Vallese, Friburgo, Neuchâtel, Berna, Zurigo, Basilea, Argovia, Zugo...).'],
-    '.pf-hero__detail': ['Contabili, fiscalisti e responsabili paghe uniscono le loro competenze per garantirvi un servizio attento, preciso e puntuale nella Svizzera romanda e tedesca.'],
-    '.pf-hero__benefits li': [
-      'Un team dedicato vi ascolta e vi offre spiegazioni chiare e dirette.',
-      'Puntualità garantita e solido supporto durante i controlli ufficiali.',
-      'Servizio di raccolta e digitalizzazione disponibile nei cantoni romandi e germanofoni.'
-    ],
     '.pf-hero__actions .pf-button': ['Fissa un appuntamento'],
     '.pf-hero__actions .pf-text-link': ['I nostri servizi'],
     '.pf-trust__quote': ['In finanza, come negli scacchi, la fortuna non esiste. Vince solo la strategia.'],
@@ -273,7 +250,6 @@ const translations = {
       'Che siate vicino ai nostri uffici (Losanna, Crissier, Ginevra) o nella Svizzera tedesca (Zurigo, Basilea, Berna, Argovia, Zugo…), conosciamo le specificità cantonali e vi seguiamo sul posto o a distanza.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['I nostri strumenti'],
-    '.pf-tools .pf-section-heading h2': ['I vostri strumenti per contabilità, fatturazione e risorse umane'],
     '.pf-tools__capabilities span': ['Contabilità digitale', 'Fatture QR', 'Gestione HR'],
     '.pf-tools__more': ['E molto altro!'],
     '.pf-about h2': ["La vostra fiduciaria a Losanna"],
@@ -325,14 +301,7 @@ const translations = {
     '.pf-submenu a': ['Contabilidad', 'Fiscalidad', 'Auditoría', 'Domiciliación', 'Gestión empresarial', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Bienvenida', 'Creación y modificaciones', 'Nuestros servicios', 'Sobre nosotros', 'Marketing', 'Contacto', 'Portal de clientes', 'Blog', 'Vender en Europa'],
     '.pf-footer__sublinks a': ['Contabilidad', 'Fiscalidad', 'Declaración de impuestos', 'Nóminas', 'Auditoría', 'Domiciliación', 'Gestión empresarial'],
-    '.pf-hero h1': ['¿Por qué elegirnos?'],
     '.pf-hero__lead': ['Desde 2017, nuestros especialistas acompañan a autónomos y pymes en Lausana, Crissier, Ginebra y en toda Suiza (Vaud, Ginebra, Valais, Friburgo, Neuchâtel, Berna, Zúrich, Basilea, Argovia, Zug...).'],
-    '.pf-hero__detail': ['Contables, fiscalistas y gestores de nóminas unen sus competencias para garantizarle un seguimiento cercano, preciso y puntual en la Suiza francófona y germanófona.'],
-    '.pf-hero__benefits li': [
-      'Un equipo dedicado le escucha y le ofrece explicaciones claras y directas.',
-      'Puntualidad garantizada y apoyo sólido ante las inspecciones oficiales.',
-      'Servicio de recogida y digitalización disponible en los cantones francófonos y germanófonos.'
-    ],
     '.pf-hero__actions .pf-button': ['Pide cita'],
     '.pf-hero__actions .pf-text-link': ['Nuestros servicios'],
     '.pf-trust__quote': ['En las finanzas, como en el ajedrez, no existe la suerte. Solo gana la estrategia.'],
@@ -376,7 +345,6 @@ const translations = {
       'Tanto si está cerca de nuestras oficinas (Lausana, Crissier, Ginebra) como en la Suiza germanófona (Zúrich, Basilea, Berna, Argovia, Zug…), conocemos las particularidades cantonales y le atendemos de forma fluida, presencial o a distancia.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Nuestras herramientas'],
-    '.pf-tools .pf-section-heading h2': ['Sus herramientas de contabilidad, facturación y recursos humanos'],
     '.pf-tools__capabilities span': ['Contabilidad digital', 'Facturas QR', 'Gestión de RR. HH.'],
     '.pf-tools__more': ['¡Y mucho más!'],
     '.pf-about h2': ["Su asesoría contable y fiscal en Lausana"],
@@ -428,14 +396,7 @@ const translations = {
     '.pf-submenu a': ['Contabilidade', 'Fiscalidade', 'Auditoria', 'Domiciliação', 'Gestão empresarial', 'Marketing', 'Blogue'],
     '.pf-footer__nav-parent > a': ['Bem-vindo', 'Criação e alterações', 'As nossas ofertas', 'Sobre nós', 'Marketing', 'Contacto', 'Área de cliente', 'Blogue', 'Vender na Europa'],
     '.pf-footer__sublinks a': ['Contabilidade', 'Fiscalidade', 'Declaração de impostos', 'Salários', 'Auditoria', 'Domiciliação', 'Gestão empresarial'],
-    '.pf-hero h1': ['Porquê escolher-nos?'],
     '.pf-hero__lead': ['Desde 2017, os nossos especialistas acompanham trabalhadores independentes e PME em Lausanne, Crissier, Genebra e em toda a Suíça (Vaud, Genebra, Valais, Friburgo, Neuchâtel, Berna, Zurique, Basileia, Argóvia, Zoug...).'],
-    '.pf-hero__detail': ['Contabilistas, especialistas fiscais e gestores de salários unem competências para lhe garantir um acompanhamento humano, preciso e pontual na Suíça francófona e germanófona.'],
-    '.pf-hero__benefits li': [
-      'Uma equipa dedicada ouve-o e dá-lhe explicações claras e diretas.',
-      'Pontualidade garantida e apoio sólido durante os controlos oficiais.',
-      'Serviço de recolha e digitalização disponível nos cantões francófonos e germanófonos.'
-    ],
     '.pf-hero__actions .pf-button': ['Marcar reunião'],
     '.pf-hero__actions .pf-text-link': ['Os nossos serviços'],
     '.pf-trust__quote': ['Em finanças, como no xadrez, o acaso não existe. Só a estratégia vence.'],
@@ -479,7 +440,6 @@ const translations = {
       'Quer esteja perto dos nossos escritórios (Lausanne, Crissier, Genebra) ou na Suíça germanófona (Zurique, Basileia, Berna, Argóvia, Zoug…), conhecemos as especificidades cantonais e asseguramos um acompanhamento fluido, presencial ou à distância.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['As nossas ferramentas'],
-    '.pf-tools .pf-section-heading h2': ['As suas ferramentas de contabilidade, faturação e recursos humanos'],
     '.pf-tools__capabilities span': ['Contabilidade digital', 'Faturas QR', 'Gestão de RH'],
     '.pf-tools__more': ['E muito mais!'],
     '.pf-about h2': ["A sua consultoria contabilística e fiscal em Lausana"],
@@ -531,14 +491,7 @@ const translations = {
     '.pf-submenu a': ['Бухгалтерия', 'Налогообложение', 'Аудит', 'Юридический адрес', 'Управление бизнесом', 'Маркетинг', 'Блог'],
     '.pf-footer__nav-parent > a': ['Главная', 'Создание и изменения компании', 'Наши услуги', 'О нас', 'Маркетинг', 'Контакты', 'Личный кабинет', 'Блог', 'Продажи в Европе'],
     '.pf-footer__sublinks a': ['Бухгалтерия', 'Налогообложение', 'Налоговая декларация', 'Зарплата', 'Аудит', 'Юридический адрес', 'Управление бизнесом'],
-    '.pf-hero h1': ['Почему стоит выбрать нас?'],
     '.pf-hero__lead': ['С 2017 года наши специалисты сопровождают независимых предпринимателей и малые и средние предприятия в Лозанне, Криссье, Женеве и по всей Швейцарии (Во, Женева, Вале, Фрибур, Невшатель, Берн, Цюрих, Базель, Аргау, Цуг...).'],
-    '.pf-hero__detail': ['Бухгалтеры, налоговые консультанты и специалисты по расчёту зарплаты объединяют компетенции, чтобы обеспечить внимательное, точное и своевременное сопровождение во франко- и немецкоязычной Швейцарии.'],
-    '.pf-hero__benefits li': [
-      'Персональная команда выслушает вас и даст ясные, прямые объяснения.',
-      'Гарантированная пунктуальность и надёжная поддержка при официальных проверках.',
-      'Сбор и оцифровка документов во франко- и немецкоязычных кантонах.'
-    ],
     '.pf-hero__actions .pf-button': ['Записаться на встречу'],
     '.pf-hero__actions .pf-text-link': ['Наши услуги'],
     '.pf-trust__quote': ['В финансах, как и в шахматах, случайности не существует. Побеждает только стратегия.'],
@@ -582,7 +535,6 @@ const translations = {
       'Независимо от того, находитесь ли вы рядом с нашими офисами (Лозанна, Криссье, Женева) или в немецкоязычной части Швейцарии (Цюрих, Базель, Берн, Аргау, Цуг…), мы учитываем особенности кантонов и обеспечиваем сопровождение на месте или дистанционно.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Наши инструменты'],
-    '.pf-tools .pf-section-heading h2': ['Инструменты для бухгалтерии, выставления счетов и работы с персоналом'],
     '.pf-tools__capabilities span': ['Цифровой бухгалтерский учёт', 'QR-счета', 'Кадровое управление'],
     '.pf-tools__more': ['И многое другое!'],
     '.pf-about h2': ["Бухгалтерские и налоговые консультации в Лозанне"],

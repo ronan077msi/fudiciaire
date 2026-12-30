@@ -12,7 +12,7 @@ const services = [
   ['Analyse financière et conseil en gestion', 'Nous analysons vos résultats, construisons vos tableaux de bord et préparons vos prévisions financières et vos business plans. Vous disposez de repères pour piloter votre activité.'],
 ];
 
-export const renderAccountingPage = (contactPageUrl) => `
+export const renderAccountingPage = (contactPageUrl, { toolsCarouselMarkup = '' } = {}) => `
   <main class="pf-accounting">
     <section class="pf-accounting-hero" aria-labelledby="pf-accounting-title">
       <div class="container pf-container pf-accounting-split" data-motion-intro>
@@ -72,6 +72,8 @@ export const renderAccountingPage = (contactPageUrl) => `
         <p class="pf-accounting-services__conclusion">Appuyez vos décisions sur des comptes suivis et des prévisions claires.</p>
       </div>
     </section>
+
+    ${toolsCarouselMarkup}
 
     <section class="pf-accounting-section pf-accounting-collection" id="collecte" aria-labelledby="pf-collection-title">
       <div class="container pf-container">

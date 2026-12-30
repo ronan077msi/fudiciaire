@@ -53,7 +53,7 @@ const serviceCard = ({ key, title, image, alt, bullets, wide = false, illustrati
   </article>
 `;
 
-export const renderSalaryPage = (contactPageUrl) => `
+export const renderSalaryPage = (contactPageUrl, { toolsCarouselMarkup = '' } = {}) => `
   <main class="pf-salary-page">
     <section class="pf-salary-hero" aria-labelledby="pf-salary-hero-title">
       <div class="container pf-container">
@@ -135,6 +135,8 @@ export const renderSalaryPage = (contactPageUrl) => `
         </div>
       </div>
     </section>
+
+    ${toolsCarouselMarkup}
 
     <section class="pf-salary-rh pf-salary-section" aria-labelledby="pf-salary-rh-title">
       <div class="container pf-container">
