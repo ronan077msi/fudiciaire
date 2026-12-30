@@ -33,6 +33,25 @@ const translations = {
       'Absolute respect for deadlines and defence of your interests during audits.',
       'Collection and scanning of your documents throughout French- and German-speaking Switzerland.'
     ],
+    '.pf-commitments h2': ['Our commitments for your peace of mind'],
+    '.pf-commitments__list h3': [
+      'An experienced, multidisciplinary team',
+      'Full advice and support during audits (VAT, tax, social insurance, employment and collective labour agreements)',
+      'Close, people-centred support',
+      'Responsiveness and absolute respect for deadlines',
+      'Exclusive client service — Collection, scanning and filing (CHF 45.– per hour instead of CHF 90.–)',
+      'Financial management, analysis and cost optimisation',
+      'Seamless support across Swiss cantons'
+    ],
+    '.pf-commitments__list p': [
+      'Accountants, payroll managers and tax specialists work closely together under one roof. You benefit from a dedicated contact backed by a full team of specialists, ensuring continuity and accuracy in your file at all times.',
+      'You are never alone when dealing with authorities. We know Swiss legal standards and collective labour agreements (CLAs), and actively assist you before, during and after every audit.',
+      'We prioritise listening, availability and clear explanations without unnecessary jargon, building a lasting relationship of trust with every business owner.',
+      'Your annual accounts, VAT statements and tax returns are delivered on time, without you having to follow up. Zero delays, zero penalties.',
+      'No need to sacrifice evenings or weekends to prepare your files or risk fines for late submission. We collect your binders and receipts and provide a dedicated person to scan and automatically file them at the preferential rate of CHF 45.– per hour instead of CHF 90.–. Reserved exclusively for our accounting, payroll and tax clients, this service brings peace of mind without reminders or delays.',
+      'We analyse your expenses, identify potential savings and set up management accounting to improve your profitability and cash flow.',
+      'Whether you are near our offices (Lausanne, Crissier, Geneva) or based in German-speaking Switzerland (Zurich, Basel, Bern, Aargau, Zug…), we understand cantonal requirements and provide smooth support on site or remotely.'
+    ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Our tools'],
     '.pf-tools .pf-section-heading h2': ['Your tools for accounting, invoicing and HR'],
     '.pf-tools__capabilities span': ['Digital accounting', 'QR invoices', 'HR management'],
@@ -114,6 +133,25 @@ const translations = {
       'Ein engagiertes Team, das Ihnen ohne unnötigen Fachjargon zuhört.',
       'Konsequente Einhaltung der Fristen und Wahrung Ihrer Interessen bei Kontrollen.',
       'Abholung und Scannen Ihrer Unterlagen in der gesamten französisch- und deutschsprachigen Schweiz.'
+    ],
+    '.pf-commitments h2': ['Unsere Zusagen für Ihre Sorgenfreiheit'],
+    '.pf-commitments__list h3': [
+      'Ein erfahrenes, multidisziplinäres Team',
+      'Umfassende Beratung und Unterstützung bei Kontrollen (MWST, Steuern, AHV, Arbeit und GAV)',
+      'Nähe und persönliche Betreuung',
+      'Schnelle Reaktion und absolute Termintreue',
+      'Exklusivservice für Kunden — Abholung, Scannen und Ordnen (CHF 45.– pro Stunde statt CHF 90.–)',
+      'Steuerung, Finanzanalyse und Kostenoptimierung',
+      'Kantonsübergreifende Betreuung in der ganzen Schweiz'
+    ],
+    '.pf-commitments__list p': [
+      'Buchhalter, Lohnspezialisten und Steuerexperten arbeiten unter einem Dach Hand in Hand. Sie profitieren von einer festen Ansprechperson und einem ganzen Spezialistenteam im Hintergrund, das die Kontinuität und Genauigkeit Ihres Dossiers jederzeit sicherstellt.',
+      'Sie stehen den Behörden nie allein gegenüber. Wir kennen die Schweizer Rechtsvorschriften und Gesamtarbeitsverträge (GAV) und unterstützen Sie aktiv vor, während und nach jeder Kontrolle.',
+      'Wir setzen auf Zuhören, gute Erreichbarkeit und klare Erklärungen ohne unnötigen Fachjargon, um mit jeder Geschäftsleitung eine dauerhafte Vertrauensbeziehung aufzubauen.',
+      'Ihre Jahresabschlüsse, MWST-Abrechnungen und Steuererklärungen liefern wir pünktlich, ohne dass Sie nachfragen müssen. Keine Verspätung, keine Busse.',
+      'Sie müssen weder Abende noch Wochenenden für Ihre Unterlagen opfern oder wegen verspäteter Einreichung Bussen riskieren. Wir holen Ihre Ordner und Belege ab und stellen Ihnen eine zuständige Person für das Scannen und automatische Ordnen zum Vorzugspreis von CHF 45.– pro Stunde statt CHF 90.– zur Verfügung. Dieses Angebot gilt ausschliesslich für unsere Buchhaltungs-, Lohn- und Steuerkunden und sorgt für eine entspannte Betreuung ohne Erinnerungen und Verspätungen.',
+      'Wir analysieren Ihre Kosten, ermitteln mögliche Einsparungen und richten eine Kostenrechnung ein, um Ihre Rentabilität und Liquidität zu verbessern.',
+      'Ob Sie in der Nähe unserer Büros (Lausanne, Crissier, Genf) oder in der Deutschschweiz (Zürich, Basel, Bern, Aargau, Zug …) ansässig sind: Wir kennen die kantonalen Besonderheiten und betreuen Sie vor Ort oder aus der Ferne.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Unsere Tools'],
     '.pf-tools .pf-section-heading h2': ['Ihre Werkzeuge für Buchhaltung, Rechnungsstellung und Personal'],
@@ -197,6 +235,25 @@ const translations = {
       'Rispetto assoluto delle scadenze e tutela dei vostri interessi durante i controlli.',
       'Ritiro e scansione dei vostri documenti in tutta la Svizzera francofona e germanofona.'
     ],
+    '.pf-commitments h2': ['I nostri impegni per la vostra tranquillità'],
+    '.pf-commitments__list h3': [
+      'Un team esperto e multidisciplinare',
+      'Consulenza e sostegno completo in caso di controlli (IVA, fiscalità, AVS, lavoro e CCL)',
+      'Vicinanza e approccio umano',
+      'Reattività e rispetto assoluto delle scadenze',
+      'Servizio esclusivo per i clienti — Raccolta, scansione e archiviazione (CHF 45.–/ora invece di CHF 90.–)',
+      'Gestione, analisi finanziaria e ottimizzazione dei costi',
+      'Gestione senza frontiere tra i cantoni svizzeri'
+    ],
+    '.pf-commitments__list p': [
+      'Contabili, responsabili paghe e fiscalisti lavorano fianco a fianco sotto lo stesso tetto. Avrete un referente dedicato affiancato da un team completo di specialisti, che garantisce continuità e precisione nella gestione della vostra pratica in ogni circostanza.',
+      'Non sarete mai soli di fronte alle amministrazioni. Conosciamo le norme legali svizzere e i contratti collettivi di lavoro (CCL) e vi assistiamo attivamente prima, durante e dopo ogni controllo.',
+      'Privilegiamo l’ascolto, la disponibilità e spiegazioni chiare, senza gergo inutile, per costruire un rapporto di fiducia duraturo con ogni imprenditore.',
+      'I vostri bilanci, rendiconti IVA e dichiarazioni vengono consegnati in tempo, senza che dobbiate sollecitarci. Zero ritardi, zero sanzioni.',
+      'Non dovrete sacrificare le vostre serate o i fine settimana per preparare i dossier, né rischiare multe per ritardi. Raccogliamo raccoglitori e ricevute e mettiamo a disposizione una persona dedicata alla scansione e all’archiviazione automatica al prezzo preferenziale di CHF 45.–/ora invece di CHF 90.–. Il vantaggio è riservato ai clienti di contabilità, salari e fiscalità, per una gestione serena, senza solleciti né ritardi.',
+      'Analizziamo i vostri costi, individuiamo possibili risparmi e impostiamo una contabilità analitica per migliorare redditività e liquidità.',
+      'Che siate vicino ai nostri uffici (Losanna, Crissier, Ginevra) o nella Svizzera tedesca (Zurigo, Basilea, Berna, Argovia, Zugo…), conosciamo le specificità cantonali e vi seguiamo sul posto o a distanza.'
+    ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['I nostri strumenti'],
     '.pf-tools .pf-section-heading h2': ['I vostri strumenti per contabilità, fatturazione e risorse umane'],
     '.pf-tools__capabilities span': ['Contabilità digitale', 'Fatture QR', 'Gestione HR'],
@@ -274,6 +331,25 @@ const translations = {
       'Un equipo dedicado que le escucha, sin jerga innecesaria.',
       'Respeto absoluto de los plazos y defensa de sus intereses durante las inspecciones.',
       'Recogida y escaneo de sus documentos en toda la Suiza francófona y germanófona.'
+    ],
+    '.pf-commitments h2': ['Nuestros compromisos para su tranquilidad'],
+    '.pf-commitments__list h3': [
+      'Un equipo experimentado y multidisciplinar',
+      'Asesoramiento y apoyo total durante las inspecciones (IVA, fiscalidad, AVS, trabajo y convenios colectivos)',
+      'Cercanía y trato humano',
+      'Rapidez y respeto absoluto de los plazos',
+      'Servicio exclusivo para clientes — Recogida, escaneo y clasificación (CHF 45.– por hora en lugar de CHF 90.–)',
+      'Gestión, análisis financiero y optimización de costes',
+      'Gestión sin fronteras entre los cantones suizos'
+    ],
+    '.pf-commitments__list p': [
+      'Contables, gestores de nóminas y fiscalistas trabajan en equipo bajo un mismo techo. Tendrá una persona de contacto dedicada, respaldada por un equipo completo de especialistas que garantiza la continuidad y precisión de su expediente en cualquier circunstancia.',
+      'Nunca estará solo frente a las administraciones. Conocemos la normativa suiza y los convenios colectivos de trabajo, y le asistimos activamente antes, durante y después de cada inspección.',
+      'Priorizamos la escucha, la disponibilidad y las explicaciones claras, sin jerga innecesaria, para construir una relación de confianza duradera con cada empresario.',
+      'Sus cierres contables, liquidaciones de IVA y declaraciones se entregan a tiempo, sin que tenga que reclamarlos. Cero retrasos, cero sanciones.',
+      'Ya no tendrá que sacrificar sus tardes o fines de semana para preparar los expedientes ni arriesgarse a multas por retrasos. Recogemos sus archivadores y recibos y ponemos a su disposición una persona dedicada al escaneo y la clasificación automática por una tarifa preferente de CHF 45.– por hora en lugar de CHF 90.–. Esta ventaja está reservada a nuestros clientes de contabilidad, nóminas y fiscalidad para ofrecerles una gestión tranquila, sin recordatorios ni retrasos.',
+      'Analizamos sus gastos, identificamos posibles ahorros e implantamos una contabilidad analítica para mejorar su rentabilidad y tesorería.',
+      'Tanto si está cerca de nuestras oficinas (Lausana, Crissier, Ginebra) como en la Suiza germanófona (Zúrich, Basilea, Berna, Argovia, Zug…), conocemos las particularidades cantonales y le atendemos de forma fluida, presencial o a distancia.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Nuestras herramientas'],
     '.pf-tools .pf-section-heading h2': ['Sus herramientas de contabilidad, facturación y recursos humanos'],
@@ -353,6 +429,25 @@ const translations = {
       'Respeito absoluto pelos prazos e defesa dos seus interesses durante os controlos.',
       'Recolha e digitalização dos seus documentos em toda a Suíça francófona e germanófona.'
     ],
+    '.pf-commitments h2': ['Os nossos compromissos para a sua tranquilidade'],
+    '.pf-commitments__list h3': [
+      'Uma equipa experiente e multidisciplinar',
+      'Aconselhamento e apoio total em caso de inspeção (IVA, fiscalidade, AVS, trabalho e CCT)',
+      'Proximidade e abordagem humana',
+      'Rapidez e respeito absoluto pelos prazos',
+      'Serviço exclusivo para clientes — Recolha, digitalização e organização (CHF 45.– por hora em vez de CHF 90.–)',
+      'Gestão, análise financeira e otimização de custos',
+      'Gestão sem fronteiras entre os cantões suíços'
+    ],
+    '.pf-commitments__list p': [
+      'Contabilistas, gestores de salários e especialistas fiscais trabalham em conjunto sob o mesmo teto. Beneficia de um interlocutor dedicado, apoiado por uma equipa completa de especialistas que assegura a continuidade e a precisão do seu processo em qualquer circunstância.',
+      'Nunca está sozinho perante as administrações. Conhecemos as normas legais suíças e as convenções coletivas de trabalho (CCT), e assistimos ativamente antes, durante e depois de cada inspeção.',
+      'Privilegiamos a escuta, a disponibilidade e as explicações claras, sem jargão desnecessário, para construir uma relação de confiança duradoura com cada empresário.',
+      'Os seus encerramentos de contas, declarações de IVA e declarações fiscais são entregues a tempo, sem necessidade de nos cobrar. Zero atrasos, zero penalizações.',
+      'Não precisa de sacrificar as noites ou os fins de semana para preparar os seus processos, nem de arriscar multas por atraso. Recolhemos as suas pastas e recibos e disponibilizamos uma pessoa dedicada à digitalização e organização automática à tarifa preferencial de CHF 45.– por hora em vez de CHF 90.–. A vantagem é exclusiva para clientes de contabilidade, salários e fiscalidade, para uma gestão tranquila, sem lembretes nem atrasos.',
+      'Analisamos os seus custos, identificamos poupanças possíveis e implementamos contabilidade analítica para melhorar a rentabilidade e a tesouraria.',
+      'Quer esteja perto dos nossos escritórios (Lausanne, Crissier, Genebra) ou na Suíça germanófona (Zurique, Basileia, Berna, Argóvia, Zoug…), conhecemos as especificidades cantonais e asseguramos um acompanhamento fluido, presencial ou à distância.'
+    ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['As nossas ferramentas'],
     '.pf-tools .pf-section-heading h2': ['As suas ferramentas de contabilidade, faturação e recursos humanos'],
     '.pf-tools__capabilities span': ['Contabilidade digital', 'Faturas QR', 'Gestão de RH'],
@@ -430,6 +525,25 @@ const translations = {
       'Выделенная команда выслушает вас без лишнего профессионального жаргона.',
       'Строгое соблюдение сроков и защита ваших интересов во время проверок.',
       'Сбор и сканирование ваших документов во франко- и немецкоязычных регионах Швейцарии.'
+    ],
+    '.pf-commitments h2': ['Наши обязательства для вашего спокойствия'],
+    '.pf-commitments__list h3': [
+      'Опытная многопрофильная команда',
+      'Полная консультационная поддержка при проверках (НДС, налоги, AVS, трудовые вопросы и коллективные договоры)',
+      'Близость и человеческий подход',
+      'Оперативность и строгое соблюдение сроков',
+      'Эксклюзивный сервис для клиентов — сбор, сканирование и сортировка (CHF 45.– в час вместо CHF 90.–)',
+      'Управление, финансовый анализ и оптимизация затрат',
+      'Сопровождение во всех кантонах Швейцарии'
+    ],
+    '.pf-commitments__list p': [
+      'Бухгалтеры, специалисты по расчёту зарплаты и налоговые консультанты работают вместе в одном офисе. У вас будет персональный специалист и команда экспертов, которые обеспечивают непрерывность и точность ведения вашего дела в любой ситуации.',
+      'Вы не останетесь один на один с государственными органами. Мы знаем швейцарские законодательные нормы и коллективные трудовые договоры и активно помогаем вам до, во время и после каждой проверки.',
+      'Мы уделяем внимание общению, доступности и понятным объяснениям без лишнего жаргона, чтобы выстроить прочные доверительные отношения с каждым руководителем.',
+      'Годовая отчётность, расчёты по НДС и декларации будут готовы в срок, без напоминаний с вашей стороны. Никаких задержек и штрафов.',
+      'Вам больше не придётся жертвовать вечерами и выходными ради подготовки документов или рисковать штрафами за просрочку. Мы заберём папки и чеки и предоставим специалиста для сканирования и автоматической сортировки по специальной цене CHF 45.– в час вместо CHF 90.–. Услуга доступна только нашим клиентам по бухгалтерии, зарплате и налогам — для спокойного ведения дел без напоминаний и задержек.',
+      'Мы анализируем расходы, находим возможности для экономии и внедряем аналитический учёт, чтобы повысить рентабельность и улучшить денежный поток.',
+      'Независимо от того, находитесь ли вы рядом с нашими офисами (Лозанна, Криссье, Женева) или в немецкоязычной части Швейцарии (Цюрих, Базель, Берн, Аргау, Цуг…), мы учитываем особенности кантонов и обеспечиваем сопровождение на месте или дистанционно.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Наши инструменты'],
     '.pf-tools .pf-section-heading h2': ['Инструменты для бухгалтерии, выставления счетов и работы с персоналом'],

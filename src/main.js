@@ -575,6 +575,44 @@ appRoot.innerHTML = `
       </div>
     </section>
 
+    <section class="pf-commitments pf-section" aria-labelledby="pf-commitments-title">
+      <div class="container pf-container">
+        <div class="pf-commitments__heading">
+          <h2 id="pf-commitments-title">Nos engagements pour votre tranquillité d'esprit</h2>
+        </div>
+        <ol class="pf-commitments__list">
+          <li>
+            <h3>Une équipe expérimentée et multidisciplinaire</h3>
+            <p>Comptables, gestionnaires de salaires et fiscalistes travaillent main dans la main sous un même toit. Vous bénéficiez d'un interlocuteur dédié appuyé par une équipe complète de spécialistes qui assurent la continuité et la précision de votre dossier en toute circonstance.</p>
+          </li>
+          <li>
+            <h3>Conseil et soutien total en cas de contrôle (TVA, fiscal, AVS, travail &amp; CCT)</h3>
+            <p>Vous n'êtes jamais seul face aux administrations. Nous maîtrisons les normes légales suisses et les Conventions Collectives de Travail (CCT), et nous vous assistons activement avant, pendant et après chaque contrôle.</p>
+          </li>
+          <li>
+            <h3>Proximité et approche humaine</h3>
+            <p>Nous privilégions l'écoute, la disponibilité et des explications claires, sans jargon inutile, pour bâtir une relation de confiance durable avec chaque dirigeant.</p>
+          </li>
+          <li>
+            <h3>Réactivité et respect absolu des délais</h3>
+            <p>Vos bouclements, décomptes TVA et déclarations sont livrés à temps, sans relance de votre part. Zéro retard, zéro pénalité.</p>
+          </li>
+          <li>
+            <h3>Service exclusif clients — Collecte, scannage &amp; classement (CHF 45.– / heure au lieu de CHF 90.–)</h3>
+            <p>Plus besoin de sacrifier vos soirées ou vos week-ends pour préparer vos dossiers, ni de risquer des amendes pour retard. Afin de vous aider concrètement, nous collectons vos classeurs et tickets et mettons une personne dédiée à votre disposition pour le scannage et le classement automatique au tarif préférentiel de CHF 45.– / heure (au lieu de CHF 90.–). Avantage réservé exclusivement à nos clients comptabilité, salaires et fiscalité pour vous garantir une gestion sereine, sans rappel et sans retard.</p>
+          </li>
+          <li>
+            <h3>Pilotage, analyse financière et optimisation des coûts</h3>
+            <p>Pour aller plus loin, nous analysons vos charges, identifions les économies possibles et mettons en place une comptabilité analytique afin d'améliorer votre rentabilité et votre trésorerie.</p>
+          </li>
+          <li>
+            <h3>Une gestion sans frontières à travers les cantons suisses</h3>
+            <p>Que vous soyez à proximité de nos bureaux (Lausanne, Crissier, Genève) ou basés en Suisse alémanique (Zurich, Bâle, Berne, Argovie, Zoug...), nous maîtrisons les spécificités cantonales et assurons un suivi fluide sur place ou à distance.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="pf-expertise pf-section" id="expertises" aria-labelledby="pf-expertise-title">
       <div class="container pf-container">
         <div class="pf-section-heading text-center">

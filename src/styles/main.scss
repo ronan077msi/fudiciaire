@@ -514,7 +514,7 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 // Services
 .pf-expertise { background: var(--pf-ivory); }
 .pf-section-heading { max-width: 790px; margin: 0 auto clamp(2rem, 4vw, 3rem); }
-.pf-section-heading h2, .pf-cta h2 {
+.pf-section-heading h2, .pf-cta h2, .pf-commitments__heading h2 {
   color: var(--pf-charcoal);
   font-family: var(--pf-font-family);
   font-size: clamp(2.2rem, 3.5vw, 3.35rem);
@@ -609,9 +609,58 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   content: "";
 }
 
+.pf-commitments { background: var(--pf-ivory); }
+.pf-commitments__heading {
+  max-width: 900px;
+  margin: 0 auto clamp(2.5rem, 4vw, 3.5rem);
+  text-align: center;
+}
+.pf-commitments__heading h2 { margin: 0; text-wrap: balance; }
+.pf-commitments__list {
+  counter-reset: pf-commitment;
+  margin: 0;
+  border-block: 1px solid var(--pf-border);
+  padding: 0;
+  list-style: none;
+}
+.pf-commitments__list > li {
+  counter-increment: pf-commitment;
+  display: grid;
+  grid-template-columns: minmax(2.75rem, 0.12fr) minmax(15rem, 0.85fr) minmax(0, 2.2fr);
+  gap: clamp(1rem, 2.2vw, 2rem);
+  align-items: start;
+  border-bottom: 1px solid var(--pf-border);
+  padding-block: 1.6rem;
+}
+.pf-commitments__list > li:last-child { border-bottom: 0; }
+.pf-commitments__list > li::before {
+  padding-top: 0.15rem;
+  color: var(--pf-burgundy);
+  content: counter(pf-commitment, decimal-leading-zero);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.pf-commitments__list h3 {
+  margin: 0;
+  color: var(--pf-charcoal);
+  font-family: var(--pf-font-family);
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pf-commitments__list p { margin: 0; color: var(--pf-text-muted); line-height: 1.7; }
+
 @media (max-width: 767.98px) {
   .pf-why-choose__layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .pf-why-choose__photo { aspect-ratio: 16 / 10; }
+  .pf-commitments__list > li {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.4rem 1rem;
+    padding-block: 1.4rem;
+  }
+  .pf-commitments__list h3,
+  .pf-commitments__list p { grid-column: 2; }
 }
 
 // Outils numériques
