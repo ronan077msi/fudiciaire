@@ -8,7 +8,7 @@ const translations = {
     '.pf-submenu a': ['Accounting', 'Taxation', 'Audit', 'Domiciliation', 'Business management', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Welcome', 'Company formation and changes', 'Our offers', 'About us', 'Marketing', 'Contact', 'Client portal', 'Blog', 'Sell in Europe'],
     '.pf-footer__sublinks a': ['Accounting', 'Taxation', 'Tax return', 'Payroll', 'Audit', 'Domiciliation', 'Business management'],
-    '.pf-hero__lead': ['Since 2017, our specialists have supported independent professionals and SMEs in Lausanne, Crissier, Geneva and throughout Switzerland (Vaud, Geneva, Valais, Fribourg, Neuchâtel, Bern, Zurich, Basel, Aargau, Zug...).'],
+    '.pf-hero__lead': ['<strong>Since 2017,</strong> our specialists have supported independent professionals and SMEs in Lausanne, Crissier, Geneva and throughout Switzerland (Vaud, Geneva, Valais, Fribourg, Neuchâtel, Bern, Zurich, Basel, Aargau, Zug...).'],
     '.pf-hero__actions .pf-button': ['Book an appointment'],
     '.pf-hero__actions .pf-text-link': ['Our services'],
     '.pf-trust__quote': ['In finance, as in chess, chance does not exist. Only strategy wins.'],
@@ -22,19 +22,10 @@ const translations = {
       'We analyse your financial data and explain what drives your results. You have figures you can use to run your business.',
       'We prepare QR invoices with your logo and set up the agreed software to organise your billing.'
     ],
-    '.pf-why-choose h2': ['Why choose us?'],
-    '.pf-why-choose__paragraph': [
-      'Since 2017, our multidisciplinary team has supported independent professionals and SMEs in Lausanne, Crissier, Geneva and across Switzerland.',
-      'Accountants, tax specialists and payroll managers combine their expertise to provide rigorous, personal and timely support—from the Lake Geneva region to Zurich.'
-    ],
-    '.pf-why-choose__benefits li': [
-      'A dedicated team that listens to you, without unnecessary jargon.',
-      'Absolute respect for deadlines and defence of your interests during audits.',
-      'Collection and scanning of your documents throughout French- and German-speaking Switzerland.'
-    ],
     '.pf-commitments h2': ['Our commitments for your peace of mind'],
+    '.pf-hero__team-title': ['An experienced, multidisciplinary team'],
+    '.pf-hero__team-copy': ['Accountants, payroll managers and tax specialists work closely together under one roof. You benefit from a dedicated contact backed by a full team of specialists, ensuring continuity and accuracy in your file at all times.'],
     '.pf-commitments__list h3': [
-      'An experienced, multidisciplinary team',
       'Full advice and support during audits (VAT, tax, social insurance, employment and collective labour agreements)',
       'Close, people-centred support',
       'Responsiveness and absolute respect for deadlines',
@@ -43,7 +34,6 @@ const translations = {
       'Seamless support across Swiss cantons'
     ],
     '.pf-commitments__list p': [
-      'Accountants, payroll managers and tax specialists work closely together under one roof. You benefit from a dedicated contact backed by a full team of specialists, ensuring continuity and accuracy in your file at all times.',
       'You are never alone when dealing with authorities. We know Swiss legal standards and collective labour agreements (CLAs), and actively assist you before, during and after every audit.',
       'We prioritise listening, availability and clear explanations without unnecessary jargon, building a lasting relationship of trust with every business owner.',
       'Your annual accounts, VAT statements and tax returns are delivered on time, without you having to follow up. Zero delays, zero penalties.',
@@ -107,7 +97,7 @@ const translations = {
     '.pf-submenu a': ['Buchhaltung', 'Steuern', 'Revision', 'Domizilierung', 'Unternehmensführung', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Willkommen', 'Gründung und Änderungen', 'Unsere Angebote', 'Über uns', 'Marketing', 'Kontakt', 'Kundenportal', 'Blog', 'In Europa verkaufen'],
     '.pf-footer__sublinks a': ['Buchhaltung', 'Steuern', 'Steuererklärung', 'Lohnbuchhaltung', 'Revision', 'Domizilierung', 'Unternehmensführung'],
-    '.pf-hero__lead': ['Seit 2017 begleiten unsere Spezialisten Selbstständige und KMU in Lausanne, Crissier, Genf und in der ganzen Schweiz (Waadt, Genf, Wallis, Freiburg, Neuenburg, Bern, Zürich, Basel, Aargau, Zug...).'],
+    '.pf-hero__lead': ['<strong>Seit 2017</strong> begleiten unsere Spezialisten Selbstständige und KMU in Lausanne, Crissier, Genf und in der ganzen Schweiz (Waadt, Genf, Wallis, Freiburg, Neuenburg, Bern, Zürich, Basel, Aargau, Zug...).'],
     '.pf-hero__actions .pf-button': ['Termin vereinbaren'],
     '.pf-hero__actions .pf-text-link': ['Unsere Leistungen'],
     '.pf-trust__quote': ['In der Finanzwelt wie im Schach gibt es keinen Zufall. Nur Strategie gewinnt.'],
@@ -121,19 +111,10 @@ const translations = {
       'Wir analysieren Ihre Finanzdaten und erklären, was Ihre Ergebnisse beeinflusst. Damit haben Sie eine Grundlage für die Unternehmensführung.',
       'Wir erstellen QR-Rechnungen mit Ihrem Logo und richten die vereinbarte Software zur Organisation Ihrer Rechnungsstellung ein.'
     ],
-    '.pf-why-choose h2': ['Warum sollten Sie uns wählen?'],
-    '.pf-why-choose__paragraph': [
-      'Seit 2017 begleitet unser multidisziplinäres Team Selbstständige und KMU in Lausanne, Crissier, Genf und in der ganzen Schweiz.',
-      'Buchhalter, Steuerfachleute und Lohnverwalter bündeln ihre Kompetenzen für eine sorgfältige, persönliche und pünktliche Betreuung – vom Genferseegebiet bis nach Zürich.'
-    ],
-    '.pf-why-choose__benefits li': [
-      'Ein engagiertes Team, das Ihnen ohne unnötigen Fachjargon zuhört.',
-      'Konsequente Einhaltung der Fristen und Wahrung Ihrer Interessen bei Kontrollen.',
-      'Abholung und Scannen Ihrer Unterlagen in der gesamten französisch- und deutschsprachigen Schweiz.'
-    ],
     '.pf-commitments h2': ['Unsere Zusagen für Ihre Sorgenfreiheit'],
+    '.pf-hero__team-title': ['Ein erfahrenes, multidisziplinäres Team'],
+    '.pf-hero__team-copy': ['Buchhalter, Lohnspezialisten und Steuerexperten arbeiten unter einem Dach Hand in Hand. Sie profitieren von einer festen Ansprechperson und einem ganzen Spezialistenteam im Hintergrund, das die Kontinuität und Genauigkeit Ihres Dossiers jederzeit sicherstellt.'],
     '.pf-commitments__list h3': [
-      'Ein erfahrenes, multidisziplinäres Team',
       'Umfassende Beratung und Unterstützung bei Kontrollen (MWST, Steuern, AHV, Arbeit und GAV)',
       'Nähe und persönliche Betreuung',
       'Schnelle Reaktion und absolute Termintreue',
@@ -142,7 +123,6 @@ const translations = {
       'Kantonsübergreifende Betreuung in der ganzen Schweiz'
     ],
     '.pf-commitments__list p': [
-      'Buchhalter, Lohnspezialisten und Steuerexperten arbeiten unter einem Dach Hand in Hand. Sie profitieren von einer festen Ansprechperson und einem ganzen Spezialistenteam im Hintergrund, das die Kontinuität und Genauigkeit Ihres Dossiers jederzeit sicherstellt.',
       'Sie stehen den Behörden nie allein gegenüber. Wir kennen die Schweizer Rechtsvorschriften und Gesamtarbeitsverträge (GAV) und unterstützen Sie aktiv vor, während und nach jeder Kontrolle.',
       'Wir setzen auf Zuhören, gute Erreichbarkeit und klare Erklärungen ohne unnötigen Fachjargon, um mit jeder Geschäftsleitung eine dauerhafte Vertrauensbeziehung aufzubauen.',
       'Ihre Jahresabschlüsse, MWST-Abrechnungen und Steuererklärungen liefern wir pünktlich, ohne dass Sie nachfragen müssen. Keine Verspätung, keine Busse.',
@@ -206,7 +186,7 @@ const translations = {
     '.pf-submenu a': ['Contabilità', 'Fiscalità', 'Revisione', 'Domiciliazione', 'Gestione aziendale', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Benvenuti', 'Costituzione e modifiche', 'Le nostre offerte', 'Chi siamo', 'Marketing', 'Contatti', 'Area clienti', 'Blog', 'Vendere in Europa'],
     '.pf-footer__sublinks a': ['Contabilità', 'Fiscalità', 'Dichiarazione dei redditi', 'Salari', 'Revisione', 'Domiciliazione', 'Gestione aziendale'],
-    '.pf-hero__lead': ['Dal 2017, i nostri specialisti accompagnano lavoratori indipendenti e PMI a Losanna, Crissier, Ginevra e in tutta la Svizzera (Vaud, Ginevra, Vallese, Friburgo, Neuchâtel, Berna, Zurigo, Basilea, Argovia, Zugo...).'],
+    '.pf-hero__lead': ['<strong>Dal 2017,</strong> i nostri specialisti accompagnano lavoratori indipendenti e PMI a Losanna, Crissier, Ginevra e in tutta la Svizzera (Vaud, Ginevra, Vallese, Friburgo, Neuchâtel, Berna, Zurigo, Basilea, Argovia, Zugo...).'],
     '.pf-hero__actions .pf-button': ['Fissa un appuntamento'],
     '.pf-hero__actions .pf-text-link': ['I nostri servizi'],
     '.pf-trust__quote': ['In finanza, come negli scacchi, la fortuna non esiste. Vince solo la strategia.'],
@@ -220,19 +200,10 @@ const translations = {
       'Analizziamo i vostri dati finanziari e vi spieghiamo cosa incide sui risultati. Avete riferimenti per dirigere la vostra impresa.',
       'Prepariamo le fatture QR con il vostro logo e configuriamo i software concordati per organizzare la fatturazione.'
     ],
-    '.pf-why-choose h2': ['Perché scegliere noi?'],
-    '.pf-why-choose__paragraph': [
-      'Dal 2017, il nostro team multidisciplinare accompagna lavoratori indipendenti e PMI a Losanna, Crissier, Ginevra e in tutta la Svizzera.',
-      'Contabili, fiscalisti e responsabili paghe uniscono le loro competenze per offrirvi una gestione rigorosa, attenta e puntuale, dall’Arco lemanico fino a Zurigo.'
-    ],
-    '.pf-why-choose__benefits li': [
-      'Un team dedicato che vi ascolta, senza gergo inutile.',
-      'Rispetto assoluto delle scadenze e tutela dei vostri interessi durante i controlli.',
-      'Ritiro e scansione dei vostri documenti in tutta la Svizzera francofona e germanofona.'
-    ],
     '.pf-commitments h2': ['I nostri impegni per la vostra tranquillità'],
+    '.pf-hero__team-title': ['Un team esperto e multidisciplinare'],
+    '.pf-hero__team-copy': ['Contabili, responsabili paghe e fiscalisti lavorano fianco a fianco sotto lo stesso tetto. Avrete un referente dedicato affiancato da un team completo di specialisti, che garantisce continuità e precisione nella gestione della vostra pratica in ogni circostanza.'],
     '.pf-commitments__list h3': [
-      'Un team esperto e multidisciplinare',
       'Consulenza e sostegno completo in caso di controlli (IVA, fiscalità, AVS, lavoro e CCL)',
       'Vicinanza e approccio umano',
       'Reattività e rispetto assoluto delle scadenze',
@@ -241,7 +212,6 @@ const translations = {
       'Gestione senza frontiere tra i cantoni svizzeri'
     ],
     '.pf-commitments__list p': [
-      'Contabili, responsabili paghe e fiscalisti lavorano fianco a fianco sotto lo stesso tetto. Avrete un referente dedicato affiancato da un team completo di specialisti, che garantisce continuità e precisione nella gestione della vostra pratica in ogni circostanza.',
       'Non sarete mai soli di fronte alle amministrazioni. Conosciamo le norme legali svizzere e i contratti collettivi di lavoro (CCL) e vi assistiamo attivamente prima, durante e dopo ogni controllo.',
       'Privilegiamo l’ascolto, la disponibilità e spiegazioni chiare, senza gergo inutile, per costruire un rapporto di fiducia duraturo con ogni imprenditore.',
       'I vostri bilanci, rendiconti IVA e dichiarazioni vengono consegnati in tempo, senza che dobbiate sollecitarci. Zero ritardi, zero sanzioni.',
@@ -301,7 +271,7 @@ const translations = {
     '.pf-submenu a': ['Contabilidad', 'Fiscalidad', 'Auditoría', 'Domiciliación', 'Gestión empresarial', 'Marketing', 'Blog'],
     '.pf-footer__nav-parent > a': ['Bienvenida', 'Creación y modificaciones', 'Nuestros servicios', 'Sobre nosotros', 'Marketing', 'Contacto', 'Portal de clientes', 'Blog', 'Vender en Europa'],
     '.pf-footer__sublinks a': ['Contabilidad', 'Fiscalidad', 'Declaración de impuestos', 'Nóminas', 'Auditoría', 'Domiciliación', 'Gestión empresarial'],
-    '.pf-hero__lead': ['Desde 2017, nuestros especialistas acompañan a autónomos y pymes en Lausana, Crissier, Ginebra y en toda Suiza (Vaud, Ginebra, Valais, Friburgo, Neuchâtel, Berna, Zúrich, Basilea, Argovia, Zug...).'],
+    '.pf-hero__lead': ['<strong>Desde 2017,</strong> nuestros especialistas acompañan a autónomos y pymes en Lausana, Crissier, Ginebra y en toda Suiza (Vaud, Ginebra, Valais, Friburgo, Neuchâtel, Berna, Zúrich, Basilea, Argovia, Zug...).'],
     '.pf-hero__actions .pf-button': ['Pide cita'],
     '.pf-hero__actions .pf-text-link': ['Nuestros servicios'],
     '.pf-trust__quote': ['En las finanzas, como en el ajedrez, no existe la suerte. Solo gana la estrategia.'],
@@ -315,19 +285,10 @@ const translations = {
       'Analizamos sus datos financieros y le explicamos qué influye en sus resultados. Así dispone de referencias para dirigir su empresa.',
       'Preparamos facturas QR con su logotipo y configuramos el software acordado para organizar su facturación.'
     ],
-    '.pf-why-choose h2': ['¿Por qué elegirnos?'],
-    '.pf-why-choose__paragraph': [
-      'Desde 2017, nuestro equipo multidisciplinar acompaña a autónomos y pymes en Lausana, Crissier, Ginebra y en toda Suiza.',
-      'Contables, fiscalistas y gestores de nóminas unen sus competencias para ofrecer una gestión rigurosa, cercana y puntual, desde la región del lago Lemán hasta Zúrich.'
-    ],
-    '.pf-why-choose__benefits li': [
-      'Un equipo dedicado que le escucha, sin jerga innecesaria.',
-      'Respeto absoluto de los plazos y defensa de sus intereses durante las inspecciones.',
-      'Recogida y escaneo de sus documentos en toda la Suiza francófona y germanófona.'
-    ],
     '.pf-commitments h2': ['Nuestros compromisos para su tranquilidad'],
+    '.pf-hero__team-title': ['Un equipo experimentado y multidisciplinar'],
+    '.pf-hero__team-copy': ['Contables, gestores de nóminas y fiscalistas trabajan en equipo bajo un mismo techo. Tendrá una persona de contacto dedicada, respaldada por un equipo completo de especialistas que garantiza la continuidad y precisión de su expediente en cualquier circunstancia.'],
     '.pf-commitments__list h3': [
-      'Un equipo experimentado y multidisciplinar',
       'Asesoramiento y apoyo total durante las inspecciones (IVA, fiscalidad, AVS, trabajo y convenios colectivos)',
       'Cercanía y trato humano',
       'Rapidez y respeto absoluto de los plazos',
@@ -336,7 +297,6 @@ const translations = {
       'Gestión sin fronteras entre los cantones suizos'
     ],
     '.pf-commitments__list p': [
-      'Contables, gestores de nóminas y fiscalistas trabajan en equipo bajo un mismo techo. Tendrá una persona de contacto dedicada, respaldada por un equipo completo de especialistas que garantiza la continuidad y precisión de su expediente en cualquier circunstancia.',
       'Nunca estará solo frente a las administraciones. Conocemos la normativa suiza y los convenios colectivos de trabajo, y le asistimos activamente antes, durante y después de cada inspección.',
       'Priorizamos la escucha, la disponibilidad y las explicaciones claras, sin jerga innecesaria, para construir una relación de confianza duradera con cada empresario.',
       'Sus cierres contables, liquidaciones de IVA y declaraciones se entregan a tiempo, sin que tenga que reclamarlos. Cero retrasos, cero sanciones.',
@@ -396,7 +356,7 @@ const translations = {
     '.pf-submenu a': ['Contabilidade', 'Fiscalidade', 'Auditoria', 'Domiciliação', 'Gestão empresarial', 'Marketing', 'Blogue'],
     '.pf-footer__nav-parent > a': ['Bem-vindo', 'Criação e alterações', 'As nossas ofertas', 'Sobre nós', 'Marketing', 'Contacto', 'Área de cliente', 'Blogue', 'Vender na Europa'],
     '.pf-footer__sublinks a': ['Contabilidade', 'Fiscalidade', 'Declaração de impostos', 'Salários', 'Auditoria', 'Domiciliação', 'Gestão empresarial'],
-    '.pf-hero__lead': ['Desde 2017, os nossos especialistas acompanham trabalhadores independentes e PME em Lausanne, Crissier, Genebra e em toda a Suíça (Vaud, Genebra, Valais, Friburgo, Neuchâtel, Berna, Zurique, Basileia, Argóvia, Zoug...).'],
+    '.pf-hero__lead': ['<strong>Desde 2017,</strong> os nossos especialistas acompanham trabalhadores independentes e PME em Lausanne, Crissier, Genebra e em toda a Suíça (Vaud, Genebra, Valais, Friburgo, Neuchâtel, Berna, Zurique, Basileia, Argóvia, Zoug...).'],
     '.pf-hero__actions .pf-button': ['Marcar reunião'],
     '.pf-hero__actions .pf-text-link': ['Os nossos serviços'],
     '.pf-trust__quote': ['Em finanças, como no xadrez, o acaso não existe. Só a estratégia vence.'],
@@ -410,19 +370,10 @@ const translations = {
       'Analisamos os dados financeiros e explicamos o que afeta os resultados. Fica com referências para gerir a sua empresa.',
       'Preparamos faturas QR com o seu logótipo e configuramos o software acordado para organizar a faturação.'
     ],
-    '.pf-why-choose h2': ['Porquê escolher-nos?'],
-    '.pf-why-choose__paragraph': [
-      'Desde 2017, a nossa equipa multidisciplinar acompanha trabalhadores independentes e PME em Lausanne, Crissier, Genebra e em toda a Suíça.',
-      'Contabilistas, especialistas fiscais e gestores de salários unem as suas competências para lhe oferecer uma gestão rigorosa, humana e pontual, desde o Arco Lémanique até Zurique.'
-    ],
-    '.pf-why-choose__benefits li': [
-      'Uma equipa dedicada que o ouve, sem jargão desnecessário.',
-      'Respeito absoluto pelos prazos e defesa dos seus interesses durante os controlos.',
-      'Recolha e digitalização dos seus documentos em toda a Suíça francófona e germanófona.'
-    ],
     '.pf-commitments h2': ['Os nossos compromissos para a sua tranquilidade'],
+    '.pf-hero__team-title': ['Uma equipa experiente e multidisciplinar'],
+    '.pf-hero__team-copy': ['Contabilistas, gestores de salários e especialistas fiscais trabalham em conjunto sob o mesmo teto. Beneficia de um interlocutor dedicado, apoiado por uma equipa completa de especialistas que assegura a continuidade e a precisão do seu processo em qualquer circunstância.'],
     '.pf-commitments__list h3': [
-      'Uma equipa experiente e multidisciplinar',
       'Aconselhamento e apoio total em caso de inspeção (IVA, fiscalidade, AVS, trabalho e CCT)',
       'Proximidade e abordagem humana',
       'Rapidez e respeito absoluto pelos prazos',
@@ -431,7 +382,6 @@ const translations = {
       'Gestão sem fronteiras entre os cantões suíços'
     ],
     '.pf-commitments__list p': [
-      'Contabilistas, gestores de salários e especialistas fiscais trabalham em conjunto sob o mesmo teto. Beneficia de um interlocutor dedicado, apoiado por uma equipa completa de especialistas que assegura a continuidade e a precisão do seu processo em qualquer circunstância.',
       'Nunca está sozinho perante as administrações. Conhecemos as normas legais suíças e as convenções coletivas de trabalho (CCT), e assistimos ativamente antes, durante e depois de cada inspeção.',
       'Privilegiamos a escuta, a disponibilidade e as explicações claras, sem jargão desnecessário, para construir uma relação de confiança duradoura com cada empresário.',
       'Os seus encerramentos de contas, declarações de IVA e declarações fiscais são entregues a tempo, sem necessidade de nos cobrar. Zero atrasos, zero penalizações.',
@@ -491,7 +441,7 @@ const translations = {
     '.pf-submenu a': ['Бухгалтерия', 'Налогообложение', 'Аудит', 'Юридический адрес', 'Управление бизнесом', 'Маркетинг', 'Блог'],
     '.pf-footer__nav-parent > a': ['Главная', 'Создание и изменения компании', 'Наши услуги', 'О нас', 'Маркетинг', 'Контакты', 'Личный кабинет', 'Блог', 'Продажи в Европе'],
     '.pf-footer__sublinks a': ['Бухгалтерия', 'Налогообложение', 'Налоговая декларация', 'Зарплата', 'Аудит', 'Юридический адрес', 'Управление бизнесом'],
-    '.pf-hero__lead': ['С 2017 года наши специалисты сопровождают независимых предпринимателей и малые и средние предприятия в Лозанне, Криссье, Женеве и по всей Швейцарии (Во, Женева, Вале, Фрибур, Невшатель, Берн, Цюрих, Базель, Аргау, Цуг...).'],
+    '.pf-hero__lead': ['<strong>С 2017 года</strong> наши специалисты сопровождают независимых предпринимателей и малые и средние предприятия в Лозанне, Криссье, Женеве и по всей Швейцарии (Во, Женева, Вале, Фрибур, Невшатель, Берн, Цюрих, Базель, Аргау, Цуг...).'],
     '.pf-hero__actions .pf-button': ['Записаться на встречу'],
     '.pf-hero__actions .pf-text-link': ['Наши услуги'],
     '.pf-trust__quote': ['В финансах, как и в шахматах, случайности не существует. Побеждает только стратегия.'],
@@ -505,19 +455,10 @@ const translations = {
       'Мы анализируем финансовые данные и объясняем, что влияет на ваши результаты. Эти данные помогают управлять компанией.',
       'Мы оформляем счета с QR-кодом и вашим логотипом и настраиваем согласованные программы для выставления счетов.'
     ],
-    '.pf-why-choose h2': ['Почему выбирают нас?'],
-    '.pf-why-choose__paragraph': [
-      'С 2017 года наша многопрофильная команда сопровождает независимых специалистов и малые и средние предприятия в Лозанне, Криссье, Женеве и по всей Швейцарии.',
-      'Бухгалтеры, налоговые консультанты и специалисты по расчёту зарплаты объединяют свои компетенции, чтобы обеспечить строгий, внимательный и своевременный подход — от Женевского озера до Цюриха.'
-    ],
-    '.pf-why-choose__benefits li': [
-      'Выделенная команда выслушает вас без лишнего профессионального жаргона.',
-      'Строгое соблюдение сроков и защита ваших интересов во время проверок.',
-      'Сбор и сканирование ваших документов во франко- и немецкоязычных регионах Швейцарии.'
-    ],
     '.pf-commitments h2': ['Наши обязательства для вашего спокойствия'],
+    '.pf-hero__team-title': ['Опытная многопрофильная команда'],
+    '.pf-hero__team-copy': ['Бухгалтеры, специалисты по расчёту зарплаты и налоговые консультанты работают вместе в одном офисе. У вас будет персональный специалист и команда экспертов, которые обеспечивают непрерывность и точность ведения вашего дела в любой ситуации.'],
     '.pf-commitments__list h3': [
-      'Опытная многопрофильная команда',
       'Полная консультационная поддержка при проверках (НДС, налоги, AVS, трудовые вопросы и коллективные договоры)',
       'Близость и человеческий подход',
       'Оперативность и строгое соблюдение сроков',
@@ -526,7 +467,6 @@ const translations = {
       'Сопровождение во всех кантонах Швейцарии'
     ],
     '.pf-commitments__list p': [
-      'Бухгалтеры, специалисты по расчёту зарплаты и налоговые консультанты работают вместе в одном офисе. У вас будет персональный специалист и команда экспертов, которые обеспечивают непрерывность и точность ведения вашего дела в любой ситуации.',
       'Вы не останетесь один на один с государственными органами. Мы знаем швейцарские законодательные нормы и коллективные трудовые договоры и активно помогаем вам до, во время и после каждой проверки.',
       'Мы уделяем внимание общению, доступности и понятным объяснениям без лишнего жаргона, чтобы выстроить прочные доверительные отношения с каждым руководителем.',
       'Годовая отчётность, расчёты по НДС и декларации будут готовы в срок, без напоминаний с вашей стороны. Никаких задержек и штрафов.',

@@ -2,7 +2,6 @@ import siteData from '../site-data.json';
 import navbarLogo from '../assets/logo_bg_blanc.png';
 import heroTeamPhoto from '../assets/img_heros.jpeg';
 import trustPhoto from '../assets/echec.jpg';
-import whyChoosePhoto from '../assets/a-propos-rencontre.webp';
 import contactPhoto from '../assets/2patron.jpeg';
 import testimonialPhoto from '../assets/temoignage/img_section_temoignage.jpg';
 import salaryPhoto from '../assets/img_salaire.jpg';
@@ -542,7 +541,9 @@ appRoot.innerHTML = `
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <h1 id="pf-home-title" class="pf-hero__lead">Depuis 2017, nos spécialistes accompagnent les indépendants et PME à Lausanne, Crissier, Genève et dans toute la Suisse (Vaud, Genève, Valais, Fribourg, Neuchâtel, Berne, Zurich, Bâle, Argovie, Zoug...).</h1>
+            <h1 id="pf-home-title" class="pf-hero__lead"><strong>Depuis 2017</strong>, nos spécialistes accompagnent les indépendants et PME à Lausanne, Crissier et Genève, ainsi que dans toute la Suisse romande et alémanique.</h1>
+            <h2 class="pf-hero__team-title">Une équipe expérimentée et multidisciplinaire</h2>
+            <p class="pf-hero__detail pf-hero__team-copy">Comptables, gestionnaires de salaires et fiscalistes travaillent main dans la main sous un même toit. Vous bénéficiez d'un interlocuteur dédié appuyé par une équipe complète de spécialistes qui assurent la continuité et la précision de votre dossier en toute circonstance.</p>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
               <a class="pf-text-link pf-text-link--dark" href="#expertises">Nos services</a>
@@ -558,36 +559,12 @@ appRoot.innerHTML = `
       </figure>
     </section>
 
-    <section class="pf-why-choose pf-section" aria-labelledby="pf-why-choose-title">
-      <div class="container pf-container">
-        <div class="pf-why-choose__layout">
-          <figure class="pf-why-choose__photo">
-            <img src="${whyChoosePhoto}" alt="" loading="lazy" decoding="async" />
-          </figure>
-          <div class="pf-why-choose__copy">
-            <h2 id="pf-why-choose-title">Pourquoi nous choisir ?</h2>
-            <p class="pf-why-choose__paragraph">Depuis 2017, notre équipe multidisciplinaire accompagne les indépendants et PME à Lausanne, Crissier, Genève et dans toute la Suisse.</p>
-            <p class="pf-why-choose__paragraph">Comptables, fiscalistes et gestionnaires de salaires unissent leurs compétences pour vous offrir une gestion rigoureuse, humaine et sans retard — de l'Arc lémanique jusqu'à Zurich.</p>
-            <ul class="pf-why-choose__benefits">
-              <li>Une équipe dédiée à votre écoute, sans jargon inutile.</li>
-              <li>Respect absolu des délais et défense de vos intérêts lors des contrôles.</li>
-              <li>Collecte et scannage de vos documents partout en Suisse romande et alémanique.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="pf-commitments pf-section" aria-labelledby="pf-commitments-title">
       <div class="container pf-container">
         <div class="pf-commitments__heading">
           <h2 id="pf-commitments-title">Nos engagements pour votre tranquillité d'esprit</h2>
         </div>
         <ul class="pf-commitments__list">
-          <li>
-            <h3>Une équipe expérimentée et multidisciplinaire</h3>
-            <p>Comptables, gestionnaires de salaires et fiscalistes travaillent main dans la main sous un même toit. Vous bénéficiez d'un interlocuteur dédié appuyé par une équipe complète de spécialistes qui assurent la continuité et la précision de votre dossier en toute circonstance.</p>
-          </li>
           <li>
             <h3>Conseil et soutien total en cas de contrôle (TVA, fiscal, AVS, travail &amp; CCT)</h3>
             <p>Vous n'êtes jamais seul face aux administrations. Nous maîtrisons les normes légales suisses et les Conventions Collectives de Travail (CCT), et nous vous assistons activement avant, pendant et après chaque contrôle.</p>
