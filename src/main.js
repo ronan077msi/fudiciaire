@@ -548,7 +548,6 @@ appRoot.innerHTML = `
           </div>
           <div class="col-lg-6">
             <div class="pf-trust__content">
-              <span class="pf-trust__mark" aria-hidden="true">“</span>
               <p id="pf-trust-quote" class="pf-trust__quote">En finance comme aux échecs, la chance n’existe pas. Seule la stratégie gagne et rien d'autre</p>
             </div>
           </div>
