@@ -476,20 +476,25 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   padding-block: clamp(4rem, 6.5vw, 6rem);
   background: #faf8f4;
 
-  &__photo { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; margin: 0; border-radius: 14px; background: var(--pf-border); box-shadow: 0 12px 30px rgba(41, 39, 41, 0.08); }
-  &__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-  &__content {
-    position: relative;
-    display: flex;
-    align-items: center;
-    height: 100%;
-    min-height: clamp(20rem, 34vw, 31rem);
+  &__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: clamp(21rem, 34vw, 31rem);
     overflow: hidden;
-    padding: clamp(2rem, 4vw, 3.5rem);
     border: 1px solid var(--pf-border);
     border-radius: 18px;
-    background: linear-gradient(145deg, var(--pf-white), var(--pf-ivory));
+    background: var(--pf-white);
     box-shadow: 0 16px 36px rgba(41, 39, 41, 0.07);
+  }
+  &__photo { position: relative; min-width: 0; margin: 0; overflow: hidden; background: var(--pf-border); }
+  &__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  &__content {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: clamp(2rem, 4vw, 3.5rem);
+    border-left: 1px solid var(--pf-border);
+    background: linear-gradient(145deg, var(--pf-white), var(--pf-ivory));
   }
   &__quote {
     margin: 0;
@@ -1035,7 +1040,6 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 @media (max-width: 991.98px) {
   .pf-testimonials__layout { grid-template-columns: minmax(0, 1fr); }
   .pf-testimonials__heading { width: calc(100% + 0.75rem); }
-  .pf-trust__photo { max-width: 640px; margin-inline: auto; }
   .pf-cta__content { min-height: 390px; }
   .pf-cta__photo { width: min(100%, 540px); height: auto; min-height: 0; aspect-ratio: 4 / 3; margin-inline: auto; }
 }
@@ -1070,7 +1074,14 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   }
 
   .pf-testimonials__photo { aspect-ratio: 16 / 9; }
-  .pf-trust__photo { max-width: 540px; }
+  .pf-trust__card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .pf-trust__photo { aspect-ratio: 4 / 3; }
+  .pf-trust__content {
+    min-height: clamp(17.5rem, 55vw, 22rem);
+    border-top: 1px solid var(--pf-border);
+    border-left: 0;
+    padding: clamp(1.5rem, 6vw, 2rem);
+  }
   .pf-cta__content { min-height: 360px; }
 }
 
