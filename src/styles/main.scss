@@ -584,7 +584,30 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   text-wrap: balance;
 }
 .pf-why-choose__paragraph { margin: 0 0 1rem; color: var(--pf-text-muted); line-height: 1.7; }
-.pf-why-choose__paragraph:last-child { margin-bottom: 0; }
+.pf-why-choose__paragraph:last-of-type { margin-bottom: 0; }
+.pf-why-choose__benefits {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-why-choose__benefits li {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--pf-charcoal);
+  line-height: 1.6;
+}
+.pf-why-choose__benefits li::before {
+  position: absolute;
+  top: 0.68em;
+  left: 0.15rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--pf-burgundy);
+  content: "";
+}
 
 @media (max-width: 767.98px) {
   .pf-why-choose__layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }

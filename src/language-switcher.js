@@ -25,8 +25,13 @@ const translations = {
     ],
     '.pf-why-choose h2': ['Why choose us?'],
     '.pf-why-choose__paragraph': [
-      'Our dedicated team combines technical expertise with a deep understanding of your specific challenges. We focus on providing audit, accounting, payroll, tax and strategic advisory solutions. Whether you are starting a new business or looking to improve your current operations, we support you at every stage.',
-      'We take pride in being responsive and proactive, ensuring you always have the tools and knowledge you need to succeed. With us, you choose more than a service; you gain a partner committed to your success and growth. Let’s build a better future together!'
+      'Since 2017, our multidisciplinary team has supported independent professionals and SMEs in Lausanne, Crissier, Geneva and across Switzerland.',
+      'Accountants, tax specialists and payroll managers combine their expertise to provide rigorous, personal and timely support—from the Lake Geneva region to Zurich.'
+    ],
+    '.pf-why-choose__benefits li': [
+      'A dedicated team that listens to you, without unnecessary jargon.',
+      'Absolute respect for deadlines and defence of your interests during audits.',
+      'Collection and scanning of your documents throughout French- and German-speaking Switzerland.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Our tools'],
     '.pf-tools .pf-section-heading h2': ['Your tools for accounting, invoicing and HR'],
@@ -102,8 +107,13 @@ const translations = {
     ],
     '.pf-why-choose h2': ['Warum sollten Sie uns wählen?'],
     '.pf-why-choose__paragraph': [
-      'Unser engagiertes Team vereint fachliche Expertise mit einem vertieften Verständnis für Ihre spezifischen Herausforderungen. Wir bieten Lösungen in den Bereichen Revision, Buchhaltung, Lohnbuchhaltung, Steuern und strategische Beratung. Ob Sie ein neues Unternehmen gründen oder Ihre bestehenden Abläufe optimieren möchten: Wir begleiten Sie bei jedem Schritt.',
-      'Wir sind stolz darauf, reaktionsschnell und vorausschauend zu handeln, damit Ihnen stets die nötigen Werkzeuge und das Wissen für Ihren Erfolg zur Verfügung stehen. Bei uns wählen Sie nicht nur eine Dienstleistung, sondern gewinnen einen engagierten Partner für Ihren Erfolg und Ihr Wachstum. Gemeinsam gestalten wir eine bessere Zukunft!'
+      'Seit 2017 begleitet unser multidisziplinäres Team Selbstständige und KMU in Lausanne, Crissier, Genf und in der ganzen Schweiz.',
+      'Buchhalter, Steuerfachleute und Lohnverwalter bündeln ihre Kompetenzen für eine sorgfältige, persönliche und pünktliche Betreuung – vom Genferseegebiet bis nach Zürich.'
+    ],
+    '.pf-why-choose__benefits li': [
+      'Ein engagiertes Team, das Ihnen ohne unnötigen Fachjargon zuhört.',
+      'Konsequente Einhaltung der Fristen und Wahrung Ihrer Interessen bei Kontrollen.',
+      'Abholung und Scannen Ihrer Unterlagen in der gesamten französisch- und deutschsprachigen Schweiz.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Unsere Tools'],
     '.pf-tools .pf-section-heading h2': ['Ihre Werkzeuge für Buchhaltung, Rechnungsstellung und Personal'],
@@ -179,8 +189,13 @@ const translations = {
     ],
     '.pf-why-choose h2': ['Perché scegliere noi?'],
     '.pf-why-choose__paragraph': [
-      'Il nostro team dedicato unisce competenza tecnica a una profonda comprensione delle vostre esigenze specifiche. Ci concentriamo su soluzioni di revisione, contabilità, gestione delle retribuzioni, fiscalità e consulenza strategica. Che stiate avviando una nuova impresa o vogliate migliorare le attività esistenti, vi accompagniamo in ogni fase.',
-      'Siamo orgogliosi di essere reattivi e proattivi, così da garantirvi sempre gli strumenti e le conoscenze necessari per avere successo. Con noi non scegliete soltanto un servizio: trovate un partner impegnato nel vostro successo e nella vostra crescita. Costruiamo insieme un futuro migliore!'
+      'Dal 2017, il nostro team multidisciplinare accompagna lavoratori indipendenti e PMI a Losanna, Crissier, Ginevra e in tutta la Svizzera.',
+      'Contabili, fiscalisti e responsabili paghe uniscono le loro competenze per offrirvi una gestione rigorosa, attenta e puntuale, dall’Arco lemanico fino a Zurigo.'
+    ],
+    '.pf-why-choose__benefits li': [
+      'Un team dedicato che vi ascolta, senza gergo inutile.',
+      'Rispetto assoluto delle scadenze e tutela dei vostri interessi durante i controlli.',
+      'Ritiro e scansione dei vostri documenti in tutta la Svizzera francofona e germanofona.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['I nostri strumenti'],
     '.pf-tools .pf-section-heading h2': ['I vostri strumenti per contabilità, fatturazione e risorse umane'],
@@ -252,8 +267,13 @@ const translations = {
     ],
     '.pf-why-choose h2': ['¿Por qué elegirnos?'],
     '.pf-why-choose__paragraph': [
-      'Nuestro equipo especializado combina conocimientos técnicos con una comprensión profunda de sus necesidades específicas. Nos centramos en ofrecer soluciones de auditoría, contabilidad, nóminas, fiscalidad y asesoramiento estratégico. Tanto si inicia una nueva empresa como si desea mejorar sus operaciones actuales, le acompañamos en cada etapa.',
-      'Nos enorgullece ser receptivos y proactivos, para que siempre disponga de las herramientas y los conocimientos necesarios para alcanzar el éxito. Con nosotros no elige solo un servicio: cuenta con un socio comprometido con su éxito y crecimiento. ¡Construyamos juntos un futuro mejor!'
+      'Desde 2017, nuestro equipo multidisciplinar acompaña a autónomos y pymes en Lausana, Crissier, Ginebra y en toda Suiza.',
+      'Contables, fiscalistas y gestores de nóminas unen sus competencias para ofrecer una gestión rigurosa, cercana y puntual, desde la región del lago Lemán hasta Zúrich.'
+    ],
+    '.pf-why-choose__benefits li': [
+      'Un equipo dedicado que le escucha, sin jerga innecesaria.',
+      'Respeto absoluto de los plazos y defensa de sus intereses durante las inspecciones.',
+      'Recogida y escaneo de sus documentos en toda la Suiza francófona y germanófona.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Nuestras herramientas'],
     '.pf-tools .pf-section-heading h2': ['Sus herramientas de contabilidad, facturación y recursos humanos'],
@@ -325,8 +345,13 @@ const translations = {
     ],
     '.pf-why-choose h2': ['Porquê escolher-nos?'],
     '.pf-why-choose__paragraph': [
-      'A nossa equipa dedicada alia conhecimentos técnicos a uma compreensão profunda dos seus desafios específicos. Concentramo-nos em soluções de auditoria, contabilidade, salários, fiscalidade e aconselhamento estratégico. Quer esteja a lançar uma nova empresa ou a procurar melhorar as operações atuais, acompanhamos cada etapa.',
-      'Temos orgulho em ser reativos e proativos, garantindo que dispõe sempre das ferramentas e dos conhecimentos necessários para alcançar o sucesso. Connosco, não escolhe apenas um serviço: conta com um parceiro empenhado no seu sucesso e crescimento. Vamos construir juntos um futuro melhor!'
+      'Desde 2017, a nossa equipa multidisciplinar acompanha trabalhadores independentes e PME em Lausanne, Crissier, Genebra e em toda a Suíça.',
+      'Contabilistas, especialistas fiscais e gestores de salários unem as suas competências para lhe oferecer uma gestão rigorosa, humana e pontual, desde o Arco Lémanique até Zurique.'
+    ],
+    '.pf-why-choose__benefits li': [
+      'Uma equipa dedicada que o ouve, sem jargão desnecessário.',
+      'Respeito absoluto pelos prazos e defesa dos seus interesses durante os controlos.',
+      'Recolha e digitalização dos seus documentos em toda a Suíça francófona e germanófona.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['As nossas ferramentas'],
     '.pf-tools .pf-section-heading h2': ['As suas ferramentas de contabilidade, faturação e recursos humanos'],
@@ -398,8 +423,13 @@ const translations = {
     ],
     '.pf-why-choose h2': ['Почему выбирают нас?'],
     '.pf-why-choose__paragraph': [
-      'Наша команда объединяет техническую экспертизу и глубокое понимание ваших конкретных задач. Мы предлагаем решения в области аудита, бухгалтерского учёта, расчёта заработной платы, налогообложения и стратегического консультирования. Если вы создаёте новую компанию или хотите улучшить текущие процессы, мы сопровождаем вас на каждом этапе.',
-      'Мы ценим оперативный и проактивный подход и заботимся о том, чтобы у вас всегда были необходимые инструменты и знания для достижения успеха. Вы получаете не только услугу, но и партнёра, который заинтересован в вашем успехе и росте. Давайте вместе строить лучшее будущее!'
+      'С 2017 года наша многопрофильная команда сопровождает независимых специалистов и малые и средние предприятия в Лозанне, Криссье, Женеве и по всей Швейцарии.',
+      'Бухгалтеры, налоговые консультанты и специалисты по расчёту зарплаты объединяют свои компетенции, чтобы обеспечить строгий, внимательный и своевременный подход — от Женевского озера до Цюриха.'
+    ],
+    '.pf-why-choose__benefits li': [
+      'Выделенная команда выслушает вас без лишнего профессионального жаргона.',
+      'Строгое соблюдение сроков и защита ваших интересов во время проверок.',
+      'Сбор и сканирование ваших документов во франко- и немецкоязычных регионах Швейцарии.'
     ],
     '.pf-tools .pf-section-heading .pf-eyebrow': ['Наши инструменты'],
     '.pf-tools .pf-section-heading h2': ['Инструменты для бухгалтерии, выставления счетов и работы с персоналом'],

@@ -563,8 +563,13 @@ appRoot.innerHTML = `
           </figure>
           <div class="pf-why-choose__copy">
             <h2 id="pf-why-choose-title">Pourquoi nous choisir ?</h2>
-            <p class="pf-why-choose__paragraph">Notre équipe dédiée allie expertise technique et compréhension approfondie de vos enjeux spécifiques. Nous nous concentrons sur la fourniture de solutions en audit, comptabilité, paie, fiscalité et conseil stratégique. Que vous lanciez une nouvelle entreprise ou cherchiez à optimiser vos opérations actuelles, nous vous accompagnons à chaque étape.</p>
-            <p class="pf-why-choose__paragraph">Nous sommes fiers d’être réactifs et proactifs, vous garantissant ainsi de toujours disposer des outils et des connaissances nécessaires à votre réussite. Avec nous, vous ne choisissez pas seulement un service ; vous bénéficiez d’un partenaire engagé pour votre réussite et votre croissance. Construisons ensemble un avenir meilleur !</p>
+            <p class="pf-why-choose__paragraph">Depuis 2017, notre équipe multidisciplinaire accompagne les indépendants et PME à Lausanne, Crissier, Genève et dans toute la Suisse.</p>
+            <p class="pf-why-choose__paragraph">Comptables, fiscalistes et gestionnaires de salaires unissent leurs compétences pour vous offrir une gestion rigoureuse, humaine et sans retard — de l'Arc lémanique jusqu'à Zurich.</p>
+            <ul class="pf-why-choose__benefits">
+              <li>Une équipe dédiée à votre écoute, sans jargon inutile.</li>
+              <li>Respect absolu des délais et défense de vos intérêts lors des contrôles.</li>
+              <li>Collecte et scannage de vos documents partout en Suisse romande et alémanique.</li>
+            </ul>
           </div>
         </div>
       </div>
