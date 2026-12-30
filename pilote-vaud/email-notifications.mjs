@@ -50,7 +50,6 @@ export function creerNotificationsEmail(db) {
 
   const config = configurationEmail();
   if (!config) {
-    console.info('Notifications e-mail désactivées : PFISTER_SMTP_HOST n’est pas configuré.');
     return {
       enregistrerDepot() {},
       async traiter() {},
