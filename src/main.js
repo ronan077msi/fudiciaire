@@ -97,6 +97,7 @@ const europeNavItem = { label: 'Vendre en Europe', href: `${blogNavItem.href}#${
 const avsGuideUrl = `${siteBase}${siteData.pages.blogIndependantAvs.file}`;
 const aboutNavItem = { label: 'À propos de nous', href: `${siteBase}a-propos/`, current: isAboutPage, i18nKey: 'nav.about' };
 const contactNavItem = { label: 'Contact', href: contactPageUrl, current: isContactPage, i18nKey: 'nav.contact' };
+const portalNavItem = { label: 'Espace client', href: `${siteBase}portail/` };
 const offersNavItem = { label: 'Nos offres', href: `${siteBase}#expertises`, id: 'offres', i18nKey: 'nav.offers' };
 const accountingPages = [accountingNavItem, taxNavItem, auditNavItem, domiciliationNavItem, managementNavItem];
 const navigationItems = [
@@ -107,19 +108,22 @@ const navigationItems = [
   { ...taxReturnNavItem, label: 'Déclaration d’impôt' },
   { label: 'Partenariat', id: 'cabinet', href: aboutNavItem.href, children: [marketingNavItem, blogNavItem], current: isAboutPage || marketingNavItem.current || blogNavItem.current },
   contactNavItem,
-  { label: 'Espace client', href: `${siteBase}portail/` },
+  portalNavItem,
 ];
 const footerNavigationItems = [
   welcomeNavItem,
   creationNavItem,
-  { ...offersNavItem, children: [accountingNavItem, taxNavItem, taxReturnNavItem, payrollNavItem, auditNavItem] },
+  { ...offersNavItem, children: [accountingNavItem, taxNavItem, taxReturnNavItem, payrollNavItem, auditNavItem, domiciliationNavItem, managementNavItem] },
   aboutNavItem,
+  marketingNavItem,
   contactNavItem,
+  portalNavItem,
   blogNavItem,
   europeNavItem,
 ];
 
 const currentPageAttribute = (item) => item.current ? ` aria-current="${item.currentType ?? 'page'}"` : '';
+const footerI18nAttribute = (item) => item.i18nKey ? ` data-salary-i18n="${item.i18nKey}"` : '';
 
 const menuToggleMarkup = `
   <button class="navbar-toggler pf-menu-toggle" type="button"
@@ -155,10 +159,10 @@ const navigationMarkup = navigationItems.map((item) => {
 const footerNavigationMarkup = footerNavigationItems.map((item) => `
   <li class="pf-footer__nav-item${item.children ? ' pf-footer__nav-item--has-submenu' : ''}">
     <div class="pf-footer__nav-parent">
-      <a href="${item.href}" data-salary-i18n="${item.i18nKey}"${currentPageAttribute(item)}>${item.label}</a>
+      <a href="${item.href}"${footerI18nAttribute(item)}${currentPageAttribute(item)}>${item.label}</a>
       ${item.children ? `<button class="pf-submenu-toggle pf-footer-submenu-toggle" type="button" aria-expanded="false" aria-controls="pf-footer-submenu-${item.id}" aria-label="Afficher les pages ${item.label}"><span aria-hidden="true"></span></button>` : ''}
     </div>
-    ${item.children ? `<ul class="pf-footer__sublinks" id="pf-footer-submenu-${item.id}">${item.children.map((child) => `<li><a href="${child.href}" data-salary-i18n="${child.i18nKey}"${child.current ? ' aria-current="page"' : ''}>${child.label}</a></li>`).join('')}</ul>` : ''}
+    ${item.children ? `<ul class="pf-footer__sublinks" id="pf-footer-submenu-${item.id}">${item.children.map((child) => `<li><a href="${child.href}"${footerI18nAttribute(child)}${child.current ? ' aria-current="page"' : ''}>${child.label}</a></li>`).join('')}</ul>` : ''}
   </li>
 `).join('');
 
