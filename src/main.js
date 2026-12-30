@@ -546,7 +546,6 @@ appRoot.innerHTML = `
             <p class="pf-hero__detail pf-hero__team-copy">Comptables, gestionnaires de salaires et fiscalistes travaillent main dans la main sous un même toit. Vous bénéficiez d'un interlocuteur dédié appuyé par une équipe complète de spécialistes qui assurent la continuité et la précision de votre dossier en toute circonstance.</p>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
-              <a class="pf-text-link pf-text-link--dark" href="#expertises">Nos services</a>
             </div>
           </div>
         </div>
