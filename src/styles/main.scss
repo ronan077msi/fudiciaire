@@ -329,6 +329,44 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
     overflow-wrap: anywhere;
   }
 
+  &__detail {
+    max-width: 34rem;
+    margin: 0.7rem 0 0;
+    color: var(--pf-text-muted);
+    font-size: clamp(1rem, 1.25vw, 1.05rem);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  &__benefits {
+    display: grid;
+    gap: 0.55rem;
+    max-width: 34rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      padding-left: 1.25rem;
+      color: var(--pf-charcoal);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+
+      &::before {
+        position: absolute;
+        top: 0.58em;
+        left: 0.15rem;
+        width: 0.42rem;
+        height: 0.42rem;
+        border-radius: 50%;
+        background: var(--pf-burgundy);
+        content: "";
+      }
+    }
+  }
+
   &__actions {
     display: flex;
     flex-wrap: wrap;
@@ -1124,6 +1162,8 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   .pf-hero__content > * { text-align: center; }
   .pf-hero__content::before { margin-inline: auto; }
   .pf-hero__lead { margin-inline: auto; }
+  .pf-hero__detail { margin-inline: auto; }
+  .pf-hero__benefits { margin-inline: auto; text-align: left; }
   .pf-hero__actions { width: 100%; justify-content: center; }
   .pf-hero__actions > a { text-align: center; }
 

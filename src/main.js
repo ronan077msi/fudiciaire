@@ -525,8 +525,14 @@ appRoot.innerHTML = `
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <h1 id="pf-hero-title">L’expertise et la conformité au service de votre tranquillité d’esprit.</h1>
-            <p class="pf-hero__lead">Votre croissance, notre rigueur. Pourquoi nous choisir ? Une comptabilité automatisée, contrôlée à 100 % par nos experts.</p>
+            <h1 id="pf-hero-title">Pourquoi nous choisir ?</h1>
+            <p class="pf-hero__lead">Depuis 2017, nos spécialistes accompagnent les indépendants et PME à Lausanne, Crissier, Genève et dans toute la Suisse (Vaud, Genève, Valais, Fribourg, Neuchâtel, Berne, Zurich, Bâle, Argovie, Zoug...).</p>
+            <p class="pf-hero__detail">Comptables, fiscalistes et gestionnaires de salaires unissent leurs compétences pour vous garantir un suivi humain, précis et sans retard en Suisse romande comme en Suisse alémanique.</p>
+            <ul class="pf-hero__benefits">
+              <li>Une équipe dédiée à votre écoute, avec des explications claires et directes.</li>
+              <li>Une ponctualité garantie et un accompagnement solide face aux contrôles officiels.</li>
+              <li>Un service de collecte et numérisation disponible à travers les cantons romands et alémaniques.</li>
+            </ul>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
               <a class="pf-text-link pf-text-link--dark" href="#expertises">Nos services</a>
