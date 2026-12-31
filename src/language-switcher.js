@@ -23,12 +23,28 @@ const translations = {
       'We prepare QR invoices with your logo and set up the agreed software to organise your billing.'
     ],
     '.pf-commitments h2': ['Our commitments for your peace of mind'],
+    '.pf-commitments__collection-intro h3': ['Turnkey accounting: stop sorting your paperwork!'],
+    '.pf-commitments__collection-intro p': [
+      'Stop spending your evenings or weekends sorting receipts before sending them to your fiduciary. Put everything in a box, binder or envelope: we take care of the rest.',
+      'An exclusive service for our clients that saves valuable time and helps prevent delays in your accounting.'
+    ],
+    '.pf-commitments__collection-steps > h3': ['How does it work?'],
+    '.pf-commitments__collection-steps h4': ['Secure collection at a time that suits you', 'Preparation, digitisation and archiving in Switzerland from CHF 15 per month', 'Accounting handover'],
+    '.pf-commitments__collection-steps > ol > li > p': [
+      'Simply contact us to arrange a collection date and time that suits you. We collect your boxes, binders or envelopes against signature for added security.',
+      'We remove staples, digitise and organise all your documents from CHF 15 per month (billed for actual time at CHF 45 per hour).',
+      'Once your documents are ready, our accounting team takes over promptly and processes your file as quickly as possible.'
+    ],
+    '.pf-commitments__collection-assurances p': [
+      '<strong>German-speaking Switzerland and nationwide:</strong> 100% digital management (FR / DE) through our secure tools (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central, among others).',
+      '<strong>Security and confidentiality:</strong> physical and digital storage exclusively in Switzerland.'
+    ],
     '.pf-hero__team-title': ['An experienced, multidisciplinary team'],
     '.pf-hero__team-copy': ['Accountants, payroll managers and tax specialists work closely together under one roof. You benefit from a dedicated contact backed by a full team of specialists, ensuring continuity and accuracy in your file at all times.'],
     '.pf-commitments__list h3': [
       'Full advice and support during audits (VAT, tax, social insurance, employment and collective labour agreements)',
       'Close, people-centred support',
-      'Responsiveness and absolute respect for deadlines',
+      'Maximum responsiveness, guaranteed deadlines.',
       'Exclusive client service — Collection, scanning and filing (CHF 45.– per hour instead of CHF 90.–)',
       'Financial management, analysis and cost optimisation',
       'Seamless support across Swiss cantons'
@@ -112,12 +128,28 @@ const translations = {
       'Wir erstellen QR-Rechnungen mit Ihrem Logo und richten die vereinbarte Software zur Organisation Ihrer Rechnungsstellung ein.'
     ],
     '.pf-commitments h2': ['Unsere Zusagen für Ihre Sorgenfreiheit'],
+    '.pf-commitments__collection-intro h3': ['Buchhaltung aus einer Hand: Schluss mit dem Sortieren Ihrer Unterlagen!'],
+    '.pf-commitments__collection-intro p': [
+      'Verbringen Sie keine Abende und Wochenenden mehr damit, Belege für die Treuhand zu sortieren. Legen Sie alles in einen Karton, Ordner oder Umschlag: Wir kümmern uns um den Rest.',
+      'Ein exklusiver Service für unsere Kunden: Sie sparen wertvolle Zeit und vermeiden Verzögerungen in der Buchhaltung.'
+    ],
+    '.pf-commitments__collection-steps > h3': ['Wie funktioniert es?'],
+    '.pf-commitments__collection-steps h4': ['Sichere Abholung zu Ihrem Wunschtermin', 'Aufbereitung, Digitalisierung und Archivierung in der Schweiz ab CHF 15.– pro Monat', 'Buchhalterische Weiterbearbeitung'],
+    '.pf-commitments__collection-steps > ol > li > p': [
+      'Kontaktieren Sie uns, um einen passenden Abholtermin zu vereinbaren. Wir holen Kartons, Ordner oder Umschläge gegen Unterschrift ab.',
+      'Wir entfernen Heftklammern, digitalisieren und ordnen alle Ihre Unterlagen ab CHF 15.– pro Monat (Abrechnung nach tatsächlichem Aufwand zu CHF 45.– pro Stunde).',
+      'Sobald Ihre Unterlagen vorbereitet sind, übernimmt unser Buchhaltungsteam die Bearbeitung Ihres Dossiers so rasch wie möglich.'
+    ],
+    '.pf-commitments__collection-assurances p': [
+      '<strong>Deutschschweiz und die ganze Schweiz:</strong> 100 % digitale Betreuung (FR / DE) mit unseren sicheren Tools (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central und weiteren).',
+      '<strong>Sicherheit und Vertraulichkeit:</strong> Physische und digitale Speicherung ausschliesslich in der Schweiz.'
+    ],
     '.pf-hero__team-title': ['Ein erfahrenes, multidisziplinäres Team'],
     '.pf-hero__team-copy': ['Buchhalter, Lohnspezialisten und Steuerexperten arbeiten unter einem Dach Hand in Hand. Sie profitieren von einer festen Ansprechperson und einem ganzen Spezialistenteam im Hintergrund, das die Kontinuität und Genauigkeit Ihres Dossiers jederzeit sicherstellt.'],
     '.pf-commitments__list h3': [
       'Umfassende Beratung und Unterstützung bei Kontrollen (MWST, Steuern, AHV, Arbeit und GAV)',
       'Nähe und persönliche Betreuung',
-      'Schnelle Reaktion und absolute Termintreue',
+      'Maximale Reaktionsfähigkeit, garantierte Fristen.',
       'Exklusivservice für Kunden — Abholung, Scannen und Ordnen (CHF 45.– pro Stunde statt CHF 90.–)',
       'Steuerung, Finanzanalyse und Kostenoptimierung',
       'Kantonsübergreifende Betreuung in der ganzen Schweiz'
@@ -201,12 +233,28 @@ const translations = {
       'Prepariamo le fatture QR con il vostro logo e configuriamo i software concordati per organizzare la fatturazione.'
     ],
     '.pf-commitments h2': ['I nostri impegni per la vostra tranquillità'],
+    '.pf-commitments__collection-intro h3': ['Contabilità chiavi in mano: basta ordinare le vostre carte!'],
+    '.pf-commitments__collection-intro p': [
+      'Non perdete più le serate o i fine settimana a sistemare i giustificativi prima di inviarli alla fiduciaria. Mettete tutto in una scatola, un raccoglitore o una busta: al resto pensiamo noi.',
+      'Un servizio esclusivo per i nostri clienti, per farvi risparmiare tempo prezioso ed evitare ritardi nella gestione contabile.'
+    ],
+    '.pf-commitments__collection-steps > h3': ['Come funziona?'],
+    '.pf-commitments__collection-steps h4': ['Ritiro sicuro quando preferite', 'Preparazione, digitalizzazione e archiviazione in Svizzera da CHF 15.– al mese', 'Presa in carico contabile'],
+    '.pf-commitments__collection-steps > ol > li > p': [
+      'Contattateci per fissare il giorno e l’ora del ritiro che preferite. Ritiriamo scatole, raccoglitori o buste con firma per garantire la sicurezza.',
+      'Rimuoviamo le graffette, digitalizziamo e classifichiamo tutti i vostri documenti da CHF 15.– al mese (fatturazione in base al tempo effettivo a CHF 45.– all’ora).',
+      'Una volta preparati i documenti, il nostro servizio contabile prende subito in carico la pratica e la gestisce nel più breve tempo possibile.'
+    ],
+    '.pf-commitments__collection-assurances p': [
+      '<strong>Svizzera tedesca e tutta la Svizzera:</strong> gestione 100 % digitale (FR / DE) tramite i nostri strumenti sicuri (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central e altri).',
+      '<strong>Sicurezza e riservatezza:</strong> archiviazione fisica e digitale esclusivamente in Svizzera.'
+    ],
     '.pf-hero__team-title': ['Un team esperto e multidisciplinare'],
     '.pf-hero__team-copy': ['Contabili, responsabili paghe e fiscalisti lavorano fianco a fianco sotto lo stesso tetto. Avrete un referente dedicato affiancato da un team completo di specialisti, che garantisce continuità e precisione nella gestione della vostra pratica in ogni circostanza.'],
     '.pf-commitments__list h3': [
       'Consulenza e sostegno completo in caso di controlli (IVA, fiscalità, AVS, lavoro e CCL)',
       'Vicinanza e approccio umano',
-      'Reattività e rispetto assoluto delle scadenze',
+      'Massima reattività, scadenze garantite.',
       'Servizio esclusivo per i clienti — Raccolta, scansione e archiviazione (CHF 45.–/ora invece di CHF 90.–)',
       'Gestione, analisi finanziaria e ottimizzazione dei costi',
       'Gestione senza frontiere tra i cantoni svizzeri'
@@ -286,12 +334,28 @@ const translations = {
       'Preparamos facturas QR con su logotipo y configuramos el software acordado para organizar su facturación.'
     ],
     '.pf-commitments h2': ['Nuestros compromisos para su tranquilidad'],
+    '.pf-commitments__collection-intro h3': ['Contabilidad integral: ¡deje de ordenar sus papeles!'],
+    '.pf-commitments__collection-intro p': [
+      'No pierda sus tardes ni fines de semana ordenando justificantes antes de enviarlos a la fiduciaria. Póngalo todo en una caja, una carpeta o un sobre: nosotros nos ocupamos del resto.',
+      'Un servicio exclusivo para nuestros clientes que le ahorra tiempo y ayuda a evitar retrasos en la contabilidad.'
+    ],
+    '.pf-commitments__collection-steps > h3': ['¿Cómo funciona?'],
+    '.pf-commitments__collection-steps h4': ['Recogida segura cuando le convenga', 'Preparación, digitalización y archivo en Suiza desde CHF 15.– al mes', 'Tramitación contable'],
+    '.pf-commitments__collection-steps > ol > li > p': [
+      'Contáctenos para acordar el día y la hora de recogida que le convengan. Recogemos cajas, carpetas o sobres con firma para mayor seguridad.',
+      'Quitamos las grapas, digitalizamos y clasificamos todos sus documentos desde CHF 15.– al mes (facturación según el tiempo real a CHF 45.– por hora).',
+      'Una vez preparados los documentos, nuestro equipo de contabilidad se hace cargo de su expediente para tramitarlo lo antes posible.'
+    ],
+    '.pf-commitments__collection-assurances p': [
+      '<strong>Suiza alemana y toda Suiza:</strong> gestión 100 % digital (FR / DE) con nuestras herramientas seguras (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central, entre otras).',
+      '<strong>Seguridad y confidencialidad:</strong> almacenamiento físico y digital únicamente en Suiza.'
+    ],
     '.pf-hero__team-title': ['Un equipo experimentado y multidisciplinar'],
     '.pf-hero__team-copy': ['Contables, gestores de nóminas y fiscalistas trabajan en equipo bajo un mismo techo. Tendrá una persona de contacto dedicada, respaldada por un equipo completo de especialistas que garantiza la continuidad y precisión de su expediente en cualquier circunstancia.'],
     '.pf-commitments__list h3': [
       'Asesoramiento y apoyo total durante las inspecciones (IVA, fiscalidad, AVS, trabajo y convenios colectivos)',
       'Cercanía y trato humano',
-      'Rapidez y respeto absoluto de los plazos',
+      'Máxima rapidez de respuesta, plazos garantizados.',
       'Servicio exclusivo para clientes — Recogida, escaneo y clasificación (CHF 45.– por hora en lugar de CHF 90.–)',
       'Gestión, análisis financiero y optimización de costes',
       'Gestión sin fronteras entre los cantones suizos'
@@ -371,12 +435,28 @@ const translations = {
       'Preparamos faturas QR com o seu logótipo e configuramos o software acordado para organizar a faturação.'
     ],
     '.pf-commitments h2': ['Os nossos compromissos para a sua tranquilidade'],
+    '.pf-commitments__collection-intro h3': ['Contabilidade chave na mão: deixe de separar os seus papéis!'],
+    '.pf-commitments__collection-intro p': [
+      'Deixe de passar as noites ou os fins de semana a organizar os comprovativos antes de os enviar à fiduciária. Coloque tudo numa caixa, pasta ou envelope: tratamos do resto.',
+      'Um serviço exclusivo para os nossos clientes, que poupa tempo e ajuda a evitar atrasos na contabilidade.'
+    ],
+    '.pf-commitments__collection-steps > h3': ['Como funciona?'],
+    '.pf-commitments__collection-steps h4': ['Recolha segura na data que lhe convier', 'Preparação, digitalização e arquivo na Suíça desde CHF 15.– por mês', 'Tratamento contabilístico'],
+    '.pf-commitments__collection-steps > ol > li > p': [
+      'Contacte-nos para combinar o dia e a hora de recolha que lhe convierem. Recolhemos caixas, pastas ou envelopes mediante assinatura, para maior segurança.',
+      'Retiramos os agrafos, digitalizamos e organizamos todos os seus documentos desde CHF 15.– por mês (faturação pelo tempo efetivo a CHF 45.– por hora).',
+      'Depois de preparados os documentos, a nossa equipa de contabilidade assume de imediato o processo para o tratar com a maior brevidade.'
+    ],
+    '.pf-commitments__collection-assurances p': [
+      '<strong>Suíça alemã e toda a Suíça:</strong> gestão 100 % digital (FR / DE) através das nossas ferramentas seguras (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central, entre outras).',
+      '<strong>Segurança e confidencialidade:</strong> armazenamento físico e digital exclusivamente na Suíça.'
+    ],
     '.pf-hero__team-title': ['Uma equipa experiente e multidisciplinar'],
     '.pf-hero__team-copy': ['Contabilistas, gestores de salários e especialistas fiscais trabalham em conjunto sob o mesmo teto. Beneficia de um interlocutor dedicado, apoiado por uma equipa completa de especialistas que assegura a continuidade e a precisão do seu processo em qualquer circunstância.'],
     '.pf-commitments__list h3': [
       'Aconselhamento e apoio total em caso de inspeção (IVA, fiscalidade, AVS, trabalho e CCT)',
       'Proximidade e abordagem humana',
-      'Rapidez e respeito absoluto pelos prazos',
+      'Máxima rapidez de resposta, prazos garantidos.',
       'Serviço exclusivo para clientes — Recolha, digitalização e organização (CHF 45.– por hora em vez de CHF 90.–)',
       'Gestão, análise financeira e otimização de custos',
       'Gestão sem fronteiras entre os cantões suíços'
@@ -456,12 +536,28 @@ const translations = {
       'Мы оформляем счета с QR-кодом и вашим логотипом и настраиваем согласованные программы для выставления счетов.'
     ],
     '.pf-commitments h2': ['Наши обязательства для вашего спокойствия'],
+    '.pf-commitments__collection-intro h3': ['Бухгалтерия под ключ: больше не сортируйте бумаги!'],
+    '.pf-commitments__collection-intro p': [
+      'Больше не тратьте вечера и выходные на сортировку документов перед отправкой в фидуциарную компанию. Сложите всё в коробку, папку или конверт — остальное сделаем мы.',
+      'Эксклюзивная услуга для наших клиентов: она экономит время и помогает избежать задержек в бухгалтерском учёте.'
+    ],
+    '.pf-commitments__collection-steps > h3': ['Как это работает?'],
+    '.pf-commitments__collection-steps h4': ['Безопасный сбор в удобное для вас время', 'Подготовка, оцифровка и архивирование в Швейцарии от CHF 15.– в месяц', 'Передача в бухгалтерскую обработку'],
+    '.pf-commitments__collection-steps > ol > li > p': [
+      'Свяжитесь с нами, чтобы выбрать удобные день и время. Мы заберём коробки, папки или конверты под подпись для большей безопасности.',
+      'Мы удаляем скрепки, оцифровываем и сортируем все документы от CHF 15.– в месяц (оплата по фактическому времени — CHF 45.– в час).',
+      'После подготовки документов наша бухгалтерская служба сразу приступит к обработке вашего дела в кратчайшие сроки.'
+    ],
+    '.pf-commitments__collection-assurances p': [
+      '<strong>Немецкоязычная часть и вся Швейцария:</strong> полностью цифровое ведение (FR / DE) через защищённые инструменты (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central и другие).',
+      '<strong>Безопасность и конфиденциальность:</strong> физическое и цифровое хранение только в Швейцарии.'
+    ],
     '.pf-hero__team-title': ['Опытная многопрофильная команда'],
     '.pf-hero__team-copy': ['Бухгалтеры, специалисты по расчёту зарплаты и налоговые консультанты работают вместе в одном офисе. У вас будет персональный специалист и команда экспертов, которые обеспечивают непрерывность и точность ведения вашего дела в любой ситуации.'],
     '.pf-commitments__list h3': [
       'Полная консультационная поддержка при проверках (НДС, налоги, AVS, трудовые вопросы и коллективные договоры)',
       'Близость и человеческий подход',
-      'Оперативность и строгое соблюдение сроков',
+      'Максимальная оперативность, гарантированные сроки.',
       'Эксклюзивный сервис для клиентов — сбор, сканирование и сортировка (CHF 45.– в час вместо CHF 90.–)',
       'Управление, финансовый анализ и оптимизация затрат',
       'Сопровождение во всех кантонах Швейцарии'

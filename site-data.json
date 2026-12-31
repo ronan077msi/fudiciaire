@@ -450,10 +450,10 @@
     "creation8": {
       "service": "creation",
       "question": "Une entreprise individuelle suit-elle la même procédure qu’une Sàrl ?",
-      "answer": "Non. Pour une entreprise individuelle inscrite au Registre du commerce, la fermeture passe par une demande de radiation. Les obligations fiscales, sociales et TVA ainsi que les engagements en cours doivent aussi être examinés selon la situation.",
+      "answer": "Non. Pour une entreprise individuelle inscrite au Registre du commerce, la cessation d’activité nécessite une demande de radiation. Les obligations fiscales, sociales et TVA ainsi que les engagements en cours doivent aussi être examinés selon la situation.",
       "keywords": [
         "entreprise individuelle",
-        "fermeture"
+        "liquidation"
       ],
       "pageFaq": true
     },

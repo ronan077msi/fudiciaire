@@ -171,6 +171,10 @@ const footerNavigationMarkup = footerNavigationItems.map((item) => `
     ${item.children ? `<ul class="pf-footer__sublinks" id="pf-footer-submenu-${item.id}">${item.children.map((child) => `<li><a href="${child.href}"${footerI18nAttribute(child)}${child.current ? ' aria-current="page"' : ''}>${child.label}</a></li>`).join('')}</ul>` : ''}
   </li>
 `).join('');
+const footerOfficeLinksMarkup = homepageOffices.map((office) => `
+  <li><address><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(office.address)}" target="_blank" rel="noreferrer">${office.displayAddress}</a></address></li>
+`).join('');
+const footerCoverageMarkup = `<p class="pf-footer__coverage">${emphasizePresenceLead(siteData.presence.collection)}</p>`;
 
 const services = [
   {
@@ -423,9 +427,10 @@ if (isContactPage) {
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
-          <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister depuis 2017<br />Fiduciaire A – Z Solutions sàrl</p></div>
-          <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
-          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li>${facebookLinkMarkup}</li><li><a href="${contactPageUrl}#bureaux">Nos bureaux à Genève, Crissier et Lausanne</a></li></ul></div>
+          <div class="col-12 col-lg-3 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister depuis 2017<br />Fiduciaire A – Z Solutions sàrl</p></div>
+          <div class="col-12 col-md-6 col-lg-3"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
+          <div class="col-12 col-md-6 col-lg-3"><h2>Nos bureaux</h2><ul class="pf-footer__addresses">${footerOfficeLinksMarkup}</ul>${footerCoverageMarkup}</div>
+          <div class="col-12 col-md-6 col-lg-3"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li>${facebookLinkMarkup}</li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
       </div>
@@ -473,9 +478,10 @@ if (isContactPage) {
     <footer class="pf-footer">
       <div class="container pf-container">
         <div class="row gy-4 align-items-start">
-          <div class="col-md-4 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister depuis 2017<br />Fiduciaire A – Z Solutions sàrl</p></div>
-          <div class="col-md-4"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
-          <div class="col-md-4"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li><a href="mailto:${siteData.email}">${siteData.email}</a></li><li>${facebookLinkMarkup}</li><li><a href="${contactPageUrl}#bureaux">Nos bureaux à Genève, Crissier et Lausanne</a></li></ul></div>
+          <div class="col-12 col-lg-3 pf-footer__identity"><a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil"><img src="${navbarLogo}" alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" /></a><p class="pf-footer__tagline">Fiduciaire Pfister depuis 2017<br />Fiduciaire A – Z Solutions sàrl</p></div>
+          <div class="col-12 col-md-6 col-lg-3"><h2>Navigation</h2><ul class="pf-footer__links">${footerNavigationMarkup}</ul></div>
+          <div class="col-12 col-md-6 col-lg-3"><h2>Nos bureaux</h2><ul class="pf-footer__addresses">${footerOfficeLinksMarkup}</ul>${footerCoverageMarkup}</div>
+          <div class="col-12 col-md-6 col-lg-3"><h2>Contact</h2><ul class="pf-footer__links"><li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li><li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li><li><a href="mailto:${siteData.email}">${siteData.email}</a></li><li>${facebookLinkMarkup}</li></ul></div>
         </div>
         <div class="pf-footer__bottom"><span>© ${new Date().getFullYear()} Fiduciaire Pfister</span><a href="${siteBase}">Retour à l’accueil ↑</a></div>
       </div>
@@ -566,6 +572,25 @@ appRoot.innerHTML = `
         <div class="pf-commitments__heading">
           <h2 id="pf-commitments-title">Nos engagements pour votre tranquillité d'esprit</h2>
         </div>
+        <div class="pf-commitments__collection">
+          <article class="pf-commitments__collection-intro">
+            <h3>La solution clé en main pour votre comptabilité : arrêtez de trier vos papiers !</h3>
+            <p>Ne perdez plus vos soirées ou vos week-ends à ranger vos justificatifs avant de les envoyer à la fiduciaire. Mettez tout en vrac dans un carton, un classeur ou une enveloppe : nous nous occupons du reste.</p>
+            <p>Un service exclusif réservé à nos clients pour vous faire gagner un temps précieux et éviter tout retard dans la gestion de votre comptabilité.</p>
+          </article>
+          <article class="pf-commitments__collection-steps">
+            <h3>Comment ça marche ?</h3>
+            <ol>
+              <li><h4>Collecte sécurisée à votre convenance</h4><p>Contactez-nous simplement pour fixer le jour et l'heure de passage qui vous arrangent. Nous récupérons vos cartons, classeurs ou enveloppes contre signature pour une sécurité totale.</p></li>
+              <li><h4>Préparation, numérisation et archivage en Suisse dès CHF 15.– / mois</h4><p>Nous retirons les agrafes, numérisons et classons l'ensemble de vos documents à partir de CHF 15.– / mois (facturation au temps réel à CHF 45.– / heure).</p></li>
+              <li><h4>Prise en charge comptable</h4><p>Une fois vos documents préparés, notre service comptable prend immédiatement le relais pour traiter votre dossier dans les meilleurs délais.</p></li>
+            </ol>
+            <div class="pf-commitments__collection-assurances">
+              <p><strong>Suisse alémanique &amp; toute la Suisse :</strong> Gestion 100 % digitale (FR / DE) via nos outils sécurisés (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central, parmi d'autres).</p>
+              <p><strong>Sécurité &amp; Confidentialité :</strong> Stockage physique et digital uniquement en Suisse.</p>
+            </div>
+          </article>
+        </div>
         <ul class="pf-commitments__list">
           <li>
             <h3>Conseil et soutien total en cas de contrôle (TVA, fiscal, AVS, travail &amp; CCT)</h3>
@@ -576,7 +601,7 @@ appRoot.innerHTML = `
             <p>Nous privilégions l'écoute, la disponibilité et des explications claires, sans jargon inutile, pour bâtir une relation de confiance durable avec chaque dirigeant.</p>
           </li>
           <li>
-            <h3>Réactivité et respect absolu des délais</h3>
+            <h3>Réactivité et respect des délais</h3>
             <p>Vos bouclements, décomptes TVA et déclarations sont livrés à temps, sans relance de votre part. Zéro retard, zéro pénalité.</p>
           </li>
           <li>
@@ -588,8 +613,8 @@ appRoot.innerHTML = `
             <p>Pour aller plus loin, nous analysons vos charges, identifions les économies possibles et mettons en place une comptabilité analytique afin d'améliorer votre rentabilité et votre trésorerie.</p>
           </li>
           <li>
-            <h3>Une gestion sans frontières</h3>
-            <p>Nous maîtrisons les spécificités cantonales et assurons un suivi fluide sur place ou à distance.</p>
+            <h3>Une gestion sans frontières à travers les cantons suisses</h3>
+            <p>Que vous soyez à proximité de nos bureaux (Lausanne, Crissier, Genève) ou basés en Suisse alémanique (Zurich, Bâle, Berne, Argovie, Zoug...), nous maîtrisons les spécificités cantonales et assurons un suivi fluide sur place ou à distance.</p>
           </li>
         </ul>
       </div>
@@ -707,24 +732,28 @@ appRoot.innerHTML = `
   <footer class="pf-footer">
     <div class="container pf-container">
       <div class="row gy-4 align-items-start">
-        <div class="col-md-4 pf-footer__identity">
+        <div class="col-12 col-lg-3 pf-footer__identity">
           <a class="pf-brand pf-brand--footer" href="${siteBase}" aria-label="Fiduciaire Pfister, accueil">
             <img src="${navbarLogo}"
               alt="Fiduciaire Pfister" width="498" height="410" loading="lazy" />
           </a>
           <p class="pf-footer__tagline">Fiduciaire Pfister depuis 2017<br />Fiduciaire A – Z Solutions sàrl</p>
         </div>
-        <div class="col-md-4">
+        <div class="col-12 col-md-6 col-lg-3">
           <h2>Navigation</h2>
           <ul class="pf-footer__links">${footerNavigationMarkup}</ul>
         </div>
-        <div class="col-md-4">
+        <div class="col-12 col-md-6 col-lg-3">
+          <h2>Nos bureaux</h2>
+          <ul class="pf-footer__addresses">${footerOfficeLinksMarkup}</ul>
+          ${footerCoverageMarkup}
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
           <h2>Contact</h2>
           <ul class="pf-footer__links">
               <li><a href="tel:${siteData.phone.replaceAll(' ', '')}">${siteData.phone}</a></li>
             <li><a href="tel:${siteData.mobile.replaceAll(' ', '')}">${siteData.mobile}</a></li>
             <li>${facebookLinkMarkup}</li>
-            <li><a href="${contactPageUrl}#bureaux">Nos bureaux à Genève, Crissier et Lausanne</a></li>
           </ul>
         </div>
       </div>

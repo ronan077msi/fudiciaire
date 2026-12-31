@@ -11,12 +11,6 @@ import followupIcon from '../assets/salaires-rh/icons/absences.svg';
 import { exchangeRates, offers, formatOfferPrice } from './creation-offres.js';
 import './styles/creation-entreprise.scss';
 
-const benefits = [
-  ['Choisir la bonne structure', 'Nous comparons avec vous les formes juridiques selon votre activité, vos objectifs, vos associés et votre situation.'],
-  ['Simplifier les démarches', 'Votre interlocuteur prépare le dossier avec vous et coordonne les principales formalités de constitution.'],
-  ['Préparer l’avenir', 'Anticipez les besoins comptables, fiscaux, administratifs et sociaux de votre future entreprise.'],
-];
-
 const services = [
   [structureIcon, 'Conseil et choix de la forme juridique', ['Analyse de votre projet et de votre activité', 'Présentation des formes juridiques, de leurs avantages et de leurs contraintes', 'Orientation selon vos objectifs']],
   [documentsIcon, 'Préparation du dossier de constitution', ['Accompagnement dans le choix de la raison sociale', 'Collecte des informations et préparation ou coordination des documents selon le mandat', 'Coordination avec les interlocuteurs concernés']],
@@ -26,11 +20,26 @@ const services = [
   [followupIcon, 'Accompagnement après la création', ['Mise en place de la comptabilité et du suivi administratif', 'Accompagnement en salaires et gestion RH', 'Suivi comptable et fiscal selon vos besoins']],
 ];
 
-const companyTypes = [
-  { title: 'Entreprise individuelle', capital: 'Aucun', facts: ['Un seul propriétaire et des formalités de constitution simples.', 'L’entrepreneur engage sa responsabilité personnelle.', 'Inscription au Registre du commerce lorsque les conditions légales sont remplies, notamment selon le seuil de chiffre d’affaires applicable.'] },
-  { title: 'Société à responsabilité limitée', short: 'Sàrl', capital: 'CHF 20’000', facts: ['Un ou plusieurs associés.', 'Capital social entièrement libéré à la constitution.', 'Responsabilité en principe limitée au patrimoine de la société.', 'Acte authentique et inscription au Registre du commerce.'] },
-  { title: 'Société anonyme', short: 'SA', capital: 'CHF 100’000', facts: ['Un ou plusieurs actionnaires.', 'Au moins CHF 50’000 libérés à la constitution, avec au moins 20 % de la valeur nominale de chaque action.', 'Structure par actions.', 'Acte authentique et inscription au Registre du commerce.'] },
+const legalForms = [
+  'Entreprise individuelle (RI)',
+  'Association (Art. 60 CC)',
+  'Société à responsabilité limitée (Sàrl)',
+  'Société anonyme (SA)',
 ];
+
+const legalComparisonRows = [
+  { label: 'Idéal pour', values: ['Indépendants, freelances, artisans', 'Projets culturels, sportifs, sociaux ou ONG à but idéal', 'PME, projets à plusieurs associés', 'Projets d’envergure, investisseurs, confidentialité'] },
+  { label: 'Fondateurs', values: ['1 personne physique', 'Au moins 2 membres', '1 ou plusieurs associés', '1 ou plusieurs actionnaires'] },
+  { label: 'Capital minimum', values: ['Aucun', 'Aucun', 'CHF 20’000.–', 'CHF 100’000.–'] },
+  { label: 'Libération à la création', values: ['Aucune', 'Aucune', '100 % (CHF 20’000.–)', 'Au moins CHF 50’000.– au total et 20 % de la valeur nominale de chaque action'] },
+  { label: 'Responsabilité', values: ['Illimitée sur la fortune privée', 'En principe limitée à la fortune de l’association', 'En principe limitée au patrimoine social; les statuts peuvent prévoir des versements supplémentaires', 'En principe limitée au patrimoine de la société'] },
+  { label: 'Notaire (acte authentique)', values: ['Non requis', 'Non requis (statuts écrits)', 'Obligatoire', 'Obligatoire'] },
+  { label: 'Registre du commerce (RC)', values: ['Obligatoire dès CHF 100’000.– de chiffre d’affaires annuel si l’activité est exercée en la forme commerciale', 'Obligatoire en cas d’activité commerciale ou d’obligation légale de révision', 'Obligatoire', 'Obligatoire'] },
+  { label: 'Registre suisse de transparence (LTPM)', values: ['Non soumise', 'Non soumise', 'Annonce des ayants droit économiques, sous réserve des exceptions légales', 'Annonce des ayants droit économiques, sous réserve des exceptions légales'] },
+  { label: 'Anonymat des propriétaires', values: ['Non (nom de famille inclus dans la raison de commerce)', 'Sans propriétaires; comité inscrit au RC lorsque l’association y est inscrite', 'Non (associés publiés au RC)', 'Oui vis-à-vis du public; ayants droit économiques annoncés selon la LTPM'] },
+];
+
+const legalComparisonNote = 'Note : Données générales établies selon le droit suisse en vigueur. Les SA et Sàrl sont en principe soumises à l’annonce de leurs ayants droit économiques au Registre suisse de transparence (LTPM), sous réserve des exceptions prévues par la loi.';
 
 const stages = [
   ['Échange et analyse du projet', 'Nous examinons votre activité, vos objectifs et vos besoins pour vous orienter vers la structure adaptée.'],
@@ -101,8 +110,8 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
       <div class="container pf-container pf-creation-split">
         <div>
           <p class="pf-eyebrow"><span></span> Création d’entreprise</p>
-          <h1 id="pf-creation-title">Créer ou liquider une entreprise</h1>
-          <p class="pf-creation-lead">Nous vous accompagnons de la préparation de votre projet à la création ou à la fermeture de votre entreprise. Nous clarifions les démarches et coordonnons les interlocuteurs selon le mandat convenu.</p>
+          <h1 id="pf-creation-title">Création · modification · liquidation d’entreprise</h1>
+          <p class="pf-creation-lead">Nous vous accompagnons de la préparation de votre projet à la création ou à la liquidation de votre entreprise. Nous clarifions les démarches et coordonnons les interlocuteurs selon le mandat convenu.</p>
           <ul class="pf-creation-hero__points"><li>Un accompagnement personnalisé</li><li>Des démarches structurées</li><li>Des solutions adaptées à votre projet</li></ul>
           <div class="pf-creation-actions">
             <a class="btn pf-button pf-button--primary" href="#demande-devis">Créer mon entreprise</a>
@@ -111,19 +120,6 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
           </div>
         </div>
         <figure class="pf-creation-photo"><img src="${heroPhoto}" alt="Deux personnes discutent devant une baie vitrée" width="1376" height="768" fetchpriority="high" /></figure>
-      </div>
-    </section>
-
-    <section class="pf-creation-section" aria-labelledby="pf-creation-start">
-      <div class="container pf-container pf-creation-reveal">
-        <div class="pf-creation-split pf-creation-intro">
-          <h2 id="pf-creation-start">Les choix à faire avant de créer votre entreprise</h2>
-          <div>
-            <p>Choisir la structure, réunir les pièces, organiser le capital et accomplir les formalités sont des décisions qui influencent la gestion de votre future entreprise.</p>
-            <p>Nous vous expliquons les conséquences administratives, financières et fiscales de vos choix. Vous avancez avec un plan clair et gagnez du temps pour développer votre activité.</p>
-          </div>
-        </div>
-        <div class="pf-creation-rule-grid pf-creation-rule-grid--three">${renderBenefits(benefits)}</div>
       </div>
     </section>
 
@@ -136,28 +132,23 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
             <h3>${title}</h3>${renderList(items)}
           </article>`).join('')}
         </div>
-        <p class="pf-creation-note">Le devis précise le périmètre de chaque mandat. Le suivi après création peut faire l’objet d’une prestation distincte. Les actes authentiques relèvent du notaire, et la caisse de compensation décide de la reconnaissance du statut d’indépendant.</p>
         <a class="pf-text-link" href="${avsGuideUrl}">Guide de l’affiliation AVS des indépendants</a>
       </div>
     </section>
 
-    <section class="pf-creation-section" aria-labelledby="pf-creation-legal">
+    <section class="pf-creation-section pf-creation-legal" aria-labelledby="pf-creation-legal">
       <div class="container pf-container pf-creation-reveal">
         <div class="pf-creation-heading">
           <h2 id="pf-creation-legal">Quelle forme juridique choisir pour votre entreprise ?</h2>
           <p>La forme juridique influence le capital nécessaire, la responsabilité des fondateurs, la fiscalité et les obligations administratives. Le choix dépend de votre activité, de votre situation et de vos ambitions.</p>
         </div>
-        <div class="pf-creation-legal-grid">
-          ${companyTypes.map(({ title, short, capital, facts }) => `<article>
-            <h3>${title}${short ? ' (' + short + ')' : ''}</h3>
-            <p>Capital minimum <strong>${capital}</strong></p>
-            ${renderList(facts)}
+        <div class="pf-creation-legal-cards">
+          ${legalForms.map((form, formIndex) => `<article class="pf-creation-legal-card" aria-labelledby="pf-creation-legal-form-${formIndex}">
+            <h3 id="pf-creation-legal-form-${formIndex}">${form}</h3>
+            <dl>${legalComparisonRows.map(({ label, values }) => `<div><dt>${label}</dt><dd>${values[formIndex]}</dd></div>`).join('')}</dl>
           </article>`).join('')}
         </div>
-        <div class="pf-creation-actions">
-          <a class="btn pf-button pf-button--primary" href="#demande-devis">Être conseillé sur le choix de ma structure</a>
-          <a class="pf-text-link" href="https://www.kmu.admin.ch/fr/forme-juridique-selectionner-la-bonne-forme-juridique">Comparer les formes juridiques sur le Portail PME <span aria-hidden="true">↗</span></a>
-        </div>
+        <p class="pf-creation-note">${legalComparisonNote}</p>
       </div>
     </section>
 
@@ -195,8 +186,8 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
     <section id="liquidation" class="pf-creation-section pf-creation-ivory pf-creation-liquidation" aria-labelledby="pf-creation-liquidation-title">
       <div class="container pf-container pf-creation-reveal">
         <div class="pf-creation-heading">
-          <h2 id="pf-creation-liquidation-title">Fermer votre entreprise avec un accompagnement clair</h2>
-          <p>Les démarches dépendent de la forme juridique. Pour une entreprise individuelle ou une société en nom collectif, la fermeture repose principalement sur la cessation de l’activité et les radiations nécessaires. Pour une Sàrl ou une SA, la dissolution et la liquidation suivent une procédure formelle.</p>
+          <h2 id="pf-creation-liquidation-title">Liquider votre entreprise avec un accompagnement clair</h2>
+          <p>Les démarches dépendent de la forme juridique. Pour une entreprise individuelle ou une société en nom collectif, l’accompagnement porte principalement sur la cessation de l’activité et les radiations nécessaires. Pour une Sàrl ou une SA, la dissolution et la liquidation suivent une procédure formelle.</p>
         </div>
         <div class="pf-creation-rule-grid pf-creation-liquidation__paths">${renderBenefits(liquidationPaths)}</div>
         <div class="pf-creation-liquidation__steps">
@@ -215,7 +206,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
         <figure class="pf-creation-photo pf-creation-values-photo"><img src="${planningPhoto}" alt="Des graphiques financiers imprimés à côté d’un ordinateur portable" width="880" height="880" loading="lazy" decoding="async" /></figure>
         <div>
           <h2 id="pf-creation-values">Un partenaire de confiance pour entreprendre</h2>
-          <p>Le choix de votre structure et l’organisation du démarrage préparent les prochaines étapes de votre activité. Chez Fiduciaire Pfister et Fiduciaire A – Z Solutions sàrl, nous privilégions les échanges directs et un accompagnement adapté à vos priorités.</p>
+          <p>Chez Fiduciaire Pfister et Fiduciaire A – Z Solutions sàrl, nous privilégions les échanges directs et un accompagnement adapté à vos priorités.</p>
           <div class="pf-creation-rule-grid">${renderBenefits(values)}</div>
         </div>
       </div>
@@ -238,7 +229,7 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
           <div class="col-sm-6"><label class="form-label" for="pf-creation-name">Nom et prénom</label><input class="form-control" id="pf-creation-name" name="name" autocomplete="name" required maxlength="120" /></div>
           <div class="col-sm-6"><label class="form-label" for="pf-creation-email">Adresse e-mail</label><input class="form-control" type="email" id="pf-creation-email" name="email" autocomplete="email" required maxlength="254" /></div>
           <div class="col-sm-6"><label class="form-label" for="pf-creation-phone">Téléphone (facultatif)</label><input class="form-control" type="tel" id="pf-creation-phone" name="phone" autocomplete="tel" maxlength="35" /></div>
-          <div class="col-sm-6"><label class="form-label" for="pf-creation-service">Type de mandat</label><select class="form-select" id="pf-creation-service" name="service" required><option value="">Choisir</option><option value="creation">Créer une entreprise</option><option value="liquidation">Liquider ou fermer une entreprise</option></select></div>
+          <div class="col-sm-6"><label class="form-label" for="pf-creation-service">Type de mandat</label><select class="form-select" id="pf-creation-service" name="service" required><option value="">Choisir</option><option value="creation">Créer une entreprise</option><option value="liquidation">Liquider une entreprise</option></select></div>
           <div class="col-sm-6"><label class="form-label" for="pf-creation-type">Forme juridique ou type d’entreprise</label><select class="form-select" id="pf-creation-type" name="structure" required><option value="">Choisir</option><option value="individuelle">Entreprise individuelle</option><option value="snc">Société en nom collectif</option><option value="sarl">Sàrl</option><option value="sa">SA</option><option value="sur-mesure">Autre / à préciser</option></select></div>
           <div class="col-sm-6"><label class="form-label" for="pf-creation-company">Nom de l’entreprise / société (facultatif)</label><input class="form-control" id="pf-creation-company" name="company" maxlength="160" /></div>
           <div class="col-sm-6"><label class="form-label" for="pf-creation-activity">Activité envisagée ou exercée</label><input class="form-control" id="pf-creation-activity" name="activity" required maxlength="160" /></div>

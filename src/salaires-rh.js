@@ -121,13 +121,13 @@ export const renderSalaryPage = (contactPageUrl, { toolsCarouselMarkup = '' } = 
           ${serviceCard({
             key: 'service.documents', title: 'Documents et certificats', image: documentsPhoto, illustration: true,
             alt: 'Illustration de la conformité et des documents administratifs',
-            bullets: '<ul><li>Fiches de paie disponibles en français, anglais, allemand et italien.</li><li>Certificats de salaire en fin d’année ou lors d’un départ.</li><li>Préparation des documents nécessaires aux contrôles de chantier.</li><li>Attestations et demandes de numéro AVS.</li></ul>',
+            bullets: '<ul><li>Fiches de paie disponibles en français, anglais, allemand, italien et dans d’autres langues.</li><li>Certificats de salaire en fin d’année ou lors d’un départ.</li><li>Préparation des documents nécessaires aux contrôles de chantier.</li><li>Attestations et demandes de numéro AVS.</li></ul>',
           })}
           ${serviceCard({
             key: 'service.admin', title: 'Services administratifs et assurances sociales', image: adminPhoto, wide: true,
             alt: 'Préparation de documents et suivi administratif d’une entreprise',
             bullets: `<div class="pf-salary-admin-grid">
-              <div><h4>Démarches administratives</h4><ul><li>Domiciliation dès CHF 50.</li><li>Demande d’autorisation de travail pour indépendants.</li><li>Déclaration d’activité indépendante auprès de la caisse AVS, PC Fam ou OCAS, selon le canton.</li><li>Inscription de votre entreprise à l’impôt à la source.</li><li>Accompagnement concernant l’assurance responsabilité civile (RC).</li></ul></div>
+              <div><h4>Démarches administratives</h4><ul><li>Domiciliation dès CHF 50.</li><li>Demande d’autorisation de travail pour indépendants.</li><li>Déclaration d’activité indépendante auprès de la caisse AVS et de la caisse d’allocations familiales, selon le canton.</li><li>Inscription de votre entreprise à l’impôt à la source.</li><li>Accompagnement concernant l’assurance responsabilité civile (RC).</li></ul></div>
               <div><h4>Affiliations sociales</h4><ul><li>Suva ou autre assureur LAA : accidents professionnels (AAP) et non professionnels (AANP), selon la situation.</li><li>LPP : prévoyance professionnelle.</li><li>IJM : assurance perte de gain, selon les prestations concernées.</li></ul></div>
               <p class="pf-salary-admin-note">Les démarches et affiliations peuvent varier selon le canton et la situation de chaque entreprise.</p>
             </div>`,
