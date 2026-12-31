@@ -571,6 +571,7 @@ appRoot.innerHTML = `
       <div class="container pf-container">
         <div class="pf-commitments__heading">
           <h2 id="pf-commitments-title">Nos engagements pour votre tranquillité d'esprit</h2>
+          <p>Offre valable sur l’ensemble de la Suisse romande et alémanique.</p>
         </div>
         <div class="pf-commitments__collection">
           <article class="pf-commitments__collection-intro">
@@ -584,9 +585,6 @@ appRoot.innerHTML = `
               <li><h4>Couverture nationale sans frais supplémentaires</h4><p>Intervention rapide partout en Suisse romande et alémanique.</p></li>
               <li><h4>Maîtrise des logiciels comptables suisses</h4><p>Prise en charge immédiate sur vos outils habituels : Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central, et bien d'autres.</p></li>
             </ol>
-            <div class="pf-commitments__collection-assurances">
-              <p><strong>Suisse alémanique &amp; toute la Suisse :</strong> Gestion Français et allemand via nos outils sécurisés (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central, parmi d'autres).</p>
-            </div>
           </article>
         </div>
         <ul class="pf-commitments__list">
@@ -602,10 +600,7 @@ appRoot.innerHTML = `
             <h3>Réactivité et respect des délais</h3>
             <p>Vos bouclements, décomptes TVA et déclarations sont livrés à temps, sans relance de votre part. Zéro retard, zéro pénalité.</p>
           </li>
-          <li>
-            <h3>Service exclusif clients — Collecte, scannage &amp; classement (CHF 45.– / heure au lieu de CHF 90.–)</h3>
-            <p>Plus besoin de sacrifier vos soirées ou vos week-ends pour préparer vos dossiers, ni de risquer des amendes pour retard. Afin de vous aider concrètement, nous collectons vos classeurs et tickets et mettons une personne dédiée à votre disposition pour le scannage et le classement automatique au tarif préférentiel de CHF 45.– / heure (au lieu de CHF 90.–). Avantage réservé exclusivement à nos clients comptabilité, salaires et fiscalité pour vous garantir une gestion sereine, sans rappel et sans retard.</p>
-          </li>
+
           <li>
             <h3>Pilotage, analyse financière et optimisation des coûts</h3>
             <p>Pour aller plus loin, nous analysons vos charges, identifions les économies possibles et mettons en place une comptabilité analytique afin d'améliorer votre rentabilité et votre trésorerie.</p>

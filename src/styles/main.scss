@@ -627,7 +627,8 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   margin: 0 auto clamp(2.5rem, 4vw, 3.5rem);
   text-align: center;
 }
-.pf-commitments__heading h2 { margin: 0; text-wrap: balance; }
+.pf-commitments__heading h2 { margin: 0; font-size: clamp(2.05rem, 3.2vw, 3.1rem); text-wrap: balance; }
+.pf-commitments__heading p { margin: 0.75rem 0 0; color: var(--pf-text-muted); font-size: clamp(1.05rem, 1.4vw, 1.18rem); font-weight: 600; line-height: 1.5; }
 .pf-commitments__collection { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .pf-commitments__collection-intro,
 .pf-commitments__collection-steps {
