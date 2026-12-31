@@ -575,19 +575,17 @@ appRoot.innerHTML = `
         <div class="pf-commitments__collection">
           <article class="pf-commitments__collection-intro">
             <h3>La solution clé en main pour votre comptabilité : arrêtez de trier vos papiers !</h3>
-            <p>Ne perdez plus vos soirées ou vos week-ends à ranger vos justificatifs avant de les envoyer à la fiduciaire. Mettez tout en vrac dans un carton, un classeur ou une enveloppe : nous nous occupons du reste.</p>
-            <p>Un service exclusif réservé à nos clients pour vous faire gagner un temps précieux et éviter tout retard dans la gestion de votre comptabilité.</p>
+            <p>Avantage réservé à nos clients pour une gestion sereine, sans retard ni pénalité — Collecte, numérisation et archivage électronique (CHF 45.–/heure au lieu de CHF 90.–) : ne sacrifiez plus vos soirées ni vos week-ends pour préparer vos documents comptables. Contactez-nous simplement pour convenir du jour et de l'heure de passage qui vous conviennent.</p>
           </article>
           <article class="pf-commitments__collection-steps">
             <h3>Comment ça marche ?</h3>
             <ol>
-              <li><h4>Collecte sécurisée à votre convenance</h4><p>Contactez-nous simplement pour fixer le jour et l'heure de passage qui vous arrangent. Nous récupérons vos cartons, classeurs ou enveloppes contre signature pour une sécurité totale.</p></li>
-              <li><h4>Préparation, numérisation et archivage en Suisse dès CHF 15.– / mois</h4><p>Nous retirons les agrafes, numérisons et classons l'ensemble de vos documents à partir de CHF 15.– / mois (facturation au temps réel à CHF 45.– / heure).</p></li>
-              <li><h4>Prise en charge comptable</h4><p>Une fois vos documents préparés, notre service comptable prend immédiatement le relais pour traiter votre dossier dans les meilleurs délais.</p></li>
+              <li><h4>Sécurité et confidentialité garanties</h4><p>Hébergement et archivage physique et électronique exclusivement en Suisse.</p></li>
+              <li><h4>Couverture nationale sans frais supplémentaires</h4><p>Intervention rapide partout en Suisse romande et alémanique.</p></li>
+              <li><h4>Maîtrise des logiciels comptables suisses</h4><p>Prise en charge immédiate sur vos outils habituels : Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central, et bien d'autres.</p></li>
             </ol>
             <div class="pf-commitments__collection-assurances">
-              <p><strong>Suisse alémanique &amp; toute la Suisse :</strong> Gestion 100 % digitale (FR / DE) via nos outils sécurisés (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central, parmi d'autres).</p>
-              <p><strong>Sécurité &amp; Confidentialité :</strong> Stockage physique et digital uniquement en Suisse.</p>
+              <p><strong>Suisse alémanique &amp; toute la Suisse :</strong> Gestion Français et allemand via nos outils sécurisés (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central, parmi d'autres).</p>
             </div>
           </article>
         </div>
