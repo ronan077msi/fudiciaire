@@ -122,7 +122,7 @@
   input:focus-visible + span { outline: 2px solid var(--pf-burgundy-dark); outline-offset: 2px; }
 }
 .pf-creation .pf-creation-pricing__draft { margin: 0 0 0.9rem; color: var(--pf-burgundy-dark); font-size: 0.9rem; }
-.pf-creation-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; align-items: start; }
+.pf-creation-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; align-items: stretch; }
 .pf-creation-offer {
   display: flex;
   min-width: 0;
@@ -135,6 +135,7 @@
   transition: border-color 180ms ease;
 
   &:hover, &:focus-within { border-color: var(--pf-champagne); }
+  &__image { width: 100%; height: 180px; margin-bottom: 1rem; border-radius: 6px; object-fit: cover; }
   h3 { margin: 0 0 0.55rem; }
   &__details { margin-top: auto; border-top: 1px solid var(--pf-border); padding-top: 0.85rem; }
   &__details ul { margin: 0; padding-left: 1.15rem; font-size: 0.92rem; }

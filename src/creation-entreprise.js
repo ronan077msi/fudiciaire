@@ -83,24 +83,18 @@ const renderList = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).joi
 const renderBenefits = (items) => items.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('');
 
 const renderOffer = (offer) => `
-  <article class="pf-creation-offer${offer.chf === null ? ' pf-creation-offer--custom' : ''}">
+  <article class="pf-creation-offer">
+    ${offer.image ? `<img class="pf-creation-offer__image" src="${offer.image}" alt="${offer.imageAlt ?? ''}" width="1024" height="683" loading="lazy" />` : ''}
     <div class="pf-creation-offer__intro">
       <p class="pf-creation-offer__profile">${offer.profile}</p>
       <h3>${offer.name}</h3>
-      ${offer.chf === null ? '<p class="pf-creation-offer__price"><strong>Sur devis</strong></p>' : `
-        <p class="pf-creation-offer__price"><span>Dès</span> <strong data-price="${offer.id}">${formatOfferPrice(offer.chf, 'CHF')}</strong></p>
-        <p class="pf-creation-offer__reference" data-price-reference hidden><span>Référence</span> : ${formatOfferPrice(offer.chf, 'CHF')}</p>`}
-      <p>${offer.description}</p>
+      <p class="pf-creation-offer__price"><strong data-price="${offer.id}">${formatOfferPrice(offer.chf, 'CHF')}</strong></p>
+      <p class="pf-creation-offer__reference" data-price-reference hidden><span>Référence</span> : ${formatOfferPrice(offer.chf, 'CHF')}</p>
     </div>
     <div class="pf-creation-offer__details">
-      ${renderList(offer.items.slice(0, 3))}
-      <details class="pf-creation-details">
-        <summary>Voir les détails <span aria-hidden="true"></span></summary>
-        ${renderList(offer.items.slice(3))}
-      </details>
-      ${offer.chf === null ? '<small>Prestations à définir. Frais externes précisés dans le devis.</small>' : ''}
+      ${renderList(offer.items)}
     </div>
-    <a class="btn pf-button ${offer.id === 'sarl' ? 'pf-button--primary' : 'pf-creation-outline'}" href="#demande-devis" data-choose-service="creation" data-choose-offer="${offer.id}" aria-label="${offer.chf === null ? 'Demander un devis sur mesure' : 'Choisir l’offre ' + offer.name}">${offer.chf === null ? 'Demander un devis' : 'Choisir cette offre'}</a>
+    <a class="btn pf-button ${offer.id === 'sarl' ? 'pf-button--primary' : 'pf-creation-outline'}" href="#demande-devis" data-choose-service="creation" data-choose-offer="${offer.id}" aria-label="Choisir l’offre ${offer.name}">Choisir cette offre</a>
   </article>
 `;
 
