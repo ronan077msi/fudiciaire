@@ -165,7 +165,9 @@ export function createSeoPlugin(root, siteUrl) {
         return asset ? new URL(asset.fileName, siteUrl).href : undefined;
       };
       const imageUrl = getImageUrl(page.image);
+      const faviconUrl = getImageUrl('assets/logo_bg_blanc.png') || '/assets/logo_bg_blanc.png';
       const tags = [
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: faviconUrl } },
         { tag: 'link', attrs: { rel: 'canonical', href: page.url } },
         { tag: 'link', attrs: { rel: 'describedby', href: llmsUrl } },
         { tag: 'meta', attrs: { property: 'og:url', content: page.url } },
