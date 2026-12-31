@@ -250,12 +250,9 @@ const toolLogoGroup = (isDuplicate = false) => `
 `;
 
 const toolsCarouselMarkup = `
-  <section class="pf-tools pf-section pf-tools--service">
+  <section class="pf-tools pf-section pf-tools--service" aria-label="Nos outils">
     <div class="container pf-container">
-      <div class="pf-section-heading text-center">
-        <p class="pf-eyebrow pf-eyebrow--center" id="pf-service-tools-label"><span></span> Nos outils <span></span></p>
-      </div>
-      <div class="pf-tools__marquee" role="region" aria-labelledby="pf-service-tools-label">
+      <div class="pf-tools__marquee" role="region" aria-label="Logos des outils logiciels">
         <div class="pf-tools__track">
           ${toolLogoGroup()}
           ${toolLogoGroup(true)}
