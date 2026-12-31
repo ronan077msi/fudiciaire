@@ -4,10 +4,16 @@
   "hours": null,
   "address": "Chemin de la Vallombreuse 5, 1004 Lausanne, Suisse",
   "offices": [
-    { "city": "Crissier", "heading": "Crissier · Ouest lausannois", "access": "Des places de parc sont disponibles devant le bureau. L’accès rapide depuis l’autoroute facilite les déplacements des artisans et des PME en véhicule commercial.", "address": "Chemin de l’Esparcette 4, 1023 Crissier (VD)" },
-    { "city": "Lausanne", "heading": "Lausanne · Centre", "access": "Vous pouvez aussi entrer par l’avenue de France 90. Des places de parc sont disponibles devant la porte. Le bureau est directement accessible en bus TL.", "address": "Chemin de la Vallombreuse 5, 1004 Lausanne (VD)" },
-    { "city": "Genève", "heading": "Genève", "access": "", "address": "Rue Jean-Dassier 7, 1201 Genève" }
+    { "city": "Crissier", "heading": "Crissier · Ouest lausannois", "access": "Des places de parc sont disponibles devant le bureau. L’accès rapide depuis l’autoroute facilite les déplacements des artisans et des PME en véhicule commercial.", "displayAddress": "1023 Crissier : Chemin de l'Esparcette 4", "parking": "Places de parc disponibles — Accès rapide depuis l'autoroute", "address": "Chemin de l’Esparcette 4, 1023 Crissier (VD)" },
+    { "city": "Lausanne", "heading": "Lausanne · Centre", "access": "Vous pouvez aussi entrer par l’avenue de France 90. Des places de parc sont disponibles devant la porte. Le bureau est directement accessible en bus TL.", "displayAddress": "1004 Lausanne : Chemin de la Vallombreuse 5 (accès également par l'Avenue de France 90)", "parking": "Places de parc disponibles", "address": "Chemin de la Vallombreuse 5, 1004 Lausanne (VD)" },
+    { "city": "Genève", "heading": "Genève", "access": "", "displayAddress": "Rue Jean-Dassier 7, 1201 Genève, Suisse", "address": "Rue Jean-Dassier 7, 1201 Genève" }
   ],
+  "presence": {
+    "heading": "Présence dans toute la Suisse (Sur place & Digital)",
+    "collection": "Suisse romande et Suisse alémanique : Collecte de documents contre signature directement dans votre entreprise.",
+    "digital": "Suisse alémanique & toute la Suisse : Gestion 100 % digitale (FR / DE) via nos outils sécurisés (Winbiz, Crésus, SwissSalary, Microsoft Dynamics 365 Business Central, parmi d'autres).",
+    "security": "Sécurité & Confidentialité : Stockage physique et digital uniquement en Suisse."
+  },
   "phone": "+41 21 218 41 18",
   "mobile": "+41 78 401 20 89",
   "email": "info@fiduciairepfister.ch",

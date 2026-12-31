@@ -47,6 +47,9 @@ const isStaticPage = isDomiciliationPage || isAboutPage || isGestionPage || isMa
   || isBlogPage || isBlogArticle || document.body.dataset.page === 'politique-de-confidentialite';
 const isServicePage = isSalaryPage || isTaxPage || isTaxReturnPage || isAccountingPage || isAuditPage;
 const contactPageUrl = `${siteBase}contact/`;
+const homepageOffices = ['Lausanne', 'Crissier', 'Genève']
+  .map(city => siteData.offices.find(office => office.city === city))
+  .filter(Boolean);
 const salaryPageUrl = `${siteBase}salaires-rh.html`;
 const taxPageUrl = `${siteBase}fiscalite/`;
 const taxReturnPageUrl = `${siteBase}declaration-impot/`;
@@ -657,13 +660,22 @@ appRoot.innerHTML = `
           <p>Fiduciaire Pfister – Fiduciaire A – Z Solutions sàrl</p>
         </div>
         <div class="row g-4">
-          ${[...siteData.offices].reverse().map(office => `
+          ${homepageOffices.map(office => `
             <div class="col-md-4">
-              <article class="h-100 border rounded-3 p-4 d-flex flex-column">
-                <address>${office.address.replace(' (VD)', '')}, <span>Suisse</span></address>
+              <article class="pf-home-office h-100 border rounded-3 p-4 d-flex flex-column">
+                <address>${office.displayAddress}</address>
+                ${office.parking ? `<p class="pf-home-office__access">${office.parking}</p>` : ''}
                 <a class="pf-text-link mt-auto" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(office.address)}" target="_blank" rel="noreferrer">Itinéraire vers ${office.city}</a>
               </article>
             </div>`).join('')}
+        </div>
+        <div class="pf-office-presence" aria-labelledby="pf-office-presence-title">
+          <h3 id="pf-office-presence-title">${siteData.presence.heading}</h3>
+          <div class="pf-office-presence__details">
+            <p>${siteData.presence.collection}</p>
+            <p>${siteData.presence.digital}</p>
+            <p>${siteData.presence.security}</p>
+          </div>
         </div>
       </div>
     </section>
