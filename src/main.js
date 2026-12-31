@@ -541,7 +541,7 @@ appRoot.innerHTML = `
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <h1 id="pf-home-title" class="pf-hero__lead"><strong>Depuis 2017</strong>, nos spécialistes accompagnent les indépendants et PME à Lausanne, Crissier et Genève, ainsi que dans toute la Suisse romande et alémanique.</h1>
+            <h1 id="pf-home-title" class="pf-hero__lead"><strong>Depuis 2017,</strong> nos spécialistes accompagnent les indépendants et PME à Lausanne, Crissier et Genève, ainsi que dans toute la Suisse romande et alémanique.</h1>
             <p class="pf-hero__detail"><span class="pf-hero__team-title">Une équipe expérimentée et multidisciplinaire</span> : <span class="pf-hero__team-copy">Comptables, gestionnaires de salaires et fiscalistes travaillent main dans la main sous un même toit. Vous bénéficiez d'un interlocuteur dédié appuyé par une équipe complète de spécialistes qui assurent la continuité et la précision de votre dossier en toute circonstance.</span></p>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>

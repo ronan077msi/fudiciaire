@@ -419,8 +419,19 @@ $pf-hero-motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
   font-family: var(--pf-home-font-family);
 }
 
+#app main .pf-hero h1.pf-hero__lead > strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--pf-charcoal);
+  font-family: $pf-heading-font;
+  font-size: clamp(2.25rem, 4.4vw, 4.15rem);
+  font-weight: 600;
+  letter-spacing: -0.043em;
+  line-height: 1.15;
+}
+
 #app main .pf-hero :is(h2, h3, p, li, a),
-#app main .pf-commitments :is(h3, p) {
+#app main .pf-commitments :is(h2, h3, p) {
   font-family: var(--pf-home-font-family);
 }
 
