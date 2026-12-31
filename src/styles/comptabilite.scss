@@ -125,17 +125,15 @@
 
 .pf-accounting-collection__intro { max-width: 54rem; margin-bottom: 1.25rem; }
 .pf-accounting-collection__intro h3 { margin-top: 1.6rem; }
+.pf-accounting-collection__promise { max-width: 54rem; margin: 1rem 0 0; color: var(--pf-burgundy-dark); font-weight: 600; line-height: 1.6; }
+.pf-accounting-collection__reach { display: grid; gap: 0.75rem; margin: 1.5rem 0; border: 1px solid var(--pf-border); border-left: 4px solid var(--pf-champagne); border-radius: 8px; padding: 1rem 1.25rem; background: var(--pf-ivory); }
+.pf-accounting-collection__reach p { max-width: 70rem; margin: 0; color: var(--pf-charcoal); line-height: 1.6; }
+.pf-accounting-collection__reach strong { color: var(--pf-burgundy-dark); font-weight: 700; }
 .pf-accounting-collection__steps { display: grid; gap: 0; margin: 0 0 1.5rem; padding: 0; list-style: none; }
 .pf-accounting-collection__steps > li { padding: 1.25rem 0; border-top: 1px solid var(--pf-border); }
 .pf-accounting-collection__steps > li:last-child { border-bottom: 1px solid var(--pf-border); }
 .pf-accounting-collection__steps > li > h3 { margin-bottom: 0.55rem; color: var(--pf-burgundy-dark); }
 .pf-accounting-collection__steps p { max-width: 62rem; margin: 0; }
-.pf-accounting-collection__coverage { padding-top: 0.25rem; }
-.pf-accounting-collection__coverage h4 { margin: 0 0 0.55rem; color: var(--pf-burgundy-dark); font-size: 1rem; font-weight: 600; }
-.pf-accounting-collection__coverage > ul { display: grid; gap: 0.65rem; margin: 0.75rem 0 0; padding-left: 1.25rem; color: var(--pf-text-muted); line-height: 1.6; }
-.pf-accounting-collection__coverage > ul > li::marker { color: var(--pf-burgundy); }
-.pf-accounting-collection__coverage ul ul { margin-top: 0.5rem; padding-left: 1.2rem; }
-
 .pf-accounting-team { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
 .pf-accounting .pf-accounting-team__prompt { margin: 1rem 0; color: var(--pf-burgundy-dark); font-weight: 600; }
 

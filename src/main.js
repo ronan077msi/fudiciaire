@@ -50,6 +50,10 @@ const contactPageUrl = `${siteBase}contact/`;
 const homepageOffices = ['Lausanne', 'Crissier', 'Genève']
   .map(city => siteData.offices.find(office => office.city === city))
   .filter(Boolean);
+const emphasizePresenceLead = (copy) => {
+  const colonIndex = copy.indexOf(':');
+  return colonIndex < 0 ? copy : `<strong>${copy.slice(0, colonIndex + 1)}</strong>${copy.slice(colonIndex + 1)}`;
+};
 const salaryPageUrl = `${siteBase}salaires-rh.html`;
 const taxPageUrl = `${siteBase}fiscalite/`;
 const taxReturnPageUrl = `${siteBase}declaration-impot/`;
@@ -541,7 +545,7 @@ appRoot.innerHTML = `
       <div class="pf-hero__panel">
         <div class="container pf-container">
           <div class="pf-hero__content">
-            <h1 id="pf-home-title" class="pf-hero__lead"><strong>Depuis 2017,</strong> nos spécialistes accompagnent les indépendants et PME à Lausanne, Crissier et Genève, ainsi que dans toute la Suisse romande et alémanique.</h1>
+            <h1 id="pf-home-title" class="pf-hero__lead"><strong>Depuis 2017,</strong> nos spécialistes accompagnent les indépendants et PME à Lausanne, Crissier et Genève.</h1>
             <p class="pf-hero__detail"><span class="pf-hero__team-title">Une équipe expérimentée et multidisciplinaire</span> : <span class="pf-hero__team-copy">Comptables, gestionnaires de salaires et fiscalistes travaillent main dans la main sous un même toit. Vous bénéficiez d'un interlocuteur dédié appuyé par une équipe complète de spécialistes qui assurent la continuité et la précision de votre dossier en toute circonstance.</span></p>
             <div class="pf-hero__actions">
               <a class="btn pf-button pf-button--primary" href="${contactPageUrl}">Prendre rendez-vous</a>
@@ -584,8 +588,8 @@ appRoot.innerHTML = `
             <p>Pour aller plus loin, nous analysons vos charges, identifions les économies possibles et mettons en place une comptabilité analytique afin d'améliorer votre rentabilité et votre trésorerie.</p>
           </li>
           <li>
-            <h3>Une gestion sans frontières à travers les cantons suisses</h3>
-            <p>Que vous soyez à proximité de nos bureaux (Lausanne, Crissier, Genève) ou basés en Suisse alémanique (Zurich, Bâle, Berne, Argovie, Zoug...), nous maîtrisons les spécificités cantonales et assurons un suivi fluide sur place ou à distance.</p>
+            <h3>Une gestion sans frontières</h3>
+            <p>Nous maîtrisons les spécificités cantonales et assurons un suivi fluide sur place ou à distance.</p>
           </li>
         </ul>
       </div>
@@ -617,7 +621,6 @@ appRoot.innerHTML = `
           <li>${icon('people')}<span>Gestion RH</span></li>
           <li class="pf-tools__more">Et bien plus !</li>
         </ul>
-        <div class="text-center mt-4"><h3 class="h5">Conservation de vos documents</h3><p>Nous conservons vos dossiers papier et numériques exclusivement sur le territoire suisse.</p></div>
       </div>
     </section>
 
@@ -672,9 +675,7 @@ appRoot.innerHTML = `
         <div class="pf-office-presence" aria-labelledby="pf-office-presence-title">
           <h3 id="pf-office-presence-title">${siteData.presence.heading}</h3>
           <div class="pf-office-presence__details">
-            <p>${siteData.presence.collection}</p>
-            <p>${siteData.presence.digital}</p>
-            <p>${siteData.presence.security}</p>
+            <p>${emphasizePresenceLead(siteData.presence.collection)}</p>
           </div>
         </div>
       </div>

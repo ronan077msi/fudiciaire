@@ -1,7 +1,13 @@
+import siteData from '../site-data.json';
 import heroPhoto from '../assets/aucceille.jpeg';
 import meetingPhoto from '../assets/a-propos-rencontre.webp';
 import controlsPhoto from '../assets/gestion-analyse.webp';
 import './styles/comptabilite.scss';
+
+const emphasizePresenceLead = (copy) => {
+  const colonIndex = copy.indexOf(':');
+  return colonIndex < 0 ? copy : `<strong>${copy.slice(0, colonIndex + 1)}</strong>${copy.slice(colonIndex + 1)}`;
+};
 
 const services = [
   ['Création, transformation et liquidation', 'Nous vous accompagnons aux étapes clés de votre entreprise, de la création à la liquidation, y compris les modifications de structure et l’assainissement.'],
@@ -78,34 +84,27 @@ export const renderAccountingPage = (contactPageUrl, { toolsCarouselMarkup = '' 
     <section class="pf-accounting-section pf-accounting-collection" id="collecte" aria-labelledby="pf-collection-title">
       <div class="container pf-container">
         <div class="pf-accounting-collection__intro">
-          <h2 id="pf-collection-title">Simplifiez-vous la vie : arrêtez de classer et de trier vos papiers !</h2>
+          <h2 id="pf-collection-title">La solution clé en main pour votre comptabilité : arrêtez de trier vos papiers !</h2>
           <p class="pf-accounting-lead">Ne perdez plus vos soirées ou vos week-ends à ranger vos justificatifs avant de les envoyer à la fiduciaire. Mettez tout en vrac dans un carton, un classeur ou une enveloppe : nous nous occupons du reste.</p>
+          <p class="pf-accounting-collection__promise">Un service exclusif réservé à nos clients pour vous faire gagner un temps précieux et éviter tout retard dans la gestion de votre comptabilité.</p>
           <h3>Comment ça marche ?</h3>
+        </div>
+        <div class="pf-accounting-collection__reach">
+          <p>${emphasizePresenceLead(siteData.presence.digital)}</p>
+          <p>${emphasizePresenceLead(siteData.presence.security)}</p>
         </div>
         <ol class="pf-accounting-collection__steps">
           <li>
             <h3>1. Collecte sécurisée à votre convenance</h3>
-            <p>Contactez-nous simplement pour fixer le jour et l'heure de passage qui vous arrangent. Nous récupérons vos cartons, classeurs ou enveloppes en main propre contre signature pour une sécurité totale.</p>
+            <p>Contactez-nous simplement pour fixer le jour et l'heure de passage qui vous arrangent. Nous récupérons vos cartons, classeurs ou enveloppes contre signature pour une sécurité totale.</p>
           </li>
           <li>
-            <h3>2. Numérisation, classement et archivage en Suisse à partir de CHF 15.– / mois</h3>
-            <p>Nous trions, scannons et classons l'ensemble de vos documents à partir de CHF 15.– / mois (facturation au temps réel à CHF 45.– / heure ; à titre indicatif, 1 heure suffit généralement pour traiter l'équivalent d'un classeur et d'une grande enveloppe de tickets). Vos archives numériques sont stockées exclusivement en Suisse et conservées pendant 10 ans selon les exigences légales.</p>
+            <h3>2. Préparation, numérisation et archivage en Suisse dès CHF 15.– / mois</h3>
+            <p>Nous retirons les agrafes, numérisons et classons l'ensemble de vos documents à partir de CHF 15.– / mois (facturation au temps réel à CHF 45.– / heure).</p>
           </li>
           <li>
-            <h3>3. Prise en charge complète par nos comptables</h3>
-            <div class="pf-accounting-collection__coverage">
-              <h4>Prise en charge de dossiers & Zones d'intervention</h4>
-              <p>Nous adaptons notre mode de fonctionnement à vos préférences :</p>
-              <ul>
-                <li>Collecte de documents sur place et rendez-vous en présentiel : Intervention rapide à Lausanne, Crissier, dans tout l'Ouest lausannois, à Genève et sur l'ensemble de l'Arc lémanique (Morges, Nyon, Rolle, Vevey, Montreux).</li>
-                <li>Gestion digitale sécurisée (100 % à distance ou par courrier) : Prise en charge complète de vos dossiers dans toute la Suisse :
-                  <ul>
-                    <li>Suisse romande : Vaud (VD), Genève (GE), Valais (VS), Fribourg (FR), Neuchâtel (NE), Jura (JU).</li>
-                    <li>Suisse alémanique & bilingue : Berne (BE), Bâle-Ville (BS), Bâle-Campagne (BL), Zurich (ZH), Argovie (AG), Lucerne (LU), Zoug (ZG), Saint-Gall (SG), etc.</li>
-                  </ul>
-                </li>
-              </ul>
-            </div>
+            <h3>3. Prise en charge comptable</h3>
+            <p>Une fois vos documents préparés, notre service comptable prend immédiatement le relais pour traiter votre dossier dans les meilleurs délais.</p>
           </li>
         </ol>
         <a class="btn pf-button pf-button--primary" href="${contactPageUrl}?sujet=collecte#pfContactForm">Demander une collecte</a>

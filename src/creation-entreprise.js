@@ -8,7 +8,7 @@ import complianceIcon from '../assets/salaires-rh/icons/conformite.svg';
 import financeIcon from '../assets/salaires-rh/icons/gestion-salaires.svg';
 import insuranceIcon from '../assets/salaires-rh/icons/assurances-sociales.svg';
 import followupIcon from '../assets/salaires-rh/icons/absences.svg';
-import { exchangeRates, tariffsConfirmed, offers, formatOfferPrice } from './creation-offres.js';
+import { exchangeRates, offers, formatOfferPrice } from './creation-offres.js';
 import './styles/creation-entreprise.scss';
 
 const benefits = [
@@ -173,7 +173,6 @@ export const renderCreationPage = (contactPageUrl, { accountingPageUrl, taxPageU
             <div>${currencies.map(([code, name]) => `<label><input type="radio" name="creation-currency" value="${code}" aria-label="${code} – ${name}"${code === 'CHF' ? ' checked' : ''} /><span>${code}</span></label>`).join('')}</div>
           </fieldset>
         </div>
-        ${tariffsConfirmed ? '' : '<p class="pf-creation-pricing__draft">Tarifs et périmètres proposés à titre de maquette, à valider par le cabinet avant publication.</p>'}
         <p id="pf-creation-currency-status" class="visually-hidden" role="status"></p>
         <div class="pf-creation-offers">${offers.map(renderOffer).join('')}</div>
         <div class="pf-creation-pricing__notes">
