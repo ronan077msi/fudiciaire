@@ -1,3 +1,9 @@
+import individualOfferImage from '../assets/a-propos-rencontre.webp';
+import sarlOfferImage from '../assets/gestion-conseil.webp';
+import inKindOfferImage from '../assets/gestion-analyse.webp';
+import saOfferImage from '../assets/marketing-reunion.webp';
+import saInKindOfferImage from '../assets/2patron.jpeg';
+
 export const exchangeRates = Object.freeze({
   date: '2026-12-01',
   source: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
@@ -15,8 +21,8 @@ export const offers = [
     name: 'Entreprise individuelle ou en nom collectif',
     profile: 'Y compris',
     chf: 450,
-    image: 'https://fiduciairepfister.ch/wp-content/uploads/2025/09/deux-conseillers-financiers-ayant-reunion-jeune-homme-maison-conseillere-serre-main-client_637285-3890-1.jpg',
-    imageAlt: 'Conseil financier lors de la création d’une entreprise',
+    image: individualOfferImage,
+    imageAlt: 'Échange de conseil autour de documents de création',
     items: [
       'Entretien de conseil',
       'Inscription au registre du commerce',
@@ -29,13 +35,13 @@ export const offers = [
     name: 'Sàrl',
     profile: 'Y compris',
     chf: 750,
-    image: 'https://fiduciairepfister.ch/wp-content/uploads/2025/09/docusign-BbSBf5uv50A-unsplash-1024x683.jpg',
-    imageAlt: 'Documents préparés pour une constitution de société',
+    image: sarlOfferImage,
+    imageAlt: 'Conseillers examinant des documents de constitution',
     items: [
-      'Entretien conseil',
+      'Entretien de conseil',
       'Inscription au registre du commerce',
       'Pouvoir de constitution',
-      'Frais de notaire',
+      'Coordination avec le notaire et préparation de l’acte constitutif',
       'Envoi de tous les documents au registre du commerce',
       'Vérification de l’inscription au registre du commerce',
       'Élaboration des statuts',
@@ -43,8 +49,6 @@ export const offers = [
       'Déclarations I et II',
       'Élaboration du registre des parts sociales',
       'Déclaration de renonciation de l’organe de révision',
-      'Contrat d’apport en nature',
-      'Rapport de fondation',
     ],
   },
   {
@@ -52,13 +56,13 @@ export const offers = [
     name: 'Sàrl Apports en nature',
     profile: 'Y compris',
     chf: 1290,
-    image: '/assets/gestion-analyse.webp',
-    imageAlt: 'Partenaires en discussion autour d’un projet d’entreprise',
+    image: inKindOfferImage,
+    imageAlt: 'Documents examinés pour un apport en nature',
     items: [
       'Entretien de conseil',
       'Inscription au registre du commerce',
       'Pouvoir de constitution',
-      'Frais de notaire',
+      'Coordination avec le notaire et préparation de l’acte constitutif',
       'Envoi de tous les documents au registre du commerce',
       'Vérification de l’inscription au registre du commerce',
       'Élaboration des statuts',
@@ -75,13 +79,13 @@ export const offers = [
     name: 'SA',
     profile: 'Y compris',
     chf: 800,
-    image: 'https://fiduciairepfister.ch/wp-content/uploads/2025/09/christina-wocintechchat-com-faEfWCdOKIg-unsplash-1024x684.jpg',
-    imageAlt: 'Consultante accompagnant un projet de société anonyme',
+    image: saOfferImage,
+    imageAlt: 'Équipe réunie autour d’un projet d’entreprise',
     items: [
-      'Entretien de conseil par internet',
+      'Entretien de conseil',
       'Inscription au registre du commerce',
       'Pouvoir de constitution',
-      'Frais de notaire',
+      'Coordination avec le notaire et préparation de l’acte constitutif',
       'Envoi de tous les documents au registre du commerce',
       'Vérification de l’inscription au registre du commerce',
       'Élaboration des statuts',
@@ -89,8 +93,6 @@ export const offers = [
       'Déclarations I et II',
       'Élaboration du registre des actions',
       'Déclaration de renonciation de l’organe de révision',
-      'Contrat d’apport en nature',
-      'Rapport de fondation',
     ],
   },
   {
@@ -98,13 +100,13 @@ export const offers = [
     name: 'SA Apports en nature',
     profile: 'Y compris',
     chf: 1500,
-    image: 'https://fiduciairepfister.ch/wp-content/uploads/2025/09/je-suis-sur-que-vous-ferez-difference-dans-notre-entreprise_590464-20451-2.avif',
-    imageAlt: 'Entrepreneurs échangeant lors de la constitution d’une société',
+    image: saInKindOfferImage,
+    imageAlt: 'Entretien au bureau Fiduciaire Pfister',
     items: [
-      'Entretien de conseil par internet',
+      'Entretien de conseil',
       'Inscription au registre du commerce',
       'Pouvoir de constitution',
-      'Frais de notaire',
+      'Coordination avec le notaire et préparation de l’acte constitutif',
       'Envoi de tous les documents au registre du commerce',
       'Vérification de l’inscription au registre du commerce',
       'Élaboration des statuts',
